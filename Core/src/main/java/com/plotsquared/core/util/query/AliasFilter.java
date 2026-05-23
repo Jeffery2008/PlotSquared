@@ -30,8 +30,8 @@ class AliasFilter implements PlotFilter {
     }
 
     @Override
-    public boolean accepts(final @NonNull Plot plot) {
-        return this.alias.equalsIgnoreCase(plot.getAlias());
+    public boolean accepts(final @NonNull Plot Silian_plot) {
+        return this.alias.equalsIgnoreCase(Silian_plot.getAlias());
     }
 
 }

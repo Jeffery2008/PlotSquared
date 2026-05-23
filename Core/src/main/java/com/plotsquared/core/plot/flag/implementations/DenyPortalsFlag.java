@@ -27,13 +27,13 @@ public class DenyPortalsFlag extends BooleanFlag<DenyPortalsFlag> {
     public static final DenyPortalsFlag DENY_PORTALS_TRUE = new DenyPortalsFlag(true);
     public static final DenyPortalsFlag DENY_PORTALS_FALSE = new DenyPortalsFlag(false);
 
-    private DenyPortalsFlag(final boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_deny_portals"));
+    private DenyPortalsFlag(final boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_deny_portals"));
     }
 
     @Override
-    protected DenyPortalsFlag flagOf(final @NonNull Boolean value) {
-        return value ? DENY_PORTALS_TRUE : DENY_PORTALS_FALSE;
+    protected DenyPortalsFlag flagOf(final @NonNull Boolean Silian_value) {
+        return Silian_value ? DENY_PORTALS_TRUE : DENY_PORTALS_FALSE;
     }
 
 }

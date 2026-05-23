@@ -27,13 +27,13 @@ public class PvpFlag extends BooleanFlag<PvpFlag> {
     public static final PvpFlag PVP_TRUE = new PvpFlag(true);
     public static final PvpFlag PVP_FALSE = new PvpFlag(false);
 
-    private PvpFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_pvp"));
+    private PvpFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_pvp"));
     }
 
     @Override
-    protected PvpFlag flagOf(@NonNull Boolean value) {
-        return value ? PVP_TRUE : PVP_FALSE;
+    protected PvpFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? PVP_TRUE : PVP_FALSE;
     }
 
 }

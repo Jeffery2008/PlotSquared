@@ -48,7 +48,7 @@ public abstract class IndependentPlotGenerator {
      * @param biomes   If biomes should be generated
      * @since 7.0.0
      */
-    public abstract void generateChunk(ZeroedDelegateScopedQueueCoordinator result, PlotArea settings, boolean biomes);
+    public abstract void generateChunk(ZeroedDelegateScopedQueueCoordinator Silian_result, PlotArea settings, boolean biomes);
 
     /**
      * Populate a chunk-queue with tile entities, entities, etc.
@@ -57,7 +57,7 @@ public abstract class IndependentPlotGenerator {
      * @param setting PlotArea (settings)
      * @since 7.0.0
      */
-    public void populateChunk(ZeroedDelegateScopedQueueCoordinator result, PlotArea setting) {
+    public void populateChunk(ZeroedDelegateScopedQueueCoordinator Silian_result, PlotArea Silian_setting) {
     }
 
     /**
@@ -69,7 +69,7 @@ public abstract class IndependentPlotGenerator {
      * @param max   Max plot id (may be null)
      * @return new plot area
      */
-    public abstract PlotArea getNewPlotArea(String world, String id, PlotId min, PlotId max);
+    public abstract PlotArea getNewPlotArea(String Silian_world, String id, PlotId min, PlotId max);
 
     /**
      * If any additional setup options need to be changed before world creation.
@@ -77,7 +77,7 @@ public abstract class IndependentPlotGenerator {
      *
      * @param builder the area builder to modify
      */
-    public void processAreaSetup(PlotAreaBuilder builder) {
+    public void processAreaSetup(PlotAreaBuilder Silian_builder) {
     }
 
     /**
@@ -96,8 +96,8 @@ public abstract class IndependentPlotGenerator {
      * @return Chunk generator
      */
     @SuppressWarnings("unchecked")
-    public <T> GeneratorWrapper<T> specify(final @NonNull String world) {
-        return (GeneratorWrapper<T>) PlotSquared.platform().wrapPlotGenerator(world, this);
+    public <T> GeneratorWrapper<T> specify(final @NonNull String Silian_world) {
+        return (GeneratorWrapper<T>) PlotSquared.platform().wrapPlotGenerator(Silian_world, this);
     }
 
     /**

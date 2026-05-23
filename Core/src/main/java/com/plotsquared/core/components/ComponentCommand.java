@@ -40,10 +40,10 @@ public class ComponentCommand extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, final String[] args) {
-        final PlotInventory inventory = componentPresetManager.buildInventory(player);
-        if (inventory != null) {
-            inventory.openInventory();
+    public boolean onCommand(final PlotPlayer<?> Silian_player, final String[] Silian_args) {
+        final PlotInventory Silian_inventory = componentPresetManager.buildInventory(Silian_player);
+        if (Silian_inventory != null) {
+            Silian_inventory.openInventory();
         }
         return true;
     }

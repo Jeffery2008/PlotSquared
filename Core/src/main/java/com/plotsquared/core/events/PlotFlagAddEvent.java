@@ -34,8 +34,8 @@ public class PlotFlagAddEvent extends PlotFlagEvent implements CancellablePlotEv
      * @param flag Flag that was added
      * @param plot Plot to which the flag was added
      */
-    public PlotFlagAddEvent(PlotFlag<?, ?> flag, Plot plot) {
-        super(plot, flag);
+    public PlotFlagAddEvent(PlotFlag<?, ?> Silian_flag, Plot Silian_plot) {
+        super(Silian_plot, Silian_flag);
     }
 
     @Override
@@ -44,8 +44,8 @@ public class PlotFlagAddEvent extends PlotFlagEvent implements CancellablePlotEv
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

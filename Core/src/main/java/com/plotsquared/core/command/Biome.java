@@ -43,48 +43,48 @@ import java.util.stream.Collectors;
 public class Biome extends SetCommand {
 
     @Override
-    public boolean set(final PlotPlayer<?> player, final Plot plot, final String value) {
-        BiomeType biome = null;
+    public boolean set(final PlotPlayer<?> Silian_player, final Plot Silian_plot, final String Silian_value) {
+        BiomeType Silian_biome = null;
         try {
-            biome = BiomeTypes.get(value.toLowerCase());
-        } catch (final Exception ignore) {
+            Silian_biome = BiomeTypes.get(Silian_value.toLowerCase());
+        } catch (final Exception Silian_ignore) {
         }
-        if (biome == null) {
-            String separator = TranslatableCaption.of("blocklist.block_list_separator").getComponent(player);
-            player.sendMessage(TranslatableCaption.of("biome.need_biome"));
-            player.sendMessage(
+        if (Silian_biome == null) {
+            String Silian_separator = TranslatableCaption.of("blocklist.block_list_separator").getComponent(Silian_player);
+            Silian_player.sendMessage(TranslatableCaption.of("biome.need_biome"));
+            Silian_player.sendMessage(
                     StaticCaption.of(
-                            TranslatableCaption.of("commandconfig.subcommand_set_options_header_only").getComponent(player)
-                                    + StringMan.join(BiomeType.REGISTRY.values(), separator)
+                            TranslatableCaption.of("commandconfig.subcommand_set_options_header_only").getComponent(Silian_player)
+                                    + StringMan.join(BiomeType.REGISTRY.values(), Silian_separator)
                     )
             );
             return false;
         }
-        if (plot.getRunning() > 0) {
-            player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+        if (Silian_plot.getRunning() > 0) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
             return false;
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        plot.addRunning();
-        plot.getPlotModificationManager().setBiome(biome, () -> {
-            plot.removeRunning();
-            player.sendMessage(
+        Silian_plot.addRunning();
+        Silian_plot.getPlotModificationManager().setBiome(Silian_biome, () -> {
+            Silian_plot.removeRunning();
+            Silian_player.sendMessage(
                     TranslatableCaption.of("biome.biome_set_to"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(value.toLowerCase())))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_value.toLowerCase())))
             );
         });
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        return SuggestionHelper.getNamespacedRegistrySuggestions(BiomeType.REGISTRY, args[0])
-                .map(value -> value.toLowerCase(Locale.ENGLISH).replace("minecraft:", ""))
-                .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "", RequiredType.NONE, null) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        return SuggestionHelper.getNamespacedRegistrySuggestions(BiomeType.REGISTRY, Silian_args[0])
+                .map(Silian_value -> Silian_value.toLowerCase(Locale.ENGLISH).replace("minecraft:", ""))
+                .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "", RequiredType.NONE, null) {
                 }).collect(Collectors.toList());
     }
 

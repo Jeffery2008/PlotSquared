@@ -42,36 +42,36 @@ public class CommentManager {
 
     public static final HashMap<String, CommentInbox> inboxes = new HashMap<>();
 
-    public static void sendTitle(final PlotPlayer<?> player, final Plot plot) {
-        if (!Settings.Enabled_Components.COMMENT_NOTIFIER || !plot.isOwner(player.getUUID())) {
+    public static void sendTitle(final PlotPlayer<?> Silian_player, final Plot Silian_plot) {
+        if (!Settings.Enabled_Components.COMMENT_NOTIFIER || !Silian_plot.isOwner(Silian_player.getUUID())) {
             return;
         }
         TaskManager.runTaskLaterAsync(() -> {
-            Collection<CommentInbox> boxes = CommentManager.inboxes.values();
-            final AtomicInteger count = new AtomicInteger(0);
-            final AtomicInteger size = new AtomicInteger(boxes.size());
-            for (final CommentInbox inbox : inboxes.values()) {
-                inbox.getComments(plot, new RunnableVal<>() {
+            Collection<CommentInbox> Silian_boxes = CommentManager.inboxes.values();
+            final AtomicInteger Silian_count = new AtomicInteger(0);
+            final AtomicInteger Silian_size = new AtomicInteger(Silian_boxes.size());
+            for (final CommentInbox Silian_inbox : inboxes.values()) {
+                Silian_inbox.getComments(Silian_plot, new RunnableVal<>() {
                     @Override
-                    public void run(List<PlotComment> value) {
-                        int total;
-                        if (value != null) {
-                            int num = 0;
-                            for (PlotComment comment : value) {
-                                if (comment.timestamp() > getTimestamp(player, inbox.toString())) {
-                                    num++;
+                    public void run(List<PlotComment> Silian_value) {
+                        int Silian_total;
+                        if (Silian_value != null) {
+                            int Silian_num = 0;
+                            for (PlotComment Silian_comment : Silian_value) {
+                                if (Silian_comment.timestamp() > getTimestamp(Silian_player, Silian_inbox.toString())) {
+                                    Silian_num++;
                                 }
                             }
-                            total = count.addAndGet(num);
+                            Silian_total = Silian_count.addAndGet(Silian_num);
                         } else {
-                            total = count.get();
+                            Silian_total = Silian_count.get();
                         }
-                        if ((size.decrementAndGet() == 0) && (total > 0)) {
-                            player.sendTitle(
+                        if ((Silian_size.decrementAndGet() == 0) && (Silian_total > 0)) {
+                            Silian_player.sendTitle(
                                     StaticCaption.of(""),
                                     TranslatableCaption.of("comment.inbox_notification"),
                                     TagResolver.builder()
-                                            .tag("amount", Tag.inserting(Component.text(total)))
+                                            .tag("amount", Tag.inserting(Component.text(Silian_total)))
                                             .tag("command", Tag.inserting(Component.text("/plot inbox")))
                                             .build()
                             );
@@ -87,19 +87,19 @@ public class CommentManager {
      * @param inbox  the inbox
      * @return the time in milliseconds when the player was last seen online
      */
-    public static long getTimestamp(PlotPlayer<?> player, String inbox) {
-        final MetaDataKey<Long> inboxKey = MetaDataKey.of(String.format("inbox:%s", inbox), new TypeLiteral<>() {
+    public static long getTimestamp(PlotPlayer<?> Silian_player, String Silian_inbox) {
+        final MetaDataKey<Long> Silian_inboxKey = MetaDataKey.of(String.format("inbox:%s", Silian_inbox), new TypeLiteral<>() {
         });
-        try (final MetaDataAccess<Long> inboxAccess = player.accessTemporaryMetaData(inboxKey)) {
-            return inboxAccess.get().orElse(player.getLastPlayed());
+        try (final MetaDataAccess<Long> Silian_inboxAccess = Silian_player.accessTemporaryMetaData(Silian_inboxKey)) {
+            return Silian_inboxAccess.get().orElse(Silian_player.getLastPlayed());
         }
     }
 
     /**
      * @param inbox the inbox to add
      */
-    public static void addInbox(CommentInbox inbox) {
-        inboxes.put(inbox.toString().toLowerCase(), inbox);
+    public static void addInbox(CommentInbox Silian_inbox) {
+        inboxes.put(Silian_inbox.toString().toLowerCase(), Silian_inbox);
     }
 
     public static void registerDefaultInboxes() {

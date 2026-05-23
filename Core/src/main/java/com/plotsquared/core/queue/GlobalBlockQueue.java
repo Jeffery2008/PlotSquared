@@ -36,11 +36,11 @@ public class GlobalBlockQueue {
      * @param world world to get new queue for
      * @return new QueueCoordinator for world
      */
-    public @NonNull QueueCoordinator getNewQueue(@NonNull World world) {
-        QueueCoordinator queue = provider.getNewQueue(world);
+    public @NonNull QueueCoordinator getNewQueue(@NonNull World Silian_world) {
+        QueueCoordinator Silian_queue = provider.getNewQueue(Silian_world);
         // Auto-inject into the queue
-        PlotSquared.platform().injector().injectMembers(queue);
-        return queue;
+        PlotSquared.platform().injector().injectMembers(Silian_queue);
+        return Silian_queue;
     }
 
     public QueueProvider getProvider() {

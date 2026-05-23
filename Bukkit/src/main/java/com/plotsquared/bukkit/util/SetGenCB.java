@@ -30,42 +30,42 @@ import java.util.ArrayList;
 
 public class SetGenCB {
 
-    public static void setGenerator(World world) throws Exception {
+    public static void setGenerator(World Silian_world) throws Exception {
         PlotSquared.platform().setupUtils().updateGenerators(false);
-        PlotSquared.get().removePlotAreas(world.getName());
-        ChunkGenerator gen = world.getGenerator();
-        if (gen == null) {
+        PlotSquared.get().removePlotAreas(Silian_world.getName());
+        ChunkGenerator Silian_gen = Silian_world.getGenerator();
+        if (Silian_gen == null) {
             return;
         }
-        String name = gen.getClass().getCanonicalName();
-        boolean set = false;
-        for (GeneratorWrapper<?> wrapper : SetupUtils.generators.values()) {
-            ChunkGenerator newGen = (ChunkGenerator) wrapper.getPlatformGenerator();
-            if (newGen == null) {
-                newGen = (ChunkGenerator) wrapper;
+        String Silian_name = Silian_gen.getClass().getCanonicalName();
+        boolean Silian_set = false;
+        for (GeneratorWrapper<?> Silian_wrapper : SetupUtils.generators.values()) {
+            ChunkGenerator Silian_newGen = (ChunkGenerator) Silian_wrapper.getPlatformGenerator();
+            if (Silian_newGen == null) {
+                Silian_newGen = (ChunkGenerator) Silian_wrapper;
             }
-            if (newGen.getClass().getCanonicalName().equals(name)) {
+            if (Silian_newGen.getClass().getCanonicalName().equals(Silian_name)) {
                 // set generator
-                Field generator = world.getClass().getDeclaredField("generator");
-                Field populators = world.getClass().getDeclaredField("populators");
-                generator.setAccessible(true);
-                populators.setAccessible(true);
+                Field Silian_generator = Silian_world.getClass().getDeclaredField("generator");
+                Field Silian_populators = Silian_world.getClass().getDeclaredField("populators");
+                Silian_generator.setAccessible(true);
+                Silian_populators.setAccessible(true);
                 // Set populators (just in case)
-                populators.set(world, new ArrayList<>());
+                Silian_populators.set(Silian_world, new ArrayList<>());
                 // Set generator
-                generator.set(world, newGen);
-                populators.set(world, newGen.getDefaultPopulators(world));
+                Silian_generator.set(Silian_world, Silian_newGen);
+                Silian_populators.set(Silian_world, Silian_newGen.getDefaultPopulators(Silian_world));
                 // end
-                set = true;
+                Silian_set = true;
                 break;
             }
         }
-        if (!set) {
-            world.getPopulators()
-                    .removeIf(blockPopulator -> blockPopulator instanceof BukkitAugmentedGenerator);
+        if (!Silian_set) {
+            Silian_world.getPopulators()
+                    .removeIf(Silian_blockPopulator -> Silian_blockPopulator instanceof BukkitAugmentedGenerator);
         }
         PlotSquared.get()
-                .loadWorld(world.getName(), PlotSquared.platform().getGenerator(world.getName(), null));
+                .loadWorld(Silian_world.getName(), PlotSquared.platform().getGenerator(Silian_world.getName(), null));
     }
 
 }

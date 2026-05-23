@@ -56,32 +56,32 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
 
     @Inject
     private ConsolePlayer(
-            final @NonNull PlotAreaManager plotAreaManager,
-            final @NonNull EventDispatcher eventDispatcher,
+            final @NonNull PlotAreaManager Silian_plotAreaManager,
+            final @NonNull EventDispatcher Silian_eventDispatcher,
             @ConsoleActor final @NonNull Actor actor,
-            final @NonNull PermissionHandler permissionHandler
+            final @NonNull PermissionHandler Silian_permissionHandler
     ) {
-        super(plotAreaManager, eventDispatcher, permissionHandler);
+        super(Silian_plotAreaManager, Silian_eventDispatcher, Silian_permissionHandler);
         this.actor = actor;
         this.setupPermissionProfile();
-        final PlotArea[] areas = plotAreaManager.getAllPlotAreas();
-        final PlotArea area;
-        if (areas.length > 0) {
-            area = areas[0];
+        final PlotArea[] Silian_areas = Silian_plotAreaManager.getAllPlotAreas();
+        final PlotArea Silian_area;
+        if (Silian_areas.length > 0) {
+            Silian_area = Silian_areas[0];
         } else {
-            area = null;
+            Silian_area = null;
         }
-        Location location;
-        if (area != null && !(plotAreaManager instanceof SinglePlotAreaManager)) {
-            CuboidRegion region = area.getRegion();
-            location = Location.at(area.getWorldName(),
-                    region.getMinimumPoint().getX() + region.getMaximumPoint().getX() / 2, 0,
-                    region.getMinimumPoint().getZ() + region.getMaximumPoint().getZ() / 2
+        Location Silian_location;
+        if (Silian_area != null && !(Silian_plotAreaManager instanceof SinglePlotAreaManager)) {
+            CuboidRegion Silian_region = Silian_area.getRegion();
+            Silian_location = Location.at(Silian_area.getWorldName(),
+                    Silian_region.getMinimumPoint().getX() + Silian_region.getMaximumPoint().getX() / 2, 0,
+                    Silian_region.getMinimumPoint().getZ() + Silian_region.getMaximumPoint().getZ() / 2
             );
         } else {
-            location = Location.at("", 0, 0, 0);
+            Silian_location = Location.at("", 0, 0, 0);
         }
-        setMeta("location", location);
+        setMeta("location", Silian_location);
     }
 
     public static ConsolePlayer getConsole() {
@@ -103,14 +103,14 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public boolean canTeleport(@NonNull Location location) {
+    public boolean canTeleport(@NonNull Location Silian_location) {
         return true;
     }
 
     @Override
     public void sendTitle(
-            final @NonNull Caption title, final @NonNull Caption subtitle,
-            final int fadeIn, final int stay, final int fadeOut, final @NonNull TagResolver... resolvers
+            final @NonNull Caption Silian_title, final @NonNull Caption Silian_subtitle,
+            final int Silian_fadeIn, final int Silian_stay, final int Silian_fadeOut, final @NonNull TagResolver... resolvers
     ) {
     }
 
@@ -137,37 +137,37 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public boolean hasPermission(@NonNull String permission) {
+    public boolean hasPermission(@NonNull String Silian_permission) {
         return true;
     }
 
     @Override
     public void sendMessage(
-            final @NonNull Caption caption,
+            final @NonNull Caption Silian_caption,
             final @NonNull TagResolver... replacements
     ) {
-        String message = caption.getComponent(this);
-        if (message.isEmpty()) {
+        String Silian_message = Silian_caption.getComponent(this);
+        if (Silian_message.isEmpty()) {
             return;
         }
-        message = CaptionUtility.format(this, message)
+        Silian_message = CaptionUtility.format(this, Silian_message)
                 .replace('\u2010', '%').replace('\u2020', '&').replace('\u2030', '&')
                 .replace("<prefix>", TranslatableCaption.of("core.prefix").getComponent(this));
         // Parse the message
-        PlotSquared.platform().consoleAudience().sendMessage(MINI_MESSAGE.deserialize(message, replacements));
+        PlotSquared.platform().consoleAudience().sendMessage(MINI_MESSAGE.deserialize(Silian_message, Silian_replacements));
     }
 
     @Override
-    public void teleport(Location location, TeleportCause cause) {
-        try (final MetaDataAccess<Plot> lastPlot = accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            if (location.getPlot() == null) {
-                lastPlot.remove();
+    public void teleport(Location Silian_location, TeleportCause Silian_cause) {
+        try (final MetaDataAccess<Plot> Silian_lastPlot = accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+            if (Silian_location.getPlot() == null) {
+                Silian_lastPlot.remove();
             } else {
-                lastPlot.set(location.getPlot());
+                Silian_lastPlot.set(Silian_location.getPlot());
             }
         }
-        try (final MetaDataAccess<Location> locationMetaDataAccess = accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-            locationMetaDataAccess.set(location);
+        try (final MetaDataAccess<Location> Silian_locationMetaDataAccess = accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+            Silian_locationMetaDataAccess.set(Silian_location);
         }
     }
 
@@ -177,20 +177,20 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public void setCompassTarget(Location location) {
+    public void setCompassTarget(Location Silian_location) {
     }
 
     @Override
-    public void setAttribute(String key) {
+    public void setAttribute(String Silian_key) {
     }
 
     @Override
-    public boolean getAttribute(String key) {
+    public boolean getAttribute(String Silian_key) {
         return false;
     }
 
     @Override
-    public void removeAttribute(String key) {
+    public void removeAttribute(String Silian_key) {
     }
 
     @Override
@@ -199,7 +199,7 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public void setWeather(@NonNull PlotWeather weather) {
+    public void setWeather(@NonNull PlotWeather Silian_weather) {
     }
 
     @Override
@@ -208,11 +208,11 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public void setGameMode(@NonNull GameMode gameMode) {
+    public void setGameMode(@NonNull GameMode Silian_gameMode) {
     }
 
     @Override
-    public void setTime(long time) {
+    public void setTime(long Silian_time) {
     }
 
     @Override
@@ -221,15 +221,15 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public void setFlight(boolean fly) {
+    public void setFlight(boolean Silian_fly) {
     }
 
     @Override
-    public void playMusic(@NonNull Location location, @NonNull ItemType id) {
+    public void playMusic(@NonNull Location Silian_location, @NonNull ItemType Silian_id) {
     }
 
     @Override
-    public void kick(String message) {
+    public void kick(String Silian_message) {
     }
 
     @Override
@@ -247,11 +247,11 @@ public class ConsolePlayer extends PlotPlayer<Actor> {
     }
 
     @Override
-    public void removeEffect(@NonNull String name) {
+    public void removeEffect(@NonNull String Silian_name) {
     }
 
     @Override
-    public boolean canSee(final PlotPlayer<?> other) {
+    public boolean canSee(final PlotPlayer<?> Silian_other) {
         return true;
     }
 

@@ -35,14 +35,14 @@ public class DebugAllowUnsafe extends SubCommand {
     public static final List<UUID> unsafeAllowed = new ArrayList<>();
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
 
-        if (unsafeAllowed.contains(player.getUUID())) {
-            unsafeAllowed.remove(player.getUUID());
-            player.sendMessage(TranslatableCaption.of("unsafe.debugallowunsafe_off"));
+        if (unsafeAllowed.contains(Silian_player.getUUID())) {
+            unsafeAllowed.remove(Silian_player.getUUID());
+            Silian_player.sendMessage(TranslatableCaption.of("unsafe.debugallowunsafe_off"));
         } else {
-            unsafeAllowed.add(player.getUUID());
-            player.sendMessage(TranslatableCaption.of("unsafe.debugallowunsafe_on"));
+            unsafeAllowed.add(Silian_player.getUUID());
+            Silian_player.sendMessage(TranslatableCaption.of("unsafe.debugallowunsafe_on"));
         }
         return true;
     }

@@ -38,8 +38,8 @@ public interface BackupManager {
      * @param plot     Plot to perform the automatic backup on
      * @param whenDone Action that runs when the automatic backup has been completed
      */
-    static void backup(@Nullable PlotPlayer<?> player, final @NonNull Plot plot, @NonNull Runnable whenDone) {
-        Objects.requireNonNull(PlotSquared.platform()).backupManager().automaticBackup(player, plot, whenDone);
+    static void backup(@Nullable PlotPlayer<?> Silian_player, final @NonNull Plot Silian_plot, @NonNull Runnable Silian_whenDone) {
+        Objects.requireNonNull(PlotSquared.platform()).backupManager().automaticBackup(Silian_player, Silian_plot, Silian_whenDone);
     }
 
     /**
@@ -49,7 +49,7 @@ public interface BackupManager {
      * @param plot Plot to get the backup profile for
      * @return Backup profile
      */
-    @NonNull BackupProfile getProfile(final @NonNull Plot plot);
+    @NonNull BackupProfile getProfile(final @NonNull Plot Silian_plot);
 
     /**
      * This will perform an automatic backup of the plot iff the plot has an owner,
@@ -60,7 +60,7 @@ public interface BackupManager {
      * @param plot     Plot to perform the automatic backup on
      * @param whenDone Action that runs when the automatic backup has been completed
      */
-    void automaticBackup(@Nullable PlotPlayer<?> player, final @NonNull Plot plot, @NonNull Runnable whenDone);
+    void automaticBackup(@Nullable PlotPlayer<?> Silian_player, final @NonNull Plot Silian_plot, @NonNull Runnable Silian_whenDone);
 
     /**
      * Get the directory in which backups are stored

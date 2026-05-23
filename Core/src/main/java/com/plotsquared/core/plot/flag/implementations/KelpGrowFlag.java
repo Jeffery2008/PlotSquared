@@ -27,13 +27,13 @@ public class KelpGrowFlag extends BooleanFlag<KelpGrowFlag> {
     public static final KelpGrowFlag KELP_GROW_TRUE = new KelpGrowFlag(true);
     public static final KelpGrowFlag KELP_GROW_FALSE = new KelpGrowFlag(false);
 
-    private KelpGrowFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_kelp_grow"));
+    private KelpGrowFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_kelp_grow"));
     }
 
     @Override
-    protected KelpGrowFlag flagOf(@NonNull Boolean value) {
-        return value ? KELP_GROW_TRUE : KELP_GROW_FALSE;
+    protected KelpGrowFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? KELP_GROW_TRUE : KELP_GROW_FALSE;
     }
 
 }

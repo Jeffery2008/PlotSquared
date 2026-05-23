@@ -48,50 +48,50 @@ public class Continue extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Plot plot = player.getCurrentPlot();
-        if ((plot == null) || !plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Plot Silian_plot = Silian_player.getCurrentPlot();
+        if ((Silian_plot == null) || !Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_CONTINUE)) {
-            player.sendMessage(
+        if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_CONTINUE)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver("node", Tag.inserting(
-                            TranslatableCaption.of("permission.no_plot_perms").toComponent(player)
+                            TranslatableCaption.of("permission.no_plot_perms").toComponent(Silian_player)
                     ))
             );
             return false;
         }
-        if (!DoneFlag.isDone(plot)) {
-            player.sendMessage(TranslatableCaption.of("done.done_not_done"));
+        if (!DoneFlag.isDone(Silian_plot)) {
+            Silian_player.sendMessage(TranslatableCaption.of("done.done_not_done"));
             return false;
         }
-        int size = plot.getConnectedPlots().size();
-        if (!Settings.Done.COUNTS_TOWARDS_LIMIT && (player.getAllowedPlots()
-                < player.getPlotCount() + size)) {
-            player.sendMessage(
+        int Silian_size = Silian_plot.getConnectedPlots().size();
+        if (!Settings.Done.COUNTS_TOWARDS_LIMIT && (Silian_player.getAllowedPlots()
+                < Silian_player.getPlotCount() + Silian_size)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.cant_claim_more_plots"),
-                    TagResolver.resolver("amount", Tag.inserting(Component.text(player.getAllowedPlots())))
+                    TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_player.getAllowedPlots())))
             );
             return false;
         }
-        if (plot.getRunning() > 0) {
-            player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+        if (Silian_plot.getRunning() > 0) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
             return false;
         }
-        PlotFlag<?, ?> plotFlag = plot.getFlagContainer().getFlag(DoneFlag.class);
-        PlotFlagRemoveEvent event =
-                this.eventDispatcher.callFlagRemove(plotFlag, plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().getFlag(DoneFlag.class);
+        PlotFlagRemoveEvent Silian_event =
+                this.eventDispatcher.callFlagRemove(plotFlag, Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Done flag removal")))
             );
             return true;
         }
-        plot.removeFlag(event.getFlag());
-        player.sendMessage(TranslatableCaption.of("done.done_removed"));
+        Silian_plot.removeFlag(Silian_event.getFlag());
+        Silian_player.sendMessage(TranslatableCaption.of("done.done_removed"));
         return true;
     }
 

@@ -29,37 +29,37 @@ import java.util.List;
 public class InboxOwner extends CommentInbox {
 
     @Override
-    public boolean getComments(final Plot plot, final RunnableVal<List<PlotComment>> whenDone) {
-        List<PlotComment> comments = plot.getPlotCommentContainer().getComments(toString());
-        if (!comments.isEmpty()) {
-            whenDone.value = comments;
-            TaskManager.runTask(whenDone);
+    public boolean getComments(final Plot Silian_plot, final RunnableVal<List<PlotComment>> Silian_whenDone) {
+        List<PlotComment> Silian_comments = Silian_plot.getPlotCommentContainer().getComments(toString());
+        if (!Silian_comments.isEmpty()) {
+            Silian_whenDone.value = Silian_comments;
+            TaskManager.runTask(Silian_whenDone);
             return true;
         }
-        DBFunc.getComments(plot, toString(), new RunnableVal<>() {
+        DBFunc.getComments(Silian_plot, toString(), new RunnableVal<>() {
             @Override
-            public void run(List<PlotComment> value) {
-                whenDone.value = value;
-                if (value != null) {
-                    for (PlotComment comment : value) {
-                        plot.getPlotCommentContainer().addComment(comment);
+            public void run(List<PlotComment> Silian_value) {
+                Silian_whenDone.value = Silian_value;
+                if (Silian_value != null) {
+                    for (PlotComment Silian_comment : Silian_value) {
+                        Silian_plot.getPlotCommentContainer().addComment(Silian_comment);
                     }
                 } else {
-                    plot.getPlotCommentContainer().setComments(new ArrayList<>());
+                    Silian_plot.getPlotCommentContainer().setComments(new ArrayList<>());
                 }
-                TaskManager.runTask(whenDone);
+                TaskManager.runTask(Silian_whenDone);
             }
         });
         return true;
     }
 
     @Override
-    public boolean addComment(Plot plot, PlotComment comment) {
-        if (plot.getOwner() == null) {
+    public boolean addComment(Plot Silian_plot, PlotComment Silian_comment) {
+        if (Silian_plot.getOwner() == null) {
             return false;
         }
-        plot.getPlotCommentContainer().addComment(comment);
-        DBFunc.setComment(plot, comment);
+        Silian_plot.getPlotCommentContainer().addComment(Silian_comment);
+        DBFunc.setComment(Silian_plot, Silian_comment);
         return true;
     }
 

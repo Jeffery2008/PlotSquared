@@ -23,8 +23,8 @@ import com.sk89q.worldedit.extent.Extent;
 
 public class ExtentWrapper extends AbstractDelegateExtent {
 
-    protected ExtentWrapper(final Extent extent) {
-        super(extent);
+    protected ExtentWrapper(final Extent Silian_extent) {
+        super(Silian_extent);
     }
 
 }

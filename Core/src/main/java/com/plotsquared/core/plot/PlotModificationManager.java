@@ -88,97 +88,97 @@ public final class PlotModificationManager {
      * @param actor       the actor associated with the copy
      * @return Future that completes with {@code true} if the copy was successful, else {@code false}
      */
-    public CompletableFuture<Boolean> copy(final @NonNull Plot destination, @Nullable PlotPlayer<?> actor) {
-        final CompletableFuture<Boolean> future = new CompletableFuture<>();
-        final PlotId offset = PlotId.of(
-                destination.getId().getX() - this.plot.getId().getX(),
-                destination.getId().getY() - this.plot.getId().getY()
+    public CompletableFuture<Boolean> copy(final @NonNull Plot Silian_destination, @Nullable PlotPlayer<?> Silian_actor) {
+        final CompletableFuture<Boolean> Silian_future = new CompletableFuture<>();
+        final PlotId Silian_offset = PlotId.of(
+                Silian_destination.getId().getX() - this.plot.getId().getX(),
+                Silian_destination.getId().getY() - this.plot.getId().getY()
         );
-        final Location db = destination.getBottomAbs();
-        final Location ob = this.plot.getBottomAbs();
-        final int offsetX = db.getX() - ob.getX();
-        final int offsetZ = db.getZ() - ob.getZ();
+        final Location Silian_db = Silian_destination.getBottomAbs();
+        final Location Silian_ob = this.plot.getBottomAbs();
+        final int Silian_offsetX = Silian_db.getX() - Silian_ob.getX();
+        final int Silian_offsetZ = Silian_db.getZ() - Silian_ob.getZ();
         if (!this.plot.hasOwner()) {
-            TaskManager.runTaskLater(() -> future.complete(false), TaskTime.ticks(1L));
-            return future;
+            TaskManager.runTaskLater(() -> Silian_future.complete(false), TaskTime.ticks(1L));
+            return Silian_future;
         }
-        final Set<Plot> plots = this.plot.getConnectedPlots();
-        for (final Plot plot : plots) {
-            final Plot other = plot.getRelative(destination.getArea(), offset.getX(), offset.getY());
-            if (other.hasOwner()) {
-                TaskManager.runTaskLater(() -> future.complete(false), TaskTime.ticks(1L));
-                return future;
+        final Set<Plot> Silian_plots = this.plot.getConnectedPlots();
+        for (final Plot plot : Silian_plots) {
+            final Plot Silian_other = plot.getRelative(Silian_destination.getArea(), Silian_offset.getX(), Silian_offset.getY());
+            if (Silian_other.hasOwner()) {
+                TaskManager.runTaskLater(() -> Silian_future.complete(false), TaskTime.ticks(1L));
+                return Silian_future;
             }
         }
         // world border
-        destination.updateWorldBorder();
+        Silian_destination.updateWorldBorder();
         // copy data
-        for (final Plot plot : plots) {
-            final Plot other = plot.getRelative(destination.getArea(), offset.getX(), offset.getY());
-            other.getPlotModificationManager().create(plot.getOwner(), false);
+        for (final Plot plot : Silian_plots) {
+            final Plot Silian_other = plot.getRelative(Silian_destination.getArea(), Silian_offset.getX(), Silian_offset.getY());
+            Silian_other.getPlotModificationManager().create(plot.getOwner(), false);
             if (!plot.getFlagContainer().getFlagMap().isEmpty()) {
-                final Collection<PlotFlag<?, ?>> existingFlags = other.getFlags();
-                other.getFlagContainer().clearLocal();
-                other.getFlagContainer().addAll(plot.getFlagContainer().getFlagMap().values());
+                final Collection<PlotFlag<?, ?>> existingFlags = Silian_other.getFlags();
+                Silian_other.getFlagContainer().clearLocal();
+                Silian_other.getFlagContainer().addAll(plot.getFlagContainer().getFlagMap().values());
                 // Update the database
-                for (final PlotFlag<?, ?> flag : existingFlags) {
-                    final PlotFlag<?, ?> newFlag = other.getFlagContainer().queryLocal(flag.getClass());
-                    if (other.getFlagContainer().queryLocal(flag.getClass()) == null) {
-                        DBFunc.removeFlag(other, flag);
+                for (final PlotFlag<?, ?> Silian_flag : existingFlags) {
+                    final PlotFlag<?, ?> Silian_newFlag = Silian_other.getFlagContainer().queryLocal(Silian_flag.getClass());
+                    if (Silian_other.getFlagContainer().queryLocal(Silian_flag.getClass()) == null) {
+                        DBFunc.removeFlag(Silian_other, Silian_flag);
                     } else {
-                        DBFunc.setFlag(other, newFlag);
+                        DBFunc.setFlag(Silian_other, Silian_newFlag);
                     }
                 }
             }
             if (plot.isMerged()) {
-                other.setMerged(plot.getMerged());
+                Silian_other.setMerged(plot.getMerged());
             }
             if (plot.members != null && !plot.members.isEmpty()) {
-                other.members = plot.members;
-                for (UUID member : plot.members) {
-                    DBFunc.setMember(other, member);
+                Silian_other.members = plot.members;
+                for (UUID Silian_member : plot.members) {
+                    DBFunc.setMember(Silian_other, Silian_member);
                 }
             }
             if (plot.trusted != null && !plot.trusted.isEmpty()) {
-                other.trusted = plot.trusted;
-                for (UUID trusted : plot.trusted) {
-                    DBFunc.setTrusted(other, trusted);
+                Silian_other.trusted = plot.trusted;
+                for (UUID Silian_trusted : plot.trusted) {
+                    DBFunc.setTrusted(Silian_other, Silian_trusted);
                 }
             }
             if (plot.denied != null && !plot.denied.isEmpty()) {
-                other.denied = plot.denied;
-                for (UUID denied : plot.denied) {
-                    DBFunc.setDenied(other, denied);
+                Silian_other.denied = plot.denied;
+                for (UUID Silian_denied : plot.denied) {
+                    DBFunc.setDenied(Silian_other, Silian_denied);
                 }
             }
         }
         // copy terrain
-        final ArrayDeque<CuboidRegion> regions = new ArrayDeque<>(this.plot.getRegions());
+        final ArrayDeque<CuboidRegion> Silian_regions = new ArrayDeque<>(this.plot.getRegions());
         final Runnable run = new Runnable() {
             @Override
             public void run() {
-                if (regions.isEmpty()) {
-                    final QueueCoordinator queue = plot.getArea().getQueue();
-                    for (final Plot current : plot.getConnectedPlots()) {
-                        destination.getManager().claimPlot(current, queue);
+                if (Silian_regions.isEmpty()) {
+                    final QueueCoordinator Silian_queue = plot.getArea().getQueue();
+                    for (final Plot Silian_current : plot.getConnectedPlots()) {
+                        Silian_destination.getManager().claimPlot(Silian_current, Silian_queue);
                     }
-                    if (queue.size() > 0) {
-                        queue.enqueue();
+                    if (Silian_queue.size() > 0) {
+                        Silian_queue.enqueue();
                     }
-                    destination.getPlotModificationManager().setSign();
-                    future.complete(true);
+                    Silian_destination.getPlotModificationManager().setSign();
+                    Silian_future.complete(true);
                     return;
                 }
-                CuboidRegion region = regions.poll();
-                Location[] corners = Plot.getCorners(plot.getWorldName(), region);
-                Location pos1 = corners[0];
-                Location pos2 = corners[1];
-                Location newPos = pos1.add(offsetX, 0, offsetZ).withWorld(destination.getWorldName());
-                PlotSquared.platform().regionManager().copyRegion(pos1, pos2, newPos, actor, this);
+                CuboidRegion Silian_region = Silian_regions.poll();
+                Location[] Silian_corners = Plot.getCorners(plot.getWorldName(), Silian_region);
+                Location Silian_pos1 = Silian_corners[0];
+                Location Silian_pos2 = Silian_corners[1];
+                Location Silian_newPos = Silian_pos1.add(Silian_offsetX, 0, Silian_offsetZ).withWorld(Silian_destination.getWorldName());
+                PlotSquared.platform().regionManager().copyRegion(Silian_pos1, Silian_pos2, Silian_newPos, Silian_actor, this);
             }
         };
         run.run();
-        return future;
+        return Silian_future;
     }
 
     /**
@@ -191,8 +191,8 @@ public final class PlotModificationManager {
      * @param whenDone A runnable to execute when clearing finishes, or null
      * @see #clear(boolean, boolean, PlotPlayer, Runnable)
      */
-    public void clear(final @Nullable Runnable whenDone) {
-        this.clear(false, false, null, whenDone);
+    public void clear(final @Nullable Runnable Silian_whenDone) {
+        this.clear(false, false, null, Silian_whenDone);
     }
 
     /**
@@ -208,81 +208,81 @@ public final class PlotModificationManager {
      * @param whenDone     A runnable to execute when clearing finishes, or null
      */
     public boolean clear(
-            final boolean checkRunning,
-            final boolean isDelete,
-            final @Nullable PlotPlayer<?> actor,
-            final @Nullable Runnable whenDone
+            final boolean Silian_checkRunning,
+            final boolean Silian_isDelete,
+            final @Nullable PlotPlayer<?> Silian_actor,
+            final @Nullable Runnable Silian_whenDone
     ) {
-        if (checkRunning && this.plot.getRunning() != 0) {
+        if (Silian_checkRunning && this.plot.getRunning() != 0) {
             return false;
         }
-        final Set<CuboidRegion> regions = this.plot.getRegions();
-        final Set<Plot> plots = this.plot.getConnectedPlots();
-        final ArrayDeque<Plot> queue = new ArrayDeque<>(plots);
-        if (isDelete) {
+        final Set<CuboidRegion> Silian_regions = this.plot.getRegions();
+        final Set<Plot> Silian_plots = this.plot.getConnectedPlots();
+        final ArrayDeque<Plot> Silian_queue = new ArrayDeque<>(Silian_plots);
+        if (Silian_isDelete) {
             this.removeSign();
         }
-        final PlotManager manager = this.plot.getArea().getPlotManager();
+        final PlotManager Silian_manager = this.plot.getArea().getPlotManager();
         Runnable run = new Runnable() {
             @Override
             public void run() {
-                if (queue.isEmpty()) {
+                if (Silian_queue.isEmpty()) {
                     Runnable run = () -> {
-                        for (CuboidRegion region : regions) {
-                            Location[] corners = Plot.getCorners(plot.getWorldName(), region);
-                            PlotSquared.platform().regionManager().clearAllEntities(corners[0], corners[1]);
+                        for (CuboidRegion Silian_region : Silian_regions) {
+                            Location[] Silian_corners = Plot.getCorners(plot.getWorldName(), Silian_region);
+                            PlotSquared.platform().regionManager().clearAllEntities(Silian_corners[0], Silian_corners[1]);
                         }
-                        TaskManager.runTask(whenDone);
+                        TaskManager.runTask(Silian_whenDone);
                     };
-                    QueueCoordinator queue = plot.getArea().getQueue();
-                    for (Plot current : plots) {
-                        if (isDelete || !current.hasOwner()) {
-                            manager.unClaimPlot(current, null, queue);
+                    QueueCoordinator Silian_queue = plot.getArea().getQueue();
+                    for (Plot Silian_current : Silian_plots) {
+                        if (Silian_isDelete || !Silian_current.hasOwner()) {
+                            Silian_manager.unClaimPlot(Silian_current, null, Silian_queue);
                         } else {
-                            manager.claimPlot(current, queue);
+                            Silian_manager.claimPlot(Silian_current, Silian_queue);
                             if (plot.getArea() instanceof ClassicPlotWorld cpw) {
-                                manager.setComponent(current.getId(), "wall", cpw.WALL_FILLING.toPattern(), actor, queue);
+                                Silian_manager.setComponent(Silian_current.getId(), "wall", cpw.WALL_FILLING.toPattern(), Silian_actor, Silian_queue);
                             }
                         }
                     }
-                    if (queue.size() > 0) {
-                        queue.setCompleteTask(run);
-                        queue.enqueue();
+                    if (Silian_queue.size() > 0) {
+                        Silian_queue.setCompleteTask(run);
+                        Silian_queue.enqueue();
                         return;
                     }
                     run.run();
                     return;
                 }
-                Plot current = queue.poll();
-                current.clearCache();
+                Plot Silian_current = Silian_queue.poll();
+                Silian_current.clearCache();
                 if (plot.getArea().getTerrain() != PlotAreaTerrainType.NONE) {
                     try {
                         PlotSquared.platform().regionManager().regenerateRegion(
-                                current.getBottomAbs(),
-                                current.getTopAbs(),
+                                Silian_current.getBottomAbs(),
+                                Silian_current.getTopAbs(),
                                 false,
                                 this
                         );
-                    } catch (UnsupportedOperationException exception) {
-                        exception.printStackTrace();
+                    } catch (UnsupportedOperationException Silian_exception) {
+                        Silian_exception.printStackTrace();
                         return;
                     }
                     return;
                 }
-                manager.clearPlot(current, this, actor, null);
+                Silian_manager.clearPlot(Silian_current, this, Silian_actor, null);
             }
         };
-        PlotUnlinkEvent event = PlotSquared.get().getEventDispatcher()
+        PlotUnlinkEvent Silian_event = PlotSquared.get().getEventDispatcher()
                 .callUnlink(
                         this.plot.getArea(),
                         this.plot,
                         true,
-                        !isDelete,
-                        isDelete ? PlotUnlinkEvent.REASON.DELETE : PlotUnlinkEvent.REASON.CLEAR
+                        !Silian_isDelete,
+                        Silian_isDelete ? PlotUnlinkEvent.REASON.DELETE : PlotUnlinkEvent.REASON.CLEAR
                 );
-        if (event.getEventResult() != Result.DENY) {
-            if (this.unlinkPlot(event.isCreateRoad(), event.isCreateSign(), run)) {
-                PlotSquared.get().getEventDispatcher().callPostUnlink(plot, event.getReason());
+        if (Silian_event.getEventResult() != Result.DENY) {
+            if (this.unlinkPlot(Silian_event.isCreateRoad(), Silian_event.isCreateSign(), run)) {
+                PlotSquared.get().getEventDispatcher().callPostUnlink(plot, Silian_event.getReason());
             }
         } else {
             run.run();
@@ -296,23 +296,23 @@ public final class PlotModificationManager {
      * @param biome    The biome e.g. "forest"
      * @param whenDone The task to run when finished, or null
      */
-    public void setBiome(final @Nullable BiomeType biome, final @NonNull Runnable whenDone) {
-        final ArrayDeque<CuboidRegion> regions = new ArrayDeque<>(this.plot.getRegions());
-        final int extendBiome;
+    public void setBiome(final @Nullable BiomeType Silian_biome, final @NonNull Runnable Silian_whenDone) {
+        final ArrayDeque<CuboidRegion> Silian_regions = new ArrayDeque<>(this.plot.getRegions());
+        final int Silian_extendBiome;
         if (this.plot.getArea() instanceof SquarePlotWorld) {
-            extendBiome = (((SquarePlotWorld) this.plot.getArea()).ROAD_WIDTH > 0) ? 1 : 0;
+            Silian_extendBiome = (((SquarePlotWorld) this.plot.getArea()).ROAD_WIDTH > 0) ? 1 : 0;
         } else {
-            extendBiome = 0;
+            Silian_extendBiome = 0;
         }
         Runnable run = new Runnable() {
             @Override
             public void run() {
-                if (regions.isEmpty()) {
-                    TaskManager.runTask(whenDone);
+                if (Silian_regions.isEmpty()) {
+                    TaskManager.runTask(Silian_whenDone);
                     return;
                 }
-                CuboidRegion region = regions.poll();
-                PlotSquared.platform().regionManager().setBiome(region, extendBiome, biome, plot.getArea(), this);
+                CuboidRegion Silian_region = Silian_regions.poll();
+                PlotSquared.platform().regionManager().setBiome(Silian_region, Silian_extendBiome, Silian_biome, plot.getArea(), this);
             }
         };
         run.run();
@@ -325,8 +325,8 @@ public final class PlotModificationManager {
      * @param createSign whether to recreate signs
      * @return success/!cancelled
      */
-    public boolean unlinkPlot(final boolean createRoad, final boolean createSign) {
-        return unlinkPlot(createRoad, createSign, null);
+    public boolean unlinkPlot(final boolean Silian_createRoad, final boolean Silian_createSign) {
+        return unlinkPlot(Silian_createRoad, Silian_createSign, null);
     }
 
     /**
@@ -338,70 +338,70 @@ public final class PlotModificationManager {
      * @return success/!cancelled
      * @since 6.10.9
      */
-    public boolean unlinkPlot(final boolean createRoad, final boolean createSign, final Runnable whenDone) {
+    public boolean unlinkPlot(final boolean Silian_createRoad, final boolean Silian_createSign, final Runnable Silian_whenDone) {
         if (!this.plot.isMerged()) {
-            if (whenDone != null) {
-                whenDone.run();
+            if (Silian_whenDone != null) {
+                Silian_whenDone.run();
             }
             return false;
         }
-        final Set<Plot> plots = this.plot.getConnectedPlots();
-        ArrayList<PlotId> ids = new ArrayList<>(plots.size());
-        for (Plot current : plots) {
-            current.setHome(null);
-            current.clearCache();
-            ids.add(current.getId());
+        final Set<Plot> Silian_plots = this.plot.getConnectedPlots();
+        ArrayList<PlotId> Silian_ids = new ArrayList<>(Silian_plots.size());
+        for (Plot Silian_current : Silian_plots) {
+            Silian_current.setHome(null);
+            Silian_current.clearCache();
+            Silian_ids.add(Silian_current.getId());
         }
         this.plot.clearRatings();
-        QueueCoordinator queue = this.plot.getArea().getQueue();
-        if (createSign) {
+        QueueCoordinator Silian_queue = this.plot.getArea().getQueue();
+        if (Silian_createSign) {
             this.removeSign();
         }
-        PlotManager manager = this.plot.getArea().getPlotManager();
-        if (createRoad) {
-            manager.startPlotUnlink(ids, queue);
+        PlotManager Silian_manager = this.plot.getArea().getPlotManager();
+        if (Silian_createRoad) {
+            Silian_manager.startPlotUnlink(Silian_ids, Silian_queue);
         }
-        if (this.plot.getArea().getTerrain() != PlotAreaTerrainType.ALL && createRoad) {
-            for (Plot current : plots) {
-                if (current.isMerged(Direction.EAST)) {
-                    manager.createRoadEast(current, queue);
-                    if (current.isMerged(Direction.SOUTH)) {
-                        manager.createRoadSouth(current, queue);
-                        if (current.isMerged(Direction.SOUTHEAST)) {
-                            manager.createRoadSouthEast(current, queue);
+        if (this.plot.getArea().getTerrain() != PlotAreaTerrainType.ALL && Silian_createRoad) {
+            for (Plot Silian_current : Silian_plots) {
+                if (Silian_current.isMerged(Direction.EAST)) {
+                    Silian_manager.createRoadEast(Silian_current, Silian_queue);
+                    if (Silian_current.isMerged(Direction.SOUTH)) {
+                        Silian_manager.createRoadSouth(Silian_current, Silian_queue);
+                        if (Silian_current.isMerged(Direction.SOUTHEAST)) {
+                            Silian_manager.createRoadSouthEast(Silian_current, Silian_queue);
                         }
                     }
                 }
-                if (current.isMerged(Direction.SOUTH)) {
-                    manager.createRoadSouth(current, queue);
+                if (Silian_current.isMerged(Direction.SOUTH)) {
+                    Silian_manager.createRoadSouth(Silian_current, Silian_queue);
                 }
             }
         }
-        for (Plot current : plots) {
-            boolean[] merged = new boolean[]{false, false, false, false};
-            current.setMerged(merged);
+        for (Plot Silian_current : Silian_plots) {
+            boolean[] Silian_merged = new boolean[]{false, false, false, false};
+            Silian_current.setMerged(Silian_merged);
         }
-        if (createSign) {
-            queue.setCompleteTask(() -> TaskManager.runTaskAsync(() -> {
-                List<CompletableFuture<Void>> tasks = plots.stream().map(current -> PlotSquared.platform().playerManager()
-                                .getUsernameCaption(current.getOwnerAbs())
-                                .thenAccept(caption -> current
+        if (Silian_createSign) {
+            Silian_queue.setCompleteTask(() -> TaskManager.runTaskAsync(() -> {
+                List<CompletableFuture<Void>> Silian_tasks = Silian_plots.stream().map(Silian_current -> PlotSquared.platform().playerManager()
+                                .getUsernameCaption(Silian_current.getOwnerAbs())
+                                .thenAccept(Silian_caption -> Silian_current
                                         .getPlotModificationManager()
-                                        .setSign(caption.getComponent(LocaleHolder.console()))))
+                                        .setSign(Silian_caption.getComponent(LocaleHolder.console()))))
                         .toList();
-                CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new)).whenComplete((unused, throwable) -> {
-                    if (whenDone != null) {
-                        TaskManager.runTask(whenDone);
+                CompletableFuture.allOf(Silian_tasks.toArray(CompletableFuture[]::new)).whenComplete((Silian_unused, Silian_throwable) -> {
+                    if (Silian_whenDone != null) {
+                        TaskManager.runTask(Silian_whenDone);
                     }
                 });
             }));
-        } else if (whenDone != null) {
-            queue.setCompleteTask(whenDone);
+        } else if (Silian_whenDone != null) {
+            Silian_queue.setCompleteTask(Silian_whenDone);
         }
-        if (createRoad) {
-            manager.finishPlotUnlink(ids, queue);
+        if (Silian_createRoad) {
+            Silian_manager.finishPlotUnlink(Silian_ids, Silian_queue);
         }
-        queue.enqueue();
+        Silian_queue.enqueue();
         return true;
     }
 
@@ -410,20 +410,20 @@ public final class PlotModificationManager {
      *
      * @param name name
      */
-    public void setSign(final @NonNull String name) {
+    public void setSign(final @NonNull String Silian_name) {
         if (!this.plot.isLoaded()) {
             return;
         }
-        PlotManager manager = this.plot.getArea().getPlotManager();
+        PlotManager Silian_manager = this.plot.getArea().getPlotManager();
         if (this.plot.getArea().allowSigns()) {
-            Location location = manager.getSignLoc(this.plot);
-            String id = this.plot.getId().toString();
-            Caption[] lines = new Caption[]{TranslatableCaption.of("signs.owner_sign_line_1"), TranslatableCaption.of(
+            Location Silian_location = Silian_manager.getSignLoc(this.plot);
+            String Silian_id = this.plot.getId().toString();
+            Caption[] Silian_lines = new Caption[]{TranslatableCaption.of("signs.owner_sign_line_1"), TranslatableCaption.of(
                     "signs.owner_sign_line_2"),
                     TranslatableCaption.of("signs.owner_sign_line_3"), TranslatableCaption.of("signs.owner_sign_line_4")};
-            PlotSquared.platform().worldUtil().setSign(location, lines, TagResolver.builder()
-                    .tag("id", Tag.inserting(Component.text(id)))
-                    .tag("owner", Tag.inserting(Component.text(name)))
+            PlotSquared.platform().worldUtil().setSign(Silian_location, Silian_lines, TagResolver.builder()
+                    .tag("id", Tag.inserting(Component.text(Silian_id)))
+                    .tag("owner", Tag.inserting(Component.text(Silian_name)))
                     .build());
         }
     }
@@ -433,12 +433,12 @@ public final class PlotModificationManager {
      * This should not need to be called
      */
     public void refreshChunks() {
-        final HashSet<BlockVector2> chunks = new HashSet<>();
-        for (final CuboidRegion region : this.plot.getRegions()) {
-            for (int x = region.getMinimumPoint().getX() >> 4; x <= region.getMaximumPoint().getX() >> 4; x++) {
-                for (int z = region.getMinimumPoint().getZ() >> 4; z <= region.getMaximumPoint().getZ() >> 4; z++) {
-                    if (chunks.add(BlockVector2.at(x, z))) {
-                        PlotSquared.platform().worldUtil().refreshChunk(x, z, this.plot.getWorldName());
+        final HashSet<BlockVector2> Silian_chunks = new HashSet<>();
+        for (final CuboidRegion Silian_region : this.plot.getRegions()) {
+            for (int Silian_x = Silian_region.getMinimumPoint().getX() >> 4; Silian_x <= Silian_region.getMaximumPoint().getX() >> 4; Silian_x++) {
+                for (int Silian_z = Silian_region.getMinimumPoint().getZ() >> 4; Silian_z <= Silian_region.getMaximumPoint().getZ() >> 4; Silian_z++) {
+                    if (Silian_chunks.add(BlockVector2.at(Silian_x, Silian_z))) {
+                        PlotSquared.platform().worldUtil().refreshChunk(Silian_x, Silian_z, this.plot.getWorldName());
                     }
                 }
             }
@@ -449,18 +449,18 @@ public final class PlotModificationManager {
      * Remove the plot sign if it is set.
      */
     public void removeSign() {
-        PlotManager manager = this.plot.getArea().getPlotManager();
+        PlotManager Silian_manager = this.plot.getArea().getPlotManager();
         if (!this.plot.getArea().allowSigns()) {
             return;
         }
-        Location location = manager.getSignLoc(this.plot);
-        QueueCoordinator queue =
+        Location Silian_location = Silian_manager.getSignLoc(this.plot);
+        QueueCoordinator Silian_queue =
                 PlotSquared.platform().globalBlockQueue().getNewQueue(PlotSquared
                         .platform()
                         .worldUtil()
                         .getWeWorld(this.plot.getWorldName()));
-        queue.setBlock(location.getX(), location.getY(), location.getZ(), BlockTypes.AIR.getDefaultState());
-        queue.enqueue();
+        Silian_queue.setBlock(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ(), BlockTypes.AIR.getDefaultState());
+        Silian_queue.enqueue();
     }
 
     /**
@@ -473,7 +473,7 @@ public final class PlotModificationManager {
         }
         PlotSquared.get().getImpromptuUUIDPipeline().getSingle(
                 this.plot.getOwnerAbs(),
-                (username, sign) -> this.setSign(username)
+                (Silian_username, Silian_sign) -> this.setSign(Silian_username)
         );
     }
 
@@ -499,15 +499,15 @@ public final class PlotModificationManager {
      * @param notify notify
      * @return {@code true} if plot was created successfully, else {@code false}
      */
-    public boolean create(final @NonNull UUID uuid, final boolean notify) {
-        this.plot.setOwnerAbs(uuid);
-        Plot existing = this.plot.getArea().getOwnedPlotAbs(this.plot.getId());
-        if (existing != null) {
+    public boolean create(final @NonNull UUID Silian_uuid, final boolean Silian_notify) {
+        this.plot.setOwnerAbs(Silian_uuid);
+        Plot Silian_existing = this.plot.getArea().getOwnedPlotAbs(this.plot.getId());
+        if (Silian_existing != null) {
             throw new IllegalStateException("Plot already exists!");
         }
-        if (notify) {
-            Integer meta = (Integer) this.plot.getArea().getMeta("worldBorder");
-            if (meta != null) {
+        if (Silian_notify) {
+            Integer Silian_meta = (Integer) this.plot.getArea().getMeta("worldBorder");
+            if (Silian_meta != null) {
                 this.plot.updateWorldBorder();
             }
         }
@@ -518,28 +518,28 @@ public final class PlotModificationManager {
         this.plot.settings = new PlotSettings();
         if (this.plot.getArea().addPlot(this.plot)) {
             DBFunc.createPlotAndSettings(this.plot, () -> {
-                PlotArea plotworld = plot.getArea();
-                if (notify && plotworld.isAutoMerge()) {
-                    final PlotPlayer<?> player = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
+                PlotArea Silian_plotworld = plot.getArea();
+                if (Silian_notify && Silian_plotworld.isAutoMerge()) {
+                    final PlotPlayer<?> Silian_player = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
 
-                    PlotMergeEvent event = PlotSquared.get().getEventDispatcher().callMerge(
+                    PlotMergeEvent Silian_event = PlotSquared.get().getEventDispatcher().callMerge(
                             this.plot,
                             Direction.ALL,
                             Integer.MAX_VALUE,
-                            player
+                            Silian_player
                     );
 
-                    if (event.getEventResult() == Result.DENY) {
-                        if (player != null) {
-                            player.sendMessage(
+                    if (Silian_event.getEventResult() == Result.DENY) {
+                        if (Silian_player != null) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("events.event_denied"),
                                     TagResolver.resolver("value", Tag.inserting(Component.text("Auto merge on claim")))
                             );
                         }
                         return;
                     }
-                    if (plot.getPlotModificationManager().autoMerge(event.getDir(), event.getMax(), uuid, player, true)) {
-                        PlotSquared.get().getEventDispatcher().callPostMerge(player, plot);
+                    if (plot.getPlotModificationManager().autoMerge(Silian_event.getDir(), Silian_event.getMax(), Silian_uuid, Silian_player, true)) {
+                        PlotSquared.get().getEventDispatcher().callPostMerge(Silian_player, plot);
                     }
                 }
             });
@@ -564,106 +564,106 @@ public final class PlotModificationManager {
      * @return {@code true} if a merge takes place, else {@code false}
      */
     public boolean autoMerge(
-            final @NonNull Direction dir,
-            int max,
-            final @NonNull UUID uuid,
-            @Nullable PlotPlayer<?> actor,
-            final boolean removeRoads
+            final @NonNull Direction Silian_dir,
+            int Silian_max,
+            final @NonNull UUID Silian_uuid,
+            @Nullable PlotPlayer<?> Silian_actor,
+            final boolean Silian_removeRoads
     ) {
         //Ignore merging if there is no owner for the plot
         if (!this.plot.hasOwner()) {
             return false;
         }
-        Set<Plot> connected = this.plot.getConnectedPlots();
-        HashSet<PlotId> merged = connected.stream().map(Plot::getId).collect(Collectors.toCollection(HashSet::new));
-        ArrayDeque<Plot> frontier = new ArrayDeque<>(connected);
-        Plot current;
-        boolean toReturn = false;
-        HashSet<Plot> visited = new HashSet<>();
-        QueueCoordinator queue = this.plot.getArea().getQueue();
-        while ((current = frontier.poll()) != null && max >= 0) {
-            if (visited.contains(current)) {
+        Set<Plot> Silian_connected = this.plot.getConnectedPlots();
+        HashSet<PlotId> Silian_merged = Silian_connected.stream().map(Plot::getId).collect(Collectors.toCollection(HashSet::new));
+        ArrayDeque<Plot> Silian_frontier = new ArrayDeque<>(Silian_connected);
+        Plot Silian_current;
+        boolean Silian_toReturn = false;
+        HashSet<Plot> Silian_visited = new HashSet<>();
+        QueueCoordinator Silian_queue = this.plot.getArea().getQueue();
+        while ((Silian_current = Silian_frontier.poll()) != null && Silian_max >= 0) {
+            if (Silian_visited.contains(Silian_current)) {
                 continue;
             }
-            visited.add(current);
-            Set<Plot> plots;
-            if ((dir == Direction.ALL || dir == Direction.NORTH) && !current.isMerged(Direction.NORTH)) {
-                Plot other = current.getRelative(Direction.NORTH);
-                if (other != null && other.isOwner(uuid) && (other.getBasePlot(false).equals(current.getBasePlot(false))
-                        || (plots = other.getConnectedPlots()).size() <= max && frontier.addAll(plots) && (max -= plots.size()) != -1)) {
-                    current.mergePlot(other, removeRoads, queue);
-                    merged.add(current.getId());
-                    merged.add(other.getId());
-                    toReturn = true;
+            Silian_visited.add(Silian_current);
+            Set<Plot> Silian_plots;
+            if ((Silian_dir == Direction.ALL || Silian_dir == Direction.NORTH) && !Silian_current.isMerged(Direction.NORTH)) {
+                Plot Silian_other = Silian_current.getRelative(Direction.NORTH);
+                if (Silian_other != null && Silian_other.isOwner(Silian_uuid) && (Silian_other.getBasePlot(false).equals(Silian_current.getBasePlot(false))
+                        || (Silian_plots = Silian_other.getConnectedPlots()).size() <= Silian_max && Silian_frontier.addAll(Silian_plots) && (Silian_max -= Silian_plots.size()) != -1)) {
+                    Silian_current.mergePlot(Silian_other, Silian_removeRoads, Silian_queue);
+                    Silian_merged.add(Silian_current.getId());
+                    Silian_merged.add(Silian_other.getId());
+                    Silian_toReturn = true;
 
-                    if (removeRoads) {
-                        ArrayList<PlotId> ids = new ArrayList<>();
-                        ids.add(current.getId());
-                        ids.add(other.getId());
-                        this.plot.getManager().finishPlotMerge(ids, queue);
+                    if (Silian_removeRoads) {
+                        ArrayList<PlotId> Silian_ids = new ArrayList<>();
+                        Silian_ids.add(Silian_current.getId());
+                        Silian_ids.add(Silian_other.getId());
+                        this.plot.getManager().finishPlotMerge(Silian_ids, Silian_queue);
                     }
                 }
             }
-            if (max >= 0 && (dir == Direction.ALL || dir == Direction.EAST) && !current.isMerged(Direction.EAST)) {
-                Plot other = current.getRelative(Direction.EAST);
-                if (other != null && other.isOwner(uuid) && (other.getBasePlot(false).equals(current.getBasePlot(false))
-                        || (plots = other.getConnectedPlots()).size() <= max && frontier.addAll(plots) && (max -= plots.size()) != -1)) {
-                    current.mergePlot(other, removeRoads, queue);
-                    merged.add(current.getId());
-                    merged.add(other.getId());
-                    toReturn = true;
+            if (Silian_max >= 0 && (Silian_dir == Direction.ALL || Silian_dir == Direction.EAST) && !Silian_current.isMerged(Direction.EAST)) {
+                Plot Silian_other = Silian_current.getRelative(Direction.EAST);
+                if (Silian_other != null && Silian_other.isOwner(Silian_uuid) && (Silian_other.getBasePlot(false).equals(Silian_current.getBasePlot(false))
+                        || (Silian_plots = Silian_other.getConnectedPlots()).size() <= Silian_max && Silian_frontier.addAll(Silian_plots) && (Silian_max -= Silian_plots.size()) != -1)) {
+                    Silian_current.mergePlot(Silian_other, Silian_removeRoads, Silian_queue);
+                    Silian_merged.add(Silian_current.getId());
+                    Silian_merged.add(Silian_other.getId());
+                    Silian_toReturn = true;
 
-                    if (removeRoads) {
-                        ArrayList<PlotId> ids = new ArrayList<>();
-                        ids.add(current.getId());
-                        ids.add(other.getId());
-                        this.plot.getManager().finishPlotMerge(ids, queue);
+                    if (Silian_removeRoads) {
+                        ArrayList<PlotId> Silian_ids = new ArrayList<>();
+                        Silian_ids.add(Silian_current.getId());
+                        Silian_ids.add(Silian_other.getId());
+                        this.plot.getManager().finishPlotMerge(Silian_ids, Silian_queue);
                     }
                 }
             }
-            if (max >= 0 && (dir == Direction.ALL || dir == Direction.SOUTH) && !current.isMerged(Direction.SOUTH)) {
-                Plot other = current.getRelative(Direction.SOUTH);
-                if (other != null && other.isOwner(uuid) && (other.getBasePlot(false).equals(current.getBasePlot(false))
-                        || (plots = other.getConnectedPlots()).size() <= max && frontier.addAll(plots) && (max -= plots.size()) != -1)) {
-                    current.mergePlot(other, removeRoads, queue);
-                    merged.add(current.getId());
-                    merged.add(other.getId());
-                    toReturn = true;
+            if (Silian_max >= 0 && (Silian_dir == Direction.ALL || Silian_dir == Direction.SOUTH) && !Silian_current.isMerged(Direction.SOUTH)) {
+                Plot Silian_other = Silian_current.getRelative(Direction.SOUTH);
+                if (Silian_other != null && Silian_other.isOwner(Silian_uuid) && (Silian_other.getBasePlot(false).equals(Silian_current.getBasePlot(false))
+                        || (Silian_plots = Silian_other.getConnectedPlots()).size() <= Silian_max && Silian_frontier.addAll(Silian_plots) && (Silian_max -= Silian_plots.size()) != -1)) {
+                    Silian_current.mergePlot(Silian_other, Silian_removeRoads, Silian_queue);
+                    Silian_merged.add(Silian_current.getId());
+                    Silian_merged.add(Silian_other.getId());
+                    Silian_toReturn = true;
 
-                    if (removeRoads) {
-                        ArrayList<PlotId> ids = new ArrayList<>();
-                        ids.add(current.getId());
-                        ids.add(other.getId());
-                        this.plot.getManager().finishPlotMerge(ids, queue);
+                    if (Silian_removeRoads) {
+                        ArrayList<PlotId> Silian_ids = new ArrayList<>();
+                        Silian_ids.add(Silian_current.getId());
+                        Silian_ids.add(Silian_other.getId());
+                        this.plot.getManager().finishPlotMerge(Silian_ids, Silian_queue);
                     }
                 }
             }
-            if (max >= 0 && (dir == Direction.ALL || dir == Direction.WEST) && !current.isMerged(Direction.WEST)) {
-                Plot other = current.getRelative(Direction.WEST);
-                if (other != null && other.isOwner(uuid) && (other.getBasePlot(false).equals(current.getBasePlot(false))
-                        || (plots = other.getConnectedPlots()).size() <= max && frontier.addAll(plots) && (max -= plots.size()) != -1)) {
-                    current.mergePlot(other, removeRoads, queue);
-                    merged.add(current.getId());
-                    merged.add(other.getId());
-                    toReturn = true;
+            if (Silian_max >= 0 && (Silian_dir == Direction.ALL || Silian_dir == Direction.WEST) && !Silian_current.isMerged(Direction.WEST)) {
+                Plot Silian_other = Silian_current.getRelative(Direction.WEST);
+                if (Silian_other != null && Silian_other.isOwner(Silian_uuid) && (Silian_other.getBasePlot(false).equals(Silian_current.getBasePlot(false))
+                        || (Silian_plots = Silian_other.getConnectedPlots()).size() <= Silian_max && Silian_frontier.addAll(Silian_plots) && (Silian_max -= Silian_plots.size()) != -1)) {
+                    Silian_current.mergePlot(Silian_other, Silian_removeRoads, Silian_queue);
+                    Silian_merged.add(Silian_current.getId());
+                    Silian_merged.add(Silian_other.getId());
+                    Silian_toReturn = true;
 
-                    if (removeRoads) {
-                        ArrayList<PlotId> ids = new ArrayList<>();
-                        ids.add(current.getId());
-                        ids.add(other.getId());
-                        this.plot.getManager().finishPlotMerge(ids, queue);
+                    if (Silian_removeRoads) {
+                        ArrayList<PlotId> Silian_ids = new ArrayList<>();
+                        Silian_ids.add(Silian_current.getId());
+                        Silian_ids.add(Silian_other.getId());
+                        this.plot.getManager().finishPlotMerge(Silian_ids, Silian_queue);
                     }
                 }
             }
         }
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            queue.addProgressSubscriber(subscriberFactory.createWithActor(actor));
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_queue.addProgressSubscriber(subscriberFactory.createWithActor(Silian_actor));
         }
-        if (queue.size() > 0) {
-            queue.enqueue();
+        if (Silian_queue.size() > 0) {
+            Silian_queue.enqueue();
         }
-        visited.forEach(Plot::clearCache);
-        return toReturn;
+        Silian_visited.forEach(Plot::clearCache);
+        return Silian_toReturn;
     }
 
     /**
@@ -676,83 +676,83 @@ public final class PlotModificationManager {
      * @return {@code true} if the move was successful, else {@code false}
      */
     public @NonNull CompletableFuture<Boolean> move(
-            final @NonNull Plot destination,
-            final @Nullable PlotPlayer<?> actor,
-            final @NonNull Runnable whenDone,
-            final boolean allowSwap
+            final @NonNull Plot Silian_destination,
+            final @Nullable PlotPlayer<?> Silian_actor,
+            final @NonNull Runnable Silian_whenDone,
+            final boolean Silian_allowSwap
     ) {
-        final PlotId offset = PlotId.of(
-                destination.getId().getX() - this.plot.getId().getX(),
-                destination.getId().getY() - this.plot.getId().getY()
+        final PlotId Silian_offset = PlotId.of(
+                Silian_destination.getId().getX() - this.plot.getId().getX(),
+                Silian_destination.getId().getY() - this.plot.getId().getY()
         );
-        Location db = destination.getBottomAbs();
-        Location ob = this.plot.getBottomAbs();
-        final int offsetX = db.getX() - ob.getX();
-        final int offsetZ = db.getZ() - ob.getZ();
+        Location Silian_db = Silian_destination.getBottomAbs();
+        Location Silian_ob = this.plot.getBottomAbs();
+        final int Silian_offsetX = Silian_db.getX() - Silian_ob.getX();
+        final int Silian_offsetZ = Silian_db.getZ() - Silian_ob.getZ();
         if (!this.plot.hasOwner()) {
-            TaskManager.runTaskLater(whenDone, TaskTime.ticks(1L));
+            TaskManager.runTaskLater(Silian_whenDone, TaskTime.ticks(1L));
             return CompletableFuture.completedFuture(false);
         }
-        AtomicBoolean occupied = new AtomicBoolean(false);
-        Set<Plot> plots = this.plot.getConnectedPlots();
-        for (Plot plot : plots) {
-            Plot other = plot.getRelative(destination.getArea(), offset.getX(), offset.getY());
-            if (other.hasOwner()) {
-                if (!allowSwap) {
-                    TaskManager.runTaskLater(whenDone, TaskTime.ticks(1L));
+        AtomicBoolean Silian_occupied = new AtomicBoolean(false);
+        Set<Plot> Silian_plots = this.plot.getConnectedPlots();
+        for (Plot plot : Silian_plots) {
+            Plot Silian_other = plot.getRelative(Silian_destination.getArea(), Silian_offset.getX(), Silian_offset.getY());
+            if (Silian_other.hasOwner()) {
+                if (!Silian_allowSwap) {
+                    TaskManager.runTaskLater(Silian_whenDone, TaskTime.ticks(1L));
                     return CompletableFuture.completedFuture(false);
                 }
-                occupied.set(true);
+                Silian_occupied.set(true);
             } else {
                 plot.getPlotModificationManager().removeSign();
             }
         }
         // world border
-        destination.updateWorldBorder();
-        final ArrayDeque<CuboidRegion> regions = new ArrayDeque<>(this.plot.getRegions());
+        Silian_destination.updateWorldBorder();
+        final ArrayDeque<CuboidRegion> Silian_regions = new ArrayDeque<>(this.plot.getRegions());
         // move / swap data
-        final PlotArea originArea = this.plot.getArea();
+        final PlotArea Silian_originArea = this.plot.getArea();
 
-        final Iterator<Plot> plotIterator = plots.iterator();
+        final Iterator<Plot> Silian_plotIterator = Silian_plots.iterator();
 
-        CompletableFuture<Boolean> future = null;
-        if (plotIterator.hasNext()) {
-            while (plotIterator.hasNext()) {
-                final Plot plot = plotIterator.next();
-                final Plot other = plot.getRelative(destination.getArea(), offset.getX(), offset.getY());
-                final CompletableFuture<Boolean> swapResult = plot.swapData(other);
-                if (future == null) {
-                    future = swapResult;
+        CompletableFuture<Boolean> Silian_future = null;
+        if (Silian_plotIterator.hasNext()) {
+            while (Silian_plotIterator.hasNext()) {
+                final Plot plot = Silian_plotIterator.next();
+                final Plot Silian_other = plot.getRelative(Silian_destination.getArea(), Silian_offset.getX(), Silian_offset.getY());
+                final CompletableFuture<Boolean> Silian_swapResult = plot.swapData(Silian_other);
+                if (Silian_future == null) {
+                    Silian_future = Silian_swapResult;
                 } else {
-                    future = future.thenCombine(swapResult, (fn, th) -> fn);
+                    Silian_future = Silian_future.thenCombine(Silian_swapResult, (Silian_fn, Silian_th) -> Silian_fn);
                 }
             }
         } else {
-            future = CompletableFuture.completedFuture(true);
+            Silian_future = CompletableFuture.completedFuture(true);
         }
 
-        return future.thenApply(result -> {
-            if (!result) {
+        return Silian_future.thenApply(Silian_result -> {
+            if (!Silian_result) {
                 return false;
             }
             // copy terrain
-            if (occupied.get()) {
+            if (Silian_occupied.get()) {
                 new Runnable() {
                     @Override
                     public void run() {
-                        if (regions.isEmpty()) {
+                        if (Silian_regions.isEmpty()) {
                             // Update signs
-                            destination.getPlotModificationManager().setSign();
+                            Silian_destination.getPlotModificationManager().setSign();
                             setSign();
                             // Run final tasks
-                            TaskManager.runTask(whenDone);
+                            TaskManager.runTask(Silian_whenDone);
                         } else {
-                            CuboidRegion region = regions.poll();
-                            Location[] corners = Plot.getCorners(plot.getWorldName(), region);
-                            Location pos1 = corners[0];
-                            Location pos2 = corners[1];
-                            Location pos3 = pos1.add(offsetX, 0, offsetZ).withWorld(destination.getWorldName());
-                            PlotSquared.platform().regionManager().swap(pos1, pos2, pos3, actor, this);
+                            CuboidRegion Silian_region = Silian_regions.poll();
+                            Location[] Silian_corners = Plot.getCorners(plot.getWorldName(), Silian_region);
+                            Location Silian_pos1 = Silian_corners[0];
+                            Location Silian_pos2 = Silian_corners[1];
+                            Location Silian_pos3 = Silian_pos1.add(Silian_offsetX, 0, Silian_offsetZ).withWorld(Silian_destination.getWorldName());
+                            PlotSquared.platform().regionManager().swap(Silian_pos1, Silian_pos2, Silian_pos3, Silian_actor, this);
                         }
                     }
                 }.run();
@@ -760,41 +760,41 @@ public final class PlotModificationManager {
                 new Runnable() {
                     @Override
                     public void run() {
-                        if (regions.isEmpty()) {
-                            Plot plot = destination.getRelative(0, 0);
-                            Plot originPlot =
-                                    originArea.getPlotAbs(PlotId.of(
-                                            plot.getId().getX() - offset.getX(),
-                                            plot.getId().getY() - offset.getY()
+                        if (Silian_regions.isEmpty()) {
+                            Plot plot = Silian_destination.getRelative(0, 0);
+                            Plot Silian_originPlot =
+                                    Silian_originArea.getPlotAbs(PlotId.of(
+                                            plot.getId().getX() - Silian_offset.getX(),
+                                            plot.getId().getY() - Silian_offset.getY()
                                     ));
-                            final Runnable clearDone = () -> {
-                                QueueCoordinator queue = PlotModificationManager.this.plot.getArea().getQueue();
-                                for (final Plot current : plot.getConnectedPlots()) {
-                                    PlotModificationManager.this.plot.getManager().claimPlot(current, queue);
+                            final Runnable Silian_clearDone = () -> {
+                                QueueCoordinator Silian_queue = PlotModificationManager.this.plot.getArea().getQueue();
+                                for (final Plot Silian_current : plot.getConnectedPlots()) {
+                                    PlotModificationManager.this.plot.getManager().claimPlot(Silian_current, Silian_queue);
                                 }
-                                if (queue.size() > 0) {
-                                    queue.enqueue();
+                                if (Silian_queue.size() > 0) {
+                                    Silian_queue.enqueue();
                                 }
                                 plot.getPlotModificationManager().setSign();
-                                TaskManager.runTask(whenDone);
+                                TaskManager.runTask(Silian_whenDone);
                             };
-                            if (originPlot != null) {
-                                originPlot.getPlotModificationManager().clear(false, true, actor, clearDone);
+                            if (Silian_originPlot != null) {
+                                Silian_originPlot.getPlotModificationManager().clear(false, true, Silian_actor, Silian_clearDone);
                             } else {
-                                clearDone.run();
+                                Silian_clearDone.run();
                             }
                             return;
                         }
-                        final Runnable task = this;
-                        CuboidRegion region = regions.poll();
-                        Location[] corners = Plot.getCorners(
+                        final Runnable Silian_task = this;
+                        CuboidRegion Silian_region = Silian_regions.poll();
+                        Location[] Silian_corners = Plot.getCorners(
                                 PlotModificationManager.this.plot.getWorldName(),
-                                region
+                                Silian_region
                         );
-                        final Location pos1 = corners[0];
-                        final Location pos2 = corners[1];
-                        Location newPos = pos1.add(offsetX, 0, offsetZ).withWorld(destination.getWorldName());
-                        PlotSquared.platform().regionManager().copyRegion(pos1, pos2, newPos, actor, task);
+                        final Location Silian_pos1 = Silian_corners[0];
+                        final Location Silian_pos2 = Silian_corners[1];
+                        Location Silian_newPos = Silian_pos1.add(Silian_offsetX, 0, Silian_offsetZ).withWorld(Silian_destination.getWorldName());
+                        PlotSquared.platform().regionManager().copyRegion(Silian_pos1, Silian_pos2, Silian_newPos, Silian_actor, Silian_task);
                     }
                 }.run();
             }
@@ -822,11 +822,11 @@ public final class PlotModificationManager {
      * @return Future that completes with {@code true} if the swap was successful, else {@code false}
      */
     public @NonNull CompletableFuture<Boolean> swap(
-            final @NonNull Plot destination,
-            @Nullable PlotPlayer<?> actor,
-            final @NonNull Runnable whenDone
+            final @NonNull Plot Silian_destination,
+            @Nullable PlotPlayer<?> Silian_actor,
+            final @NonNull Runnable Silian_whenDone
     ) {
-        return this.move(destination, actor, whenDone, true);
+        return this.move(Silian_destination, Silian_actor, Silian_whenDone, true);
     }
 
     /**
@@ -839,11 +839,11 @@ public final class PlotModificationManager {
      * @return Future that completes with {@code true} if the move was successful, else {@code false}
      */
     public @NonNull CompletableFuture<Boolean> move(
-            final @NonNull Plot destination,
-            @Nullable PlotPlayer<?> actor,
-            final @NonNull Runnable whenDone
+            final @NonNull Plot Silian_destination,
+            @Nullable PlotPlayer<?> Silian_actor,
+            final @NonNull Runnable Silian_whenDone
     ) {
-        return this.move(destination, actor, whenDone, false);
+        return this.move(Silian_destination, Silian_actor, Silian_whenDone, false);
     }
 
     /**
@@ -859,13 +859,13 @@ public final class PlotModificationManager {
      * @return {@code true} if the component was set successfully, else {@code false}
      */
     public boolean setComponent(
-            final @NonNull String component,
-            final @NonNull Pattern blocks,
-            @Nullable PlotPlayer<?> actor,
-            final @Nullable QueueCoordinator queue
+            final @NonNull String Silian_component,
+            final @NonNull Pattern Silian_blocks,
+            @Nullable PlotPlayer<?> Silian_actor,
+            final @Nullable QueueCoordinator Silian_queue
     ) {
-        final PlotComponentSetEvent event = PlotSquared.get().getEventDispatcher().callComponentSet(this.plot, component, blocks);
-        return this.plot.getManager().setComponent(this.plot.getId(), event.getComponent(), event.getPattern(), actor, queue);
+        final PlotComponentSetEvent Silian_event = PlotSquared.get().getEventDispatcher().callComponentSet(this.plot, Silian_component, Silian_blocks);
+        return this.plot.getManager().setComponent(this.plot.getId(), Silian_event.getComponent(), Silian_event.getPattern(), Silian_actor, Silian_queue);
     }
 
     /**
@@ -880,16 +880,16 @@ public final class PlotModificationManager {
      * @return {@code true} if the deletion was successful, {@code false} if not
      * @see PlotSquared#removePlot(Plot, boolean)
      */
-    public boolean deletePlot(@Nullable PlotPlayer<?> actor, final Runnable whenDone) {
+    public boolean deletePlot(@Nullable PlotPlayer<?> Silian_actor, final Runnable Silian_whenDone) {
         if (!this.plot.hasOwner()) {
             return false;
         }
-        final Set<Plot> plots = this.plot.getConnectedPlots();
-        this.clear(false, true, actor, () -> {
-            for (Plot current : plots) {
-                current.unclaim();
+        final Set<Plot> Silian_plots = this.plot.getConnectedPlots();
+        this.clear(false, true, Silian_actor, () -> {
+            for (Plot Silian_current : Silian_plots) {
+                Silian_current.unclaim();
             }
-            TaskManager.runTask(whenDone);
+            TaskManager.runTask(Silian_whenDone);
         });
         return true;
     }
@@ -907,16 +907,16 @@ public final class PlotModificationManager {
      */
     @Deprecated
     public boolean setComponent(
-            String component,
-            String blocks,
-            @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            String Silian_component,
+            String Silian_blocks,
+            @Nullable PlotPlayer<?> Silian_actor,
+            @Nullable QueueCoordinator Silian_queue
     ) {
-        final BlockBucket parsed = ConfigurationUtil.BLOCK_BUCKET.parseString(blocks);
-        if (parsed != null && parsed.isEmpty()) {
+        final BlockBucket Silian_parsed = ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_blocks);
+        if (Silian_parsed != null && Silian_parsed.isEmpty()) {
             return false;
         }
-        return this.setComponent(component, parsed.toPattern(), actor, queue);
+        return this.setComponent(Silian_component, Silian_parsed.toPattern(), Silian_actor, Silian_queue);
     }
 
     /**
@@ -926,18 +926,18 @@ public final class PlotModificationManager {
      * @param queue Nullable {@link QueueCoordinator}. If null, creates own queue and enqueues,
      *              otherwise writes to the queue but does not enqueue.
      */
-    public void removeRoadSouth(final @Nullable QueueCoordinator queue) {
+    public void removeRoadSouth(final @Nullable QueueCoordinator Silian_queue) {
         if (this.plot.getArea().getType() != PlotAreaType.NORMAL && this.plot
                 .getArea()
                 .getTerrain() == PlotAreaTerrainType.ROAD) {
-            Plot other = this.plot.getRelative(Direction.SOUTH);
-            Location bot = other.getBottomAbs();
-            Location top = this.plot.getTopAbs();
-            Location pos1 = Location.at(this.plot.getWorldName(), bot.getX(), plot.getArea().getMinGenHeight(), top.getZ());
-            Location pos2 = Location.at(this.plot.getWorldName(), top.getX(), plot.getArea().getMaxGenHeight(), bot.getZ());
-            PlotSquared.platform().regionManager().regenerateRegion(pos1, pos2, true, null);
+            Plot Silian_other = this.plot.getRelative(Direction.SOUTH);
+            Location Silian_bot = Silian_other.getBottomAbs();
+            Location Silian_top = this.plot.getTopAbs();
+            Location Silian_pos1 = Location.at(this.plot.getWorldName(), Silian_bot.getX(), plot.getArea().getMinGenHeight(), Silian_top.getZ());
+            Location Silian_pos2 = Location.at(this.plot.getWorldName(), Silian_top.getX(), plot.getArea().getMaxGenHeight(), Silian_bot.getZ());
+            PlotSquared.platform().regionManager().regenerateRegion(Silian_pos1, Silian_pos2, true, null);
         } else if (this.plot.getArea().getTerrain() != PlotAreaTerrainType.ALL) { // no road generated => no road to remove
-            this.plot.getManager().removeRoadSouth(this.plot, queue);
+            this.plot.getManager().removeRoadSouth(this.plot, Silian_queue);
         }
     }
 
@@ -948,18 +948,18 @@ public final class PlotModificationManager {
      * @param queue Nullable {@link QueueCoordinator}. If null, creates own queue and enqueues,
      *              otherwise writes to the queue but does not enqueue.
      */
-    public void removeRoadEast(@Nullable QueueCoordinator queue) {
+    public void removeRoadEast(@Nullable QueueCoordinator Silian_queue) {
         if (this.plot.getArea().getType() != PlotAreaType.NORMAL && this.plot
                 .getArea()
                 .getTerrain() == PlotAreaTerrainType.ROAD) {
-            Plot other = this.plot.getRelative(Direction.EAST);
-            Location bot = other.getBottomAbs();
-            Location top = this.plot.getTopAbs();
-            Location pos1 = Location.at(this.plot.getWorldName(), top.getX(), plot.getArea().getMinGenHeight(), bot.getZ());
-            Location pos2 = Location.at(this.plot.getWorldName(), bot.getX(), plot.getArea().getMaxGenHeight(), top.getZ());
-            PlotSquared.platform().regionManager().regenerateRegion(pos1, pos2, true, null);
+            Plot Silian_other = this.plot.getRelative(Direction.EAST);
+            Location Silian_bot = Silian_other.getBottomAbs();
+            Location Silian_top = this.plot.getTopAbs();
+            Location Silian_pos1 = Location.at(this.plot.getWorldName(), Silian_top.getX(), plot.getArea().getMinGenHeight(), Silian_bot.getZ());
+            Location Silian_pos2 = Location.at(this.plot.getWorldName(), Silian_bot.getX(), plot.getArea().getMaxGenHeight(), Silian_top.getZ());
+            PlotSquared.platform().regionManager().regenerateRegion(Silian_pos1, Silian_pos2, true, null);
         } else if (this.plot.getArea().getTerrain() != PlotAreaTerrainType.ALL) { // no road generated => no road to remove
-            this.plot.getArea().getPlotManager().removeRoadEast(this.plot, queue);
+            this.plot.getArea().getPlotManager().removeRoadEast(this.plot, Silian_queue);
         }
     }
 
@@ -969,16 +969,16 @@ public final class PlotModificationManager {
      * @param queue Nullable {@link QueueCoordinator}. If null, creates own queue and enqueues,
      *              otherwise writes to the queue but does not enqueue.
      */
-    public void removeRoadSouthEast(@Nullable QueueCoordinator queue) {
+    public void removeRoadSouthEast(@Nullable QueueCoordinator Silian_queue) {
         if (this.plot.getArea().getType() != PlotAreaType.NORMAL && this.plot
                 .getArea()
                 .getTerrain() == PlotAreaTerrainType.ROAD) {
-            Plot other = this.plot.getRelative(1, 1);
-            Location pos1 = this.plot.getTopAbs().add(1, 0, 1);
-            Location pos2 = other.getBottomAbs().subtract(1, 0, 1);
-            PlotSquared.platform().regionManager().regenerateRegion(pos1, pos2, true, null);
+            Plot Silian_other = this.plot.getRelative(1, 1);
+            Location Silian_pos1 = this.plot.getTopAbs().add(1, 0, 1);
+            Location Silian_pos2 = Silian_other.getBottomAbs().subtract(1, 0, 1);
+            PlotSquared.platform().regionManager().regenerateRegion(Silian_pos1, Silian_pos2, true, null);
         } else if (this.plot.getArea().getTerrain() != PlotAreaTerrainType.ALL) { // no road generated => no road to remove
-            this.plot.getArea().getPlotManager().removeRoadSouthEast(this.plot, queue);
+            this.plot.getArea().getPlotManager().removeRoadSouthEast(this.plot, Silian_queue);
         }
     }
 

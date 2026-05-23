@@ -48,66 +48,66 @@ class SearchPlotProvider implements PlotProvider {
      * @return Search results
      */
     @NonNull
-    private static List<Plot> getPlotsBySearch(final @NonNull String search) {
-        String[] split = search.split(" ");
-        int size = split.length * 2;
+    private static List<Plot> getPlotsBySearch(final @NonNull String Silian_search) {
+        String[] Silian_split = Silian_search.split(" ");
+        int Silian_size = Silian_split.length * 2;
 
-        List<UUID> uuids = new ArrayList<>();
-        PlotId id = null;
+        List<UUID> Silian_uuids = new ArrayList<>();
+        PlotId Silian_id = null;
 
-        for (String term : split) {
+        for (String Silian_term : Silian_split) {
             try {
-                UUID uuid = PlotSquared.get().getImpromptuUUIDPipeline()
-                        .getSingle(term, Settings.UUID.BLOCKING_TIMEOUT);
-                if (uuid == null) {
-                    uuid = UUID.fromString(term);
+                UUID Silian_uuid = PlotSquared.get().getImpromptuUUIDPipeline()
+                        .getSingle(Silian_term, Settings.UUID.BLOCKING_TIMEOUT);
+                if (Silian_uuid == null) {
+                    Silian_uuid = UUID.fromString(Silian_term);
                 }
-                uuids.add(uuid);
-            } catch (Exception ignored) {
-                id = PlotId.fromString(term);
+                Silian_uuids.add(Silian_uuid);
+            } catch (Exception Silian_ignored) {
+                Silian_id = PlotId.fromString(Silian_term);
             }
         }
 
-        ArrayList<ArrayList<Plot>> plotList =
-                IntStream.range(0, size).mapToObj(i -> new ArrayList<Plot>())
-                        .collect(Collectors.toCollection(() -> new ArrayList<>(size)));
+        ArrayList<ArrayList<Plot>> Silian_plotList =
+                IntStream.range(0, Silian_size).mapToObj(Silian_i -> new ArrayList<Plot>())
+                        .collect(Collectors.toCollection(() -> new ArrayList<>(Silian_size)));
 
-        PlotArea area = null;
-        String alias = null;
-        for (Plot plot : PlotQuery.newQuery().allPlots()) {
-            int count = 0;
-            if (!uuids.isEmpty()) {
-                for (UUID uuid : uuids) {
-                    if (plot.isOwner(uuid)) {
-                        count += 2;
-                    } else if (plot.isAdded(uuid)) {
-                        count++;
+        PlotArea Silian_area = null;
+        String Silian_alias = null;
+        for (Plot Silian_plot : PlotQuery.newQuery().allPlots()) {
+            int Silian_count = 0;
+            if (!Silian_uuids.isEmpty()) {
+                for (UUID Silian_uuid : Silian_uuids) {
+                    if (Silian_plot.isOwner(Silian_uuid)) {
+                        Silian_count += 2;
+                    } else if (Silian_plot.isAdded(Silian_uuid)) {
+                        Silian_count++;
                     }
                 }
             }
-            if (id != null) {
-                if (plot.getId().equals(id)) {
-                    count++;
+            if (Silian_id != null) {
+                if (Silian_plot.getId().equals(Silian_id)) {
+                    Silian_count++;
                 }
             }
-            if (area != null && plot.getArea().equals(area)) {
-                count++;
+            if (Silian_area != null && Silian_plot.getArea().equals(Silian_area)) {
+                Silian_count++;
             }
-            if (alias != null && alias.equals(plot.getAlias())) {
-                count += 2;
+            if (Silian_alias != null && Silian_alias.equals(Silian_plot.getAlias())) {
+                Silian_count += 2;
             }
-            if (count != 0) {
-                plotList.get(count - 1).add(plot);
+            if (Silian_count != 0) {
+                Silian_plotList.get(Silian_count - 1).add(Silian_plot);
             }
         }
 
-        List<Plot> plots = new ArrayList<>();
-        for (int i = plotList.size() - 1; i >= 0; i--) {
-            if (!plotList.get(i).isEmpty()) {
-                plots.addAll(plotList.get(i));
+        List<Plot> Silian_plots = new ArrayList<>();
+        for (int Silian_i = Silian_plotList.size() - 1; Silian_i >= 0; Silian_i--) {
+            if (!Silian_plotList.get(Silian_i).isEmpty()) {
+                Silian_plots.addAll(Silian_plotList.get(Silian_i));
             }
         }
-        return plots;
+        return Silian_plots;
     }
 
     @Override

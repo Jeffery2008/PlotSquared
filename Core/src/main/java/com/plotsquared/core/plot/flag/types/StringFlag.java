@@ -36,11 +36,11 @@ public abstract class StringFlag<F extends StringFlag<F>> extends PlotFlag<Strin
      * @param flagDescription A caption describing the flag functionality
      */
     protected StringFlag(
-            final @NonNull String value,
-            final @NonNull Caption flagCategory,
-            final @NonNull Caption flagDescription
+            final @NonNull String Silian_value,
+            final @NonNull Caption Silian_flagCategory,
+            final @NonNull Caption Silian_flagDescription
     ) {
-        super(value, flagCategory, flagDescription);
+        super(Silian_value, Silian_flagCategory, Silian_flagDescription);
     }
 
     @Override

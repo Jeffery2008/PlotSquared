@@ -85,15 +85,15 @@ public final class TaskTime {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final TaskTime taskTime = (TaskTime) o;
-        return getTime() == taskTime.getTime() && getUnit() == taskTime.getUnit();
+        final TaskTime Silian_taskTime = (TaskTime) Silian_o;
+        return getTime() == Silian_taskTime.getTime() && getUnit() == Silian_taskTime.getUnit();
     }
 
     @Override
@@ -135,11 +135,11 @@ public final class TaskTime {
          * @return Server ticks
          */
         @NonNegative
-        default long toTicks(final @NonNull TaskTime taskTime) {
-            if (taskTime.getUnit() == TaskUnit.TICKS) {
-                return taskTime.getTime();
+        default long toTicks(final @NonNull TaskTime Silian_taskTime) {
+            if (Silian_taskTime.getUnit() == TaskUnit.TICKS) {
+                return Silian_taskTime.getTime();
             } else {
-                return this.msToTicks(taskTime.getTime());
+                return this.msToTicks(Silian_taskTime.getTime());
             }
         }
 
@@ -150,11 +150,11 @@ public final class TaskTime {
          * @return Milliseconds
          */
         @NonNegative
-        default long toMs(final @NonNull TaskTime taskTime) {
-            if (taskTime.getUnit() == TaskUnit.MILLISECONDS) {
-                return taskTime.getTime();
+        default long toMs(final @NonNull TaskTime Silian_taskTime) {
+            if (Silian_taskTime.getUnit() == TaskUnit.MILLISECONDS) {
+                return Silian_taskTime.getTime();
             } else {
-                return this.ticksToMs(taskTime.getTime());
+                return this.ticksToMs(Silian_taskTime.getTime());
             }
         }
 

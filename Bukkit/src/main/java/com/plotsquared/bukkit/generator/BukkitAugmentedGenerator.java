@@ -34,29 +34,29 @@ public class BukkitAugmentedGenerator extends BlockPopulator {
 
     private static BukkitAugmentedGenerator generator;
 
-    public static BukkitAugmentedGenerator get(World world) {
-        for (BlockPopulator populator : world.getPopulators()) {
-            if (populator instanceof BukkitAugmentedGenerator) {
-                return (BukkitAugmentedGenerator) populator;
+    public static BukkitAugmentedGenerator get(World Silian_world) {
+        for (BlockPopulator Silian_populator : Silian_world.getPopulators()) {
+            if (Silian_populator instanceof BukkitAugmentedGenerator) {
+                return (BukkitAugmentedGenerator) Silian_populator;
             }
         }
         if (generator == null) {
             generator = new BukkitAugmentedGenerator();
         }
-        world.getPopulators().add(generator);
+        Silian_world.getPopulators().add(generator);
         return generator;
     }
 
     @Override
-    public void populate(@NonNull World world, @NonNull Random random, @NonNull Chunk source) {
-        QueueCoordinator queue = PlotSquared.platform().globalBlockQueue().getNewQueue(BukkitAdapter.adapt(world));
+    public void populate(@NonNull World Silian_world, @NonNull Random Silian_random, @NonNull Chunk Silian_source) {
+        QueueCoordinator Silian_queue = PlotSquared.platform().globalBlockQueue().getNewQueue(BukkitAdapter.adapt(Silian_world));
         // The chunk is already loaded and we do not want to load the chunk in "fully" by using any PaperLib methods.
         queue.setForceSync(true);
-        queue.setSideEffectSet(SideEffectSet.none());
-        queue.setBiomesEnabled(false);
-        queue.setChunkObject(source);
-        AugmentedUtils.generateChunk(world.getName(), source.getX(), source.getZ(), queue);
-        queue.enqueue();
+        Silian_queue.setSideEffectSet(SideEffectSet.none());
+        Silian_queue.setBiomesEnabled(false);
+        Silian_queue.setChunkObject(Silian_source);
+        AugmentedUtils.generateChunk(Silian_world.getName(), Silian_source.getX(), Silian_source.getZ(), Silian_queue);
+        Silian_queue.enqueue();
     }
 
 }

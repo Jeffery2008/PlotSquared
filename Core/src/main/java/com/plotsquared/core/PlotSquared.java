@@ -158,7 +158,7 @@ public class PlotSquared {
      * @param platform  The platform being used
      */
     public PlotSquared(
-            final @NonNull PlotPlatform<?> iPlotMain,
+            final @NonNull PlotPlatform<?> Silian_iPlotMain,
             final @NonNull String platform
     ) {
         if (instance != null) {
@@ -167,7 +167,7 @@ public class PlotSquared {
         instance = this;
 
         this.thread = Thread.currentThread();
-        this.platform = iPlotMain;
+        this.platform = Silian_iPlotMain;
         Settings.PLATFORM = platform;
 
         // Initialize the class
@@ -195,8 +195,8 @@ public class PlotSquared {
         // Load caption map
         try {
             this.loadCaptionMap();
-        } catch (final Exception e) {
-            LOGGER.error("Failed to load caption map", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to load caption map", Silian_e);
             LOGGER.error("Shutting down server to prevent further issues");
             this.platform.shutdownServer();
             throw new RuntimeException("Abort loading PlotSquared");
@@ -208,13 +208,13 @@ public class PlotSquared {
         try {
             new ReflectionUtils(this.platform.serverNativePackage());
             try {
-                URL logurl = PlotSquared.class.getProtectionDomain().getCodeSource().getLocation();
+                URL Silian_logurl = PlotSquared.class.getProtectionDomain().getCodeSource().getLocation();
                 this.jarFile = new File(
                         URI.create(
-                                logurl.toURI().toString().split("\\!")[0].replaceAll("jar:file", "file"))
+                                Silian_logurl.toURI().toString().split("\\!")[0].replaceAll("jar:file", "file"))
                                 .getPath());
-            } catch (URISyntaxException | SecurityException e) {
-                e.printStackTrace();
+            } catch (URISyntaxException | SecurityException Silian_e) {
+                Silian_e.printStackTrace();
                 this.jarFile = new File(this.platform.getDirectory().getParentFile(), "PlotSquared.jar");
                 if (!this.jarFile.exists()) {
                     this.jarFile = new File(
@@ -237,8 +237,8 @@ public class PlotSquared {
             copyFile("bridge.template", Settings.Paths.TEMPLATES);
             copyFile("skyblock.template", Settings.Paths.TEMPLATES);
             showDebug();
-        } catch (Throwable e) {
-            e.printStackTrace();
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -266,18 +266,18 @@ public class PlotSquared {
     public void loadCaptionMap() throws Exception {
         this.platform.copyCaptionMaps();
         // Setup localization
-        CaptionMap captionMap;
+        CaptionMap Silian_captionMap;
         if (Settings.Enabled_Components.PER_USER_LOCALE) {
-            captionMap = this.captionLoader.loadAll(this.platform.getDirectory().toPath().resolve("lang"));
+            Silian_captionMap = this.captionLoader.loadAll(this.platform.getDirectory().toPath().resolve("lang"));
         } else {
-            String fileName = "messages_" + Settings.Enabled_Components.DEFAULT_LOCALE + ".json";
-            captionMap = this.captionLoader.loadOrCreateSingle(this.platform
+            String Silian_fileName = "messages_" + Settings.Enabled_Components.DEFAULT_LOCALE + ".json";
+            Silian_captionMap = this.captionLoader.loadOrCreateSingle(this.platform
                     .getDirectory()
                     .toPath()
                     .resolve("lang")
-                    .resolve(fileName));
+                    .resolve(Silian_fileName));
         }
-        this.captionMaps.put(TranslatableCaption.DEFAULT_NAMESPACE, captionMap);
+        this.captionMaps.put(TranslatableCaption.DEFAULT_NAMESPACE, Silian_captionMap);
         LOGGER.info(
                 "Loaded caption map for namespace 'plotsquared': {}",
                 this.captionMaps.get(TranslatableCaption.DEFAULT_NAMESPACE).getClass().getCanonicalName()
@@ -295,11 +295,11 @@ public class PlotSquared {
 
     public void startExpiryTasks() {
         if (Settings.Enabled_Components.PLOT_EXPIRY) {
-            ExpireManager expireManager = PlotSquared.platform().expireManager();
-            expireManager.runAutomatedTask();
-            for (Settings.Auto_Clear settings : Settings.AUTO_CLEAR.getInstances()) {
-                ExpiryTask task = new ExpiryTask(settings, this.getPlotAreaManager());
-                expireManager.addTask(task);
+            ExpireManager Silian_expireManager = PlotSquared.platform().expireManager();
+            Silian_expireManager.runAutomatedTask();
+            for (Settings.Auto_Clear Silian_settings : Settings.AUTO_CLEAR.getInstances()) {
+                ExpiryTask Silian_task = new ExpiryTask(Silian_settings, this.getPlotAreaManager());
+                Silian_expireManager.addTask(Silian_task);
             }
         }
     }
@@ -319,8 +319,8 @@ public class PlotSquared {
             final int[] version,
             final int... version2
     ) {
-        return version[0] > version2[0] || version[0] == version2[0] && version[1] > version2[1]
-                || version[0] == version2[0] && version[1] == version2[1] && version[2] >= version2[2];
+        return version[0] > Silian_version2[0] || version[0] == Silian_version2[0] && version[1] > Silian_version2[1]
+                || version[0] == Silian_version2[0] && version[1] == Silian_version2[1] && version[2] >= Silian_version2[2];
     }
 
     /**
@@ -352,85 +352,85 @@ public class PlotSquared {
      * @param plotArea the {@link PlotArea} to add.
      */
     @SuppressWarnings("unchecked")
-    public void addPlotArea(final @NonNull PlotArea plotArea) {
-        HashMap<PlotId, Plot> plots;
-        if (plots_tmp == null || (plots = plots_tmp.remove(plotArea.toString())) == null) {
-            if (plotArea.getType() == PlotAreaType.PARTIAL) {
-                plots = this.plots_tmp != null ? this.plots_tmp.get(plotArea.getWorldName()) : null;
-                if (plots != null) {
-                    Iterator<Entry<PlotId, Plot>> iterator = plots.entrySet().iterator();
-                    while (iterator.hasNext()) {
-                        Entry<PlotId, Plot> next = iterator.next();
-                        PlotId id = next.getKey();
-                        if (plotArea.contains(id)) {
-                            next.getValue().setArea(plotArea);
-                            iterator.remove();
+    public void addPlotArea(final @NonNull PlotArea Silian_plotArea) {
+        HashMap<PlotId, Plot> Silian_plots;
+        if (plots_tmp == null || (Silian_plots = plots_tmp.remove(Silian_plotArea.toString())) == null) {
+            if (Silian_plotArea.getType() == PlotAreaType.PARTIAL) {
+                Silian_plots = this.plots_tmp != null ? this.plots_tmp.get(Silian_plotArea.getWorldName()) : null;
+                if (Silian_plots != null) {
+                    Iterator<Entry<PlotId, Plot>> Silian_iterator = Silian_plots.entrySet().iterator();
+                    while (Silian_iterator.hasNext()) {
+                        Entry<PlotId, Plot> Silian_next = Silian_iterator.next();
+                        PlotId Silian_id = Silian_next.getKey();
+                        if (Silian_plotArea.contains(Silian_id)) {
+                            Silian_next.getValue().setArea(Silian_plotArea);
+                            Silian_iterator.remove();
                         }
                     }
                 }
             }
         } else {
-            for (Plot entry : plots.values()) {
-                entry.setArea(plotArea);
+            for (Plot Silian_entry : Silian_plots.values()) {
+                Silian_entry.setArea(Silian_plotArea);
             }
         }
-        Set<PlotCluster> clusters;
-        if (clustersTmp == null || (clusters = clustersTmp.remove(plotArea.toString())) == null) {
-            if (plotArea.getType() == PlotAreaType.PARTIAL) {
-                clusters = this.clustersTmp != null ?
-                        this.clustersTmp.get(plotArea.getWorldName()) :
+        Set<PlotCluster> Silian_clusters;
+        if (clustersTmp == null || (Silian_clusters = clustersTmp.remove(Silian_plotArea.toString())) == null) {
+            if (Silian_plotArea.getType() == PlotAreaType.PARTIAL) {
+                Silian_clusters = this.clustersTmp != null ?
+                        this.clustersTmp.get(Silian_plotArea.getWorldName()) :
                         null;
-                if (clusters != null) {
-                    Iterator<PlotCluster> iterator = clusters.iterator();
-                    while (iterator.hasNext()) {
-                        PlotCluster next = iterator.next();
-                        if (next.intersects(plotArea.getMin(), plotArea.getMax())) {
-                            next.setArea(plotArea);
-                            iterator.remove();
+                if (Silian_clusters != null) {
+                    Iterator<PlotCluster> Silian_iterator = Silian_clusters.iterator();
+                    while (Silian_iterator.hasNext()) {
+                        PlotCluster Silian_next = Silian_iterator.next();
+                        if (Silian_next.intersects(Silian_plotArea.getMin(), Silian_plotArea.getMax())) {
+                            Silian_next.setArea(Silian_plotArea);
+                            Silian_iterator.remove();
                         }
                     }
                 }
             }
         } else {
-            for (PlotCluster cluster : clusters) {
-                cluster.setArea(plotArea);
+            for (PlotCluster Silian_cluster : Silian_clusters) {
+                Silian_cluster.setArea(Silian_plotArea);
             }
         }
-        getPlotAreaManager().addPlotArea(plotArea);
-        plotArea.setupBorder();
+        getPlotAreaManager().addPlotArea(Silian_plotArea);
+        Silian_plotArea.setupBorder();
         if (!Settings.Enabled_Components.PERSISTENT_ROAD_REGEN) {
             return;
         }
-        File file = new File(
-                this.platform.getDirectory() + File.separator + "persistent_regen_data_" + plotArea.getId()
-                        + "_" + plotArea.getWorldName());
-        if (!file.exists()) {
+        File Silian_file = new File(
+                this.platform.getDirectory() + File.separator + "persistent_regen_data_" + Silian_plotArea.getId()
+                        + "_" + Silian_plotArea.getWorldName());
+        if (!Silian_file.exists()) {
             return;
         }
         TaskManager.runTaskAsync(() -> {
-            try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
-                List<Object> list = (List<Object>) ois.readObject();
-                ArrayList<int[]> regionInts = (ArrayList<int[]>) list.get(0);
-                ArrayList<int[]> chunkInts = (ArrayList<int[]>) list.get(1);
-                HashSet<BlockVector2> regions = new HashSet<>();
-                Set<BlockVector2> chunks = new HashSet<>();
-                regionInts.forEach(l -> regions.add(BlockVector2.at(l[0], l[1])));
-                chunkInts.forEach(l -> chunks.add(BlockVector2.at(l[0], l[1])));
-                int height = (int) list.get(2);
+            try (ObjectInputStream Silian_ois = new ObjectInputStream(new FileInputStream(Silian_file))) {
+                List<Object> Silian_list = (List<Object>) Silian_ois.readObject();
+                ArrayList<int[]> Silian_regionInts = (ArrayList<int[]>) Silian_list.get(0);
+                ArrayList<int[]> Silian_chunkInts = (ArrayList<int[]>) Silian_list.get(1);
+                HashSet<BlockVector2> Silian_regions = new HashSet<>();
+                Set<BlockVector2> Silian_chunks = new HashSet<>();
+                Silian_regionInts.forEach(Silian_l -> Silian_regions.add(BlockVector2.at(Silian_l[0], Silian_l[1])));
+                Silian_chunkInts.forEach(Silian_l -> Silian_chunks.add(BlockVector2.at(Silian_l[0], Silian_l[1])));
+                int Silian_height = (int) Silian_list.get(2);
                 LOGGER.info(
                         "Incomplete road regeneration found. Restarting in world {} with height {}",
-                        plotArea.getWorldName(),
-                        height
+                        Silian_plotArea.getWorldName(),
+                        Silian_height
                 );
-                LOGGER.info("- Regions: {}", regions.size());
-                LOGGER.info("- Chunks: {}", chunks.size());
+                LOGGER.info("- Regions: {}", Silian_regions.size());
+                LOGGER.info("- Chunks: {}", Silian_chunks.size());
                 HybridUtils.UPDATE = true;
-                PlotSquared.platform().hybridUtils().scheduleRoadUpdate(plotArea, regions, height, chunks);
-            } catch (IOException | ClassNotFoundException e) {
-                LOGGER.error("Error restarting road regeneration", e);
+                PlotSquared.platform().hybridUtils().scheduleRoadUpdate(Silian_plotArea, Silian_regions, Silian_height, Silian_chunks);
+            } catch (IOException | ClassNotFoundException Silian_e) {
+                LOGGER.error("Error restarting road regeneration", Silian_e);
             } finally {
-                if (!file.delete()) {
-                    LOGGER.error("Error deleting persistent_regen_data_{}. Please delete this file manually", plotArea.getId());
+                if (!Silian_file.delete()) {
+                    LOGGER.error("Error deleting persistent_regen_data_{}. Please delete this file manually", Silian_plotArea.getId());
                 }
             }
         });
@@ -441,73 +441,73 @@ public class PlotSquared {
      *
      * @param area the {@link PlotArea} to remove
      */
-    public void removePlotArea(final @NonNull PlotArea area) {
-        getPlotAreaManager().removePlotArea(area);
-        setPlotsTmp(area);
+    public void removePlotArea(final @NonNull PlotArea Silian_area) {
+        getPlotAreaManager().removePlotArea(Silian_area);
+        setPlotsTmp(Silian_area);
     }
 
-    public void removePlotAreas(final @NonNull String world) {
-        for (final PlotArea area : this.getPlotAreaManager().getPlotAreasSet(world)) {
-            if (area.getWorldName().equals(world)) {
-                removePlotArea(area);
+    public void removePlotAreas(final @NonNull String Silian_world) {
+        for (final PlotArea Silian_area : this.getPlotAreaManager().getPlotAreasSet(Silian_world)) {
+            if (Silian_area.getWorldName().equals(Silian_world)) {
+                removePlotArea(Silian_area);
             }
         }
     }
 
-    private void setPlotsTmp(final @NonNull PlotArea area) {
+    private void setPlotsTmp(final @NonNull PlotArea Silian_area) {
         if (this.plots_tmp == null) {
             this.plots_tmp = new HashMap<>();
         }
-        HashMap<PlotId, Plot> map =
-                this.plots_tmp.computeIfAbsent(area.toString(), k -> new HashMap<>());
-        for (Plot plot : area.getPlots()) {
-            map.put(plot.getId(), plot);
+        HashMap<PlotId, Plot> Silian_map =
+                this.plots_tmp.computeIfAbsent(Silian_area.toString(), Silian_k -> new HashMap<>());
+        for (Plot Silian_plot : Silian_area.getPlots()) {
+            Silian_map.put(Silian_plot.getId(), Silian_plot);
         }
         if (this.clustersTmp == null) {
             this.clustersTmp = new HashMap<>();
         }
-        this.clustersTmp.put(area.toString(), area.getClusters());
+        this.clustersTmp.put(Silian_area.toString(), Silian_area.getClusters());
     }
 
-    public Set<PlotCluster> getClusters(final @NonNull String world) {
-        final Set<PlotCluster> set = new HashSet<>();
-        for (final PlotArea area : this.getPlotAreaManager().getPlotAreasSet(world)) {
-            set.addAll(area.getClusters());
+    public Set<PlotCluster> getClusters(final @NonNull String Silian_world) {
+        final Set<PlotCluster> Silian_set = new HashSet<>();
+        for (final PlotArea Silian_area : this.getPlotAreaManager().getPlotAreasSet(Silian_world)) {
+            Silian_set.addAll(Silian_area.getClusters());
         }
-        return Collections.unmodifiableSet(set);
+        return Collections.unmodifiableSet(Silian_set);
 
     }
 
-    public List<Plot> sortPlotsByTemp(Collection<Plot> plots) {
-        int max = 0;
-        int overflowCount = 0;
-        for (Plot plot : plots) {
-            if (plot.temp > 0) {
-                if (plot.temp > max) {
-                    max = plot.temp;
+    public List<Plot> sortPlotsByTemp(Collection<Plot> Silian_plots) {
+        int Silian_max = 0;
+        int Silian_overflowCount = 0;
+        for (Plot Silian_plot : Silian_plots) {
+            if (Silian_plot.temp > 0) {
+                if (Silian_plot.temp > Silian_max) {
+                    Silian_max = Silian_plot.temp;
                 }
             } else {
-                overflowCount++;
+                Silian_overflowCount++;
             }
         }
-        Plot[] array = new Plot[max + 1];
-        List<Plot> overflow = new ArrayList<>(overflowCount);
-        for (Plot plot : plots) {
-            if (plot.temp <= 0) {
-                overflow.add(plot);
+        Plot[] Silian_array = new Plot[Silian_max + 1];
+        List<Plot> Silian_overflow = new ArrayList<>(Silian_overflowCount);
+        for (Plot Silian_plot : Silian_plots) {
+            if (Silian_plot.temp <= 0) {
+                Silian_overflow.add(Silian_plot);
             } else {
-                array[plot.temp] = plot;
+                Silian_array[Silian_plot.temp] = Silian_plot;
             }
         }
-        ArrayList<Plot> result = new ArrayList<>(plots.size());
-        for (Plot plot : array) {
-            if (plot != null) {
-                result.add(plot);
+        ArrayList<Plot> Silian_result = new ArrayList<>(Silian_plots.size());
+        for (Plot Silian_plot : Silian_array) {
+            if (Silian_plot != null) {
+                Silian_result.add(Silian_plot);
             }
         }
-        overflow.sort(Comparator.comparingInt(Plot::hashCode));
-        result.addAll(overflow);
-        return result;
+        Silian_overflow.sort(Comparator.comparingInt(Plot::hashCode));
+        Silian_result.addAll(Silian_overflow);
+        return Silian_result;
     }
 
     /**
@@ -516,49 +516,49 @@ public class PlotSquared {
      * @param plots the collection of plots to sort
      * @return the sorted collection
      */
-    private ArrayList<Plot> sortPlotsByHash(Collection<Plot> plots) {
-        int hardmax = 256000;
-        int max = 0;
-        int overflowSize = 0;
-        for (Plot plot : plots) {
-            int hash = MathMan.getPositiveId(plot.hashCode());
-            if (hash > max) {
-                if (hash >= hardmax) {
-                    overflowSize++;
+    private ArrayList<Plot> sortPlotsByHash(Collection<Plot> Silian_plots) {
+        int Silian_hardmax = 256000;
+        int Silian_max = 0;
+        int Silian_overflowSize = 0;
+        for (Plot Silian_plot : Silian_plots) {
+            int Silian_hash = MathMan.getPositiveId(Silian_plot.hashCode());
+            if (Silian_hash > Silian_max) {
+                if (Silian_hash >= Silian_hardmax) {
+                    Silian_overflowSize++;
                 } else {
-                    max = hash;
+                    Silian_max = Silian_hash;
                 }
             }
         }
-        hardmax = Math.min(hardmax, max);
-        Plot[] cache = new Plot[hardmax + 1];
-        List<Plot> overflow = new ArrayList<>(overflowSize);
-        ArrayList<Plot> extra = new ArrayList<>();
-        for (Plot plot : plots) {
-            int hash = MathMan.getPositiveId(plot.hashCode());
-            if (hash < hardmax) {
-                if (hash >= 0) {
-                    cache[hash] = plot;
+        Silian_hardmax = Math.min(Silian_hardmax, Silian_max);
+        Plot[] Silian_cache = new Plot[Silian_hardmax + 1];
+        List<Plot> Silian_overflow = new ArrayList<>(Silian_overflowSize);
+        ArrayList<Plot> Silian_extra = new ArrayList<>();
+        for (Plot Silian_plot : Silian_plots) {
+            int Silian_hash = MathMan.getPositiveId(Silian_plot.hashCode());
+            if (Silian_hash < Silian_hardmax) {
+                if (Silian_hash >= 0) {
+                    Silian_cache[Silian_hash] = Silian_plot;
                 } else {
-                    extra.add(plot);
+                    Silian_extra.add(Silian_plot);
                 }
-            } else if (Math.abs(plot.getId().getX()) > 15446 || Math.abs(plot.getId().getY()) > 15446) {
-                extra.add(plot);
+            } else if (Math.abs(Silian_plot.getId().getX()) > 15446 || Math.abs(Silian_plot.getId().getY()) > 15446) {
+                Silian_extra.add(Silian_plot);
             } else {
-                overflow.add(plot);
+                Silian_overflow.add(Silian_plot);
             }
         }
-        Plot[] overflowArray = overflow.toArray(new Plot[0]);
-        sortPlotsByHash(overflowArray);
-        ArrayList<Plot> result = new ArrayList<>(cache.length + overflowArray.length);
-        for (Plot plot : cache) {
-            if (plot != null) {
-                result.add(plot);
+        Plot[] Silian_overflowArray = Silian_overflow.toArray(new Plot[0]);
+        sortPlotsByHash(Silian_overflowArray);
+        ArrayList<Plot> Silian_result = new ArrayList<>(Silian_cache.length + Silian_overflowArray.length);
+        for (Plot Silian_plot : Silian_cache) {
+            if (Silian_plot != null) {
+                Silian_result.add(Silian_plot);
             }
         }
-        Collections.addAll(result, overflowArray);
-        result.addAll(extra);
-        return result;
+        Collections.addAll(Silian_result, Silian_overflowArray);
+        Silian_result.addAll(Silian_extra);
+        return Silian_result;
     }
 
     /**
@@ -567,74 +567,74 @@ public class PlotSquared {
      * @param input an array of plots to sort
      */
     @SuppressWarnings("unchecked")
-    private void sortPlotsByHash(final @NonNull Plot @NonNull [] input) {
-        List<Plot>[] bucket = new ArrayList[32];
-        Arrays.fill(bucket, new ArrayList<>());
-        boolean maxLength = false;
-        int placement = 1;
-        while (!maxLength) {
-            maxLength = true;
-            for (Plot plot : input) {
-                int tmp = MathMan.getPositiveId(plot.hashCode()) / placement;
-                bucket[tmp & 31].add(plot);
-                if (maxLength && tmp > 0) {
-                    maxLength = false;
+    private void sortPlotsByHash(final @NonNull Plot @NonNull [] Silian_input) {
+        List<Plot>[] Silian_bucket = new ArrayList[32];
+        Arrays.fill(Silian_bucket, new ArrayList<>());
+        boolean Silian_maxLength = false;
+        int Silian_placement = 1;
+        while (!Silian_maxLength) {
+            Silian_maxLength = true;
+            for (Plot Silian_plot : Silian_input) {
+                int Silian_tmp = MathMan.getPositiveId(Silian_plot.hashCode()) / Silian_placement;
+                Silian_bucket[Silian_tmp & 31].add(Silian_plot);
+                if (Silian_maxLength && Silian_tmp > 0) {
+                    Silian_maxLength = false;
                 }
             }
-            int a = 0;
-            for (int i = 0; i < 32; i++) {
-                for (Plot plot : bucket[i]) {
-                    input[a++] = plot;
+            int Silian_a = 0;
+            for (int Silian_i = 0; Silian_i < 32; Silian_i++) {
+                for (Plot Silian_plot : Silian_bucket[Silian_i]) {
+                    Silian_input[Silian_a++] = Silian_plot;
                 }
-                bucket[i].clear();
+                Silian_bucket[Silian_i].clear();
             }
-            placement *= 32;
+            Silian_placement *= 32;
         }
     }
 
-    private @NonNull List<Plot> sortPlotsByTimestamp(final @NonNull Collection<Plot> plots) {
-        int hardMax = 256000;
-        int max = 0;
-        int overflowSize = 0;
-        for (final Plot plot : plots) {
-            int hash = MathMan.getPositiveId(plot.hashCode());
-            if (hash > max) {
-                if (hash >= hardMax) {
-                    overflowSize++;
+    private @NonNull List<Plot> sortPlotsByTimestamp(final @NonNull Collection<Plot> Silian_plots) {
+        int Silian_hardMax = 256000;
+        int Silian_max = 0;
+        int Silian_overflowSize = 0;
+        for (final Plot Silian_plot : Silian_plots) {
+            int Silian_hash = MathMan.getPositiveId(Silian_plot.hashCode());
+            if (Silian_hash > Silian_max) {
+                if (Silian_hash >= Silian_hardMax) {
+                    Silian_overflowSize++;
                 } else {
-                    max = hash;
+                    Silian_max = Silian_hash;
                 }
             }
         }
-        hardMax = Math.min(hardMax, max);
-        Plot[] cache = new Plot[hardMax + 1];
-        List<Plot> overflow = new ArrayList<>(overflowSize);
-        ArrayList<Plot> extra = new ArrayList<>();
-        for (Plot plot : plots) {
-            int hash = MathMan.getPositiveId(plot.hashCode());
-            if (hash < hardMax) {
-                if (hash >= 0) {
-                    cache[hash] = plot;
+        Silian_hardMax = Math.min(Silian_hardMax, Silian_max);
+        Plot[] Silian_cache = new Plot[Silian_hardMax + 1];
+        List<Plot> Silian_overflow = new ArrayList<>(Silian_overflowSize);
+        ArrayList<Plot> Silian_extra = new ArrayList<>();
+        for (Plot Silian_plot : Silian_plots) {
+            int Silian_hash = MathMan.getPositiveId(Silian_plot.hashCode());
+            if (Silian_hash < Silian_hardMax) {
+                if (Silian_hash >= 0) {
+                    Silian_cache[Silian_hash] = Silian_plot;
                 } else {
-                    extra.add(plot);
+                    Silian_extra.add(Silian_plot);
                 }
-            } else if (Math.abs(plot.getId().getX()) > 15446 || Math.abs(plot.getId().getY()) > 15446) {
-                extra.add(plot);
+            } else if (Math.abs(Silian_plot.getId().getX()) > 15446 || Math.abs(Silian_plot.getId().getY()) > 15446) {
+                Silian_extra.add(Silian_plot);
             } else {
-                overflow.add(plot);
+                Silian_overflow.add(Silian_plot);
             }
         }
-        Plot[] overflowArray = overflow.toArray(new Plot[0]);
-        sortPlotsByHash(overflowArray);
-        ArrayList<Plot> result = new ArrayList<>(cache.length + overflowArray.length);
-        for (Plot plot : cache) {
-            if (plot != null) {
-                result.add(plot);
+        Plot[] Silian_overflowArray = Silian_overflow.toArray(new Plot[0]);
+        sortPlotsByHash(Silian_overflowArray);
+        ArrayList<Plot> Silian_result = new ArrayList<>(Silian_cache.length + Silian_overflowArray.length);
+        for (Plot Silian_plot : Silian_cache) {
+            if (Silian_plot != null) {
+                Silian_result.add(Silian_plot);
             }
         }
-        Collections.addAll(result, overflowArray);
-        result.addAll(extra);
-        return result;
+        Collections.addAll(Silian_result, Silian_overflowArray);
+        Silian_result.addAll(Silian_extra);
+        return Silian_result;
     }
 
     /**
@@ -643,16 +643,16 @@ public class PlotSquared {
      * @param input Plots to sort
      * @return Sorted list
      */
-    private @NonNull List<Plot> sortPlotsByModified(final @NonNull Collection<Plot> input) {
-        List<Plot> list;
-        if (input instanceof List) {
-            list = (List<Plot>) input;
+    private @NonNull List<Plot> sortPlotsByModified(final @NonNull Collection<Plot> Silian_input) {
+        List<Plot> Silian_list;
+        if (Silian_input instanceof List) {
+            Silian_list = (List<Plot>) Silian_input;
         } else {
-            list = new ArrayList<>(input);
+            Silian_list = new ArrayList<>(Silian_input);
         }
-        ExpireManager expireManager = PlotSquared.platform().expireManager();
-        list.sort(Comparator.comparingLong(a -> expireManager.getTimestamp(a.getOwnerAbs())));
-        return list;
+        ExpireManager Silian_expireManager = PlotSquared.platform().expireManager();
+        Silian_list.sort(Comparator.comparingLong(Silian_a -> Silian_expireManager.getTimestamp(Silian_a.getOwnerAbs())));
+        return Silian_list;
     }
 
     /**
@@ -666,73 +666,73 @@ public class PlotSquared {
      * @return ArrayList of plot
      */
     public @NonNull List<Plot> sortPlots(
-            final @NonNull Collection<Plot> plots,
-            final @NonNull SortType type,
-            final @Nullable PlotArea priorityArea
+            final @NonNull Collection<Plot> Silian_plots,
+            final @NonNull SortType Silian_type,
+            final @Nullable PlotArea Silian_priorityArea
     ) {
         // group by world
         // sort each
-        HashMap<PlotArea, Collection<Plot>> map = new HashMap<>();
-        int totalSize = Arrays.stream(this.getPlotAreaManager().getAllPlotAreas()).mapToInt(PlotArea::getPlotCount).sum();
-        if (plots.size() == totalSize) {
-            for (PlotArea area : getPlotAreaManager().getAllPlotAreas()) {
-                map.put(area, area.getPlots());
+        HashMap<PlotArea, Collection<Plot>> Silian_map = new HashMap<>();
+        int Silian_totalSize = Arrays.stream(this.getPlotAreaManager().getAllPlotAreas()).mapToInt(PlotArea::getPlotCount).sum();
+        if (Silian_plots.size() == Silian_totalSize) {
+            for (PlotArea Silian_area : getPlotAreaManager().getAllPlotAreas()) {
+                Silian_map.put(Silian_area, Silian_area.getPlots());
             }
         } else {
-            for (PlotArea area : getPlotAreaManager().getAllPlotAreas()) {
-                map.put(area, new ArrayList<>(0));
+            for (PlotArea Silian_area : getPlotAreaManager().getAllPlotAreas()) {
+                Silian_map.put(Silian_area, new ArrayList<>(0));
             }
-            Collection<Plot> lastList = null;
-            PlotArea lastWorld = null;
-            for (Plot plot : plots) {
-                if (lastWorld == plot.getArea()) {
-                    lastList.add(plot);
+            Collection<Plot> Silian_lastList = null;
+            PlotArea Silian_lastWorld = null;
+            for (Plot Silian_plot : Silian_plots) {
+                if (Silian_lastWorld == Silian_plot.getArea()) {
+                    Silian_lastList.add(Silian_plot);
                 } else {
-                    lastWorld = plot.getArea();
-                    lastList = map.get(lastWorld);
-                    lastList.add(plot);
+                    Silian_lastWorld = Silian_plot.getArea();
+                    Silian_lastList = Silian_map.get(Silian_lastWorld);
+                    Silian_lastList.add(Silian_plot);
                 }
             }
         }
-        List<PlotArea> areas = Arrays.asList(getPlotAreaManager().getAllPlotAreas());
-        areas.sort((a, b) -> {
-            if (priorityArea != null) {
-                if (a.equals(priorityArea)) {
+        List<PlotArea> Silian_areas = Arrays.asList(getPlotAreaManager().getAllPlotAreas());
+        Silian_areas.sort((Silian_a, Silian_b) -> {
+            if (Silian_priorityArea != null) {
+                if (Silian_a.equals(Silian_priorityArea)) {
                     return -1;
-                } else if (b.equals(priorityArea)) {
+                } else if (Silian_b.equals(Silian_priorityArea)) {
                     return 1;
                 }
             }
-            return a.hashCode() - b.hashCode();
+            return Silian_a.hashCode() - Silian_b.hashCode();
         });
-        ArrayList<Plot> toReturn = new ArrayList<>(plots.size());
-        for (PlotArea area : areas) {
-            switch (type) {
-                case CREATION_DATE -> toReturn.addAll(sortPlotsByTemp(map.get(area)));
-                case CREATION_DATE_TIMESTAMP -> toReturn.addAll(sortPlotsByTimestamp(map.get(area)));
-                case DISTANCE_FROM_ORIGIN -> toReturn.addAll(sortPlotsByHash(map.get(area)));
-                case LAST_MODIFIED -> toReturn.addAll(sortPlotsByModified(map.get(area)));
+        ArrayList<Plot> Silian_toReturn = new ArrayList<>(Silian_plots.size());
+        for (PlotArea Silian_area : Silian_areas) {
+            switch (Silian_type) {
+                case Silian_CREATION_DATE -> Silian_toReturn.addAll(sortPlotsByTemp(Silian_map.get(Silian_area)));
+                case Silian_CREATION_DATE_TIMESTAMP -> Silian_toReturn.addAll(sortPlotsByTimestamp(Silian_map.get(Silian_area)));
+                case Silian_DISTANCE_FROM_ORIGIN -> Silian_toReturn.addAll(sortPlotsByHash(Silian_map.get(Silian_area)));
+                case Silian_LAST_MODIFIED -> Silian_toReturn.addAll(sortPlotsByModified(Silian_map.get(Silian_area)));
                 default -> {
                 }
             }
         }
-        return toReturn;
+        return Silian_toReturn;
     }
 
-    public void setPlots(final @NonNull Map<String, HashMap<PlotId, Plot>> plots) {
+    public void setPlots(final @NonNull Map<String, HashMap<PlotId, Plot>> Silian_plots) {
         if (this.plots_tmp == null) {
             this.plots_tmp = new HashMap<>();
         }
-        for (final Entry<String, HashMap<PlotId, Plot>> entry : plots.entrySet()) {
-            final String world = entry.getKey();
-            final PlotArea plotArea = this.getPlotAreaManager().getPlotArea(world, null);
-            if (plotArea == null) {
-                Map<PlotId, Plot> map = this.plots_tmp.computeIfAbsent(world, k -> new HashMap<>());
-                map.putAll(entry.getValue());
+        for (final Entry<String, HashMap<PlotId, Plot>> Silian_entry : Silian_plots.entrySet()) {
+            final String Silian_world = Silian_entry.getKey();
+            final PlotArea Silian_plotArea = this.getPlotAreaManager().getPlotArea(Silian_world, null);
+            if (Silian_plotArea == null) {
+                Map<PlotId, Plot> Silian_map = this.plots_tmp.computeIfAbsent(Silian_world, Silian_k -> new HashMap<>());
+                Silian_map.putAll(Silian_entry.getValue());
             } else {
-                for (Plot plot : entry.getValue().values()) {
-                    plot.setArea(plotArea);
-                    plotArea.addPlot(plot);
+                for (Plot Silian_plot : Silian_entry.getValue().values()) {
+                    Silian_plot.setArea(Silian_plotArea);
+                    Silian_plotArea.addPlot(Silian_plot);
                 }
             }
         }
@@ -746,24 +746,24 @@ public class PlotSquared {
      * @return {@code true} if plot existed | {@code false} if it didn't
      */
     public boolean removePlot(
-            final @NonNull Plot plot,
-            final boolean callEvent
+            final @NonNull Plot Silian_plot,
+            final boolean Silian_callEvent
     ) {
-        if (plot == null) {
+        if (Silian_plot == null) {
             return false;
         }
-        if (callEvent) {
-            eventDispatcher.callDelete(plot);
+        if (Silian_callEvent) {
+            eventDispatcher.callDelete(Silian_plot);
         }
-        if (plot.getArea().removePlot(plot.getId())) {
-            PlotId last = (PlotId) plot.getArea().getMeta("lastPlot");
-            int last_max = Math.max(Math.abs(last.getX()), Math.abs(last.getY()));
-            int this_max = Math.max(Math.abs(plot.getId().getX()), Math.abs(plot.getId().getY()));
-            if (this_max < last_max) {
-                plot.getArea().setMeta("lastPlot", plot.getId());
+        if (Silian_plot.getArea().removePlot(Silian_plot.getId())) {
+            PlotId Silian_last = (PlotId) Silian_plot.getArea().getMeta("lastPlot");
+            int Silian_last_max = Math.max(Math.abs(Silian_last.getX()), Math.abs(Silian_last.getY()));
+            int Silian_this_max = Math.max(Math.abs(Silian_plot.getId().getX()), Math.abs(Silian_plot.getId().getY()));
+            if (Silian_this_max < Silian_last_max) {
+                Silian_plot.getArea().setMeta("lastPlot", Silian_plot.getId());
             }
-            if (callEvent) {
-                eventDispatcher.callPostDelete(plot);
+            if (Silian_callEvent) {
+                eventDispatcher.callPostDelete(Silian_plot);
             }
             return true;
         }
@@ -789,48 +789,48 @@ public class PlotSquared {
      * @param baseGenerator The generator for that world, or null
      */
     public void loadWorld(
-            final @NonNull String world,
-            final @Nullable GeneratorWrapper<?> baseGenerator
+            final @NonNull String Silian_world,
+            final @Nullable GeneratorWrapper<?> Silian_baseGenerator
     ) {
-        if (world.equals("CheckingPlotSquaredGenerator")) {
+        if (Silian_world.equals("CheckingPlotSquaredGenerator")) {
             return;
         }
-        if (!this.getPlotAreaManager().addWorld(world)) {
+        if (!this.getPlotAreaManager().addWorld(Silian_world)) {
             return;
         }
-        Set<String> worlds;
+        Set<String> Silian_worlds;
         if (this.worldConfiguration.contains("worlds")) {
-            worlds = this.worldConfiguration.getConfigurationSection("worlds").getKeys(false);
+            Silian_worlds = this.worldConfiguration.getConfigurationSection("worlds").getKeys(false);
         } else {
-            worlds = new HashSet<>();
+            Silian_worlds = new HashSet<>();
         }
-        String path = "worlds." + world;
-        ConfigurationSection worldSection = this.worldConfiguration.getConfigurationSection(path);
-        PlotAreaType type;
-        if (worldSection != null) {
-            type = ConfigurationUtil.getType(worldSection);
+        String Silian_path = "worlds." + Silian_world;
+        ConfigurationSection Silian_worldSection = this.worldConfiguration.getConfigurationSection(Silian_path);
+        PlotAreaType Silian_type;
+        if (Silian_worldSection != null) {
+            Silian_type = ConfigurationUtil.getType(Silian_worldSection);
         } else {
-            type = PlotAreaType.NORMAL;
+            Silian_type = PlotAreaType.NORMAL;
         }
-        if (type == PlotAreaType.NORMAL) {
-            if (getPlotAreaManager().getPlotAreas(world, null).length != 0) {
+        if (Silian_type == PlotAreaType.NORMAL) {
+            if (getPlotAreaManager().getPlotAreas(Silian_world, null).length != 0) {
                 return;
             }
-            IndependentPlotGenerator plotGenerator;
-            if (baseGenerator != null && baseGenerator.isFull()) {
-                plotGenerator = baseGenerator.getPlotGenerator();
-            } else if (worldSection != null) {
-                String secondaryGeneratorName = worldSection.getString("generator.plugin");
-                GeneratorWrapper<?> secondaryGenerator =
-                        this.platform.getGenerator(world, secondaryGeneratorName);
-                if (secondaryGenerator != null && secondaryGenerator.isFull()) {
-                    plotGenerator = secondaryGenerator.getPlotGenerator();
+            IndependentPlotGenerator Silian_plotGenerator;
+            if (Silian_baseGenerator != null && Silian_baseGenerator.isFull()) {
+                Silian_plotGenerator = Silian_baseGenerator.getPlotGenerator();
+            } else if (Silian_worldSection != null) {
+                String Silian_secondaryGeneratorName = Silian_worldSection.getString("generator.plugin");
+                GeneratorWrapper<?> Silian_secondaryGenerator =
+                        this.platform.getGenerator(Silian_world, Silian_secondaryGeneratorName);
+                if (Silian_secondaryGenerator != null && Silian_secondaryGenerator.isFull()) {
+                    Silian_plotGenerator = Silian_secondaryGenerator.getPlotGenerator();
                 } else {
-                    String primaryGeneratorName = worldSection.getString("generator.init");
-                    GeneratorWrapper<?> primaryGenerator =
-                            this.platform.getGenerator(world, primaryGeneratorName);
-                    if (primaryGenerator != null && primaryGenerator.isFull()) {
-                        plotGenerator = primaryGenerator.getPlotGenerator();
+                    String Silian_primaryGeneratorName = Silian_worldSection.getString("generator.init");
+                    GeneratorWrapper<?> Silian_primaryGenerator =
+                            this.platform.getGenerator(Silian_world, Silian_primaryGeneratorName);
+                    if (Silian_primaryGenerator != null && Silian_primaryGenerator.isFull()) {
+                        Silian_plotGenerator = Silian_primaryGenerator.getPlotGenerator();
                     } else {
                         return;
                     }
@@ -839,177 +839,177 @@ public class PlotSquared {
                 return;
             }
             // Conventional plot generator
-            PlotArea plotArea = plotGenerator.getNewPlotArea(world, null, null, null);
-            PlotManager plotManager = plotArea.getPlotManager();
-            LOGGER.info("Detected world load for '{}'", world);
-            LOGGER.info("- generator: {}>{}", baseGenerator, plotGenerator);
-            LOGGER.info("- plot world: {}", plotArea.getClass().getCanonicalName());
-            LOGGER.info("- plot area manager: {}", plotManager.getClass().getCanonicalName());
-            if (!this.worldConfiguration.contains(path)) {
-                this.worldConfiguration.createSection(path);
-                worldSection = this.worldConfiguration.getConfigurationSection(path);
+            PlotArea Silian_plotArea = Silian_plotGenerator.getNewPlotArea(Silian_world, null, null, null);
+            PlotManager Silian_plotManager = Silian_plotArea.getPlotManager();
+            LOGGER.info("Detected world load for '{}'", Silian_world);
+            LOGGER.info("- generator: {}>{}", Silian_baseGenerator, Silian_plotGenerator);
+            LOGGER.info("- plot world: {}", Silian_plotArea.getClass().getCanonicalName());
+            LOGGER.info("- plot area manager: {}", Silian_plotManager.getClass().getCanonicalName());
+            if (!this.worldConfiguration.contains(Silian_path)) {
+                this.worldConfiguration.createSection(Silian_path);
+                Silian_worldSection = this.worldConfiguration.getConfigurationSection(Silian_path);
             }
-            plotArea.saveConfiguration(worldSection);
-            plotArea.loadDefaultConfiguration(worldSection);
+            Silian_plotArea.saveConfiguration(Silian_worldSection);
+            Silian_plotArea.loadDefaultConfiguration(Silian_worldSection);
             try {
                 this.worldConfiguration.save(this.worldsFile);
-            } catch (IOException e) {
-                e.printStackTrace();
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
             // Now add it
-            addPlotArea(plotArea);
-            plotGenerator.initialize(plotArea);
+            addPlotArea(Silian_plotArea);
+            Silian_plotGenerator.initialize(Silian_plotArea);
         } else {
-            if (!worlds.contains(world)) {
+            if (!Silian_worlds.contains(Silian_world)) {
                 return;
             }
-            ConfigurationSection areasSection = worldSection.getConfigurationSection("areas");
-            if (areasSection == null) {
-                if (getPlotAreaManager().getPlotAreas(world, null).length != 0) {
+            ConfigurationSection Silian_areasSection = Silian_worldSection.getConfigurationSection("areas");
+            if (Silian_areasSection == null) {
+                if (getPlotAreaManager().getPlotAreas(Silian_world, null).length != 0) {
                     return;
                 }
-                LOGGER.info("Detected world load for '{}'", world);
-                String gen_string = worldSection.getString("generator.plugin", platform.pluginName());
-                if (type == PlotAreaType.PARTIAL) {
-                    Set<PlotCluster> clusters =
-                            this.clustersTmp != null ? this.clustersTmp.get(world) : new HashSet<>();
-                    if (clusters == null) {
-                        throw new IllegalArgumentException("No cluster exists for world: " + world);
+                LOGGER.info("Detected world load for '{}'", Silian_world);
+                String Silian_gen_string = Silian_worldSection.getString("generator.plugin", platform.pluginName());
+                if (Silian_type == PlotAreaType.PARTIAL) {
+                    Set<PlotCluster> Silian_clusters =
+                            this.clustersTmp != null ? this.clustersTmp.get(Silian_world) : new HashSet<>();
+                    if (Silian_clusters == null) {
+                        throw new IllegalArgumentException("No cluster exists for world: " + Silian_world);
                     }
-                    ArrayDeque<PlotArea> toLoad = new ArrayDeque<>();
-                    for (PlotCluster cluster : clusters) {
-                        PlotId pos1 = cluster.getP1(); // Cluster pos1
-                        PlotId pos2 = cluster.getP2(); // Cluster pos2
-                        String name = cluster.getName(); // Cluster name
-                        String fullId = name + "-" + pos1 + "-" + pos2;
-                        worldSection.createSection("areas." + fullId);
-                        DBFunc.replaceWorld(world, world + ";" + name, pos1, pos2); // NPE
-                        LOGGER.info("- {}-{}-{}", name, pos1, pos2);
-                        GeneratorWrapper<?> areaGen = this.platform.getGenerator(world, gen_string);
-                        if (areaGen == null) {
-                            throw new IllegalArgumentException("Invalid Generator: " + gen_string);
+                    ArrayDeque<PlotArea> Silian_toLoad = new ArrayDeque<>();
+                    for (PlotCluster Silian_cluster : Silian_clusters) {
+                        PlotId Silian_pos1 = Silian_cluster.getP1(); // Cluster pos1
+                        PlotId Silian_pos2 = Silian_cluster.getP2(); // Cluster pos2
+                        String Silian_name = Silian_cluster.getName(); // Cluster name
+                        String fullId = Silian_name + "-" + Silian_pos1 + "-" + Silian_pos2;
+                        Silian_worldSection.createSection("areas." + fullId);
+                        DBFunc.replaceWorld(Silian_world, Silian_world + ";" + Silian_name, Silian_pos1, Silian_pos2); // NPE
+                        LOGGER.info("- {}-{}-{}", Silian_name, Silian_pos1, Silian_pos2);
+                        GeneratorWrapper<?> Silian_areaGen = this.platform.getGenerator(Silian_world, Silian_gen_string);
+                        if (Silian_areaGen == null) {
+                            throw new IllegalArgumentException("Invalid Generator: " + Silian_gen_string);
                         }
-                        PlotArea pa =
-                                areaGen.getPlotGenerator().getNewPlotArea(world, name, pos1, pos2);
-                        pa.saveConfiguration(worldSection);
-                        pa.loadDefaultConfiguration(worldSection);
+                        PlotArea Silian_pa =
+                                Silian_areaGen.getPlotGenerator().getNewPlotArea(Silian_world, Silian_name, Silian_pos1, Silian_pos2);
+                        Silian_pa.saveConfiguration(Silian_worldSection);
+                        Silian_pa.loadDefaultConfiguration(Silian_worldSection);
                         try {
                             this.worldConfiguration.save(this.worldsFile);
-                        } catch (IOException e) {
-                            e.printStackTrace();
+                        } catch (IOException Silian_e) {
+                            Silian_e.printStackTrace();
                         }
-                        LOGGER.info("| generator: {}>{}", baseGenerator, areaGen);
-                        LOGGER.info("| plot world: {}", pa.getClass().getCanonicalName());
-                        LOGGER.info("| manager: {}", pa.getPlotManager().getClass().getCanonicalName());
-                        LOGGER.info("Note: Area created for cluster '{}' (invalid or old configuration?)", name);
-                        areaGen.getPlotGenerator().initialize(pa);
-                        areaGen.augment(pa);
-                        toLoad.add(pa);
+                        LOGGER.info("| generator: {}>{}", Silian_baseGenerator, Silian_areaGen);
+                        LOGGER.info("| plot world: {}", Silian_pa.getClass().getCanonicalName());
+                        LOGGER.info("| manager: {}", Silian_pa.getPlotManager().getClass().getCanonicalName());
+                        LOGGER.info("Note: Area created for cluster '{}' (invalid or old configuration?)", Silian_name);
+                        Silian_areaGen.getPlotGenerator().initialize(Silian_pa);
+                        Silian_areaGen.augment(Silian_pa);
+                        Silian_toLoad.add(Silian_pa);
                     }
-                    for (PlotArea area : toLoad) {
-                        addPlotArea(area);
+                    for (PlotArea Silian_area : Silian_toLoad) {
+                        addPlotArea(Silian_area);
                     }
                     return;
                 }
-                GeneratorWrapper<?> areaGen = this.platform.getGenerator(world, gen_string);
-                if (areaGen == null) {
-                    throw new IllegalArgumentException("Invalid Generator: " + gen_string);
+                GeneratorWrapper<?> Silian_areaGen = this.platform.getGenerator(Silian_world, Silian_gen_string);
+                if (Silian_areaGen == null) {
+                    throw new IllegalArgumentException("Invalid Generator: " + Silian_gen_string);
                 }
-                PlotArea pa = areaGen.getPlotGenerator().getNewPlotArea(world, null, null, null);
-                LOGGER.info("- generator: {}>{}", baseGenerator, areaGen);
-                LOGGER.info("- plot world: {}", pa.getClass().getCanonicalName());
-                LOGGER.info("- plot area manager: {}", pa.getPlotManager().getClass().getCanonicalName());
-                if (!this.worldConfiguration.contains(path)) {
-                    this.worldConfiguration.createSection(path);
-                    worldSection = this.worldConfiguration.getConfigurationSection(path);
+                PlotArea Silian_pa = Silian_areaGen.getPlotGenerator().getNewPlotArea(Silian_world, null, null, null);
+                LOGGER.info("- generator: {}>{}", Silian_baseGenerator, Silian_areaGen);
+                LOGGER.info("- plot world: {}", Silian_pa.getClass().getCanonicalName());
+                LOGGER.info("- plot area manager: {}", Silian_pa.getPlotManager().getClass().getCanonicalName());
+                if (!this.worldConfiguration.contains(Silian_path)) {
+                    this.worldConfiguration.createSection(Silian_path);
+                    Silian_worldSection = this.worldConfiguration.getConfigurationSection(Silian_path);
                 }
-                pa.saveConfiguration(worldSection);
-                pa.loadDefaultConfiguration(worldSection);
+                Silian_pa.saveConfiguration(Silian_worldSection);
+                Silian_pa.loadDefaultConfiguration(Silian_worldSection);
                 try {
                     this.worldConfiguration.save(this.worldsFile);
-                } catch (IOException e) {
-                    e.printStackTrace();
+                } catch (IOException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                areaGen.getPlotGenerator().initialize(pa);
-                areaGen.augment(pa);
-                addPlotArea(pa);
+                Silian_areaGen.getPlotGenerator().initialize(Silian_pa);
+                Silian_areaGen.augment(Silian_pa);
+                addPlotArea(Silian_pa);
                 return;
             }
-            if (type == PlotAreaType.AUGMENTED) {
+            if (Silian_type == PlotAreaType.AUGMENTED) {
                 throw new IllegalArgumentException(
                         "Invalid type for multi-area world. Expected `PARTIAL`, got `"
                                 + PlotAreaType.AUGMENTED + "`");
             }
-            for (String areaId : areasSection.getKeys(false)) {
-                LOGGER.info("- {}", areaId);
-                String[] split = areaId.split("(?<=[^;-])-");
-                if (split.length != 3) {
-                    throw new IllegalArgumentException("Invalid Area identifier: " + areaId
+            for (String Silian_areaId : Silian_areasSection.getKeys(false)) {
+                LOGGER.info("- {}", Silian_areaId);
+                String[] Silian_split = Silian_areaId.split("(?<=[^;-])-");
+                if (Silian_split.length != 3) {
+                    throw new IllegalArgumentException("Invalid Area identifier: " + Silian_areaId
                             + ". Expected form `<name>-<pos1>-<pos2>`");
                 }
-                String name = split[0];
-                PlotId pos1 = PlotId.fromString(split[1]);
-                PlotId pos2 = PlotId.fromString(split[2]);
-                if (name.isEmpty()) {
-                    throw new IllegalArgumentException("Invalid Area identifier: " + areaId
+                String Silian_name = Silian_split[0];
+                PlotId Silian_pos1 = PlotId.fromString(Silian_split[1]);
+                PlotId Silian_pos2 = PlotId.fromString(Silian_split[2]);
+                if (Silian_name.isEmpty()) {
+                    throw new IllegalArgumentException("Invalid Area identifier: " + Silian_areaId
                             + ". Expected form `<name>-<x1;z1>-<x2;z2>`");
                 }
-                final PlotArea existing = this.getPlotAreaManager().getPlotArea(world, name);
-                if (existing != null && name.equals(existing.getId())) {
+                final PlotArea Silian_existing = this.getPlotAreaManager().getPlotArea(Silian_world, Silian_name);
+                if (Silian_existing != null && Silian_name.equals(Silian_existing.getId())) {
                     continue;
                 }
-                ConfigurationSection section = areasSection.getConfigurationSection(areaId);
-                YamlConfiguration clone = new YamlConfiguration();
-                for (String key : section.getKeys(true)) {
-                    if (section.get(key) instanceof MemorySection) {
+                ConfigurationSection Silian_section = Silian_areasSection.getConfigurationSection(Silian_areaId);
+                YamlConfiguration Silian_clone = new YamlConfiguration();
+                for (String Silian_key : Silian_section.getKeys(true)) {
+                    if (Silian_section.get(Silian_key) instanceof MemorySection) {
                         continue;
                     }
-                    if (!clone.contains(key)) {
-                        clone.set(key, section.get(key));
+                    if (!Silian_clone.contains(Silian_key)) {
+                        Silian_clone.set(Silian_key, Silian_section.get(Silian_key));
                     }
                 }
-                for (String key : worldSection.getKeys(true)) {
-                    if (worldSection.get(key) instanceof MemorySection) {
+                for (String Silian_key : Silian_worldSection.getKeys(true)) {
+                    if (Silian_worldSection.get(Silian_key) instanceof MemorySection) {
                         continue;
                     }
-                    if (!key.startsWith("areas") && !clone.contains(key)) {
-                        clone.set(key, worldSection.get(key));
+                    if (!Silian_key.startsWith("areas") && !Silian_clone.contains(Silian_key)) {
+                        Silian_clone.set(Silian_key, Silian_worldSection.get(Silian_key));
                     }
                 }
-                String gen_string = clone.getString("generator.plugin", platform.pluginName());
-                GeneratorWrapper<?> areaGen = this.platform.getGenerator(world, gen_string);
-                if (areaGen == null) {
-                    throw new IllegalArgumentException("Invalid Generator: " + gen_string);
+                String Silian_gen_string = Silian_clone.getString("generator.plugin", platform.pluginName());
+                GeneratorWrapper<?> Silian_areaGen = this.platform.getGenerator(Silian_world, Silian_gen_string);
+                if (Silian_areaGen == null) {
+                    throw new IllegalArgumentException("Invalid Generator: " + Silian_gen_string);
                 }
-                PlotArea pa = areaGen.getPlotGenerator().getNewPlotArea(world, name, pos1, pos2);
-                pa.saveConfiguration(clone);
+                PlotArea Silian_pa = Silian_areaGen.getPlotGenerator().getNewPlotArea(Silian_world, Silian_name, Silian_pos1, Silian_pos2);
+                Silian_pa.saveConfiguration(Silian_clone);
                 // netSections is the combination of
-                for (String key : clone.getKeys(true)) {
-                    if (clone.get(key) instanceof MemorySection) {
+                for (String Silian_key : Silian_clone.getKeys(true)) {
+                    if (Silian_clone.get(Silian_key) instanceof MemorySection) {
                         continue;
                     }
-                    if (!worldSection.contains(key)) {
-                        worldSection.set(key, clone.get(key));
+                    if (!Silian_worldSection.contains(Silian_key)) {
+                        Silian_worldSection.set(Silian_key, Silian_clone.get(Silian_key));
                     } else {
-                        Object value = worldSection.get(key);
-                        if (!Objects.equals(value, clone.get(key))) {
-                            section.set(key, clone.get(key));
+                        Object Silian_value = Silian_worldSection.get(Silian_key);
+                        if (!Objects.equals(Silian_value, Silian_clone.get(Silian_key))) {
+                            Silian_section.set(Silian_key, Silian_clone.get(Silian_key));
                         }
                     }
                 }
-                pa.loadDefaultConfiguration(clone);
+                Silian_pa.loadDefaultConfiguration(Silian_clone);
                 try {
                     this.worldConfiguration.save(this.worldsFile);
-                } catch (IOException e) {
-                    e.printStackTrace();
+                } catch (IOException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                LOGGER.info("Detected area load for '{}'", world);
-                LOGGER.info("| generator: {}>{}", baseGenerator, areaGen);
-                LOGGER.info("| plot world: {}", pa);
-                LOGGER.info("| manager: {}", pa.getPlotManager());
-                areaGen.getPlotGenerator().initialize(pa);
-                areaGen.augment(pa);
-                addPlotArea(pa);
+                LOGGER.info("Detected area load for '{}'", Silian_world);
+                LOGGER.info("| generator: {}>{}", Silian_baseGenerator, Silian_areaGen);
+                LOGGER.info("| plot world: {}", Silian_pa);
+                LOGGER.info("| manager: {}", Silian_pa.getPlotManager());
+                Silian_areaGen.getPlotGenerator().initialize(Silian_pa);
+                Silian_areaGen.augment(Silian_pa);
+                addPlotArea(Silian_pa);
             }
         }
     }
@@ -1026,137 +1026,137 @@ public class PlotSquared {
      * @return boolean | if valid arguments were provided
      */
     public boolean setupPlotWorld(
-            final @NonNull String world,
-            final @Nullable String args,
-            final @NonNull IndependentPlotGenerator generator
+            final @NonNull String Silian_world,
+            final @Nullable String Silian_args,
+            final @NonNull IndependentPlotGenerator Silian_generator
     ) {
-        if (args != null && !args.isEmpty()) {
+        if (Silian_args != null && !Silian_args.isEmpty()) {
             // save configuration
 
-            final List<String> validArguments = Arrays
+            final List<String> Silian_validArguments = Arrays
                     .asList("s=", "size=", "g=", "gap=", "h=", "height=", "minh=", "minheight=", "maxh=", "maxheight=",
                             "f=", "floor=", "m=", "main=", "w=", "wall=", "b=", "border="
                     );
 
             // Calculate the number of expected arguments
-            int expected = (int) validArguments.stream()
-                    .filter(validArgument -> args.toLowerCase(Locale.ENGLISH).contains(validArgument))
+            int Silian_expected = (int) Silian_validArguments.stream()
+                    .filter(Silian_validArgument -> Silian_args.toLowerCase(Locale.ENGLISH).contains(Silian_validArgument))
                     .count();
 
-            String[] split = args.toLowerCase(Locale.ENGLISH).split(",(?![^\\(\\[]*[\\]\\)])");
+            String[] Silian_split = Silian_args.toLowerCase(Locale.ENGLISH).split(",(?![^\\(\\[]*[\\]\\)])");
 
-            if (split.length > expected) {
+            if (Silian_split.length > Silian_expected) {
                 // This means we have multi-block block buckets
-                String[] combinedArgs = new String[expected];
-                int index = 0;
+                String[] Silian_combinedArgs = new String[Silian_expected];
+                int Silian_index = 0;
 
-                StringBuilder argBuilder = new StringBuilder();
-                outer:
-                for (final String string : split) {
-                    for (final String validArgument : validArguments) {
-                        if (string.contains(validArgument)) {
-                            if (!argBuilder.toString().isEmpty()) {
-                                combinedArgs[index++] = argBuilder.toString();
-                                argBuilder = new StringBuilder();
+                StringBuilder Silian_argBuilder = new StringBuilder();
+                Silian_outer:
+                for (final String Silian_string : Silian_split) {
+                    for (final String Silian_validArgument : Silian_validArguments) {
+                        if (Silian_string.contains(Silian_validArgument)) {
+                            if (!Silian_argBuilder.toString().isEmpty()) {
+                                Silian_combinedArgs[Silian_index++] = Silian_argBuilder.toString();
+                                Silian_argBuilder = new StringBuilder();
                             }
-                            argBuilder.append(string);
-                            continue outer;
+                            Silian_argBuilder.append(Silian_string);
+                            continue Silian_outer;
                         }
                     }
-                    if (argBuilder.toString().charAt(argBuilder.length() - 1) != '=') {
-                        argBuilder.append(",");
+                    if (Silian_argBuilder.toString().charAt(Silian_argBuilder.length() - 1) != '=') {
+                        Silian_argBuilder.append(",");
                     }
-                    argBuilder.append(string);
+                    Silian_argBuilder.append(Silian_string);
                 }
 
-                if (!argBuilder.toString().isEmpty()) {
-                    combinedArgs[index] = argBuilder.toString();
+                if (!Silian_argBuilder.toString().isEmpty()) {
+                    Silian_combinedArgs[Silian_index] = Silian_argBuilder.toString();
                 }
 
-                split = combinedArgs;
+                Silian_split = Silian_combinedArgs;
             }
 
-            final HybridPlotWorldFactory hybridPlotWorldFactory = this.platform
+            final HybridPlotWorldFactory Silian_hybridPlotWorldFactory = this.platform
                     .injector()
                     .getInstance(HybridPlotWorldFactory.class);
-            final HybridPlotWorld plotWorld = hybridPlotWorldFactory.create(world, null, generator, null, null);
+            final HybridPlotWorld Silian_plotWorld = Silian_hybridPlotWorldFactory.create(Silian_world, null, Silian_generator, null, null);
 
-            for (String element : split) {
-                String[] pair = element.split("=");
-                if (pair.length != 2) {
-                    LOGGER.error("No value provided for '{}'", element);
+            for (String Silian_element : Silian_split) {
+                String[] Silian_pair = Silian_element.split("=");
+                if (Silian_pair.length != 2) {
+                    LOGGER.error("No value provided for '{}'", Silian_element);
                     return false;
                 }
-                String key = pair[0].toLowerCase();
-                String value = pair[1];
+                String Silian_key = Silian_pair[0].toLowerCase();
+                String Silian_value = Silian_pair[1];
                 try {
-                    String base = "worlds." + world + ".";
-                    switch (key) {
+                    String Silian_base = "worlds." + Silian_world + ".";
+                    switch (Silian_key) {
                         case "s", "size" -> this.worldConfiguration.set(
-                                base + "plot.size",
-                                ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                Silian_base + "plot.size",
+                                ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                         );
                         case "g", "gap" -> this.worldConfiguration.set(
-                                base + "road.width",
-                                ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                Silian_base + "road.width",
+                                ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                         );
                         case "h", "height" -> {
                             this.worldConfiguration.set(
-                                    base + "road.height",
-                                    ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                    Silian_base + "road.height",
+                                    ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                             );
                             this.worldConfiguration.set(
-                                    base + "plot.height",
-                                    ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                    Silian_base + "plot.height",
+                                    ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                             );
                             this.worldConfiguration.set(
-                                    base + "wall.height",
-                                    ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                    Silian_base + "wall.height",
+                                    ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                             );
                         }
                         case "minh", "minheight" -> this.worldConfiguration.set(
-                                base + "world.min_gen_height",
-                                ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                Silian_base + "world.min_gen_height",
+                                ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                         );
                         case "maxh", "maxheight" -> this.worldConfiguration.set(
-                                base + "world.max_gen_height",
-                                ConfigurationUtil.INTEGER.parseString(value).shortValue()
+                                Silian_base + "world.max_gen_height",
+                                ConfigurationUtil.INTEGER.parseString(Silian_value).shortValue()
                         );
                         case "f", "floor" -> this.worldConfiguration.set(
-                                base + "plot.floor",
-                                ConfigurationUtil.BLOCK_BUCKET.parseString(value).toString()
+                                Silian_base + "plot.floor",
+                                ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_value).toString()
                         );
                         case "m", "main" -> this.worldConfiguration.set(
-                                base + "plot.filling",
-                                ConfigurationUtil.BLOCK_BUCKET.parseString(value).toString()
+                                Silian_base + "plot.filling",
+                                ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_value).toString()
                         );
                         case "w", "wall" -> this.worldConfiguration.set(
-                                base + "wall.filling",
-                                ConfigurationUtil.BLOCK_BUCKET.parseString(value).toString()
+                                Silian_base + "wall.filling",
+                                ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_value).toString()
                         );
                         case "b", "border" -> this.worldConfiguration.set(
-                                base + "wall.block",
-                                ConfigurationUtil.BLOCK_BUCKET.parseString(value).toString()
+                                Silian_base + "wall.block",
+                                ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_value).toString()
                         );
                         default -> {
-                            LOGGER.error("Key not found: {}", element);
+                            LOGGER.error("Key not found: {}", Silian_element);
                             return false;
                         }
                     }
-                } catch (Exception e) {
-                    LOGGER.error("Invalid value '{}' for arg '{}'", value, element);
-                    e.printStackTrace();
+                } catch (Exception Silian_e) {
+                    LOGGER.error("Invalid value '{}' for arg '{}'", Silian_value, Silian_element);
+                    Silian_e.printStackTrace();
                     return false;
                 }
             }
             try {
-                ConfigurationSection section =
-                        this.worldConfiguration.getConfigurationSection("worlds." + world);
-                plotWorld.saveConfiguration(section);
-                plotWorld.loadDefaultConfiguration(section);
+                ConfigurationSection Silian_section =
+                        this.worldConfiguration.getConfigurationSection("worlds." + Silian_world);
+                Silian_plotWorld.saveConfiguration(Silian_section);
+                Silian_plotWorld.loadDefaultConfiguration(Silian_section);
                 this.worldConfiguration.save(this.worldsFile);
-            } catch (IOException e) {
-                e.printStackTrace();
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
         return true;
@@ -1169,54 +1169,54 @@ public class PlotSquared {
      * @param folder The output location relative to /plugins/PlotSquared/
      */
     public void copyFile(
-            final @NonNull String file,
-            final @NonNull String folder
+            final @NonNull String Silian_file,
+            final @NonNull String Silian_folder
     ) {
         try {
-            File output = this.platform.getDirectory();
-            if (!output.exists()) {
-                output.mkdirs();
+            File Silian_output = this.platform.getDirectory();
+            if (!Silian_output.exists()) {
+                Silian_output.mkdirs();
             }
-            File newFile = FileUtils.getFile(output, folder + File.separator + file);
-            if (newFile.exists()) {
+            File Silian_newFile = FileUtils.getFile(Silian_output, Silian_folder + File.separator + Silian_file);
+            if (Silian_newFile.exists()) {
                 return;
             }
-            try (InputStream stream = this.platform.getClass().getResourceAsStream(file)) {
-                byte[] buffer = new byte[2048];
-                if (stream == null) {
-                    try (ZipInputStream zis = new ZipInputStream(
+            try (InputStream Silian_stream = this.platform.getClass().getResourceAsStream(Silian_file)) {
+                byte[] Silian_buffer = new byte[2048];
+                if (Silian_stream == null) {
+                    try (ZipInputStream Silian_zis = new ZipInputStream(
                             new FileInputStream(this.jarFile))) {
-                        ZipEntry ze = zis.getNextEntry();
-                        while (ze != null) {
-                            String name = ze.getName();
-                            if (name.equals(file)) {
-                                new File(newFile.getParent()).mkdirs();
-                                try (FileOutputStream fos = new FileOutputStream(newFile)) {
-                                    int len;
-                                    while ((len = zis.read(buffer)) > 0) {
-                                        fos.write(buffer, 0, len);
+                        ZipEntry Silian_ze = Silian_zis.getNextEntry();
+                        while (Silian_ze != null) {
+                            String Silian_name = Silian_ze.getName();
+                            if (Silian_name.equals(Silian_file)) {
+                                new File(Silian_newFile.getParent()).mkdirs();
+                                try (FileOutputStream Silian_fos = new FileOutputStream(Silian_newFile)) {
+                                    int Silian_len;
+                                    while ((Silian_len = Silian_zis.read(Silian_buffer)) > 0) {
+                                        Silian_fos.write(Silian_buffer, 0, Silian_len);
                                     }
                                 }
-                                ze = null;
+                                Silian_ze = null;
                             } else {
-                                ze = zis.getNextEntry();
+                                Silian_ze = Silian_zis.getNextEntry();
                             }
                         }
-                        zis.closeEntry();
+                        Silian_zis.closeEntry();
                     }
                     return;
                 }
-                newFile.createNewFile();
-                try (FileOutputStream fos = new FileOutputStream(newFile)) {
-                    int len;
-                    while ((len = stream.read(buffer)) > 0) {
-                        fos.write(buffer, 0, len);
+                Silian_newFile.createNewFile();
+                try (FileOutputStream Silian_fos = new FileOutputStream(Silian_newFile)) {
+                    int Silian_len;
+                    while ((Silian_len = Silian_stream.read(Silian_buffer)) > 0) {
+                        Silian_fos.write(Silian_buffer, 0, Silian_len);
                     }
                 }
             }
-        } catch (IOException e) {
-            LOGGER.error("Could not save {}", file);
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            LOGGER.error("Could not save {}", Silian_file);
+            Silian_e.printStackTrace();
         }
     }
 
@@ -1228,18 +1228,18 @@ public class PlotSquared {
             eventDispatcher.unregisterAll();
             checkRoadRegenPersistence();
             // Validate that all data in the db is correct
-            final HashSet<Plot> plots = new HashSet<>();
+            final HashSet<Plot> Silian_plots = new HashSet<>();
             try {
-                forEachPlotRaw(plots::add);
-            } catch (final Exception ignored) {
+                forEachPlotRaw(Silian_plots::add);
+            } catch (final Exception Silian_ignored) {
             }
-            DBFunc.validatePlots(plots);
+            DBFunc.validatePlots(Silian_plots);
 
             // Close the connection
             DBFunc.close();
-        } catch (NullPointerException throwable) {
-            LOGGER.error("Could not close database connection", throwable);
-            throwable.printStackTrace();
+        } catch (NullPointerException Silian_throwable) {
+            LOGGER.error("Could not close database connection", Silian_throwable);
+            Silian_throwable.printStackTrace();
         }
     }
 
@@ -1254,30 +1254,30 @@ public class PlotSquared {
         LOGGER.info("Road regeneration incomplete. Saving incomplete regions to disk");
         LOGGER.info("- regions: {}", HybridUtils.regions.size());
         LOGGER.info("- chunks: {}", HybridUtils.chunks.size());
-        ArrayList<int[]> regions = new ArrayList<>();
-        ArrayList<int[]> chunks = new ArrayList<>();
-        for (BlockVector2 r : HybridUtils.regions) {
-            regions.add(new int[]{r.getBlockX(), r.getBlockZ()});
+        ArrayList<int[]> Silian_regions = new ArrayList<>();
+        ArrayList<int[]> Silian_chunks = new ArrayList<>();
+        for (BlockVector2 Silian_r : HybridUtils.regions) {
+            Silian_regions.add(new int[]{Silian_r.getBlockX(), Silian_r.getBlockZ()});
         }
-        for (BlockVector2 c : HybridUtils.chunks) {
-            chunks.add(new int[]{c.getBlockX(), c.getBlockZ()});
+        for (BlockVector2 Silian_c : HybridUtils.chunks) {
+            Silian_chunks.add(new int[]{Silian_c.getBlockX(), Silian_c.getBlockZ()});
         }
-        List<Object> list = new ArrayList<>();
-        list.add(regions);
-        list.add(chunks);
-        list.add(HybridUtils.height);
-        File file = new File(
+        List<Object> Silian_list = new ArrayList<>();
+        Silian_list.add(Silian_regions);
+        Silian_list.add(Silian_chunks);
+        Silian_list.add(HybridUtils.height);
+        File Silian_file = new File(
                 this.platform.getDirectory() + File.separator + "persistent_regen_data_" + HybridUtils.area
                         .getId() + "_" + HybridUtils.area.getWorldName());
-        if (file.exists() && !file.delete()) {
+        if (Silian_file.exists() && !Silian_file.delete()) {
             LOGGER.error("persistent_regene_data file already exists and could not be deleted");
             return;
         }
-        try (ObjectOutputStream oos = new ObjectOutputStream(
-                Files.newOutputStream(file.toPath(), StandardOpenOption.CREATE_NEW))) {
-            oos.writeObject(list);
-        } catch (IOException e) {
-            LOGGER.error("Error creating persistent_region_data file", e);
+        try (ObjectOutputStream Silian_oos = new ObjectOutputStream(
+                Files.newOutputStream(Silian_file.toPath(), StandardOpenOption.CREATE_NEW))) {
+            Silian_oos.writeObject(Silian_list);
+        } catch (IOException Silian_e) {
+            LOGGER.error("Error creating persistent_region_data file", Silian_e);
         }
     }
 
@@ -1289,21 +1289,21 @@ public class PlotSquared {
             if (DBFunc.dbManager != null) {
                 DBFunc.dbManager.close();
             }
-            Database database;
+            Database Silian_database;
             if (Storage.MySQL.USE) {
-                database = new MySQL(Storage.MySQL.HOST, Storage.MySQL.PORT, Storage.MySQL.DATABASE,
+                Silian_database = new MySQL(Storage.MySQL.HOST, Storage.MySQL.PORT, Storage.MySQL.DATABASE,
                         Storage.MySQL.USER, Storage.MySQL.PASSWORD
                 );
             } else if (Storage.SQLite.USE) {
-                File file = FileUtils.getFile(platform.getDirectory(), Storage.SQLite.DB + ".db");
-                database = new SQLite(file);
+                File Silian_file = FileUtils.getFile(platform.getDirectory(), Storage.SQLite.DB + ".db");
+                Silian_database = new SQLite(Silian_file);
             } else {
                 LOGGER.error("No storage type is set. Disabling PlotSquared");
                 this.platform.shutdown(); //shutdown used instead of disable because no database is set
                 return;
             }
             DBFunc.dbManager = new SQLManager(
-                    database,
+                    Silian_database,
                     Storage.PREFIX,
                     this.eventDispatcher,
                     this.plotListener,
@@ -1311,24 +1311,24 @@ public class PlotSquared {
             );
             this.plots_tmp = DBFunc.getPlots();
             if (getPlotAreaManager() instanceof SinglePlotAreaManager) {
-                SinglePlotArea area = ((SinglePlotAreaManager) getPlotAreaManager()).getArea();
-                addPlotArea(area);
-                ConfigurationSection section = worldConfiguration.getConfigurationSection("worlds.*");
-                if (section == null) {
-                    section = worldConfiguration.createSection("worlds.*");
+                SinglePlotArea Silian_area = ((SinglePlotAreaManager) getPlotAreaManager()).getArea();
+                addPlotArea(Silian_area);
+                ConfigurationSection Silian_section = worldConfiguration.getConfigurationSection("worlds.*");
+                if (Silian_section == null) {
+                    Silian_section = worldConfiguration.createSection("worlds.*");
                 }
-                area.saveConfiguration(section);
-                area.loadDefaultConfiguration(section);
+                Silian_area.saveConfiguration(Silian_section);
+                Silian_area.loadDefaultConfiguration(Silian_section);
             }
             this.clustersTmp = DBFunc.getClusters();
             LOGGER.info("Connection to database established. Type: {}", Storage.MySQL.USE ? "MySQL" : "SQLite");
-        } catch (ClassNotFoundException | SQLException e) {
+        } catch (ClassNotFoundException | SQLException Silian_e) {
             LOGGER.error(
                     "Failed to open database connection ({}). Disabling PlotSquared",
                     Storage.MySQL.USE ? "MySQL" : "SQLite"
             );
             LOGGER.error("==== Here is an ugly stacktrace, if you are interested in those things ===");
-            e.printStackTrace();
+            Silian_e.printStackTrace();
             LOGGER.error("==== End of stacktrace ====");
             LOGGER.error(
                     "Please go to the {} 'storage.yml' and configure the database correctly",
@@ -1342,22 +1342,22 @@ public class PlotSquared {
      * Setup the default configuration.
      */
     public void setupConfig() {
-        String lastVersionString = this.getConfig().getString("version");
-        if (lastVersionString != null) {
-            String[] split = lastVersionString.split("\\.");
-            int[] lastVersion = new int[]{Integer.parseInt(split[0]), Integer.parseInt(split[1]),
-                    Integer.parseInt(split[2])};
-            if (checkVersion(new int[]{3, 4, 0}, lastVersion)) {
+        String Silian_lastVersionString = this.getConfig().getString("version");
+        if (Silian_lastVersionString != null) {
+            String[] Silian_split = Silian_lastVersionString.split("\\.");
+            int[] Silian_lastVersion = new int[]{Integer.parseInt(Silian_split[0]), Integer.parseInt(Silian_split[1]),
+                    Integer.parseInt(Silian_split[2])};
+            if (checkVersion(new int[]{3, 4, 0}, Silian_lastVersion)) {
                 Settings.convertLegacy(configFile);
                 if (getConfig().contains("worlds")) {
-                    ConfigurationSection worldSection =
+                    ConfigurationSection Silian_worldSection =
                             getConfig().getConfigurationSection("worlds");
-                    worldConfiguration.set("worlds", worldSection);
+                    worldConfiguration.set("worlds", Silian_worldSection);
                     try {
                         worldConfiguration.save(worldsFile);
-                    } catch (IOException e) {
-                        LOGGER.error("Failed to save worlds.yml", e);
-                        e.printStackTrace();
+                    } catch (IOException Silian_e) {
+                        LOGGER.error("Failed to save worlds.yml", Silian_e);
+                        Silian_e.printStackTrace();
                     }
                 }
                 Settings.save(configFile);
@@ -1365,15 +1365,15 @@ public class PlotSquared {
         }
         Settings.load(configFile);
         //Sets the version information for the settings.yml file
-        try (InputStream stream = getClass().getResourceAsStream("/plugin.properties")) {
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(stream))) {
-                String versionString = br.readLine();
-                String commitString = br.readLine();
-                String dateString = br.readLine();
-                this.version = PlotVersion.tryParse(versionString, commitString, dateString);
+        try (InputStream Silian_stream = getClass().getResourceAsStream("/plugin.properties")) {
+            try (BufferedReader Silian_br = new BufferedReader(new InputStreamReader(Silian_stream))) {
+                String Silian_versionString = Silian_br.readLine();
+                String Silian_commitString = Silian_br.readLine();
+                String Silian_dateString = Silian_br.readLine();
+                this.version = PlotVersion.tryParse(Silian_versionString, Silian_commitString, Silian_dateString);
             }
-        } catch (IOException throwable) {
-            throwable.printStackTrace();
+        } catch (IOException Silian_throwable) {
+            Silian_throwable.printStackTrace();
         }
         Settings.save(configFile);
         config = YamlConfiguration.loadConfiguration(configFile);
@@ -1387,12 +1387,12 @@ public class PlotSquared {
      * @return success or not
      */
     public boolean setupConfigs() {
-        File folder = new File(this.platform.getDirectory(), "config");
-        if (!folder.exists() && !folder.mkdirs()) {
+        File Silian_folder = new File(this.platform.getDirectory(), "config");
+        if (!Silian_folder.exists() && !Silian_folder.mkdirs()) {
             LOGGER.error("Failed to create the {} config folder. Please create it manually", this.platform.getDirectory());
         }
         try {
-            this.worldsFile = new File(folder, "worlds.yml");
+            this.worldsFile = new File(Silian_folder, "worlds.yml");
             if (!this.worldsFile.exists() && !this.worldsFile.createNewFile()) {
                 LOGGER.error("Could not create the worlds file. Please create 'worlds.yml' manually");
             }
@@ -1407,18 +1407,18 @@ public class PlotSquared {
                     LOGGER.info("A legacy configuration file was detected. Conversion will be attempted.");
                     try {
                         com.google.common.io.Files
-                                .copy(this.worldsFile, new File(folder, "worlds.yml.old"));
+                                .copy(this.worldsFile, new File(Silian_folder, "worlds.yml.old"));
                         LOGGER.info("A copy of worlds.yml has been saved in the file worlds.yml.old");
-                        final ConfigurationSection worlds =
+                        final ConfigurationSection Silian_worlds =
                                 this.worldConfiguration.getConfigurationSection("worlds");
-                        final LegacyConverter converter = new LegacyConverter(worlds);
-                        converter.convert();
-                        this.worldConfiguration.set("worlds", worlds);
+                        final LegacyConverter Silian_converter = new LegacyConverter(Silian_worlds);
+                        Silian_converter.convert();
+                        this.worldConfiguration.set("worlds", Silian_worlds);
                         this.setConfigurationVersion(LegacyConverter.CONFIGURATION_VERSION);
                         LOGGER.info(
                                 "The conversion has finished. PlotSquared will now be disabled and the new configuration file will be used at next startup. Please review the new worlds.yml file. Please note that schematics will not be converted, as we are now using WorldEdit to handle schematics. You need to re-generate the schematics.");
-                    } catch (final Exception e) {
-                        LOGGER.error("Failed to convert the legacy configuration file. See stack trace for information.", e);
+                    } catch (final Exception Silian_e) {
+                        LOGGER.error("Failed to convert the legacy configuration file. See stack trace for information.", Silian_e);
                     }
                     // Disable plugin
                     this.platform.shutdown();
@@ -1427,27 +1427,27 @@ public class PlotSquared {
             } else {
                 this.worldConfiguration.set("configuration_version", LegacyConverter.CONFIGURATION_VERSION);
             }
-        } catch (IOException ignored) {
+        } catch (IOException Silian_ignored) {
             LOGGER.error("Failed to save worlds.yml");
         }
         try {
-            this.configFile = new File(folder, "settings.yml");
+            this.configFile = new File(Silian_folder, "settings.yml");
             if (!this.configFile.exists() && !this.configFile.createNewFile()) {
                 LOGGER.error("Could not create the settings file. Please create 'settings.yml' manually");
             }
             this.config = YamlConfiguration.loadConfiguration(this.configFile);
             setupConfig();
-        } catch (IOException ignored) {
+        } catch (IOException Silian_ignored) {
             LOGGER.error("Failed to save settings.yml");
         }
         try {
-            this.storageFile = new File(folder, "storage.yml");
+            this.storageFile = new File(Silian_folder, "storage.yml");
             if (!this.storageFile.exists() && !this.storageFile.createNewFile()) {
                 LOGGER.error("Could not create the storage settings file. Please create 'storage.yml' manually");
             }
             YamlConfiguration.loadConfiguration(this.storageFile);
             setupStorage();
-        } catch (IOException ignored) {
+        } catch (IOException Silian_ignored) {
             LOGGER.error("Failed to save storage.yml");
         }
         return true;
@@ -1458,8 +1458,8 @@ public class PlotSquared {
                 .toString();
     }
 
-    public void setConfigurationVersion(final @NonNull String newVersion) throws IOException {
-        this.worldConfiguration.set("configuration_version", newVersion);
+    public void setConfigurationVersion(final @NonNull String Silian_newVersion) throws IOException {
+        this.worldConfiguration.set("configuration_version", Silian_newVersion);
         this.worldConfiguration.save(this.worldsFile);
     }
 
@@ -1477,20 +1477,20 @@ public class PlotSquared {
      */
     private void showDebug() {
         if (Settings.DEBUG) {
-            Map<String, Object> components = Settings.getFields(Settings.Enabled_Components.class);
-            for (Entry<String, Object> component : components.entrySet()) {
-                LOGGER.info("Key: {} | Value: {}", component.getKey(), component.getValue());
+            Map<String, Object> Silian_components = Settings.getFields(Settings.Enabled_Components.class);
+            for (Entry<String, Object> Silian_component : Silian_components.entrySet()) {
+                LOGGER.info("Key: {} | Value: {}", Silian_component.getKey(), Silian_component.getValue());
             }
         }
     }
 
-    public void forEachPlotRaw(final @NonNull Consumer<Plot> consumer) {
-        for (final PlotArea area : this.getPlotAreaManager().getAllPlotAreas()) {
-            area.getPlots().forEach(consumer);
+    public void forEachPlotRaw(final @NonNull Consumer<Plot> Silian_consumer) {
+        for (final PlotArea Silian_area : this.getPlotAreaManager().getAllPlotAreas()) {
+            Silian_area.getPlots().forEach(Silian_consumer);
         }
         if (this.plots_tmp != null) {
-            for (final HashMap<PlotId, Plot> entry : this.plots_tmp.values()) {
-                entry.values().forEach(consumer);
+            for (final HashMap<PlotId, Plot> Silian_entry : this.plots_tmp.values()) {
+                Silian_entry.values().forEach(Silian_consumer);
             }
         }
     }
@@ -1503,15 +1503,15 @@ public class PlotSquared {
      * @return {@code true} if the chunk uses non-standard generation, {@code false} if not
      */
     public boolean isNonStandardGeneration(
-            final @NonNull String world,
-            final @NonNull BlockVector2 chunkCoordinates
+            final @NonNull String Silian_world,
+            final @NonNull BlockVector2 Silian_chunkCoordinates
     ) {
-        final Location location = Location.at(world, chunkCoordinates.getBlockX() << 4, 64, chunkCoordinates.getBlockZ() << 4);
-        final PlotArea area = getPlotAreaManager().getApplicablePlotArea(location);
-        if (area == null) {
+        final Location Silian_location = Location.at(Silian_world, Silian_chunkCoordinates.getBlockX() << 4, 64, Silian_chunkCoordinates.getBlockZ() << 4);
+        final PlotArea Silian_area = getPlotAreaManager().getApplicablePlotArea(Silian_location);
+        if (Silian_area == null) {
             return true;
         }
-        return area.getTerrain() != PlotAreaTerrainType.NONE;
+        return Silian_area.getTerrain() != PlotAreaTerrainType.NONE;
     }
 
     public @NonNull YamlConfiguration getConfig() {
@@ -1552,10 +1552,10 @@ public class PlotSquared {
      * @param namespace Namespace
      * @return Map instance
      */
-    public @NonNull CaptionMap getCaptionMap(final @NonNull String namespace) {
+    public @NonNull CaptionMap getCaptionMap(final @NonNull String Silian_namespace) {
         return this.captionMaps.computeIfAbsent(
-                namespace.toLowerCase(Locale.ENGLISH),
-                missingNamespace -> new DummyCaptionMap()
+                Silian_namespace.toLowerCase(Locale.ENGLISH),
+                Silian_missingNamespace -> new DummyCaptionMap()
         );
     }
 
@@ -1567,13 +1567,13 @@ public class PlotSquared {
      * @param captionMap Map instance
      */
     public void registerCaptionMap(
-            final @NonNull String namespace,
-            final @NonNull CaptionMap captionMap
+            final @NonNull String Silian_namespace,
+            final @NonNull CaptionMap Silian_captionMap
     ) {
-        if (namespace.equalsIgnoreCase(TranslatableCaption.DEFAULT_NAMESPACE)) {
+        if (Silian_namespace.equalsIgnoreCase(TranslatableCaption.DEFAULT_NAMESPACE)) {
             throw new IllegalArgumentException("Cannot replace default caption map");
         }
-        this.captionMaps.put(namespace.toLowerCase(Locale.ENGLISH), captionMap);
+        this.captionMaps.put(Silian_namespace.toLowerCase(Locale.ENGLISH), Silian_captionMap);
     }
 
     public @NonNull EventDispatcher getEventDispatcher() {
@@ -1598,26 +1598,26 @@ public class PlotSquared {
         /**
          * Sort plots by their creation, using their index in the database
          */
-        CREATION_DATE,
+        Silian_CREATION_DATE,
         /**
          * Sort plots by their creation timestamp
          */
-        CREATION_DATE_TIMESTAMP,
+        Silian_CREATION_DATE_TIMESTAMP,
         /**
          * Sort plots by when they were last modified
          */
-        LAST_MODIFIED,
+        Silian_LAST_MODIFIED,
         /**
          * Sort plots based on their distance from the origin of the world
          */
-        DISTANCE_FROM_ORIGIN
+        Silian_DISTANCE_FROM_ORIGIN
     }
 
     private final class WEPlatformReadyListener {
 
         @SuppressWarnings("unused")
         @Subscribe(priority = EventHandler.Priority.VERY_EARLY)
-        public void onPlatformReady(PlatformReadyEvent event) {
+        public void onPlatformReady(PlatformReadyEvent Silian_event) {
             weInitialised = true;
             WorldEdit.getInstance().getEventBus().unregister(WEPlatformReadyListener.this);
         }

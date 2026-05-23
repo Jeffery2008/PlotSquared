@@ -27,13 +27,13 @@ public class HostileAttackFlag extends BooleanFlag<HostileAttackFlag> {
     public static final HostileAttackFlag HOSTILE_ATTACK_TRUE = new HostileAttackFlag(true);
     public static final HostileAttackFlag HOSTILE_ATTACK_FALSE = new HostileAttackFlag(false);
 
-    private HostileAttackFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hostile_attack"));
+    private HostileAttackFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hostile_attack"));
     }
 
     @Override
-    protected HostileAttackFlag flagOf(@NonNull Boolean value) {
-        return value ? HOSTILE_ATTACK_TRUE : HOSTILE_ATTACK_FALSE;
+    protected HostileAttackFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? HOSTILE_ATTACK_TRUE : HOSTILE_ATTACK_FALSE;
     }
 
 }

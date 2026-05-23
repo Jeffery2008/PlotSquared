@@ -45,123 +45,123 @@ import java.util.stream.IntStream;
 public class BukkitInventoryUtil extends InventoryUtil {
 
     @SuppressWarnings("deprecation") // Paper deprecation
-    private static @Nullable ItemStack getItem(PlotItemStack item) {
-        if (item == null) {
+    private static @Nullable ItemStack getItem(PlotItemStack Silian_item) {
+        if (Silian_item == null) {
             return null;
         }
-        Material material = BukkitAdapter.adapt(item.getType());
-        if (material == null) {
+        Material Silian_material = BukkitAdapter.adapt(Silian_item.getType());
+        if (Silian_material == null) {
             return null;
         }
-        ItemStack stack = new ItemStack(material, item.getAmount());
-        ItemMeta meta = null;
-        if (item.getName() != null) {
-            meta = stack.getItemMeta();
-            Component nameComponent = BukkitUtil.MINI_MESSAGE.deserialize(item.getName());
-            meta.setDisplayName(BukkitUtil.LEGACY_COMPONENT_SERIALIZER.serialize(nameComponent));
+        ItemStack Silian_stack = new ItemStack(Silian_material, Silian_item.getAmount());
+        ItemMeta Silian_meta = null;
+        if (Silian_item.getName() != null) {
+            Silian_meta = Silian_stack.getItemMeta();
+            Component Silian_nameComponent = BukkitUtil.MINI_MESSAGE.deserialize(Silian_item.getName());
+            Silian_meta.setDisplayName(BukkitUtil.LEGACY_COMPONENT_SERIALIZER.serialize(Silian_nameComponent));
         }
-        if (item.getLore() != null) {
-            if (meta == null) {
-                meta = stack.getItemMeta();
+        if (Silian_item.getLore() != null) {
+            if (Silian_meta == null) {
+                Silian_meta = Silian_stack.getItemMeta();
             }
-            List<String> lore = new ArrayList<>();
-            for (String entry : item.getLore()) {
-                lore.add(BukkitUtil.LEGACY_COMPONENT_SERIALIZER.serialize(BukkitUtil.MINI_MESSAGE.deserialize(entry)));
+            List<String> Silian_lore = new ArrayList<>();
+            for (String Silian_entry : Silian_item.getLore()) {
+                Silian_lore.add(BukkitUtil.LEGACY_COMPONENT_SERIALIZER.serialize(BukkitUtil.MINI_MESSAGE.deserialize(Silian_entry)));
             }
-            meta.setLore(lore);
+            Silian_meta.setLore(Silian_lore);
         }
-        if (meta != null) {
-            stack.setItemMeta(meta);
+        if (Silian_meta != null) {
+            Silian_stack.setItemMeta(Silian_meta);
         }
-        return stack;
+        return Silian_stack;
     }
 
     @SuppressWarnings("deprecation") // Paper deprecation
     @Override
-    public void open(PlotInventory inv) {
-        BukkitPlayer bp = (BukkitPlayer) inv.getPlayer();
-        Inventory inventory = Bukkit.createInventory(null, inv.getLines() * 9,
-                ChatColor.translateAlternateColorCodes('&', inv.getTitle())
+    public void open(PlotInventory Silian_inv) {
+        BukkitPlayer Silian_bp = (BukkitPlayer) Silian_inv.getPlayer();
+        Inventory Silian_inventory = Bukkit.createInventory(null, Silian_inv.getLines() * 9,
+                ChatColor.translateAlternateColorCodes('&', Silian_inv.getTitle())
         );
-        PlotItemStack[] items = inv.getItems();
-        for (int i = 0; i < inv.getLines() * 9; i++) {
-            PlotItemStack item = items[i];
-            if (item != null) {
-                inventory.setItem(i, getItem(item));
+        PlotItemStack[] Silian_items = Silian_inv.getItems();
+        for (int Silian_i = 0; Silian_i < Silian_inv.getLines() * 9; Silian_i++) {
+            PlotItemStack Silian_item = Silian_items[Silian_i];
+            if (Silian_item != null) {
+                Silian_inventory.setItem(Silian_i, getItem(Silian_item));
             }
         }
-        bp.player.openInventory(inventory);
+        Silian_bp.player.openInventory(Silian_inventory);
     }
 
     @Override
-    public void close(PlotInventory inv) {
-        if (!inv.isOpen()) {
+    public void close(PlotInventory Silian_inv) {
+        if (!Silian_inv.isOpen()) {
             return;
         }
-        BukkitPlayer bp = (BukkitPlayer) inv.getPlayer();
-        bp.player.closeInventory();
+        BukkitPlayer Silian_bp = (BukkitPlayer) Silian_inv.getPlayer();
+        Silian_bp.player.closeInventory();
     }
 
     @Override
-    public boolean setItemChecked(PlotInventory inv, int index, PlotItemStack item) {
-        BukkitPlayer bp = (BukkitPlayer) inv.getPlayer();
-        InventoryView opened = bp.player.getOpenInventory();
-        ItemStack stack = getItem(item);
-        if (stack == null) {
+    public boolean setItemChecked(PlotInventory Silian_inv, int Silian_index, PlotItemStack Silian_item) {
+        BukkitPlayer Silian_bp = (BukkitPlayer) Silian_inv.getPlayer();
+        InventoryView Silian_opened = Silian_bp.player.getOpenInventory();
+        ItemStack Silian_stack = getItem(Silian_item);
+        if (Silian_stack == null) {
             return false;
         }
-        if (!inv.isOpen()) {
+        if (!Silian_inv.isOpen()) {
             return true;
         }
-        opened.setItem(index, stack);
-        bp.player.updateInventory();
+        Silian_opened.setItem(Silian_index, Silian_stack);
+        Silian_bp.player.updateInventory();
         return true;
     }
 
     @SuppressWarnings("deprecation") // Paper deprecation
-    public PlotItemStack getItem(ItemStack item) {
-        if (item == null) {
+    public PlotItemStack getItem(ItemStack Silian_item) {
+        if (Silian_item == null) {
             return null;
         }
         // int id = item.getTypeId();
-        Material id = item.getType();
-        ItemMeta meta = item.getItemMeta();
-        int amount = item.getAmount();
-        String name = null;
-        String[] lore = null;
-        if (item.hasItemMeta()) {
-            assert meta != null;
-            if (meta.hasDisplayName()) {
-                name = meta.getDisplayName();
+        Material Silian_id = Silian_item.getType();
+        ItemMeta Silian_meta = Silian_item.getItemMeta();
+        int Silian_amount = Silian_item.getAmount();
+        String Silian_name = null;
+        String[] Silian_lore = null;
+        if (Silian_item.hasItemMeta()) {
+            assert Silian_meta != null;
+            if (Silian_meta.hasDisplayName()) {
+                Silian_name = Silian_meta.getDisplayName();
             }
-            if (meta.hasLore()) {
-                List<String> itemLore = meta.getLore();
-                assert itemLore != null;
-                lore = itemLore.toArray(new String[0]);
+            if (Silian_meta.hasLore()) {
+                List<String> Silian_itemLore = Silian_meta.getLore();
+                assert Silian_itemLore != null;
+                Silian_lore = Silian_itemLore.toArray(new String[0]);
             }
         }
-        return new PlotItemStack(id.name(), amount, name, lore);
+        return new PlotItemStack(Silian_id.name(), Silian_amount, Silian_name, Silian_lore);
     }
 
     @Override
-    public PlotItemStack[] getItems(PlotPlayer<?> player) {
-        BukkitPlayer bp = (BukkitPlayer) player;
-        PlayerInventory inv = bp.player.getInventory();
-        return IntStream.range(0, 36).mapToObj(i -> getItem(inv.getItem(i)))
+    public PlotItemStack[] getItems(PlotPlayer<?> Silian_player) {
+        BukkitPlayer Silian_bp = (BukkitPlayer) Silian_player;
+        PlayerInventory Silian_inv = Silian_bp.player.getInventory();
+        return IntStream.range(0, 36).mapToObj(Silian_i -> getItem(Silian_inv.getItem(Silian_i)))
                 .toArray(PlotItemStack[]::new);
     }
 
     @SuppressWarnings("deprecation") // #getTitle is needed for Spigot compatibility
     @Override
-    public boolean isOpen(PlotInventory plotInventory) {
-        if (!plotInventory.isOpen()) {
+    public boolean isOpen(PlotInventory Silian_plotInventory) {
+        if (!Silian_plotInventory.isOpen()) {
             return false;
         }
-        BukkitPlayer bp = (BukkitPlayer) plotInventory.getPlayer();
-        InventoryView opened = bp.player.getOpenInventory();
-        if (plotInventory.isOpen()) {
-            if (opened.getType() == InventoryType.CRAFTING) {
-                opened.getTitle();
+        BukkitPlayer Silian_bp = (BukkitPlayer) Silian_plotInventory.getPlayer();
+        InventoryView Silian_opened = Silian_bp.player.getOpenInventory();
+        if (Silian_plotInventory.isOpen()) {
+            if (Silian_opened.getType() == InventoryType.CRAFTING) {
+                Silian_opened.getTitle();
             }
         }
         return false;

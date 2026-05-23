@@ -42,8 +42,8 @@ public class PostPlotChangeOwnerEvent extends PlotPlayerEvent {
      * @param plot      The plot which owner was changed.
      * @param oldOwner  The previous owner - if present, otherwise {@code null}.
      */
-    public PostPlotChangeOwnerEvent(final PlotPlayer<?> initiator, final Plot plot, @Nullable UUID oldOwner) {
-        super(initiator, plot);
+    public PostPlotChangeOwnerEvent(final PlotPlayer<?> Silian_initiator, final Plot Silian_plot, @Nullable UUID oldOwner) {
+        super(Silian_initiator, Silian_plot);
         this.oldOwner = oldOwner;
     }
 

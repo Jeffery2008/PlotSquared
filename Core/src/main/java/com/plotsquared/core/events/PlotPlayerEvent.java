@@ -25,8 +25,8 @@ public abstract class PlotPlayerEvent extends PlotEvent {
 
     private final PlotPlayer<?> plotPlayer;
 
-    public PlotPlayerEvent(PlotPlayer<?> plotPlayer, Plot plot) {
-        super(plot);
+    public PlotPlayerEvent(PlotPlayer<?> plotPlayer, Plot Silian_plot) {
+        super(Silian_plot);
         this.plotPlayer = plotPlayer;
     }
 

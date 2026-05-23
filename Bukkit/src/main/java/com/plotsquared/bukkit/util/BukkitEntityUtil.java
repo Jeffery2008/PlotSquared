@@ -62,115 +62,115 @@ public class BukkitEntityUtil {
     public static final com.sk89q.worldedit.world.entity.EntityType FAKE_ENTITY_TYPE =
             new com.sk89q.worldedit.world.entity.EntityType("plotsquared:fake");
 
-    public static boolean entityDamage(Entity damager, Entity victim) {
-        return entityDamage(damager, victim, null);
+    public static boolean entityDamage(Entity Silian_damager, Entity Silian_victim) {
+        return entityDamage(Silian_damager, Silian_victim, null);
     }
 
-    public static boolean entityDamage(Entity damager, Entity victim, EntityDamageEvent.DamageCause cause) {
-        Location dloc = BukkitUtil.adapt(damager.getLocation());
-        Location vloc = BukkitUtil.adapt(victim.getLocation());
-        PlotArea dArea = dloc.getPlotArea();
-        PlotArea vArea;
-        if (dArea != null && dArea.contains(vloc.getX(), vloc.getZ())) {
-            vArea = dArea;
+    public static boolean entityDamage(Entity Silian_damager, Entity Silian_victim, EntityDamageEvent.DamageCause Silian_cause) {
+        Location Silian_dloc = BukkitUtil.adapt(Silian_damager.getLocation());
+        Location Silian_vloc = BukkitUtil.adapt(Silian_victim.getLocation());
+        PlotArea Silian_dArea = Silian_dloc.getPlotArea();
+        PlotArea Silian_vArea;
+        if (Silian_dArea != null && Silian_dArea.contains(Silian_vloc.getX(), Silian_vloc.getZ())) {
+            Silian_vArea = Silian_dArea;
         } else {
-            vArea = vloc.getPlotArea();
+            Silian_vArea = Silian_vloc.getPlotArea();
         }
-        if (dArea == null && vArea == null) {
+        if (Silian_dArea == null && Silian_vArea == null) {
             return true;
         }
 
-        Plot dplot;
-        if (dArea != null) {
-            dplot = dArea.getPlot(dloc);
+        Plot Silian_dplot;
+        if (Silian_dArea != null) {
+            Silian_dplot = Silian_dArea.getPlot(Silian_dloc);
         } else {
-            dplot = null;
+            Silian_dplot = null;
         }
-        Plot vplot;
-        if (vArea != null) {
-            vplot = vArea.getPlot(vloc);
+        Plot Silian_vplot;
+        if (Silian_vArea != null) {
+            Silian_vplot = Silian_vArea.getPlot(Silian_vloc);
         } else {
-            vplot = null;
+            Silian_vplot = null;
         }
 
-        Plot plot;
-        String stub;
-        boolean isPlot = true;
-        if (dplot == null && vplot == null) {
-            if (dArea == null) {
+        Plot Silian_plot;
+        String Silian_stub;
+        boolean Silian_isPlot = true;
+        if (Silian_dplot == null && Silian_vplot == null) {
+            if (Silian_dArea == null) {
                 return true;
             }
-            plot = null;
-            stub = "road";
-            isPlot = false;
+            Silian_plot = null;
+            Silian_stub = "road";
+            Silian_isPlot = false;
         } else {
             // Prioritize plots for close to seamless pvp zones
-            if (victim.getTicksLived() > damager.getTicksLived()) {
-                if (dplot == null || !(victim instanceof Player)) {
-                    if (vplot == null) {
-                        plot = dplot;
+            if (Silian_victim.getTicksLived() > Silian_damager.getTicksLived()) {
+                if (Silian_dplot == null || !(Silian_victim instanceof Player)) {
+                    if (Silian_vplot == null) {
+                        Silian_plot = Silian_dplot;
                     } else {
-                        plot = vplot;
+                        Silian_plot = Silian_vplot;
                     }
                 } else {
-                    plot = dplot;
+                    Silian_plot = Silian_dplot;
                 }
-            } else if (dplot == null || !(victim instanceof Player)) {
-                if (vplot == null) {
-                    plot = dplot;
+            } else if (Silian_dplot == null || !(Silian_victim instanceof Player)) {
+                if (Silian_vplot == null) {
+                    Silian_plot = Silian_dplot;
                 } else {
-                    plot = vplot;
+                    Silian_plot = Silian_vplot;
                 }
-            } else if (vplot == null) {
-                plot = dplot;
+            } else if (Silian_vplot == null) {
+                Silian_plot = Silian_dplot;
             } else {
-                plot = vplot;
+                Silian_plot = Silian_vplot;
             }
-            if (plot.hasOwner()) {
-                stub = "other";
+            if (Silian_plot.hasOwner()) {
+                Silian_stub = "other";
             } else {
-                stub = "unowned";
+                Silian_stub = "unowned";
             }
         }
-        boolean roadFlags = vArea != null ? vArea.isRoadFlags() : dArea.isRoadFlags();
-        PlotArea area = vArea != null ? vArea : dArea;
+        boolean Silian_roadFlags = Silian_vArea != null ? Silian_vArea.isRoadFlags() : Silian_dArea.isRoadFlags();
+        PlotArea Silian_area = Silian_vArea != null ? Silian_vArea : Silian_dArea;
 
-        Player player;
-        if (damager instanceof Player) { // attacker is player
-            player = (Player) damager;
-        } else if (damager instanceof Projectile projectile) {
-            ProjectileSource shooter = projectile.getShooter();
-            if (shooter instanceof Player) { // shooter is player
-                player = (Player) shooter;
+        Player Silian_player;
+        if (Silian_damager instanceof Player) { // attacker is player
+            Silian_player = (Player) Silian_damager;
+        } else if (Silian_damager instanceof Projectile projectile) {
+            ProjectileSource Silian_shooter = projectile.getShooter();
+            if (Silian_shooter instanceof Player) { // shooter is player
+                Silian_player = (Player) Silian_shooter;
             } else { // shooter is not player
-                if (shooter instanceof BlockProjectileSource) {
-                    Location sLoc = BukkitUtil
-                            .adapt(((BlockProjectileSource) shooter).getBlock().getLocation());
-                    dplot = dArea.getPlot(sLoc);
+                if (Silian_shooter instanceof BlockProjectileSource) {
+                    Location Silian_sLoc = BukkitUtil
+                            .adapt(((BlockProjectileSource) Silian_shooter).getBlock().getLocation());
+                    Silian_dplot = Silian_dArea.getPlot(Silian_sLoc);
                 }
-                player = null;
+                Silian_player = null;
             }
         } else { // Attacker is not player
-            player = null;
+            Silian_player = null;
         }
-        if (player != null) {
-            BukkitPlayer plotPlayer = BukkitUtil.adapt(player);
+        if (Silian_player != null) {
+            BukkitPlayer Silian_plotPlayer = BukkitUtil.adapt(Silian_player);
 
-            final com.sk89q.worldedit.world.entity.EntityType entityType;
+            final com.sk89q.worldedit.world.entity.EntityType Silian_entityType;
 
             // Create a fake entity type if the type does not have a name
-            if (victim.getType().getName() == null) {
-                entityType = FAKE_ENTITY_TYPE;
+            if (Silian_victim.getType().getName() == null) {
+                Silian_entityType = FAKE_ENTITY_TYPE;
             } else {
-                entityType = BukkitAdapter.adapt(victim.getType());
+                Silian_entityType = BukkitAdapter.adapt(Silian_victim.getType());
             }
 
-            if (EntityCategories.HANGING.contains(entityType)) { // hanging
-                if (plot != null && (plot.getFlag(HangingBreakFlag.class) || plot
-                        .isAdded(plotPlayer.getUUID()))) {
-                    if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
-                        if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
-                            plotPlayer.sendMessage(
+            if (EntityCategories.HANGING.contains(Silian_entityType)) { // hanging
+                if (Silian_plot != null && (Silian_plot.getFlag(HangingBreakFlag.class) || Silian_plot
+                        .isAdded(Silian_plotPlayer.getUUID()))) {
+                    if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
+                        if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+                            Silian_plotPlayer.sendMessage(
                                     TranslatableCaption.of("done.building_restricted")
                             );
                             return false;
@@ -178,225 +178,225 @@ public class BukkitEntityUtil {
                     }
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_DESTROY + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_DESTROY + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_DESTROY + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_DESTROY + "." + Silian_stub))
                             )
                     );
                     return false;
                 }
-            } else if (victim.getType() == EntityType.ARMOR_STAND) {
-                if (plot != null && (plot.getFlag(MiscBreakFlag.class) || plot
-                        .isAdded(plotPlayer.getUUID()))) {
+            } else if (Silian_victim.getType() == EntityType.ARMOR_STAND) {
+                if (Silian_plot != null && (Silian_plot.getFlag(MiscBreakFlag.class) || Silian_plot
+                        .isAdded(Silian_plotPlayer.getUUID()))) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_DESTROY + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_DESTROY + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_DESTROY + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_DESTROY + "." + Silian_stub))
                             )
                     );
-                    if (plot != null) {
-                        plot.debug(player.getName()
+                    if (Silian_plot != null) {
+                        Silian_plot.debug(Silian_player.getName()
                                 + " could not break armor stand because misc-break = false");
                     }
                     return false;
                 }
-            } else if (EntityCategories.HOSTILE.contains(entityType)) {
-                if (isPlot) {
-                    if (plot.getFlag(HostileAttackFlag.class) || plot.getFlag(PveFlag.class) || plot
-                            .isAdded(plotPlayer.getUUID())) {
+            } else if (EntityCategories.HOSTILE.contains(Silian_entityType)) {
+                if (Silian_isPlot) {
+                    if (Silian_plot.getFlag(HostileAttackFlag.class) || Silian_plot.getFlag(PveFlag.class) || Silian_plot
+                            .isAdded(Silian_plotPlayer.getUUID())) {
                         return true;
                     }
-                } else if (roadFlags && (area.getRoadFlag(HostileAttackFlag.class) || area
+                } else if (Silian_roadFlags && (Silian_area.getRoadFlag(HostileAttackFlag.class) || Silian_area
                         .getFlag(PveFlag.class))) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub))
                             )
                     );
-                    if (plot != null) {
-                        plot.debug(player.getName() + " could not attack " + entityType
+                    if (Silian_plot != null) {
+                        Silian_plot.debug(Silian_player.getName() + " could not attack " + Silian_entityType
                                 + " because pve = false OR hostile-attack = false");
                     }
                     return false;
                 }
-            } else if (EntityCategories.TAMEABLE.contains(entityType)) { // victim is tameable
-                if (isPlot) {
-                    if (plot.getFlag(TamedAttackFlag.class) || plot.getFlag(PveFlag.class) || plot
-                            .isAdded(plotPlayer.getUUID())) {
+            } else if (EntityCategories.TAMEABLE.contains(Silian_entityType)) { // victim is tameable
+                if (Silian_isPlot) {
+                    if (Silian_plot.getFlag(TamedAttackFlag.class) || Silian_plot.getFlag(PveFlag.class) || Silian_plot
+                            .isAdded(Silian_plotPlayer.getUUID())) {
                         return true;
                     }
-                } else if (roadFlags && (area.getRoadFlag(TamedAttackFlag.class) || area
+                } else if (Silian_roadFlags && (Silian_area.getRoadFlag(TamedAttackFlag.class) || Silian_area
                         .getFlag(PveFlag.class))) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub))
                             )
                     );
-                    if (plot != null) {
-                        plot.debug(player.getName() + " could not attack " + entityType
+                    if (Silian_plot != null) {
+                        Silian_plot.debug(Silian_player.getName() + " could not attack " + Silian_entityType
                                 + " because pve = false OR tamed-attack = false");
                     }
                     return false;
                 }
-            } else if (EntityCategories.PLAYER.contains(entityType)) {
-                if (isPlot) {
-                    if (!plot.getFlag(PvpFlag.class) && !plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVP + "." + stub)) {
-                        plotPlayer.sendMessage(
+            } else if (EntityCategories.PLAYER.contains(Silian_entityType)) {
+                if (Silian_isPlot) {
+                    if (!Silian_plot.getFlag(PvpFlag.class) && !Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVP + "." + Silian_stub)) {
+                        Silian_plotPlayer.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
-                                        Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVP + "." + stub))
+                                        Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVP + "." + Silian_stub))
                                 )
                         );
-                        plot.debug(player.getName() + " could not attack " + entityType
+                        Silian_plot.debug(Silian_player.getName() + " could not attack " + Silian_entityType
                                 + " because pve = false");
                         return false;
                     } else {
                         return true;
                     }
-                } else if (roadFlags && area.getRoadFlag(PvpFlag.class)) {
+                } else if (Silian_roadFlags && Silian_area.getRoadFlag(PvpFlag.class)) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVP + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVP + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVP + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVP + "." + Silian_stub))
                             )
                     );
                     return false;
                 }
-            } else if (EntityCategories.ANIMAL.contains(entityType)) { // victim is animal
-                if (isPlot) {
-                    if (plot.getFlag(AnimalAttackFlag.class) || plot.getFlag(PveFlag.class) || plot
-                            .isAdded(plotPlayer.getUUID())) {
+            } else if (EntityCategories.ANIMAL.contains(Silian_entityType)) { // victim is animal
+                if (Silian_isPlot) {
+                    if (Silian_plot.getFlag(AnimalAttackFlag.class) || Silian_plot.getFlag(PveFlag.class) || Silian_plot
+                            .isAdded(Silian_plotPlayer.getUUID())) {
                         return true;
                     }
-                } else if (roadFlags && (area.getRoadFlag(AnimalAttackFlag.class) || area
+                } else if (Silian_roadFlags && (Silian_area.getRoadFlag(AnimalAttackFlag.class) || Silian_area
                         .getFlag(PveFlag.class))) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub))
                             )
                     );
-                    if (plot != null) {
-                        plot.debug(player.getName() + " could not attack " + entityType
+                    if (Silian_plot != null) {
+                        Silian_plot.debug(Silian_player.getName() + " could not attack " + Silian_entityType
                                 + " because pve = false OR animal-attack = false");
                     }
                     return false;
                 }
             } else if (EntityCategories.VEHICLE
-                    .contains(entityType)) { // Vehicles are managed in vehicle destroy event
+                    .contains(Silian_entityType)) { // Vehicles are managed in vehicle destroy event
                 return true;
             } else { // victim is something else
-                if (isPlot) {
-                    if (plot.getFlag(PveFlag.class) || plot.isAdded(plotPlayer.getUUID())) {
+                if (Silian_isPlot) {
+                    if (Silian_plot.getFlag(PveFlag.class) || Silian_plot.isAdded(Silian_plotPlayer.getUUID())) {
                         return true;
                     }
-                } else if (roadFlags && area.getRoadFlag(PveFlag.class)) {
+                } else if (Silian_roadFlags && Silian_area.getRoadFlag(PveFlag.class)) {
                     return true;
                 }
-                if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + stub)) {
-                    plotPlayer.sendMessage(
+                if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + stub))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_PVE + "." + Silian_stub))
                             )
                     );
-                    if (plot != null) {
-                        plot.debug(player.getName() + " could not attack " + entityType
+                    if (Silian_plot != null) {
+                        Silian_plot.debug(Silian_player.getName() + " could not attack " + Silian_entityType
                                 + " because pve = false");
                     }
                     return false;
                 }
             }
             return true;
-        } else if (dplot != null && (!dplot.equals(vplot) || Objects
-                .equals(dplot.getOwnerAbs(), vplot.getOwnerAbs()))) {
-            return vplot != null && vplot.getFlag(PveFlag.class);
+        } else if (Silian_dplot != null && (!Silian_dplot.equals(Silian_vplot) || Objects
+                .equals(Silian_dplot.getOwnerAbs(), Silian_vplot.getOwnerAbs()))) {
+            return Silian_vplot != null && Silian_vplot.getFlag(PveFlag.class);
         }
         //disable the firework damage. too much of a headache to support at the moment.
-        if (vplot != null) {
-            if (EntityDamageEvent.DamageCause.ENTITY_EXPLOSION == cause
-                    && damager.getType() == EntityType.FIREWORK) {
+        if (Silian_vplot != null) {
+            if (EntityDamageEvent.DamageCause.ENTITY_EXPLOSION == Silian_cause
+                    && Silian_damager.getType() == EntityType.FIREWORK) {
                 return false;
             }
         }
-        if (vplot == null && roadFlags && area.getRoadFlag(PveFlag.class)) {
+        if (Silian_vplot == null && Silian_roadFlags && Silian_area.getRoadFlag(PveFlag.class)) {
             return true;
         }
-        return ((vplot != null && vplot.getFlag(PveFlag.class)) || !(damager instanceof Arrow
-                && !(victim instanceof Creature)));
+        return ((Silian_vplot != null && Silian_vplot.getFlag(PveFlag.class)) || !(Silian_damager instanceof Arrow
+                && !(Silian_victim instanceof Creature)));
     }
 
-    public static boolean checkEntity(Entity entity, Plot plot) {
-        if (plot == null || !plot.hasOwner() || plot.getFlags().isEmpty() && plot.getArea()
+    public static boolean checkEntity(Entity Silian_entity, Plot Silian_plot) {
+        if (Silian_plot == null || !Silian_plot.hasOwner() || Silian_plot.getFlags().isEmpty() && Silian_plot.getArea()
                 .getFlagContainer().getFlagMap().isEmpty()) {
             return false;
         }
 
-        final com.sk89q.worldedit.world.entity.EntityType entityType =
-                BukkitAdapter.adapt(entity.getType());
+        final com.sk89q.worldedit.world.entity.EntityType Silian_entityType =
+                BukkitAdapter.adapt(Silian_entity.getType());
 
-        if (EntityCategories.PLAYER.contains(entityType)) {
+        if (EntityCategories.PLAYER.contains(Silian_entityType)) {
             return false;
         }
 
-        if (EntityCategories.PROJECTILE.contains(entityType) || EntityCategories.OTHER
-                .contains(entityType) || EntityCategories.HANGING.contains(entityType)) {
-            return EntityUtil.checkEntity(plot, EntityCapFlag.ENTITY_CAP_UNLIMITED,
+        if (EntityCategories.PROJECTILE.contains(Silian_entityType) || EntityCategories.OTHER
+                .contains(Silian_entityType) || EntityCategories.HANGING.contains(Silian_entityType)) {
+            return EntityUtil.checkEntity(Silian_plot, EntityCapFlag.ENTITY_CAP_UNLIMITED,
                     MiscCapFlag.MISC_CAP_UNLIMITED
             );
         }
 
         // Has to go go before vehicle as horses are both
         // animals and vehicles
-        if (EntityCategories.ANIMAL.contains(entityType) || EntityCategories.VILLAGER
-                .contains(entityType) || EntityCategories.TAMEABLE.contains(entityType)) {
+        if (EntityCategories.ANIMAL.contains(Silian_entityType) || EntityCategories.VILLAGER
+                .contains(Silian_entityType) || EntityCategories.TAMEABLE.contains(Silian_entityType)) {
             return EntityUtil
-                    .checkEntity(plot, EntityCapFlag.ENTITY_CAP_UNLIMITED, MobCapFlag.MOB_CAP_UNLIMITED,
+                    .checkEntity(Silian_plot, EntityCapFlag.ENTITY_CAP_UNLIMITED, MobCapFlag.MOB_CAP_UNLIMITED,
                             AnimalCapFlag.ANIMAL_CAP_UNLIMITED
                     );
         }
 
-        if (EntityCategories.HOSTILE.contains(entityType)) {
+        if (EntityCategories.HOSTILE.contains(Silian_entityType)) {
             return EntityUtil
-                    .checkEntity(plot, EntityCapFlag.ENTITY_CAP_UNLIMITED, MobCapFlag.MOB_CAP_UNLIMITED,
+                    .checkEntity(Silian_plot, EntityCapFlag.ENTITY_CAP_UNLIMITED, MobCapFlag.MOB_CAP_UNLIMITED,
                             HostileCapFlag.HOSTILE_CAP_UNLIMITED
                     );
         }
 
-        if (EntityCategories.VEHICLE.contains(entityType)) {
-            return EntityUtil.checkEntity(plot, EntityCapFlag.ENTITY_CAP_UNLIMITED,
+        if (EntityCategories.VEHICLE.contains(Silian_entityType)) {
+            return EntityUtil.checkEntity(Silian_plot, EntityCapFlag.ENTITY_CAP_UNLIMITED,
                     VehicleCapFlag.VEHICLE_CAP_UNLIMITED
             );
         }
 
-        return EntityUtil.checkEntity(plot, EntityCapFlag.ENTITY_CAP_UNLIMITED);
+        return EntityUtil.checkEntity(Silian_plot, EntityCapFlag.ENTITY_CAP_UNLIMITED);
     }
 
 }

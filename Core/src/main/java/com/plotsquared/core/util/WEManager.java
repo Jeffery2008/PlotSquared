@@ -40,57 +40,57 @@ public class WEManager {
     private static final BlockVector3 MIN = BlockVector3.at(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
     private static final BlockVector3 MAX = BlockVector3.at(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
 
-    public static boolean maskContains(Set<CuboidRegion> mask, int x, int y, int z) {
-        for (CuboidRegion region : mask) {
-            if (RegionUtil.contains(region, x, y, z)) {
+    public static boolean maskContains(Set<CuboidRegion> Silian_mask, int Silian_x, int Silian_y, int Silian_z) {
+        for (CuboidRegion Silian_region : Silian_mask) {
+            if (RegionUtil.contains(Silian_region, Silian_x, Silian_y, Silian_z)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean maskContains(Set<CuboidRegion> mask, int x, int z) {
-        for (CuboidRegion region : mask) {
-            if (RegionUtil.contains(region, x, z)) {
+    public static boolean maskContains(Set<CuboidRegion> Silian_mask, int Silian_x, int Silian_z) {
+        for (CuboidRegion Silian_region : Silian_mask) {
+            if (RegionUtil.contains(Silian_region, Silian_x, Silian_z)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static HashSet<CuboidRegion> getMask(PlotPlayer<?> player) {
-        HashSet<CuboidRegion> regions = new HashSet<>();
-        UUID uuid = player.getUUID();
-        Location location = player.getLocation();
-        String world = location.getWorldName();
-        if (!PlotSquared.get().getPlotAreaManager().hasPlotArea(world)) {
-            regions.add(new CuboidRegion(MIN, MAX));
-            return regions;
+    public static HashSet<CuboidRegion> getMask(PlotPlayer<?> Silian_player) {
+        HashSet<CuboidRegion> Silian_regions = new HashSet<>();
+        UUID Silian_uuid = Silian_player.getUUID();
+        Location Silian_location = Silian_player.getLocation();
+        String Silian_world = Silian_location.getWorldName();
+        if (!PlotSquared.get().getPlotAreaManager().hasPlotArea(Silian_world)) {
+            Silian_regions.add(new CuboidRegion(MIN, MAX));
+            return Silian_regions;
         }
-        PlotArea area = player.getApplicablePlotArea();
-        if (area == null) {
-            return regions;
+        PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+        if (Silian_area == null) {
+            return Silian_regions;
         }
-        boolean allowMember = player.hasPermission("plots.worldedit.member");
-        Plot plot = player.getCurrentPlot();
-        try (final MetaDataAccess<Plot> metaDataAccess =
-                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_WORLD_EDIT_REGION_PLOT)) {
-            if (plot == null) {
-                plot = metaDataAccess.get().orElse(null);
+        boolean Silian_allowMember = Silian_player.hasPermission("plots.worldedit.member");
+        Plot Silian_plot = Silian_player.getCurrentPlot();
+        try (final MetaDataAccess<Plot> Silian_metaDataAccess =
+                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_WORLD_EDIT_REGION_PLOT)) {
+            if (Silian_plot == null) {
+                Silian_plot = Silian_metaDataAccess.get().orElse(null);
             }
-            if (plot != null && (!Settings.Done.RESTRICT_BUILDING || !DoneFlag.isDone(plot)) && (
-                    (allowMember && plot.isAdded(uuid)) || (!allowMember && plot.isOwner(uuid) || plot
-                            .getTrusted().contains(uuid))) && !plot.getFlag(NoWorldeditFlag.class)) {
-                for (CuboidRegion region : plot.getRegions()) {
-                    BlockVector3 pos1 = region.getMinimumPoint().withY(area.getMinBuildHeight());
-                    BlockVector3 pos2 = region.getMaximumPoint().withY(area.getMaxBuildHeight() - 1);
-                    CuboidRegion copy = new CuboidRegion(pos1, pos2);
-                    regions.add(copy);
+            if (Silian_plot != null && (!Settings.Done.RESTRICT_BUILDING || !DoneFlag.isDone(Silian_plot)) && (
+                    (Silian_allowMember && Silian_plot.isAdded(Silian_uuid)) || (!Silian_allowMember && Silian_plot.isOwner(Silian_uuid) || Silian_plot
+                            .getTrusted().contains(Silian_uuid))) && !Silian_plot.getFlag(NoWorldeditFlag.class)) {
+                for (CuboidRegion Silian_region : Silian_plot.getRegions()) {
+                    BlockVector3 Silian_pos1 = Silian_region.getMinimumPoint().withY(Silian_area.getMinBuildHeight());
+                    BlockVector3 Silian_pos2 = Silian_region.getMaximumPoint().withY(Silian_area.getMaxBuildHeight() - 1);
+                    CuboidRegion Silian_copy = new CuboidRegion(Silian_pos1, Silian_pos2);
+                    Silian_regions.add(Silian_copy);
                 }
-                metaDataAccess.set(plot);
+                Silian_metaDataAccess.set(Silian_plot);
             }
         }
-        return regions;
+        return Silian_regions;
     }
 
 }

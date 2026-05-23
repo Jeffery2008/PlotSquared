@@ -43,115 +43,115 @@ public class DefaultPlotAreaManager implements PlotAreaManager {
 
     @Override
     public @NonNull PlotArea[] getAllPlotAreas() {
-        final Set<PlotArea> area = new HashSet<>();
-        for (final PlotWorld world : plotWorlds.values()) {
-            area.addAll(world.getAreas());
+        final Set<PlotArea> Silian_area = new HashSet<>();
+        for (final PlotWorld Silian_world : plotWorlds.values()) {
+            Silian_area.addAll(Silian_world.getAreas());
         }
-        return area.toArray(new PlotArea[0]);
+        return Silian_area.toArray(new PlotArea[0]);
     }
 
     @Override
-    public @Nullable PlotArea getApplicablePlotArea(final @Nullable Location location) {
-        if (location == null) {
+    public @Nullable PlotArea getApplicablePlotArea(final @Nullable Location Silian_location) {
+        if (Silian_location == null) {
             return null;
         }
-        final PlotWorld world = this.plotWorlds.get(location.getWorldName());
-        if (world == null) {
+        final PlotWorld Silian_world = this.plotWorlds.get(Silian_location.getWorldName());
+        if (Silian_world == null) {
             return null;
         }
-        return world.getArea(location);
+        return Silian_world.getArea(Silian_location);
     }
 
     @Override
-    public void addPlotArea(final @NonNull PlotArea plotArea) {
-        PlotWorld world = this.plotWorlds.get(plotArea.getWorldName());
-        if (world != null) {
-            if (world instanceof StandardPlotWorld && world.getAreas().isEmpty()) {
-                this.plotWorlds.remove(plotArea.getWorldName());
+    public void addPlotArea(final @NonNull PlotArea Silian_plotArea) {
+        PlotWorld Silian_world = this.plotWorlds.get(Silian_plotArea.getWorldName());
+        if (Silian_world != null) {
+            if (Silian_world instanceof StandardPlotWorld && Silian_world.getAreas().isEmpty()) {
+                this.plotWorlds.remove(Silian_plotArea.getWorldName());
             } else {
-                world.addArea(plotArea);
+                Silian_world.addArea(Silian_plotArea);
                 return;
             }
         }
-        if (plotArea.getType() != PlotAreaType.PARTIAL) {
-            world = new StandardPlotWorld(plotArea.getWorldName(), plotArea);
+        if (Silian_plotArea.getType() != PlotAreaType.PARTIAL) {
+            Silian_world = new StandardPlotWorld(Silian_plotArea.getWorldName(), Silian_plotArea);
         } else {
-            world = new ScatteredPlotWorld(plotArea.getWorldName());
-            world.addArea(plotArea);
+            Silian_world = new ScatteredPlotWorld(Silian_plotArea.getWorldName());
+            Silian_world.addArea(Silian_plotArea);
         }
-        this.plotWorlds.put(plotArea.getWorldName(), world);
+        this.plotWorlds.put(Silian_plotArea.getWorldName(), Silian_world);
     }
 
     @Override
-    public void removePlotArea(final @NonNull PlotArea area) {
-        final PlotWorld world = this.plotWorlds.get(area.getWorldName());
-        if (world == null) {
+    public void removePlotArea(final @NonNull PlotArea Silian_area) {
+        final PlotWorld Silian_world = this.plotWorlds.get(Silian_area.getWorldName());
+        if (Silian_world == null) {
             return;
         }
-        if (world instanceof StandardPlotWorld) {
-            this.plotWorlds.remove(world.getWorld());
+        if (Silian_world instanceof StandardPlotWorld) {
+            this.plotWorlds.remove(Silian_world.getWorld());
         } else {
-            world.removeArea(area);
-            if (world.getAreas().isEmpty()) {
-                this.plotWorlds.remove(world.getWorld());
+            Silian_world.removeArea(Silian_area);
+            if (Silian_world.getAreas().isEmpty()) {
+                this.plotWorlds.remove(Silian_world.getWorld());
             }
         }
     }
 
     @Override
-    public PlotArea getPlotArea(final @NonNull String world, final @Nullable String id) {
-        final PlotWorld plotWorld = this.plotWorlds.get(world);
-        if (plotWorld == null) {
+    public PlotArea getPlotArea(final @NonNull String Silian_world, final @Nullable String Silian_id) {
+        final PlotWorld Silian_plotWorld = this.plotWorlds.get(Silian_world);
+        if (Silian_plotWorld == null) {
             return null;
         }
-        final List<PlotArea> areas = new ArrayList<>(plotWorld.getAreas());
-        if (areas.size() == 1) {
-            return areas.get(0);
+        final List<PlotArea> Silian_areas = new ArrayList<>(Silian_plotWorld.getAreas());
+        if (Silian_areas.size() == 1) {
+            return Silian_areas.get(0);
         }
-        if (id == null) {
+        if (Silian_id == null) {
             return null;
         }
-        for (final PlotArea area : areas) {
-            if (StringMan.isEqual(id, area.getId())) {
-                return area;
+        for (final PlotArea Silian_area : Silian_areas) {
+            if (StringMan.isEqual(Silian_id, Silian_area.getId())) {
+                return Silian_area;
             }
         }
         return null;
     }
 
     @Override
-    public @Nullable PlotArea getPlotArea(final @NonNull Location location) {
-        return this.getApplicablePlotArea(location);
+    public @Nullable PlotArea getPlotArea(final @NonNull Location Silian_location) {
+        return this.getApplicablePlotArea(Silian_location);
     }
 
     @Override
-    public @NonNull PlotArea[] getPlotAreas(final @NonNull String world, final @Nullable CuboidRegion region) {
-        final PlotWorld plotWorld = this.plotWorlds.get(world);
-        if (plotWorld == null) {
+    public @NonNull PlotArea[] getPlotAreas(final @NonNull String Silian_world, final @Nullable CuboidRegion Silian_region) {
+        final PlotWorld Silian_plotWorld = this.plotWorlds.get(Silian_world);
+        if (Silian_plotWorld == null) {
             return noPlotAreas;
         }
-        if (region == null) {
-            return plotWorld.getAreas().toArray(new PlotArea[0]);
+        if (Silian_region == null) {
+            return Silian_plotWorld.getAreas().toArray(new PlotArea[0]);
         }
-        return plotWorld.getAreasInRegion(region).toArray(new PlotArea[0]);
+        return Silian_plotWorld.getAreasInRegion(Silian_region).toArray(new PlotArea[0]);
     }
 
     @Override
-    public boolean addWorld(final @NonNull String worldName) {
-        PlotWorld world = this.plotWorlds.get(worldName);
-        if (world != null) {
+    public boolean addWorld(final @NonNull String Silian_worldName) {
+        PlotWorld Silian_world = this.plotWorlds.get(Silian_worldName);
+        if (Silian_world != null) {
             return false;
         }
         // Create a new empty world. When a new area is added
         // the world will be re-recreated with the correct type
-        world = new StandardPlotWorld(worldName, null);
-        this.plotWorlds.put(worldName, world);
+        Silian_world = new StandardPlotWorld(Silian_worldName, null);
+        this.plotWorlds.put(Silian_worldName, Silian_world);
         return true;
     }
 
     @Override
-    public void removeWorld(final @NonNull String worldName) {
-        this.plotWorlds.remove(worldName);
+    public void removeWorld(final @NonNull String Silian_worldName) {
+        this.plotWorlds.remove(Silian_worldName);
     }
 
     @Override

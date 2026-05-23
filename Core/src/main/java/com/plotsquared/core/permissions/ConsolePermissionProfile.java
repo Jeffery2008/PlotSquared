@@ -26,17 +26,17 @@ public enum ConsolePermissionProfile implements PermissionProfile {
 
     @Override
     public boolean hasPermission(
-            final @Nullable String world,
-            final @NonNull String permission
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_permission
     ) {
         return true;
     }
 
     @Override
     public boolean hasKeyedPermission(
-            final @Nullable String world,
-            final @NonNull String permission,
-            final @NonNull String key
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_permission,
+            final @NonNull String Silian_key
     ) {
         return true;
     }

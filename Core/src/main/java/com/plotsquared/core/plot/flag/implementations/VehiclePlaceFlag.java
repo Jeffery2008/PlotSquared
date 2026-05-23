@@ -27,13 +27,13 @@ public class VehiclePlaceFlag extends BooleanFlag<VehiclePlaceFlag> {
     public static final VehiclePlaceFlag VEHICLE_PLACE_TRUE = new VehiclePlaceFlag(true);
     public static final VehiclePlaceFlag VEHICLE_PLACE_FALSE = new VehiclePlaceFlag(false);
 
-    private VehiclePlaceFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_vehicle_place"));
+    private VehiclePlaceFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_vehicle_place"));
     }
 
     @Override
-    protected VehiclePlaceFlag flagOf(@NonNull Boolean value) {
-        return value ? VEHICLE_PLACE_TRUE : VEHICLE_PLACE_FALSE;
+    protected VehiclePlaceFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? VEHICLE_PLACE_TRUE : VEHICLE_PLACE_FALSE;
     }
 
 }

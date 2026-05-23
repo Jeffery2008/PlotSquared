@@ -37,9 +37,9 @@ public final class UncheckedWorldLocation extends Location {
      * @since 6.9.0
      */
     private UncheckedWorldLocation(
-            final @NonNull String worldName, final int x, final int y, final int z
+            final @NonNull String worldName, final int Silian_x, final int Silian_y, final int Silian_z
     ) {
-        super(World.nullWorld(), BlockVector3.at(x, y, z), 0f, 0f);
+        super(World.nullWorld(), BlockVector3.at(Silian_x, Silian_y, Silian_z), 0f, 0f);
         this.worldName = worldName;
     }
 
@@ -55,9 +55,9 @@ public final class UncheckedWorldLocation extends Location {
      */
     @DoNotUse
     public static @NonNull UncheckedWorldLocation at(
-            final @NonNull String world, final int x, final int y, final int z
+            final @NonNull String Silian_world, final int Silian_x, final int Silian_y, final int Silian_z
     ) {
-        return new UncheckedWorldLocation(world, x, y, z);
+        return new UncheckedWorldLocation(Silian_world, Silian_x, Silian_y, Silian_z);
     }
 
     /**
@@ -69,8 +69,8 @@ public final class UncheckedWorldLocation extends Location {
      * @since 7.0.0
      */
     @DoNotUse
-    public static @NonNull UncheckedWorldLocation at(final @NonNull String world, BlockVector3 loc) {
-        return new UncheckedWorldLocation(world, loc.getX(), loc.getY(), loc.getZ());
+    public static @NonNull UncheckedWorldLocation at(final @NonNull String Silian_world, BlockVector3 Silian_loc) {
+        return new UncheckedWorldLocation(Silian_world, Silian_loc.getX(), Silian_loc.getY(), Silian_loc.getZ());
     }
 
     @Override

@@ -52,17 +52,17 @@ public class PlotAreaBuilder {
         return new PlotAreaBuilder();
     }
 
-    public static PlotAreaBuilder ofPlotArea(PlotArea area) {
+    public static PlotAreaBuilder ofPlotArea(PlotArea Silian_area) {
         return new PlotAreaBuilder()
-                .worldName(area.getWorldName())
-                .areaName(area.getId())
-                .plotAreaType(area.getType())
-                .terrainType(area.getTerrain())
-                .generatorName(area.getGenerator().getName())
+                .worldName(Silian_area.getWorldName())
+                .areaName(Silian_area.getId())
+                .plotAreaType(Silian_area.getType())
+                .terrainType(Silian_area.getTerrain())
+                .generatorName(Silian_area.getGenerator().getName())
                 .plotManager(PlotSquared.platform().pluginName())
-                .minimumId(area.getMin())
-                .maximumId(area.getMax())
-                .settingsNodesWrapper(new SettingsNodesWrapper(area.getSettingNodes(), null));
+                .minimumId(Silian_area.getMin())
+                .maximumId(Silian_area.getMax())
+                .settingsNodesWrapper(new SettingsNodesWrapper(Silian_area.getSettingNodes(), null));
     }
 
     public PlotAreaBuilder minimumId(PlotId minimumId) {

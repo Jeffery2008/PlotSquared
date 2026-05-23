@@ -40,65 +40,65 @@ public class Swap extends SubCommand {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        Location location = player.getLocation();
-        Plot plot1 = location.getPlotAbs();
-        if (plot1 == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot1 = Silian_location.getPlotAbs();
+        if (Silian_plot1 == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return CompletableFuture.completedFuture(false);
         }
-        if (!plot1.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if (!Silian_plot1.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return CompletableFuture.completedFuture(false);
         }
-        if (args.length != 1) {
-            sendUsage(player);
+        if (Silian_args.length != 1) {
+            sendUsage(Silian_player);
             return CompletableFuture.completedFuture(false);
         }
-        Plot plot2 = Plot.getPlotFromString(player, args[0], true);
-        if (plot2 == null) {
+        Plot Silian_plot2 = Plot.getPlotFromString(Silian_player, Silian_args[0], true);
+        if (Silian_plot2 == null) {
             return CompletableFuture.completedFuture(false);
         }
-        if (plot1.equals(plot2)) {
-            player.sendMessage(TranslatableCaption.of("invalid.origin_cant_be_target"));
+        if (Silian_plot1.equals(Silian_plot2)) {
+            Silian_player.sendMessage(TranslatableCaption.of("invalid.origin_cant_be_target"));
             return CompletableFuture.completedFuture(false);
         }
-        if (!plot1.getArea().isCompatible(plot2.getArea())) {
-            player.sendMessage(TranslatableCaption.of("errors.plotworld_incompatible"));
+        if (!Silian_plot1.getArea().isCompatible(Silian_plot2.getArea())) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.plotworld_incompatible"));
             return CompletableFuture.completedFuture(false);
         }
-        if (plot1.isMerged() || plot2.isMerged()) {
-            player.sendMessage(TranslatableCaption.of("swap.swap_merged"));
+        if (Silian_plot1.isMerged() || Silian_plot2.isMerged()) {
+            Silian_player.sendMessage(TranslatableCaption.of("swap.swap_merged"));
             return CompletableFuture.completedFuture(false);
         }
 
         // Set strings here as the plot objects are mutable (the PlotID changes after being moved).
-        String p1 = plot1.toString();
-        String p2 = plot2.toString();
+        String Silian_p1 = Silian_plot1.toString();
+        String Silian_p2 = Silian_plot2.toString();
 
-        return plot1.getPlotModificationManager().move(plot2, player, () -> {
-        }, true).thenApply(result -> {
-            if (result) {
-                player.sendMessage(
+        return Silian_plot1.getPlotModificationManager().move(Silian_plot2, Silian_player, () -> {
+        }, true).thenApply(Silian_result -> {
+            if (Silian_result) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("swap.swap_success"),
                         TagResolver.builder()
-                                .tag("origin", Tag.inserting(Component.text(p1)))
-                                .tag("target", Tag.inserting(Component.text(p2)))
+                                .tag("origin", Tag.inserting(Component.text(Silian_p1)))
+                                .tag("target", Tag.inserting(Component.text(Silian_p2)))
                                 .build()
                 );
                 return true;
             } else {
-                player.sendMessage(TranslatableCaption.of("swap.swap_overlap"));
+                Silian_player.sendMessage(TranslatableCaption.of("swap.swap_overlap"));
                 return false;
             }
         });
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
         return true;
     }
 

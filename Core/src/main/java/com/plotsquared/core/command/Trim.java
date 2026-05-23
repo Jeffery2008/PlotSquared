@@ -83,131 +83,131 @@ public class Trim extends SubCommand {
      * @return success or not
      */
     public static boolean getTrimRegions(
-            String world,
-            final RunnableVal2<Set<BlockVector2>, Set<BlockVector2>> result
+            String Silian_world,
+            final RunnableVal2<Set<BlockVector2>, Set<BlockVector2>> Silian_result
     ) {
-        if (result == null) {
+        if (Silian_result == null) {
             return false;
         }
         TranslatableCaption.of("trim.trim_starting");
-        final List<Plot> plots = PlotQuery.newQuery().inWorld(world).asList();
+        final List<Plot> Silian_plots = PlotQuery.newQuery().inWorld(Silian_world).asList();
         if (PlotSquared.platform().expireManager() != null) {
-            plots.removeAll(PlotSquared.platform().expireManager().getPendingExpired());
+            Silian_plots.removeAll(PlotSquared.platform().expireManager().getPendingExpired());
         }
-        result.value1 = new HashSet<>(PlotSquared.platform().worldUtil().getChunkChunks(world));
-        result.value2 = new HashSet<>();
-        StaticCaption.of(" - MCA #: " + result.value1.size());
-        StaticCaption.of(" - CHUNKS: " + (result.value1.size() * 1024) + " (max)");
+        Silian_result.value1 = new HashSet<>(PlotSquared.platform().worldUtil().getChunkChunks(Silian_world));
+        Silian_result.value2 = new HashSet<>();
+        StaticCaption.of(" - MCA #: " + Silian_result.value1.size());
+        StaticCaption.of(" - CHUNKS: " + (Silian_result.value1.size() * 1024) + " (max)");
         StaticCaption.of(" - TIME ESTIMATE: 12 Parsecs");
-        TaskManager.getPlatformImplementation().objectTask(plots, new RunnableVal<>() {
+        TaskManager.getPlatformImplementation().objectTask(Silian_plots, new RunnableVal<>() {
             @Override
-            public void run(Plot plot) {
-                Location pos1 = plot.getCorners()[0];
-                Location pos2 = plot.getCorners()[1];
-                int ccx1 = pos1.getX() >> 9;
-                int ccz1 = pos1.getZ() >> 9;
-                int ccx2 = pos2.getX() >> 9;
-                int ccz2 = pos2.getZ() >> 9;
-                for (int x = ccx1; x <= ccx2; x++) {
-                    for (int z = ccz1; z <= ccz2; z++) {
-                        BlockVector2 loc = BlockVector2.at(x, z);
-                        if (result.value1.remove(loc)) {
-                            result.value2.add(loc);
+            public void run(Plot Silian_plot) {
+                Location Silian_pos1 = Silian_plot.getCorners()[0];
+                Location Silian_pos2 = Silian_plot.getCorners()[1];
+                int Silian_ccx1 = Silian_pos1.getX() >> 9;
+                int Silian_ccz1 = Silian_pos1.getZ() >> 9;
+                int Silian_ccx2 = Silian_pos2.getX() >> 9;
+                int Silian_ccz2 = Silian_pos2.getZ() >> 9;
+                for (int Silian_x = Silian_ccx1; Silian_x <= Silian_ccx2; Silian_x++) {
+                    for (int Silian_z = Silian_ccz1; Silian_z <= Silian_ccz2; Silian_z++) {
+                        BlockVector2 Silian_loc = BlockVector2.at(Silian_x, Silian_z);
+                        if (Silian_result.value1.remove(Silian_loc)) {
+                            Silian_result.value2.add(Silian_loc);
                         }
                     }
                 }
             }
-        }).thenAccept(ignore ->
-                TaskManager.getPlatformImplementation().taskLater(result, TaskTime.ticks(1L)));
+        }).thenAccept(Silian_ignore ->
+                TaskManager.getPlatformImplementation().taskLater(Silian_result, TaskTime.ticks(1L)));
         return true;
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length == 0) {
-            sendUsage(player);
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length == 0) {
+            sendUsage(Silian_player);
             return false;
         }
-        final String world = args[0];
-        if (!this.worldUtil.isWorld(world) || !this.plotAreaManager.hasPlotArea(world)) {
-            player.sendMessage(TranslatableCaption.of("errors.not_valid_world"));
+        final String Silian_world = Silian_args[0];
+        if (!this.worldUtil.isWorld(Silian_world) || !this.plotAreaManager.hasPlotArea(Silian_world)) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_valid_world"));
             return false;
         }
         if (Trim.TASK) {
-            player.sendMessage(TranslatableCaption.of("trim.trim_in_progress"));
+            Silian_player.sendMessage(TranslatableCaption.of("trim.trim_in_progress"));
             return false;
         }
         Trim.TASK = true;
-        final boolean regen = args.length == 2 && Boolean.parseBoolean(args[1]);
-        getTrimRegions(world, new RunnableVal2<>() {
+        final boolean Silian_regen = Silian_args.length == 2 && Boolean.parseBoolean(Silian_args[1]);
+        getTrimRegions(Silian_world, new RunnableVal2<>() {
             @Override
-            public void run(Set<BlockVector2> viable, final Set<BlockVector2> nonViable) {
-                Runnable regenTask;
-                if (regen) {
+            public void run(Set<BlockVector2> Silian_viable, final Set<BlockVector2> Silian_nonViable) {
+                Runnable Silian_regenTask;
+                if (Silian_regen) {
                     LOGGER.info("Starting regen task");
                     LOGGER.info(" - This is a VERY slow command");
                     LOGGER.info(" - It will say 'Trim done!' when complete");
-                    regenTask = new Runnable() {
+                    Silian_regenTask = new Runnable() {
                         @Override
                         public void run() {
-                            if (nonViable.isEmpty()) {
+                            if (Silian_nonViable.isEmpty()) {
                                 Trim.TASK = false;
-                                player.sendMessage(TranslatableCaption.of("trim.trim_done"));
+                                Silian_player.sendMessage(TranslatableCaption.of("trim.trim_done"));
                                 LOGGER.info("Trim done!");
                                 return;
                             }
-                            Iterator<BlockVector2> iterator = nonViable.iterator();
-                            BlockVector2 mcr = iterator.next();
-                            iterator.remove();
-                            int cbx = mcr.getX() << 5;
-                            int cbz = mcr.getZ() << 5;
+                            Iterator<BlockVector2> Silian_iterator = Silian_nonViable.iterator();
+                            BlockVector2 Silian_mcr = Silian_iterator.next();
+                            Silian_iterator.remove();
+                            int Silian_cbx = Silian_mcr.getX() << 5;
+                            int Silian_cbz = Silian_mcr.getZ() << 5;
                             // get all 1024 chunks
-                            HashSet<BlockVector2> chunks = new HashSet<>();
-                            for (int x = cbx; x < cbx + 32; x++) {
-                                for (int z = cbz; z < cbz + 32; z++) {
-                                    BlockVector2 loc = BlockVector2.at(x, z);
-                                    chunks.add(loc);
+                            HashSet<BlockVector2> Silian_chunks = new HashSet<>();
+                            for (int Silian_x = Silian_cbx; Silian_x < Silian_cbx + 32; Silian_x++) {
+                                for (int Silian_z = Silian_cbz; Silian_z < Silian_cbz + 32; Silian_z++) {
+                                    BlockVector2 Silian_loc = BlockVector2.at(Silian_x, Silian_z);
+                                    Silian_chunks.add(Silian_loc);
                                 }
                             }
-                            int bx = cbx << 4;
-                            int bz = cbz << 4;
-                            CuboidRegion region =
-                                    RegionUtil.createRegion(bx, bx + 511, 0, 0, bz, bz + 511);
-                            for (Plot plot : PlotQuery.newQuery().inWorld(world)) {
-                                Location bot = plot.getBottomAbs();
-                                Location top = plot.getExtendedTopAbs();
-                                CuboidRegion plotReg = RegionUtil
-                                        .createRegion(bot.getX(), top.getX(), 0, 0, bot.getZ(), top.getZ());
-                                if (!RegionUtil.intersects(region, plotReg)) {
+                            int Silian_bx = Silian_cbx << 4;
+                            int Silian_bz = Silian_cbz << 4;
+                            CuboidRegion Silian_region =
+                                    RegionUtil.createRegion(Silian_bx, Silian_bx + 511, 0, 0, Silian_bz, Silian_bz + 511);
+                            for (Plot Silian_plot : PlotQuery.newQuery().inWorld(Silian_world)) {
+                                Location Silian_bot = Silian_plot.getBottomAbs();
+                                Location Silian_top = Silian_plot.getExtendedTopAbs();
+                                CuboidRegion Silian_plotReg = RegionUtil
+                                        .createRegion(Silian_bot.getX(), Silian_top.getX(), 0, 0, Silian_bot.getZ(), Silian_top.getZ());
+                                if (!RegionUtil.intersects(Silian_region, Silian_plotReg)) {
                                     continue;
                                 }
-                                for (int x = plotReg.getMinimumPoint().getX() >> 4;
-                                     x <= plotReg.getMaximumPoint().getX() >> 4; x++) {
-                                    for (int z = plotReg.getMinimumPoint().getZ() >> 4;
-                                         z <= plotReg.getMaximumPoint().getZ() >> 4; z++) {
-                                        BlockVector2 loc = BlockVector2.at(x, z);
-                                        chunks.remove(loc);
+                                for (int Silian_x = Silian_plotReg.getMinimumPoint().getX() >> 4;
+                                     Silian_x <= Silian_plotReg.getMaximumPoint().getX() >> 4; Silian_x++) {
+                                    for (int Silian_z = Silian_plotReg.getMinimumPoint().getZ() >> 4;
+                                         Silian_z <= Silian_plotReg.getMaximumPoint().getZ() >> 4; Silian_z++) {
+                                        BlockVector2 Silian_loc = BlockVector2.at(Silian_x, Silian_z);
+                                        Silian_chunks.remove(Silian_loc);
                                     }
                                 }
                             }
-                            final QueueCoordinator queue = blockQueue.getNewQueue(worldUtil.getWeWorld(world));
-                            TaskManager.getPlatformImplementation().objectTask(chunks, new RunnableVal<>() {
+                            final QueueCoordinator Silian_queue = blockQueue.getNewQueue(worldUtil.getWeWorld(Silian_world));
+                            TaskManager.getPlatformImplementation().objectTask(Silian_chunks, new RunnableVal<>() {
                                 @Override
-                                public void run(BlockVector2 value) {
-                                    queue.regenChunk(value.getX(), value.getZ());
+                                public void run(BlockVector2 Silian_value) {
+                                    Silian_queue.regenChunk(Silian_value.getX(), Silian_value.getZ());
                                 }
-                            }).thenAccept(ignore -> TaskManager.getPlatformImplementation()
+                            }).thenAccept(Silian_ignore -> TaskManager.getPlatformImplementation()
                                     .taskLater(this, TaskTime.ticks(1L)));
                         }
                     };
                 } else {
-                    regenTask = () -> {
+                    Silian_regenTask = () -> {
                         Trim.TASK = false;
-                        player.sendMessage(TranslatableCaption.of("trim.trim_done"));
+                        Silian_player.sendMessage(TranslatableCaption.of("trim.trim_done"));
                         LOGGER.info("Trim done!");
                     };
                 }
-                regionManager.deleteRegionFiles(world, viable, regenTask);
+                regionManager.deleteRegionFiles(Silian_world, Silian_viable, Silian_regenTask);
 
             }
         });

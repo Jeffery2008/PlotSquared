@@ -27,13 +27,13 @@ public class NoWorldeditFlag extends BooleanFlag<NoWorldeditFlag> {
     public static final NoWorldeditFlag NO_WORLDEDIT_TRUE = new NoWorldeditFlag(true);
     public static final NoWorldeditFlag NO_WORLDEDIT_FALSE = new NoWorldeditFlag(false);
 
-    private NoWorldeditFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_no_worldedit"));
+    private NoWorldeditFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_no_worldedit"));
     }
 
     @Override
-    protected NoWorldeditFlag flagOf(@NonNull Boolean value) {
-        return value ? NO_WORLDEDIT_TRUE : NO_WORLDEDIT_FALSE;
+    protected NoWorldeditFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? NO_WORLDEDIT_TRUE : NO_WORLDEDIT_FALSE;
     }
 
 }

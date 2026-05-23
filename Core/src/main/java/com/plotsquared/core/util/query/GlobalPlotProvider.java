@@ -37,11 +37,11 @@ class GlobalPlotProvider implements PlotProvider {
 
     @Override
     public Collection<Plot> getPlots() {
-        final List<Plot> plots = new ArrayList<>();
-        for (final PlotArea plotArea : this.plotAreaManager.getAllPlotAreas()) {
-            plots.addAll(plotArea.getPlots());
+        final List<Plot> Silian_plots = new ArrayList<>();
+        for (final PlotArea Silian_plotArea : this.plotAreaManager.getAllPlotAreas()) {
+            Silian_plots.addAll(Silian_plotArea.getPlots());
         }
-        return plots;
+        return Silian_plots;
     }
 
 }

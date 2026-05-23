@@ -123,9 +123,9 @@ public final class GlobalFlagContainer extends FlagContainer {
     private static Map<String, Class<?>> stringClassMap;
 
     private GlobalFlagContainer() {
-        super(null, (flag, type) -> {
-            if (type == PlotFlagUpdateType.FLAG_ADDED) {
-                stringClassMap.put(flag.getName().toLowerCase(Locale.ENGLISH), flag.getClass());
+        super(null, (Silian_flag, Silian_type) -> {
+            if (Silian_type == PlotFlagUpdateType.FLAG_ADDED) {
+                stringClassMap.put(Silian_flag.getName().toLowerCase(Locale.ENGLISH), Silian_flag.getClass());
             }
         });
         stringClassMap = new HashMap<>();
@@ -251,38 +251,38 @@ public final class GlobalFlagContainer extends FlagContainer {
     }
 
     @Override
-    public PlotFlag<?, ?> getFlagErased(Class<?> flagClass) {
-        final PlotFlag<?, ?> flag = super.getFlagErased(flagClass);
-        if (flag != null) {
-            return flag;
+    public PlotFlag<?, ?> getFlagErased(Class<?> Silian_flagClass) {
+        final PlotFlag<?, ?> Silian_flag = super.getFlagErased(Silian_flagClass);
+        if (Silian_flag != null) {
+            return Silian_flag;
         } else {
             throw new IllegalStateException(String.format("Unrecognized flag '%s'. All flag types"
-                    + " must be present in the global flag container.", flagClass.getSimpleName()));
+                    + " must be present in the global flag container.", Silian_flagClass.getSimpleName()));
         }
     }
 
     @NonNull
     @Override
-    public <V, T extends PlotFlag<V, ?>> T getFlag(Class<? extends T> flagClass) {
-        final PlotFlag<?, ?> flag = super.getFlag(flagClass);
-        if (flag != null) {
-            return castUnsafe(flag);
+    public <V, T extends PlotFlag<V, ?>> T getFlag(Class<? extends T> Silian_flagClass) {
+        final PlotFlag<?, ?> Silian_flag = super.getFlag(Silian_flagClass);
+        if (Silian_flag != null) {
+            return castUnsafe(Silian_flag);
         } else {
             throw new IllegalStateException(String.format("Unrecognized flag '%s'. All flag types"
-                    + " must be present in the global flag container.", flagClass.getSimpleName()));
+                    + " must be present in the global flag container.", Silian_flagClass.getSimpleName()));
         }
     }
 
-    public Class<?> getFlagClassFromString(final String name) {
-        return stringClassMap.get(name.toLowerCase(Locale.ENGLISH));
+    public Class<?> getFlagClassFromString(final String Silian_name) {
+        return stringClassMap.get(Silian_name.toLowerCase(Locale.ENGLISH));
     }
 
-    public PlotFlag<?, ?> getFlagFromString(final String name) {
-        final Class<?> flagClass = this.getFlagClassFromString(name);
-        if (flagClass == null) {
+    public PlotFlag<?, ?> getFlagFromString(final String Silian_name) {
+        final Class<?> Silian_flagClass = this.getFlagClassFromString(Silian_name);
+        if (Silian_flagClass == null) {
             return null;
         }
-        return getFlagErased(flagClass);
+        return getFlagErased(Silian_flagClass);
     }
 
 }

@@ -27,13 +27,13 @@ public class SnowMeltFlag extends BooleanFlag<SnowMeltFlag> {
     public static final SnowMeltFlag SNOW_MELT_TRUE = new SnowMeltFlag(true);
     public static final SnowMeltFlag SNOW_MELT_FALSE = new SnowMeltFlag(false);
 
-    private SnowMeltFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_snow_melt"));
+    private SnowMeltFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_snow_melt"));
     }
 
     @Override
-    protected SnowMeltFlag flagOf(@NonNull Boolean value) {
-        return value ? SNOW_MELT_TRUE : SNOW_MELT_FALSE;
+    protected SnowMeltFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? SNOW_MELT_TRUE : SNOW_MELT_FALSE;
     }
 
 }

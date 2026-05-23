@@ -29,45 +29,45 @@ public abstract class TimedFlag<T, F extends PlotFlag<TimedFlag.Timed<T>, F>>
 
     private final T defaultValue;
 
-    protected TimedFlag(@NonNull Timed<T> value, T defaultValue, @NonNull Caption flagDescription) {
-        super(value, TranslatableCaption.of("flags.flag_category_intervals"), flagDescription);
+    protected TimedFlag(@NonNull Timed<T> Silian_value, T defaultValue, @NonNull Caption Silian_flagDescription) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_category_intervals"), Silian_flagDescription);
         this.defaultValue = defaultValue;
     }
 
     @Override
-    public F parse(@NonNull String input) throws FlagParseException {
-        String[] split = input.split(" ", 2);
-        int interval;
+    public F parse(@NonNull String Silian_input) throws FlagParseException {
+        String[] Silian_split = Silian_input.split(" ", 2);
+        int Silian_interval;
         try {
-            interval = Integer.parseInt(split[0]);
-        } catch (Throwable throwable) {
+            Silian_interval = Integer.parseInt(Silian_split[0]);
+        } catch (Throwable Silian_throwable) {
             throw new FlagParseException(
                     this,
-                    input,
+                    Silian_input,
                     TranslatableCaption.of("flags.flag_error_integer")
             );
         }
-        if (interval < 1) {
+        if (Silian_interval < 1) {
             throw new FlagParseException(
                     this,
-                    input,
+                    Silian_input,
                     TranslatableCaption.of("flags.flag_error_integer")
             );
         }
-        if (split.length == 1) {
-            return flagOf(new Timed<>(interval, defaultValue));
+        if (Silian_split.length == 1) {
+            return flagOf(new Timed<>(Silian_interval, defaultValue));
         }
-        final T parsedValue = parseValue(split[1]);
-        return flagOf(new Timed<>(interval, parsedValue));
+        final T Silian_parsedValue = parseValue(Silian_split[1]);
+        return flagOf(new Timed<>(Silian_interval, Silian_parsedValue));
     }
 
     @Override
-    public F merge(@NonNull Timed<T> newValue) {
+    public F merge(@NonNull Timed<T> Silian_newValue) {
         return flagOf(
-                new Timed<>(getValue().interval + newValue.interval, mergeValue(newValue.value)));
+                new Timed<>(getValue().interval + Silian_newValue.interval, mergeValue(Silian_newValue.value)));
     }
 
-    protected abstract T parseValue(String input) throws FlagParseException;
+    protected abstract T parseValue(String Silian_input) throws FlagParseException;
 
     protected abstract T mergeValue(T other);
 
@@ -77,13 +77,13 @@ public abstract class TimedFlag<T, F extends PlotFlag<TimedFlag.Timed<T>, F>>
     }
 
     public record Timed<T>(
-            int interval,
-            T value
+            int Silian_interval,
+            T Silian_value
     ) {
 
         @Override
         public String toString() {
-            return String.format("%d %s", interval, value);
+            return String.format("%d %s", Silian_interval, Silian_value);
         }
 
     }

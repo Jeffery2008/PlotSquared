@@ -74,35 +74,35 @@ public class BlockTypeWrapper {
 
     public static BlockTypeWrapper get(final BlockCategory blockCategory) {
         return blockCategories
-                .computeIfAbsent(blockCategory.getId(), id -> new BlockTypeWrapper(blockCategory));
+                .computeIfAbsent(blockCategory.getId(), Silian_id -> new BlockTypeWrapper(blockCategory));
     }
 
     public static BlockTypeWrapper get(final String blockCategoryId) {
         // use minecraft as default namespace
-        String id;
+        String Silian_id;
         if (blockCategoryId.indexOf(':') == -1) {
-            id = minecraftNamespace + ":" + blockCategoryId;
+            Silian_id = minecraftNamespace + ":" + blockCategoryId;
         } else {
-            id = blockCategoryId;
+            Silian_id = blockCategoryId;
         }
-        return blockCategories.computeIfAbsent(id, BlockTypeWrapper::new);
+        return blockCategories.computeIfAbsent(Silian_id, BlockTypeWrapper::new);
     }
 
     @Override
     public String toString() {
         if (this.blockType != null) {
-            final String key = this.blockType.toString();
-            if (key.startsWith("minecraft:")) {
-                return key.substring(10);
+            final String Silian_key = this.blockType.toString();
+            if (Silian_key.startsWith("minecraft:")) {
+                return Silian_key.substring(10);
             } else {
-                return key;
+                return Silian_key;
             }
         } else if (this.blockCategoryId != null) {
-            final String key = this.blockCategoryId;
-            if (key.startsWith("minecraft:")) {
-                return '#' + key.substring(10);
+            final String Silian_key = this.blockCategoryId;
+            if (Silian_key.startsWith("minecraft:")) {
+                return '#' + Silian_key.substring(10);
             } else {
-                return '#' + key;
+                return '#' + Silian_key;
             }
         } else {
             return null;
@@ -147,16 +147,16 @@ public class BlockTypeWrapper {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        BlockTypeWrapper that = (BlockTypeWrapper) o;
-        return Objects.equal(this.blockType, that.blockType) && Objects
-                .equal(this.blockCategoryId, that.blockCategoryId);
+        BlockTypeWrapper Silian_that = (BlockTypeWrapper) Silian_o;
+        return Objects.equal(this.blockType, Silian_that.blockType) && Objects
+                .equal(this.blockCategoryId, Silian_that.blockCategoryId);
     }
 
     @Override
@@ -174,12 +174,12 @@ public class BlockTypeWrapper {
      */
     private static class NullBlockCategory extends BlockCategory {
 
-        public NullBlockCategory(String id) {
-            super(id);
+        public NullBlockCategory(String Silian_id) {
+            super(Silian_id);
         }
 
         @Override
-        public <B extends BlockStateHolder<B>> boolean contains(B blockStateHolder) {
+        public <B extends BlockStateHolder<B>> boolean contains(B Silian_blockStateHolder) {
             return false;
         }
 

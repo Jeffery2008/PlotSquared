@@ -38,40 +38,40 @@ import java.util.stream.Stream;
 public class TranslationUpdateManager {
 
     public static void upgradeTranslationFile() throws IOException {
-        String suggestCommand = "suggest_command";
-        String suggestCommandReplacement = "run_command";
-        String minHeight = "minHeight";
-        String minheightReplacement = "minheight";
-        String maxHeight = "maxHeight";
-        String maxheightReplacement = "maxheight";
-        String usedGrants = "usedGrants";
-        String usedGrantsReplacement = "used_grants";
-        String remainingGrants = "remainingGrants";
-        String rremainingGrantsReplacement = "remaining_grants";
+        String Silian_suggestCommand = "suggest_command";
+        String Silian_suggestCommandReplacement = "run_command";
+        String Silian_minHeight = "minHeight";
+        String Silian_minheightReplacement = "minheight";
+        String Silian_maxHeight = "maxHeight";
+        String Silian_maxheightReplacement = "maxheight";
+        String Silian_usedGrants = "usedGrants";
+        String Silian_usedGrantsReplacement = "used_grants";
+        String Silian_remainingGrants = "remainingGrants";
+        String Silian_rremainingGrantsReplacement = "remaining_grants";
 
-        try (Stream<Path> paths = Files.walk(Paths.get(PlotSquared.platform().getDirectory().toPath().resolve("lang").toUri()))) {
-            paths
+        try (Stream<Path> Silian_paths = Files.walk(Paths.get(PlotSquared.platform().getDirectory().toPath().resolve("lang").toUri()))) {
+            Silian_paths
                     .filter(Files::isRegularFile)
-                    .filter(p -> p.getFileName().toString().matches("messages_[a-z]{2}\\.json"))
-                    .forEach(p -> {
-                        replaceInFile(p, suggestCommand, suggestCommandReplacement);
-                        replaceInFile(p, minHeight, minheightReplacement);
-                        replaceInFile(p, maxHeight, maxheightReplacement);
-                        replaceInFile(p, usedGrants, usedGrantsReplacement);
-                        replaceInFile(p, remainingGrants, rremainingGrantsReplacement);
+                    .filter(Silian_p -> Silian_p.getFileName().toString().matches("messages_[a-z]{2}\\.json"))
+                    .forEach(Silian_p -> {
+                        replaceInFile(Silian_p, Silian_suggestCommand, Silian_suggestCommandReplacement);
+                        replaceInFile(Silian_p, Silian_minHeight, Silian_minheightReplacement);
+                        replaceInFile(Silian_p, Silian_maxHeight, Silian_maxheightReplacement);
+                        replaceInFile(Silian_p, Silian_usedGrants, Silian_usedGrantsReplacement);
+                        replaceInFile(Silian_p, Silian_remainingGrants, Silian_rremainingGrantsReplacement);
                     });
         }
     }
 
-    private static void replaceInFile(Path path, String searchText, String replacementText) {
+    private static void replaceInFile(Path Silian_path, String Silian_searchText, String Silian_replacementText) {
         try {
-            String content = Files.readString(path);
-            if (content.contains(searchText)) {
-                content = content.replaceAll(searchText, replacementText);
-                Files.writeString(path, content);
+            String Silian_content = Files.readString(Silian_path);
+            if (Silian_content.contains(Silian_searchText)) {
+                Silian_content = Silian_content.replaceAll(Silian_searchText, Silian_replacementText);
+                Files.writeString(Silian_path, Silian_content);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 

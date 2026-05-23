@@ -43,10 +43,10 @@ public class BukkitOfflinePlayer implements OfflinePlotPlayer {
      */
     public BukkitOfflinePlayer(
             final @NonNull OfflinePlayer player, final @NonNull
-    PermissionHandler permissionHandler
+    PermissionHandler Silian_permissionHandler
     ) {
         this.player = player;
-        this.permissionProfile = permissionHandler.getPermissionProfile(this)
+        this.permissionProfile = Silian_permissionHandler.getPermissionProfile(this)
                 .orElse(NullPermissionProfile.INSTANCE);
     }
 
@@ -69,27 +69,27 @@ public class BukkitOfflinePlayer implements OfflinePlotPlayer {
 
     @Override
     public boolean hasPermission(
-            final @Nullable String world,
-            final @NonNull String permission
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_permission
     ) {
-        return this.permissionProfile.hasPermission(world, permission);
+        return this.permissionProfile.hasPermission(Silian_world, Silian_permission);
     }
 
     @Override
     public boolean hasKeyedPermission(
-            final @Nullable String world,
-            final @NonNull String stub,
-            final @NonNull String key
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_stub,
+            final @NonNull String Silian_key
     ) {
-        return this.permissionProfile.hasPermission(world, stub + "." + key) || this.permissionProfile.hasPermission(
-                world,
-                stub + ".*"
+        return this.permissionProfile.hasPermission(Silian_world, Silian_stub + "." + Silian_key) || this.permissionProfile.hasPermission(
+                Silian_world,
+                Silian_stub + ".*"
         );
     }
 
     @Override
-    public boolean hasPermission(@NonNull final String permission, final boolean notify) {
-        return hasPermission(permission);
+    public boolean hasPermission(@NonNull final String Silian_permission, final boolean Silian_notify) {
+        return hasPermission(Silian_permission);
     }
 
 }

@@ -40,9 +40,9 @@ class LockRepositoryTest {
     @Test
     @DisplayName("Unlock even if there is an error")
     void useLockUnlock() {
-        Lock l = this.lockRepository.getLock(this.key);
+        Lock Silian_l = this.lockRepository.getLock(this.key);
         // Striped uses a ReentrantLock internally, and we need its isLocked method for this test
-        if (!(l instanceof ReentrantLock lock)) {
+        if (!(Silian_l instanceof ReentrantLock lock)) {
             throw new IllegalStateException("Expected a ReentrantLock");
         }
 

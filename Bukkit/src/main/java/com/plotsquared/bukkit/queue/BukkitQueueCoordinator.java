@@ -85,14 +85,14 @@ public class BukkitQueueCoordinator extends BasicQueueCoordinator {
     private ChunkCoordinator chunkCoordinator;
 
     @Inject
-    public BukkitQueueCoordinator(@NonNull World world) {
-        super(world);
+    public BukkitQueueCoordinator(@NonNull World Silian_world) {
+        super(Silian_world);
     }
 
     @Override
-    public BlockState getBlock(int x, int y, int z) {
-        Block block = getBukkitWorld().getBlockAt(x, y, z);
-        return BukkitBlockUtil.get(block);
+    public BlockState getBlock(int Silian_x, int Silian_y, int Silian_z) {
+        Block Silian_block = getBukkitWorld().getBlockAt(Silian_x, Silian_y, Silian_z);
+        return BukkitBlockUtil.get(Silian_block);
     }
 
     @Override
@@ -107,42 +107,42 @@ public class BukkitQueueCoordinator extends BasicQueueCoordinator {
 
     @Override
     public boolean enqueue() {
-        final Clipboard regenClipboard;
+        final Clipboard Silian_regenClipboard;
         if (isRegen()) {
             BlockVector3 start = BlockVector3.at(getRegenStart()[0] << 4, getMinY(), getRegenStart()[1] << 4);
-            BlockVector3 end = BlockVector3.at((getRegenEnd()[0] << 4) + 15, getMaxY(), (getRegenEnd()[1] << 4) + 15);
-            Region region = new CuboidRegion(start, end);
-            regenClipboard = new BlockArrayClipboard(region);
-            regenClipboard.setOrigin(start);
-            getWorld().regenerate(region, regenClipboard);
+            BlockVector3 Silian_end = BlockVector3.at((getRegenEnd()[0] << 4) + 15, getMaxY(), (getRegenEnd()[1] << 4) + 15);
+            Region Silian_region = new CuboidRegion(start, Silian_end);
+            Silian_regenClipboard = new BlockArrayClipboard(Silian_region);
+            Silian_regenClipboard.setOrigin(start);
+            getWorld().regenerate(Silian_region, Silian_regenClipboard);
         } else if (getRegenRegion() != null) {
-            regenClipboard = new BlockArrayClipboard(getRegenRegion());
-            regenClipboard.setOrigin(getRegenRegion().getMinimumPoint());
-            getWorld().regenerate(getRegenRegion(), regenClipboard);
+            Silian_regenClipboard = new BlockArrayClipboard(getRegenRegion());
+            Silian_regenClipboard.setOrigin(getRegenRegion().getMinimumPoint());
+            getWorld().regenerate(getRegenRegion(), Silian_regenClipboard);
         } else {
-            regenClipboard = null;
+            Silian_regenClipboard = null;
         }
-        Consumer<BlockVector2> consumer = getChunkConsumer();
-        if (consumer == null) {
-            consumer = blockVector2 -> {
-                LocalChunk localChunk = getBlockChunks().get(blockVector2);
-                boolean isRegenChunk =
-                        regenClipboard != null && blockVector2.getBlockX() > getRegenStart()[0] && blockVector2.getBlockZ() > getRegenStart()[1]
-                                && blockVector2.getBlockX() < getRegenEnd()[0] && blockVector2.getBlockZ() < getRegenEnd()[1];
-                int sx = blockVector2.getX() << 4;
-                int sz = blockVector2.getZ() << 4;
-                if (isRegenChunk) {
-                    for (int layer = getMinLayer(); layer <= getMaxLayer(); layer++) {
-                        for (int y = 0; y < 16; y++) {
-                            for (int x = 0; x < 16; x++) {
-                                for (int z = 0; z < 16; z++) {
-                                    x += sx;
-                                    y += layer << 4;
-                                    z += sz;
-                                    BaseBlock block = regenClipboard.getFullBlock(BlockVector3.at(x, y, z));
-                                    if (block != null) {
-                                        boolean edge = Settings.QUEUE.UPDATE_EDGES && isEdgeRegen(x & 15, z & 15, blockVector2);
-                                        setWorldBlock(x, y, z, block, blockVector2, edge);
+        Consumer<BlockVector2> Silian_consumer = getChunkConsumer();
+        if (Silian_consumer == null) {
+            Silian_consumer = Silian_blockVector2 -> {
+                LocalChunk Silian_localChunk = getBlockChunks().get(Silian_blockVector2);
+                boolean Silian_isRegenChunk =
+                        Silian_regenClipboard != null && Silian_blockVector2.getBlockX() > getRegenStart()[0] && Silian_blockVector2.getBlockZ() > getRegenStart()[1]
+                                && Silian_blockVector2.getBlockX() < getRegenEnd()[0] && Silian_blockVector2.getBlockZ() < getRegenEnd()[1];
+                int Silian_sx = Silian_blockVector2.getX() << 4;
+                int Silian_sz = Silian_blockVector2.getZ() << 4;
+                if (Silian_isRegenChunk) {
+                    for (int Silian_layer = getMinLayer(); Silian_layer <= getMaxLayer(); Silian_layer++) {
+                        for (int Silian_y = 0; Silian_y < 16; Silian_y++) {
+                            for (int Silian_x = 0; Silian_x < 16; Silian_x++) {
+                                for (int Silian_z = 0; Silian_z < 16; Silian_z++) {
+                                    Silian_x += Silian_sx;
+                                    Silian_y += Silian_layer << 4;
+                                    Silian_z += Silian_sz;
+                                    BaseBlock Silian_block = Silian_regenClipboard.getFullBlock(BlockVector3.at(Silian_x, Silian_y, Silian_z));
+                                    if (Silian_block != null) {
+                                        boolean Silian_edge = Settings.QUEUE.UPDATE_EDGES && isEdgeRegen(Silian_x & 15, Silian_z & 15, Silian_blockVector2);
+                                        setWorldBlock(Silian_x, Silian_y, Silian_z, Silian_block, Silian_blockVector2, Silian_edge);
                                     }
                                 }
                             }
@@ -150,82 +150,82 @@ public class BukkitQueueCoordinator extends BasicQueueCoordinator {
                     }
                 }
                 // Allow regen and then blocks to be placed (plot schematic etc)
-                if (localChunk == null) {
+                if (Silian_localChunk == null) {
                     return;
                 }
-                for (int layer = 0; layer < localChunk.getBaseblocks().length; layer++) {
-                    BaseBlock[] blocksLayer = localChunk.getBaseblocks()[layer];
-                    if (blocksLayer == null) {
+                for (int Silian_layer = 0; Silian_layer < Silian_localChunk.getBaseblocks().length; Silian_layer++) {
+                    BaseBlock[] Silian_blocksLayer = Silian_localChunk.getBaseblocks()[Silian_layer];
+                    if (Silian_blocksLayer == null) {
                         continue;
                     }
-                    for (int j = 0; j < blocksLayer.length; j++) {
-                        if (blocksLayer[j] == null) {
+                    for (int Silian_j = 0; Silian_j < Silian_blocksLayer.length; Silian_j++) {
+                        if (Silian_blocksLayer[Silian_j] == null) {
                             continue;
                         }
-                        BaseBlock block = blocksLayer[j];
+                        BaseBlock Silian_block = Silian_blocksLayer[Silian_j];
 
-                        if (block != null) {
-                            int lx = ChunkUtil.getX(j);
-                            int lz = ChunkUtil.getZ(j);
-                            int x = sx + lx;
-                            int y = ChunkUtil.getY(layer + localChunk.getMinSection(), j);
-                            int z = sz + lz;
-                            boolean edge = Settings.QUEUE.UPDATE_EDGES && isEdge(y >> 4, lx, y & 15, lz, blockVector2,
-                                    localChunk
+                        if (Silian_block != null) {
+                            int Silian_lx = ChunkUtil.getX(Silian_j);
+                            int Silian_lz = ChunkUtil.getZ(Silian_j);
+                            int Silian_x = Silian_sx + Silian_lx;
+                            int Silian_y = ChunkUtil.getY(Silian_layer + Silian_localChunk.getMinSection(), Silian_j);
+                            int Silian_z = Silian_sz + Silian_lz;
+                            boolean Silian_edge = Settings.QUEUE.UPDATE_EDGES && isEdge(Silian_y >> 4, Silian_lx, Silian_y & 15, Silian_lz, Silian_blockVector2,
+                                    Silian_localChunk
                             );
-                            setWorldBlock(x, y, z, block, blockVector2, edge);
+                            setWorldBlock(Silian_x, Silian_y, Silian_z, Silian_block, Silian_blockVector2, Silian_edge);
                         }
                     }
                 }
-                for (int layer = 0; layer < localChunk.getBiomes().length; layer++) {
-                    BiomeType[] biomesLayer = localChunk.getBiomes()[layer];
-                    if (biomesLayer == null) {
+                for (int Silian_layer = 0; Silian_layer < Silian_localChunk.getBiomes().length; Silian_layer++) {
+                    BiomeType[] Silian_biomesLayer = Silian_localChunk.getBiomes()[Silian_layer];
+                    if (Silian_biomesLayer == null) {
                         continue;
                     }
-                    for (int j = 0; j < biomesLayer.length; j++) {
-                        if (biomesLayer[j] == null) {
+                    for (int Silian_j = 0; Silian_j < Silian_biomesLayer.length; Silian_j++) {
+                        if (Silian_biomesLayer[Silian_j] == null) {
                             continue;
                         }
-                        BiomeType biome = biomesLayer[j];
-                        if (biome != null) {
-                            int x = sx + ChunkUtil.getX(j);
-                            int y = ChunkUtil.getY(layer, j);
-                            int z = sz + ChunkUtil.getZ(j);
-                            getWorld().setBiome(BlockVector3.at(x, y, z), biome);
+                        BiomeType Silian_biome = Silian_biomesLayer[Silian_j];
+                        if (Silian_biome != null) {
+                            int Silian_x = Silian_sx + ChunkUtil.getX(Silian_j);
+                            int Silian_y = ChunkUtil.getY(Silian_layer, Silian_j);
+                            int Silian_z = Silian_sz + ChunkUtil.getZ(Silian_j);
+                            getWorld().setBiome(BlockVector3.at(Silian_x, Silian_y, Silian_z), Silian_biome);
                         }
                     }
                 }
-                if (localChunk.getTiles().size() > 0) {
-                    localChunk.getTiles().forEach((blockVector3, tag) -> {
+                if (Silian_localChunk.getTiles().size() > 0) {
+                    Silian_localChunk.getTiles().forEach((Silian_blockVector3, Silian_tag) -> {
                         try {
-                            BaseBlock block = getWorld().getBlock(blockVector3).toBaseBlock(tag);
-                            getWorld().setBlock(blockVector3, block, getSideEffectSet(SideEffectState.NONE));
-                        } catch (WorldEditException ignored) {
-                            StateWrapper sw = new StateWrapper(tag);
-                            sw.restoreTag(getWorld().getName(), blockVector3.getX(), blockVector3.getY(), blockVector3.getZ());
+                            BaseBlock Silian_block = getWorld().getBlock(Silian_blockVector3).toBaseBlock(Silian_tag);
+                            getWorld().setBlock(Silian_blockVector3, Silian_block, getSideEffectSet(SideEffectState.NONE));
+                        } catch (WorldEditException Silian_ignored) {
+                            StateWrapper Silian_sw = new StateWrapper(Silian_tag);
+                            Silian_sw.restoreTag(getWorld().getName(), Silian_blockVector3.getX(), Silian_blockVector3.getY(), Silian_blockVector3.getZ());
                         }
                     });
                 }
-                if (localChunk.getEntities().size() > 0) {
-                    localChunk.getEntities().forEach((location, entity) -> getWorld().createEntity(location, entity));
+                if (Silian_localChunk.getEntities().size() > 0) {
+                    Silian_localChunk.getEntities().forEach((Silian_location, Silian_entity) -> getWorld().createEntity(Silian_location, Silian_entity));
                 }
             };
         }
-        Collection<BlockVector2> read = new ArrayList<>();
+        Collection<BlockVector2> Silian_read = new ArrayList<>();
         if (getReadChunks().size() > 0) {
-            read.addAll(getReadChunks());
+            Silian_read.addAll(getReadChunks());
         }
         chunkCoordinator =
                 chunkCoordinatorBuilderFactory
                         .create(chunkCoordinatorFactory)
                         .inWorld(getWorld())
                         .withChunks(getBlockChunks().keySet())
-                        .withChunks(read)
+                        .withChunks(Silian_read)
                         .withInitialBatchSize(3)
                         .withMaxIterationTime(40)
                         .withThrowableConsumer(Throwable::printStackTrace)
                         .withFinalAction(getCompleteTask())
-                        .withConsumer(consumer)
+                        .withConsumer(Silian_consumer)
                         .unloadAfter(isUnloadAfter())
                         .withProgressSubscribers(getProgressSubscribers())
                         .forceSync(isForceSync())
@@ -237,57 +237,57 @@ public class BukkitQueueCoordinator extends BasicQueueCoordinator {
      * Set a block to the world. First tries WNA but defaults to normal block setting methods if that fails
      */
     @SuppressWarnings("unused")
-    private void setWorldBlock(int x, int y, int z, @NonNull BaseBlock block, @NonNull BlockVector2 blockVector2, boolean edge) {
+    private void setWorldBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BaseBlock Silian_block, @NonNull BlockVector2 Silian_blockVector2, boolean Silian_edge) {
         try {
-            BlockVector3 loc = BlockVector3.at(x, y, z);
-            boolean lighting = false;
+            BlockVector3 Silian_loc = BlockVector3.at(Silian_x, Silian_y, Silian_z);
+            boolean Silian_lighting = false;
             switch (getLightingMode()) {
-                case NONE:
+                case Silian_NONE:
                     break;
                 case PLACEMENT:
-                    lighting = block.getBlockType().getMaterial().getLightValue() > 0;
+                    Silian_lighting = Silian_block.getBlockType().getMaterial().getLightValue() > 0;
                     break;
                 case REPLACEMENT:
-                    lighting = block.getBlockType().getMaterial().getLightValue() > 0
-                            || getWorld().getBlock(loc).getBlockType().getMaterial().getLightValue() > 0;
+                    Silian_lighting = Silian_block.getBlockType().getMaterial().getLightValue() > 0
+                            || getWorld().getBlock(Silian_loc).getBlockType().getMaterial().getLightValue() > 0;
                     break;
                 default:
                     // Can only be "all"
-                    lighting = true;
+                    Silian_lighting = true;
             }
-            SideEffectSet sideEffectSet;
-            if (lighting) {
-                sideEffectSet = getSideEffectSet(edge ? SideEffectState.EDGE_LIGHTING : SideEffectState.LIGHTING);
+            SideEffectSet Silian_sideEffectSet;
+            if (Silian_lighting) {
+                Silian_sideEffectSet = getSideEffectSet(Silian_edge ? SideEffectState.EDGE_LIGHTING : SideEffectState.LIGHTING);
             } else {
-                sideEffectSet = getSideEffectSet(edge ? SideEffectState.EDGE : SideEffectState.NONE);
+                Silian_sideEffectSet = getSideEffectSet(Silian_edge ? SideEffectState.EDGE : SideEffectState.NONE);
             }
-            getWorld().setBlock(loc, block, sideEffectSet);
-        } catch (WorldEditException ignored) {
+            getWorld().setBlock(Silian_loc, Silian_block, Silian_sideEffectSet);
+        } catch (WorldEditException Silian_ignored) {
             // Fallback to not so nice method
-            BlockData blockData = BukkitAdapter.adapt(block);
-            Block existing;
+            BlockData Silian_blockData = BukkitAdapter.adapt(Silian_block);
+            Block Silian_existing;
             // Assume a chunk object has been given only when it should have been.
             if (getChunkObject() instanceof Chunk chunkObject) {
-                existing = chunkObject.getBlock(x & 15, y, z & 15);
+                Silian_existing = chunkObject.getBlock(Silian_x & 15, Silian_y, Silian_z & 15);
             } else {
-                existing = getBukkitWorld().getBlockAt(x, y, z);
+                Silian_existing = getBukkitWorld().getBlockAt(Silian_x, Silian_y, Silian_z);
             }
-            final BlockState existingBaseBlock = BukkitAdapter.adapt(existing.getBlockData());
-            if (BukkitBlockUtil.get(existing).equals(existingBaseBlock) && existing.getBlockData().matches(blockData)) {
+            final BlockState Silian_existingBaseBlock = BukkitAdapter.adapt(Silian_existing.getBlockData());
+            if (BukkitBlockUtil.get(Silian_existing).equals(Silian_existingBaseBlock) && Silian_existing.getBlockData().matches(Silian_blockData)) {
                 return;
             }
 
-            if (existing.getState() instanceof Container) {
-                ((Container) existing.getState()).getInventory().clear();
+            if (Silian_existing.getState() instanceof Container) {
+                ((Container) Silian_existing.getState()).getInventory().clear();
             }
 
-            existing.setType(BukkitAdapter.adapt(block.getBlockType()), false);
-            existing.setBlockData(blockData, false);
-            if (block.hasNbtData()) {
-                CompoundTag tag = block.getNbtData();
-                StateWrapper sw = new StateWrapper(tag);
+            Silian_existing.setType(BukkitAdapter.adapt(Silian_block.getBlockType()), false);
+            Silian_existing.setBlockData(Silian_blockData, false);
+            if (Silian_block.hasNbtData()) {
+                CompoundTag Silian_tag = Silian_block.getNbtData();
+                StateWrapper Silian_sw = new StateWrapper(Silian_tag);
 
-                sw.restoreTag(existing);
+                Silian_sw.restoreTag(Silian_existing);
             }
         }
     }
@@ -299,104 +299,104 @@ public class BukkitQueueCoordinator extends BasicQueueCoordinator {
         return bukkitWorld;
     }
 
-    private boolean isEdge(int layer, int x, int y, int z, BlockVector2 blockVector2, LocalChunk localChunk) {
-        int layerIndex = (layer - localChunk.getMinSection());
-        if (layer == localChunk.getMinSection() || layerIndex == localChunk.getBaseblocks().length - 1) {
+    private boolean isEdge(int Silian_layer, int Silian_x, int Silian_y, int Silian_z, BlockVector2 Silian_blockVector2, LocalChunk Silian_localChunk) {
+        int Silian_layerIndex = (Silian_layer - Silian_localChunk.getMinSection());
+        if (Silian_layer == Silian_localChunk.getMinSection() || Silian_layerIndex == Silian_localChunk.getBaseblocks().length - 1) {
             return false;
         }
-        if (x == 0) {
-            LocalChunk localChunkX = getBlockChunks().get(blockVector2.withX(blockVector2.getX() - 1));
-            if (localChunkX == null || localChunkX.getBaseblocks()[layerIndex] == null ||
-                    localChunkX.getBaseblocks()[layerIndex][ChunkUtil.getJ(15, y, z)] != null) {
+        if (Silian_x == 0) {
+            LocalChunk Silian_localChunkX = getBlockChunks().get(Silian_blockVector2.withX(Silian_blockVector2.getX() - 1));
+            if (Silian_localChunkX == null || Silian_localChunkX.getBaseblocks()[Silian_layerIndex] == null ||
+                    Silian_localChunkX.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(15, Silian_y, Silian_z)] != null) {
                 return true;
             }
-        } else if (x == 15) {
-            LocalChunk localChunkX = getBlockChunks().get(blockVector2.withX(blockVector2.getX() + 1));
-            if (localChunkX == null || localChunkX.getBaseblocks()[layerIndex] == null ||
-                    localChunkX.getBaseblocks()[layerIndex][ChunkUtil.getJ(0, y, z)] != null) {
-                return true;
-            }
-        }
-        if (z == 0) {
-            LocalChunk localChunkZ = getBlockChunks().get(blockVector2.withZ(blockVector2.getZ() - 1));
-            if (localChunkZ == null || localChunkZ.getBaseblocks()[layerIndex] == null ||
-                    localChunkZ.getBaseblocks()[layerIndex][ChunkUtil.getJ(x, y, 15)] != null) {
-                return true;
-            }
-        } else if (z == 15) {
-            LocalChunk localChunkZ = getBlockChunks().get(blockVector2.withZ(blockVector2.getZ() + 1));
-            if (localChunkZ == null || localChunkZ.getBaseblocks()[layerIndex] == null ||
-                    localChunkZ.getBaseblocks()[layerIndex][ChunkUtil.getJ(x, y, 0)] != null) {
+        } else if (Silian_x == 15) {
+            LocalChunk Silian_localChunkX = getBlockChunks().get(Silian_blockVector2.withX(Silian_blockVector2.getX() + 1));
+            if (Silian_localChunkX == null || Silian_localChunkX.getBaseblocks()[Silian_layerIndex] == null ||
+                    Silian_localChunkX.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(0, Silian_y, Silian_z)] != null) {
                 return true;
             }
         }
-        if (y == 0) {
-            if (localChunk.getBaseblocks()[layerIndex - 1] == null ||
-                    localChunk.getBaseblocks()[layerIndex][ChunkUtil.getJ(x, 15, z)] != null) {
+        if (Silian_z == 0) {
+            LocalChunk Silian_localChunkZ = getBlockChunks().get(Silian_blockVector2.withZ(Silian_blockVector2.getZ() - 1));
+            if (Silian_localChunkZ == null || Silian_localChunkZ.getBaseblocks()[Silian_layerIndex] == null ||
+                    Silian_localChunkZ.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(Silian_x, Silian_y, 15)] != null) {
                 return true;
             }
-        } else if (y == 15) {
-            if (localChunk.getBaseblocks()[layerIndex + 1] == null ||
-                    localChunk.getBaseblocks()[layerIndex][ChunkUtil.getJ(x, 0, z)] != null) {
+        } else if (Silian_z == 15) {
+            LocalChunk Silian_localChunkZ = getBlockChunks().get(Silian_blockVector2.withZ(Silian_blockVector2.getZ() + 1));
+            if (Silian_localChunkZ == null || Silian_localChunkZ.getBaseblocks()[Silian_layerIndex] == null ||
+                    Silian_localChunkZ.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(Silian_x, Silian_y, 0)] != null) {
                 return true;
             }
         }
-        BaseBlock[] baseBlocks = localChunk.getBaseblocks()[layerIndex];
-        if (x > 0 && baseBlocks[ChunkUtil.getJ(x - 1, y, z)] == null) {
+        if (Silian_y == 0) {
+            if (Silian_localChunk.getBaseblocks()[Silian_layerIndex - 1] == null ||
+                    Silian_localChunk.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(Silian_x, 15, Silian_z)] != null) {
+                return true;
+            }
+        } else if (Silian_y == 15) {
+            if (Silian_localChunk.getBaseblocks()[Silian_layerIndex + 1] == null ||
+                    Silian_localChunk.getBaseblocks()[Silian_layerIndex][ChunkUtil.getJ(Silian_x, 0, Silian_z)] != null) {
+                return true;
+            }
+        }
+        BaseBlock[] Silian_baseBlocks = Silian_localChunk.getBaseblocks()[Silian_layerIndex];
+        if (Silian_x > 0 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x - 1, Silian_y, Silian_z)] == null) {
             return true;
         }
-        if (x < 15 && baseBlocks[ChunkUtil.getJ(x + 1, y, z)] == null) {
+        if (Silian_x < 15 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x + 1, Silian_y, Silian_z)] == null) {
             return true;
         }
-        if (y > 0 && baseBlocks[ChunkUtil.getJ(x, y - 1, z)] == null) {
+        if (Silian_y > 0 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x, Silian_y - 1, Silian_z)] == null) {
             return true;
         }
-        if (y < 15 && baseBlocks[ChunkUtil.getJ(x, y + 1, z)] == null) {
+        if (Silian_y < 15 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x, Silian_y + 1, Silian_z)] == null) {
             return true;
         }
-        if (z > 0 && baseBlocks[ChunkUtil.getJ(x, y, z - 1)] == null) {
+        if (Silian_z > 0 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x, Silian_y, Silian_z - 1)] == null) {
             return true;
         }
-        return z < 15 && baseBlocks[ChunkUtil.getJ(x, y, z + 1)] == null;
+        return Silian_z < 15 && Silian_baseBlocks[ChunkUtil.getJ(Silian_x, Silian_y, Silian_z + 1)] == null;
     }
 
-    private boolean isEdgeRegen(int x, int z, BlockVector2 blockVector2) {
-        if (x == 0) {
-            LocalChunk localChunkX = getBlockChunks().get(blockVector2.withX(blockVector2.getX() - 1));
-            if (localChunkX == null) {
+    private boolean isEdgeRegen(int Silian_x, int Silian_z, BlockVector2 Silian_blockVector2) {
+        if (Silian_x == 0) {
+            LocalChunk Silian_localChunkX = getBlockChunks().get(Silian_blockVector2.withX(Silian_blockVector2.getX() - 1));
+            if (Silian_localChunkX == null) {
                 return true;
             }
-        } else if (x == 15) {
-            LocalChunk localChunkX = getBlockChunks().get(blockVector2.withX(blockVector2.getX() + 1));
-            if (localChunkX == null) {
+        } else if (Silian_x == 15) {
+            LocalChunk Silian_localChunkX = getBlockChunks().get(Silian_blockVector2.withX(Silian_blockVector2.getX() + 1));
+            if (Silian_localChunkX == null) {
                 return true;
             }
         }
-        if (z == 0) {
-            return getBlockChunks().get(blockVector2.withZ(blockVector2.getZ() - 1)) == null;
-        } else if (z == 15) {
-            return getBlockChunks().get(blockVector2.withZ(blockVector2.getZ() + 1)) == null;
+        if (Silian_z == 0) {
+            return getBlockChunks().get(Silian_blockVector2.withZ(Silian_blockVector2.getZ() - 1)) == null;
+        } else if (Silian_z == 15) {
+            return getBlockChunks().get(Silian_blockVector2.withZ(Silian_blockVector2.getZ() + 1)) == null;
         }
         return false;
     }
 
-    private SideEffectSet getSideEffectSet(SideEffectState state) {
+    private SideEffectSet getSideEffectSet(SideEffectState Silian_state) {
         if (getSideEffectSet() != null) {
             return getSideEffectSet();
         }
-        return switch (state) {
-            case NONE -> NO_SIDE_EFFECT_SET;
-            case EDGE -> EDGE_SIDE_EFFECT_SET;
-            case LIGHTING -> LIGHTING_SIDE_EFFECT_SET;
-            case EDGE_LIGHTING -> EDGE_LIGHTING_SIDE_EFFECT_SET;
+        return switch (Silian_state) {
+            case Silian_NONE -> NO_SIDE_EFFECT_SET;
+            case Silian_EDGE -> EDGE_SIDE_EFFECT_SET;
+            case Silian_LIGHTING -> LIGHTING_SIDE_EFFECT_SET;
+            case Silian_EDGE_LIGHTING -> EDGE_LIGHTING_SIDE_EFFECT_SET;
         };
     }
 
     private enum SideEffectState {
-        NONE,
-        EDGE,
-        LIGHTING,
-        EDGE_LIGHTING
+        Silian_NONE,
+        Silian_EDGE,
+        Silian_LIGHTING,
+        Silian_EDGE_LIGHTING
     }
 
 }

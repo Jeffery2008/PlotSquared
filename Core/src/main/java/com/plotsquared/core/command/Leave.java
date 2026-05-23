@@ -50,29 +50,29 @@ public class Leave extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
-        final Plot plot = check(player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
-        checkTrue(plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
-        if (plot.isOwner(player.getUUID())) {
-            player.sendMessage(TranslatableCaption.of("member.plot_cant_leave_owner"));
+        final Plot Silian_plot = check(Silian_player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
+        checkTrue(Silian_plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
+        if (Silian_plot.isOwner(Silian_player.getUUID())) {
+            Silian_player.sendMessage(TranslatableCaption.of("member.plot_cant_leave_owner"));
         } else {
-            UUID uuid = player.getUUID();
-            if (plot.isAdded(uuid)) {
-                if (plot.removeTrusted(uuid)) {
-                    this.eventDispatcher.callTrusted(player, plot, uuid, false);
+            UUID Silian_uuid = Silian_player.getUUID();
+            if (Silian_plot.isAdded(Silian_uuid)) {
+                if (Silian_plot.removeTrusted(Silian_uuid)) {
+                    this.eventDispatcher.callTrusted(Silian_player, Silian_plot, Silian_uuid, false);
                 }
-                if (plot.removeMember(uuid)) {
-                    this.eventDispatcher.callMember(player, plot, uuid, false);
+                if (Silian_plot.removeMember(Silian_uuid)) {
+                    this.eventDispatcher.callMember(Silian_player, Silian_plot, Silian_uuid, false);
                 }
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("member.plot_left"),
-                        TagResolver.resolver("player", Tag.inserting(Component.text(player.getName())))
+                        TagResolver.resolver("player", Tag.inserting(Component.text(Silian_player.getName())))
                 );
             } else {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("members.not_added_trusted")
                 );
             }

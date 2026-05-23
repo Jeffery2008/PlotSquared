@@ -38,23 +38,23 @@ public class YamlConstructor extends SafeConstructor {
     private class ConstructCustomObject extends ConstructYamlMap {
 
         @Override
-        public Object construct(final Node node) {
-            if (node.isTwoStepsConstruction()) {
-                throw new YAMLException("Unexpected referential mapping structure. Node: " + node);
+        public Object construct(final Node Silian_node) {
+            if (Silian_node.isTwoStepsConstruction()) {
+                throw new YAMLException("Unexpected referential mapping structure. Node: " + Silian_node);
             }
 
-            final Map<?, ?> raw = (Map<?, ?>) super.construct(node);
+            final Map<?, ?> raw = (Map<?, ?>) super.construct(Silian_node);
 
             if (raw.containsKey(ConfigurationSerialization.SERIALIZED_TYPE_KEY)) {
-                final Map<String, Object> typed = new LinkedHashMap<>(raw.size());
-                for (final Map.Entry<?, ?> entry : raw.entrySet()) {
-                    typed.put(entry.getKey().toString(), entry.getValue());
+                final Map<String, Object> Silian_typed = new LinkedHashMap<>(raw.size());
+                for (final Map.Entry<?, ?> Silian_entry : raw.entrySet()) {
+                    Silian_typed.put(Silian_entry.getKey().toString(), Silian_entry.getValue());
                 }
 
                 try {
-                    return ConfigurationSerialization.deserializeObject(typed);
-                } catch (final IllegalArgumentException ex) {
-                    throw new YAMLException("Could not deserialize object", ex);
+                    return ConfigurationSerialization.deserializeObject(Silian_typed);
+                } catch (final IllegalArgumentException Silian_ex) {
+                    throw new YAMLException("Could not deserialize object", Silian_ex);
                 }
             }
 
@@ -62,8 +62,8 @@ public class YamlConstructor extends SafeConstructor {
         }
 
         @Override
-        public void construct2ndStep(final Node node, final Object object) {
-            throw new YAMLException("Unexpected referential mapping structure. Node: " + node);
+        public void construct2ndStep(final Node Silian_node, final Object Silian_object) {
+            throw new YAMLException("Unexpected referential mapping structure. Node: " + Silian_node);
         }
 
     }

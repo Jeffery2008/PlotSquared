@@ -47,12 +47,12 @@ import java.util.stream.Collectors;
 public enum CommonSetupSteps implements SetupStep {
     CHOOSE_GENERATOR(TranslatableCaption.of("setup.setup_init")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String arg) {
-            if (!SetupUtils.generators.containsKey(arg)) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_generator_error"));
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_arg) {
+            if (!SetupUtils.generators.containsKey(Silian_arg)) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_generator_error"));
                 return this; // invalid input -> same setup step
             }
-            builder.generatorName(arg);
+            Silian_builder.generatorName(Silian_arg);
             return CommonSetupSteps.CHOOSE_PLOT_AREA_TYPE; // proceed with next step
         }
 
@@ -70,36 +70,36 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_PLOT_AREA_TYPE(PlotAreaType.class, TranslatableCaption.of("setup.setup_world_type")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String arg) {
-            Optional<PlotAreaType> plotAreaType = PlotAreaType.fromString(arg);
-            if (!plotAreaType.isPresent()) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_type_error"));
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_arg) {
+            Optional<PlotAreaType> Silian_plotAreaType = PlotAreaType.fromString(Silian_arg);
+            if (!Silian_plotAreaType.isPresent()) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_type_error"));
                 return this;
             }
-            builder.plotAreaType(plotAreaType.get());
-            GeneratorWrapper<?> gen = SetupUtils.generators.get(builder.generatorName());
-            if (builder.plotAreaType() == PlotAreaType.NORMAL) {
-                if (builder.settingsNodesWrapper() == null) {
-                    builder.plotManager(builder.generatorName());
-                    builder.settingsNodesWrapper(CommonSetupSteps.wrap(builder.plotManager()));
-                    SetupUtils.generators.get(builder.plotManager()).getPlotGenerator()
-                            .processAreaSetup(builder);
+            Silian_builder.plotAreaType(Silian_plotAreaType.get());
+            GeneratorWrapper<?> Silian_gen = SetupUtils.generators.get(Silian_builder.generatorName());
+            if (Silian_builder.plotAreaType() == PlotAreaType.NORMAL) {
+                if (Silian_builder.settingsNodesWrapper() == null) {
+                    Silian_builder.plotManager(Silian_builder.generatorName());
+                    Silian_builder.settingsNodesWrapper(CommonSetupSteps.wrap(Silian_builder.plotManager()));
+                    SetupUtils.generators.get(Silian_builder.plotManager()).getPlotGenerator()
+                            .processAreaSetup(Silian_builder);
                 }
-                return builder.settingsNodesWrapper().getFirstStep();
+                return Silian_builder.settingsNodesWrapper().getFirstStep();
             } else {
-                if (gen.isFull()) {
-                    builder.plotManager(builder.generatorName());
-                    builder.generatorName(null);
-                    builder.settingsNodesWrapper(CommonSetupSteps.wrap(builder.plotManager()));
-                    SetupUtils.generators.get(builder.plotManager()).getPlotGenerator()
-                            .processAreaSetup(builder);
+                if (Silian_gen.isFull()) {
+                    Silian_builder.plotManager(Silian_builder.generatorName());
+                    Silian_builder.generatorName(null);
+                    Silian_builder.settingsNodesWrapper(CommonSetupSteps.wrap(Silian_builder.plotManager()));
+                    SetupUtils.generators.get(Silian_builder.plotManager()).getPlotGenerator()
+                            .processAreaSetup(Silian_builder);
                 } else {
-                    builder.plotManager(PlotSquared.platform().pluginName());
-                    plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_generator_error"));
-                    builder.settingsNodesWrapper(CommonSetupSteps.wrap(builder.plotManager()));
+                    Silian_builder.plotManager(PlotSquared.platform().pluginName());
+                    Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_generator_error"));
+                    Silian_builder.settingsNodesWrapper(CommonSetupSteps.wrap(Silian_builder.plotManager()));
                     // TODO why is processSetup not called here?
                 }
-                if (builder.plotAreaType() == PlotAreaType.PARTIAL) {
+                if (Silian_builder.plotAreaType() == PlotAreaType.PARTIAL) {
                     return CHOOSE_AREA_ID;
                 } else {
                     return CHOOSE_TERRAIN_TYPE;
@@ -115,18 +115,18 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_AREA_ID(TranslatableCaption.of("setup.setup_area_name")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
-            if (!StringMan.isAlphanumericUnd(argument)) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_non_alphanumerical"));
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
+            if (!StringMan.isAlphanumericUnd(Silian_argument)) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_non_alphanumerical"));
                 return this;
             }
-            for (PlotArea area : PlotSquared.get().getPlotAreaManager().getAllPlotAreas()) {
-                if (area.getId() != null && area.getId().equalsIgnoreCase(argument)) {
-                    plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_invalid_id"));
+            for (PlotArea Silian_area : PlotSquared.get().getPlotAreaManager().getAllPlotAreas()) {
+                if (Silian_area.getId() != null && Silian_area.getId().equalsIgnoreCase(Silian_argument)) {
+                    Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_invalid_id"));
                     return this;
                 }
             }
-            builder.areaName(argument);
+            Silian_builder.areaName(Silian_argument);
             return CHOOSE_MINIMUM_PLOT_ID;
         }
 
@@ -138,14 +138,14 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_MINIMUM_PLOT_ID(TranslatableCaption.of("setup.setup_area_min_plot_id")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
             try {
-                builder.minimumId(PlotId.fromString(argument));
-            } catch (IllegalArgumentException ignored) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_min_plot_id_error"));
+                Silian_builder.minimumId(PlotId.fromString(Silian_argument));
+            } catch (IllegalArgumentException Silian_ignored) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_min_plot_id_error"));
                 return this;
-            } catch (IllegalStateException ignored) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_plot_id_greater_than_minimum"));
+            } catch (IllegalStateException Silian_ignored) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_plot_id_greater_than_minimum"));
                 return this;
             }
             return CHOOSE_MAXIMUM_PLOT_ID;
@@ -158,14 +158,14 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_MAXIMUM_PLOT_ID(TranslatableCaption.of("setup.setup_area_max_plot_id")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
             try {
-                builder.maximumId(PlotId.fromString(argument));
-            } catch (IllegalArgumentException ignored) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_max_plot_id_error"));
+                Silian_builder.maximumId(PlotId.fromString(Silian_argument));
+            } catch (IllegalArgumentException Silian_ignored) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_max_plot_id_error"));
                 return this;
-            } catch (IllegalStateException ignored) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_plot_id_greater_than_minimum"));
+            } catch (IllegalStateException Silian_ignored) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_area_plot_id_greater_than_minimum"));
                 return this;
             }
             return CHOOSE_TERRAIN_TYPE;
@@ -178,19 +178,19 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_TERRAIN_TYPE(PlotAreaTerrainType.class, TranslatableCaption.of("setup.setup_partial_area")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
-            Optional<PlotAreaTerrainType> optTerrain;
-            if (!(optTerrain = PlotAreaTerrainType.fromString(argument))
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
+            Optional<PlotAreaTerrainType> Silian_optTerrain;
+            if (!(Silian_optTerrain = PlotAreaTerrainType.fromString(Silian_argument))
                     .isPresent()) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_partial_area_error"));
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_partial_area_error"));
                 return this;
             }
-            builder.terrainType(optTerrain.get());
-            if (builder.settingsNodesWrapper() == null) {
-                builder.settingsNodesWrapper(CommonSetupSteps.wrap(builder.plotManager()));
+            Silian_builder.terrainType(Silian_optTerrain.get());
+            if (Silian_builder.settingsNodesWrapper() == null) {
+                Silian_builder.settingsNodesWrapper(CommonSetupSteps.wrap(Silian_builder.plotManager()));
             }
-            SettingsNodesWrapper wrapper = builder.settingsNodesWrapper();
-            return wrapper.getFirstStep();
+            SettingsNodesWrapper Silian_wrapper = Silian_builder.settingsNodesWrapper();
+            return Silian_wrapper.getFirstStep();
         }
 
         @Nullable
@@ -201,39 +201,39 @@ public enum CommonSetupSteps implements SetupStep {
     },
     CHOOSE_WORLD_NAME(TranslatableCaption.of("setup.setup_world_name")) {
         @Override
-        public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
-            if (!isValidWorldName(argument)) {
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_name_format"));
+        public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
+            if (!isValidWorldName(Silian_argument)) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_name_format"));
                 return this;
             }
-            if (PlotSquared.platform().worldUtil().isWorld(argument)) {
-                if (PlotSquared.get().getPlotAreaManager().hasPlotArea(argument)) {
-                    plotPlayer.sendMessage(
+            if (PlotSquared.platform().worldUtil().isWorld(Silian_argument)) {
+                if (PlotSquared.get().getPlotAreaManager().hasPlotArea(Silian_argument)) {
+                    Silian_plotPlayer.sendMessage(
                             TranslatableCaption.of("setup.setup_world_taken"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(argument)))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_argument)))
                     );
                     return this;
                 }
-                plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_apply_plotsquared"));
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_world_apply_plotsquared"));
             }
-            builder.worldName(argument);
-            try (final MetaDataAccess<SetupProcess> setupAccess = plotPlayer.accessTemporaryMetaData(
+            Silian_builder.worldName(Silian_argument);
+            try (final MetaDataAccess<SetupProcess> Silian_setupAccess = Silian_plotPlayer.accessTemporaryMetaData(
                     PlayerMetaDataKeys.TEMPORARY_SETUP)) {
-                setupAccess.remove();
+                Silian_setupAccess.remove();
             }
-            String world;
-            if (builder.setupManager() == null) {
-                world = PlotSquared.platform().injector().getInstance(SetupUtils.class).setupWorld(builder);
+            String Silian_world;
+            if (Silian_builder.setupManager() == null) {
+                Silian_world = PlotSquared.platform().injector().getInstance(SetupUtils.class).setupWorld(Silian_builder);
             } else {
-                world = builder.setupManager().setupWorld(builder);
+                Silian_world = Silian_builder.setupManager().setupWorld(Silian_builder);
             }
             try {
-                plotPlayer.teleport(PlotSquared.platform().worldUtil().getSpawn(world), TeleportCause.COMMAND_SETUP);
-            } catch (Exception e) {
-                plotPlayer.sendMessage(TranslatableCaption.of("errors.error_console"));
-                e.printStackTrace();
+                Silian_plotPlayer.teleport(PlotSquared.platform().worldUtil().getSpawn(Silian_world), TeleportCause.COMMAND_SETUP);
+            } catch (Exception Silian_e) {
+                Silian_plotPlayer.sendMessage(TranslatableCaption.of("errors.error_console"));
+                Silian_e.printStackTrace();
             }
-            plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_finished"));
+            Silian_plotPlayer.sendMessage(TranslatableCaption.of("setup.setup_finished"));
             return null;
         }
 
@@ -262,29 +262,29 @@ public enum CommonSetupSteps implements SetupStep {
         this.suggestions = Collections.emptyList();
     }
 
-    <E extends Enum<E>> CommonSetupSteps(@NonNull Class<E> argumentType, Caption description) {
-        this(enumToStrings(argumentType), description);
+    <E extends Enum<E>> CommonSetupSteps(@NonNull Class<E> Silian_argumentType, Caption description) {
+        this(enumToStrings(Silian_argumentType), description);
     }
 
-    private static <E extends Enum<E>> Collection<String> enumToStrings(Class<E> type) {
-        return Arrays.stream(type.getEnumConstants()).map(e -> e.toString().toLowerCase()).collect(Collectors.toList());
+    private static <E extends Enum<E>> Collection<String> enumToStrings(Class<E> Silian_type) {
+        return Arrays.stream(Silian_type.getEnumConstants()).map(Silian_e -> Silian_e.toString().toLowerCase()).collect(Collectors.toList());
     }
 
-    private static SettingsNodesWrapper wrap(String plotManager) {
-        return new SettingsNodesWrapper(SetupUtils.generators.get(plotManager).getPlotGenerator()
+    private static SettingsNodesWrapper wrap(String Silian_plotManager) {
+        return new SettingsNodesWrapper(SetupUtils.generators.get(Silian_plotManager).getPlotGenerator()
                 .getNewPlotArea("CheckingPlotSquaredGenerator", null, null, null)
                 .getSettingNodes(), CHOOSE_WORLD_NAME);
     }
 
-    private static boolean isValidWorldName(String s) {
-        return s
+    private static boolean isValidWorldName(String Silian_s) {
+        return Silian_s
                 .chars()
-                .allMatch((i) -> i == 95 || i == 45 || i >= 97 && i <= 122 || i >= 65 && i <= 90 || i >= 48 && i <= 57 || i == 46);
+                .allMatch((Silian_i) -> Silian_i == 95 || Silian_i == 45 || Silian_i >= 97 && Silian_i <= 122 || Silian_i >= 65 && Silian_i <= 90 || Silian_i >= 48 && Silian_i <= 57 || Silian_i == 46);
     }
 
     @Override
-    public void announce(PlotPlayer<?> plotPlayer) {
-        plotPlayer.sendMessage(this.description);
+    public void announce(PlotPlayer<?> Silian_plotPlayer) {
+        Silian_plotPlayer.sendMessage(this.description);
     }
 
     public @NonNull Collection<String> getSuggestions() {

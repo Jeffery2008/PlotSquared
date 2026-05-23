@@ -118,9 +118,9 @@ public class BukkitUtil extends WorldUtil {
      * @param player Bukkit player
      * @return PlotSquared player
      */
-    public static @NonNull BukkitPlayer adapt(final @NonNull Player player) {
+    public static @NonNull BukkitPlayer adapt(final @NonNull Player Silian_player) {
         final PlayerManager<?, ?> playerManager = PlotSquared.platform().playerManager();
-        return ((BukkitPlayerManager) playerManager).getPlayer(player);
+        return ((BukkitPlayerManager) playerManager).getPlayer(Silian_player);
     }
 
     /**
@@ -130,13 +130,13 @@ public class BukkitUtil extends WorldUtil {
      * @param location Bukkit location
      * @return PlotSquared location
      */
-    public static @NonNull Location adapt(final org.bukkit.@NonNull Location location) {
+    public static @NonNull Location adapt(final org.bukkit.@NonNull Location Silian_location) {
         return Location
                 .at(
-                        com.plotsquared.bukkit.util.BukkitWorld.of(location.getWorld()),
-                        MathMan.roundInt(location.getX()),
-                        MathMan.roundInt(location.getY()),
-                        MathMan.roundInt(location.getZ())
+                        com.plotsquared.bukkit.util.BukkitWorld.of(Silian_location.getWorld()),
+                        MathMan.roundInt(Silian_location.getX()),
+                        MathMan.roundInt(Silian_location.getY()),
+                        MathMan.roundInt(Silian_location.getZ())
                 );
     }
 
@@ -147,15 +147,15 @@ public class BukkitUtil extends WorldUtil {
      * @param location Bukkit location
      * @return PlotSquared location
      */
-    public static @NonNull Location adaptComplete(final org.bukkit.@NonNull Location location) {
+    public static @NonNull Location adaptComplete(final org.bukkit.@NonNull Location Silian_location) {
         return Location
                 .at(
-                        com.plotsquared.bukkit.util.BukkitWorld.of(location.getWorld()),
-                        MathMan.roundInt(location.getX()),
-                        MathMan.roundInt(location.getY()),
-                        MathMan.roundInt(location.getZ()),
-                        location.getYaw(),
-                        location.getPitch()
+                        com.plotsquared.bukkit.util.BukkitWorld.of(Silian_location.getWorld()),
+                        MathMan.roundInt(Silian_location.getX()),
+                        MathMan.roundInt(Silian_location.getY()),
+                        MathMan.roundInt(Silian_location.getZ()),
+                        Silian_location.getYaw(),
+                        Silian_location.getPitch()
                 );
     }
 
@@ -166,12 +166,12 @@ public class BukkitUtil extends WorldUtil {
      * @param location PlotSquared location
      * @return Bukkit location
      */
-    public static org.bukkit.@NonNull Location adapt(final @NonNull Location location) {
+    public static org.bukkit.@NonNull Location adapt(final @NonNull Location Silian_location) {
         return new org.bukkit.Location(
-                (World) location.getWorld().getPlatformWorld(),
-                location.getX(),
-                location.getY(),
-                location.getZ()
+                (World) Silian_location.getWorld().getPlatformWorld(),
+                Silian_location.getX(),
+                Silian_location.getY(),
+                Silian_location.getZ()
         );
     }
 
@@ -181,312 +181,312 @@ public class BukkitUtil extends WorldUtil {
      * @param string World name
      * @return World if it exists, or {@code null}
      */
-    public static @Nullable World getWorld(final @NonNull String string) {
-        return Bukkit.getWorld(string);
+    public static @Nullable World getWorld(final @NonNull String Silian_string) {
+        return Bukkit.getWorld(Silian_string);
     }
 
     private static void ensureLoaded(
-            final @NonNull String world,
-            final int x,
-            final int z,
-            final @NonNull Consumer<Chunk> chunkConsumer
+            final @NonNull String Silian_world,
+            final int Silian_x,
+            final int Silian_z,
+            final @NonNull Consumer<Chunk> Silian_chunkConsumer
     ) {
-        PaperLib.getChunkAtAsync(Objects.requireNonNull(getWorld(world)), x >> 4, z >> 4, true)
-                .thenAccept(chunk -> ensureMainThread(chunkConsumer, chunk));
+        PaperLib.getChunkAtAsync(Objects.requireNonNull(getWorld(Silian_world)), Silian_x >> 4, Silian_z >> 4, true)
+                .thenAccept(Silian_chunk -> ensureMainThread(Silian_chunkConsumer, Silian_chunk));
     }
 
-    private static void ensureLoaded(final @NonNull Location location, final @NonNull Consumer<Chunk> chunkConsumer) {
-        PaperLib.getChunkAtAsync(adapt(location), true).thenAccept(chunk -> ensureMainThread(chunkConsumer, chunk));
+    private static void ensureLoaded(final @NonNull Location Silian_location, final @NonNull Consumer<Chunk> Silian_chunkConsumer) {
+        PaperLib.getChunkAtAsync(adapt(Silian_location), true).thenAccept(Silian_chunk -> ensureMainThread(Silian_chunkConsumer, Silian_chunk));
     }
 
-    private static <T> void ensureMainThread(final @NonNull Consumer<T> consumer, final @NonNull T value) {
+    private static <T> void ensureMainThread(final @NonNull Consumer<T> Silian_consumer, final @NonNull T Silian_value) {
         if (Bukkit.isPrimaryThread()) {
-            consumer.accept(value);
+            Silian_consumer.accept(Silian_value);
         } else {
-            Bukkit.getScheduler().runTask(BukkitPlatform.getPlugin(BukkitPlatform.class), () -> consumer.accept(value));
+            Bukkit.getScheduler().runTask(BukkitPlatform.getPlugin(BukkitPlatform.class), () -> Silian_consumer.accept(Silian_value));
         }
     }
 
     @Override
-    public boolean isBlockSame(final @NonNull BlockState block1, final @NonNull BlockState block2) {
-        if (block1.equals(block2)) {
+    public boolean isBlockSame(final @NonNull BlockState Silian_block1, final @NonNull BlockState Silian_block2) {
+        if (Silian_block1.equals(Silian_block2)) {
             return true;
         }
-        final Material mat1 = BukkitAdapter.adapt(block1.getBlockType());
-        final Material mat2 = BukkitAdapter.adapt(block2.getBlockType());
-        return mat1 == mat2;
+        final Material Silian_mat1 = BukkitAdapter.adapt(Silian_block1.getBlockType());
+        final Material Silian_mat2 = BukkitAdapter.adapt(Silian_block2.getBlockType());
+        return Silian_mat1 == Silian_mat2;
     }
 
     @Override
-    public boolean isWorld(final @NonNull String worldName) {
-        return getWorld(worldName) != null;
+    public boolean isWorld(final @NonNull String Silian_worldName) {
+        return getWorld(Silian_worldName) != null;
     }
 
     @Override
-    public void getBiome(final @NonNull String world, final int x, final int z, final @NonNull Consumer<BiomeType> result) {
-        ensureLoaded(world, x, z, chunk -> result.accept(BukkitAdapter.adapt(getWorld(world).getBiome(x, z))));
+    public void getBiome(final @NonNull String Silian_world, final int Silian_x, final int Silian_z, final @NonNull Consumer<BiomeType> Silian_result) {
+        ensureLoaded(Silian_world, Silian_x, Silian_z, Silian_chunk -> Silian_result.accept(BukkitAdapter.adapt(getWorld(Silian_world).getBiome(Silian_x, Silian_z))));
     }
 
     @Override
-    public @NonNull BiomeType getBiomeSynchronous(final @NonNull String world, final int x, final int z) {
-        return BukkitAdapter.adapt(Objects.requireNonNull(getWorld(world)).getBiome(x, z));
+    public @NonNull BiomeType getBiomeSynchronous(final @NonNull String Silian_world, final int Silian_x, final int Silian_z) {
+        return BukkitAdapter.adapt(Objects.requireNonNull(getWorld(Silian_world)).getBiome(Silian_x, Silian_z));
     }
 
     @Override
-    public void getHighestBlock(final @NonNull String world, final int x, final int z, final @NonNull IntConsumer result) {
-        ensureLoaded(world, x, z, chunk -> {
-            final World bukkitWorld = Objects.requireNonNull(getWorld(world));
+    public void getHighestBlock(final @NonNull String Silian_world, final int Silian_x, final int Silian_z, final @NonNull IntConsumer Silian_result) {
+        ensureLoaded(Silian_world, Silian_x, Silian_z, Silian_chunk -> {
+            final World Silian_bukkitWorld = Objects.requireNonNull(getWorld(Silian_world));
             // Skip top and bottom block
-            int air = 1;
-            int maxY = com.plotsquared.bukkit.util.BukkitWorld.getMaxWorldHeight(bukkitWorld);
-            int minY = com.plotsquared.bukkit.util.BukkitWorld.getMinWorldHeight(bukkitWorld);
-            for (int y = maxY - 1; y >= minY; y--) {
-                Block block = bukkitWorld.getBlockAt(x, y, z);
-                Material type = block.getType();
-                if (type.isSolid()) {
-                    if (air > 1) {
-                        result.accept(y);
+            int Silian_air = 1;
+            int Silian_maxY = com.plotsquared.bukkit.util.BukkitWorld.getMaxWorldHeight(Silian_bukkitWorld);
+            int Silian_minY = com.plotsquared.bukkit.util.BukkitWorld.getMinWorldHeight(Silian_bukkitWorld);
+            for (int Silian_y = Silian_maxY - 1; Silian_y >= Silian_minY; Silian_y--) {
+                Block Silian_block = Silian_bukkitWorld.getBlockAt(Silian_x, Silian_y, Silian_z);
+                Material Silian_type = Silian_block.getType();
+                if (Silian_type.isSolid()) {
+                    if (Silian_air > 1) {
+                        Silian_result.accept(Silian_y);
                         return;
                     }
-                    air = 0;
+                    Silian_air = 0;
                 } else {
-                    if (block.isLiquid()) {
-                        result.accept(y);
+                    if (Silian_block.isLiquid()) {
+                        Silian_result.accept(Silian_y);
                         return;
                     }
-                    air++;
+                    Silian_air++;
                 }
             }
-            result.accept(bukkitWorld.getMaxHeight() - 1);
+            Silian_result.accept(Silian_bukkitWorld.getMaxHeight() - 1);
         });
     }
 
     @Override
     @NonNegative
-    public int getHighestBlockSynchronous(final @NonNull String world, final int x, final int z) {
-        final World bukkitWorld = Objects.requireNonNull(getWorld(world));
+    public int getHighestBlockSynchronous(final @NonNull String Silian_world, final int Silian_x, final int Silian_z) {
+        final World Silian_bukkitWorld = Objects.requireNonNull(getWorld(Silian_world));
         // Skip top and bottom block
-        int air = 1;
-        int maxY = com.plotsquared.bukkit.util.BukkitWorld.getMaxWorldHeight(bukkitWorld);
-        int minY = com.plotsquared.bukkit.util.BukkitWorld.getMinWorldHeight(bukkitWorld);
-        for (int y = maxY - 1; y >= minY; y--) {
-            Block block = bukkitWorld.getBlockAt(x, y, z);
-            Material type = block.getType();
-            if (type.isSolid()) {
-                if (air > 1) {
-                    return y;
+        int Silian_air = 1;
+        int Silian_maxY = com.plotsquared.bukkit.util.BukkitWorld.getMaxWorldHeight(Silian_bukkitWorld);
+        int Silian_minY = com.plotsquared.bukkit.util.BukkitWorld.getMinWorldHeight(Silian_bukkitWorld);
+        for (int Silian_y = Silian_maxY - 1; Silian_y >= Silian_minY; Silian_y--) {
+            Block Silian_block = Silian_bukkitWorld.getBlockAt(Silian_x, Silian_y, Silian_z);
+            Material Silian_type = Silian_block.getType();
+            if (Silian_type.isSolid()) {
+                if (Silian_air > 1) {
+                    return Silian_y;
                 }
-                air = 0;
+                Silian_air = 0;
             } else {
-                if (block.isLiquid()) {
-                    return y;
+                if (Silian_block.isLiquid()) {
+                    return Silian_y;
                 }
-                air++;
+                Silian_air++;
             }
         }
-        return bukkitWorld.getMaxHeight() - 1;
+        return Silian_bukkitWorld.getMaxHeight() - 1;
     }
 
     @Override
-    public @NonNull String[] getSignSynchronous(final @NonNull Location location) {
-        Block block = Objects.requireNonNull(getWorld(location.getWorldName())).getBlockAt(
-                location.getX(),
-                location.getY(),
-                location.getZ()
+    public @NonNull String[] getSignSynchronous(final @NonNull Location Silian_location) {
+        Block Silian_block = Objects.requireNonNull(getWorld(Silian_location.getWorldName())).getBlockAt(
+                Silian_location.getX(),
+                Silian_location.getY(),
+                Silian_location.getZ()
         );
         try {
             return TaskManager.getPlatformImplementation().sync(() -> {
-                if (block.getState() instanceof Sign sign) {
-                    return sign.getLines();
+                if (Silian_block.getState() instanceof Sign Silian_sign) {
+                    return Silian_sign.getLines();
                 }
                 return new String[0];
             });
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
         return new String[0];
     }
 
     @Override
-    public @NonNull Location getSpawn(final @NonNull String world) {
-        final org.bukkit.Location temp = getWorld(world).getSpawnLocation();
-        return Location.at(world, temp.getBlockX(), temp.getBlockY(), temp.getBlockZ(), temp.getYaw(), temp.getPitch());
+    public @NonNull Location getSpawn(final @NonNull String Silian_world) {
+        final org.bukkit.Location Silian_temp = getWorld(Silian_world).getSpawnLocation();
+        return Location.at(Silian_world, Silian_temp.getBlockX(), Silian_temp.getBlockY(), Silian_temp.getBlockZ(), Silian_temp.getYaw(), Silian_temp.getPitch());
     }
 
     @Override
-    public void setSpawn(final @NonNull Location location) {
-        final World world = getWorld(location.getWorldName());
-        if (world != null) {
-            world.setSpawnLocation(location.getX(), location.getY(), location.getZ());
+    public void setSpawn(final @NonNull Location Silian_location) {
+        final World Silian_world = getWorld(Silian_location.getWorldName());
+        if (Silian_world != null) {
+            Silian_world.setSpawnLocation(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
         }
     }
 
     @Override
-    public void saveWorld(final @NonNull String worldName) {
-        final World world = getWorld(worldName);
-        if (world != null) {
-            world.save();
+    public void saveWorld(final @NonNull String Silian_worldName) {
+        final World Silian_world = getWorld(Silian_worldName);
+        if (Silian_world != null) {
+            Silian_world.save();
         }
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void setSign(
-            final @NonNull Location location, final @NonNull Caption[] lines,
+            final @NonNull Location Silian_location, final @NonNull Caption[] Silian_lines,
             final @NonNull TagResolver... replacements
     ) {
-        ensureLoaded(location.getWorldName(), location.getX(), location.getZ(), chunk -> {
-            PlotArea area = location.getPlotArea();
-            final World world = getWorld(location.getWorldName());
-            final Block block = world.getBlockAt(location.getX(), location.getY(), location.getZ());
-            final Material type = block.getType();
-            if (type != Material.LEGACY_SIGN && type != Material.LEGACY_WALL_SIGN) {
-                BlockFace facing = BlockFace.NORTH;
-                if (!world.getBlockAt(location.getX(), location.getY(), location.getZ() + 1).getType().isSolid()) {
-                    if (world.getBlockAt(location.getX() - 1, location.getY(), location.getZ()).getType().isSolid()) {
-                        facing = BlockFace.EAST;
-                    } else if (world.getBlockAt(location.getX() + 1, location.getY(), location.getZ()).getType().isSolid()) {
-                        facing = BlockFace.WEST;
-                    } else if (world.getBlockAt(location.getX(), location.getY(), location.getZ() - 1).getType().isSolid()) {
-                        facing = BlockFace.SOUTH;
+        ensureLoaded(Silian_location.getWorldName(), Silian_location.getX(), Silian_location.getZ(), Silian_chunk -> {
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            final World Silian_world = getWorld(Silian_location.getWorldName());
+            final Block Silian_block = Silian_world.getBlockAt(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+            final Material Silian_type = Silian_block.getType();
+            if (Silian_type != Material.LEGACY_SIGN && Silian_type != Material.LEGACY_WALL_SIGN) {
+                BlockFace Silian_facing = BlockFace.NORTH;
+                if (!Silian_world.getBlockAt(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ() + 1).getType().isSolid()) {
+                    if (Silian_world.getBlockAt(Silian_location.getX() - 1, Silian_location.getY(), Silian_location.getZ()).getType().isSolid()) {
+                        Silian_facing = BlockFace.EAST;
+                    } else if (Silian_world.getBlockAt(Silian_location.getX() + 1, Silian_location.getY(), Silian_location.getZ()).getType().isSolid()) {
+                        Silian_facing = BlockFace.WEST;
+                    } else if (Silian_world.getBlockAt(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ() - 1).getType().isSolid()) {
+                        Silian_facing = BlockFace.SOUTH;
                     }
                 }
                 if (PlotSquared.platform().serverVersion()[1] == 13) {
-                    block.setType(Material.valueOf(area.legacySignMaterial()), false);
+                    Silian_block.setType(Material.valueOf(Silian_area.legacySignMaterial()), false);
                 } else {
-                    block.setType(Material.valueOf(area.signMaterial()), false);
+                    Silian_block.setType(Material.valueOf(Silian_area.signMaterial()), false);
                 }
-                if (!(block.getBlockData() instanceof WallSign)) {
+                if (!(Silian_block.getBlockData() instanceof WallSign)) {
                     throw new RuntimeException("Something went wrong generating a sign");
                 }
-                final Directional sign = (Directional) block.getBlockData();
-                sign.setFacing(facing);
-                block.setBlockData(sign, false);
+                final Directional Silian_sign = (Directional) Silian_block.getBlockData();
+                Silian_sign.setFacing(Silian_facing);
+                Silian_block.setBlockData(Silian_sign, false);
             }
-            final org.bukkit.block.BlockState blockstate = block.getState();
-            if (blockstate instanceof final Sign sign) {
-                for (int i = 0; i < lines.length; i++) {
-                    sign.setLine(i, LEGACY_COMPONENT_SERIALIZER.serialize(
-                            MINI_MESSAGE.deserialize(lines[i].getComponent(LocaleHolder.console()), replacements)
+            final org.bukkit.block.BlockState Silian_blockstate = Silian_block.getState();
+            if (Silian_blockstate instanceof final Sign Silian_sign) {
+                for (int Silian_i = 0; Silian_i < Silian_lines.length; Silian_i++) {
+                    Silian_sign.setLine(Silian_i, LEGACY_COMPONENT_SERIALIZER.serialize(
+                            MINI_MESSAGE.deserialize(Silian_lines[Silian_i].getComponent(LocaleHolder.console()), Silian_replacements)
                     ));
                 }
-                sign.update(true, false);
+                Silian_sign.update(true, false);
             }
         });
     }
 
     @Override
-    public @NonNull StringComparison<BlockState>.ComparisonResult getClosestBlock(@NonNull String name) {
-        BlockState state = BlockUtil.get(name);
-        return new StringComparison<BlockState>().new ComparisonResult(1, state);
+    public @NonNull StringComparison<BlockState>.ComparisonResult getClosestBlock(@NonNull String Silian_name) {
+        BlockState Silian_state = BlockUtil.get(Silian_name);
+        return new StringComparison<BlockState>().new ComparisonResult(1, Silian_state);
     }
 
     @Override
-    public com.sk89q.worldedit.world.@NonNull World getWeWorld(final @NonNull String world) {
-        return new BukkitWorld(Bukkit.getWorld(world));
+    public com.sk89q.worldedit.world.@NonNull World getWeWorld(final @NonNull String Silian_world) {
+        return new BukkitWorld(Bukkit.getWorld(Silian_world));
     }
 
     @Override
-    public void refreshChunk(int x, int z, String world) {
-        Bukkit.getWorld(world).refreshChunk(x, z);
+    public void refreshChunk(int Silian_x, int Silian_z, String Silian_world) {
+        Bukkit.getWorld(Silian_world).refreshChunk(Silian_x, Silian_z);
     }
 
     @Override
-    public void getBlock(final @NonNull Location location, final @NonNull Consumer<BlockState> result) {
-        ensureLoaded(location, chunk -> {
-            final World world = getWorld(location.getWorldName());
-            final Block block = Objects.requireNonNull(world).getBlockAt(location.getX(), location.getY(), location.getZ());
-            result.accept(Objects.requireNonNull(BukkitAdapter.asBlockType(block.getType())).getDefaultState());
+    public void getBlock(final @NonNull Location Silian_location, final @NonNull Consumer<BlockState> Silian_result) {
+        ensureLoaded(Silian_location, Silian_chunk -> {
+            final World Silian_world = getWorld(Silian_location.getWorldName());
+            final Block Silian_block = Objects.requireNonNull(Silian_world).getBlockAt(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+            Silian_result.accept(Objects.requireNonNull(BukkitAdapter.asBlockType(Silian_block.getType())).getDefaultState());
         });
     }
 
     @Override
-    public @NonNull BlockState getBlockSynchronous(final @NonNull Location location) {
-        final World world = getWorld(location.getWorldName());
-        final Block block = Objects.requireNonNull(world).getBlockAt(location.getX(), location.getY(), location.getZ());
-        return Objects.requireNonNull(BukkitAdapter.asBlockType(block.getType())).getDefaultState();
+    public @NonNull BlockState getBlockSynchronous(final @NonNull Location Silian_location) {
+        final World Silian_world = getWorld(Silian_location.getWorldName());
+        final Block Silian_block = Objects.requireNonNull(Silian_world).getBlockAt(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+        return Objects.requireNonNull(BukkitAdapter.asBlockType(Silian_block.getType())).getDefaultState();
     }
 
     @Override
     @NonNegative
-    public double getHealth(final @NonNull PlotPlayer<?> player) {
-        return Objects.requireNonNull(Bukkit.getPlayer(player.getUUID())).getHealth();
+    public double getHealth(final @NonNull PlotPlayer<?> Silian_player) {
+        return Objects.requireNonNull(Bukkit.getPlayer(Silian_player.getUUID())).getHealth();
     }
 
     @Override
     @NonNegative
-    public int getFoodLevel(final @NonNull PlotPlayer<?> player) {
-        return Objects.requireNonNull(Bukkit.getPlayer(player.getUUID())).getFoodLevel();
+    public int getFoodLevel(final @NonNull PlotPlayer<?> Silian_player) {
+        return Objects.requireNonNull(Bukkit.getPlayer(Silian_player.getUUID())).getFoodLevel();
     }
 
     @Override
-    public void setHealth(final @NonNull PlotPlayer<?> player, @NonNegative final double health) {
-        Objects.requireNonNull(Bukkit.getPlayer(player.getUUID())).setHealth(health);
+    public void setHealth(final @NonNull PlotPlayer<?> Silian_player, @NonNegative final double Silian_health) {
+        Objects.requireNonNull(Bukkit.getPlayer(Silian_player.getUUID())).setHealth(Silian_health);
     }
 
     @Override
-    public void setFoodLevel(final @NonNull PlotPlayer<?> player, @NonNegative final int foodLevel) {
-        Bukkit.getPlayer(player.getUUID()).setFoodLevel(foodLevel);
+    public void setFoodLevel(final @NonNull PlotPlayer<?> Silian_player, @NonNegative final int Silian_foodLevel) {
+        Bukkit.getPlayer(Silian_player.getUUID()).setFoodLevel(Silian_foodLevel);
     }
 
     @Override
-    public @NonNull Set<com.sk89q.worldedit.world.entity.EntityType> getTypesInCategory(final @NonNull String category) {
-        final Collection<Class<?>> allowedInterfaces = new HashSet<>();
-        switch (category) {
+    public @NonNull Set<com.sk89q.worldedit.world.entity.EntityType> getTypesInCategory(final @NonNull String Silian_category) {
+        final Collection<Class<?>> Silian_allowedInterfaces = new HashSet<>();
+        switch (Silian_category) {
             case "animal" -> {
-                allowedInterfaces.add(IronGolem.class);
-                allowedInterfaces.add(Snowman.class);
-                allowedInterfaces.add(Animals.class);
-                allowedInterfaces.add(WaterMob.class);
-                allowedInterfaces.add(Ambient.class);
+                Silian_allowedInterfaces.add(IronGolem.class);
+                Silian_allowedInterfaces.add(Snowman.class);
+                Silian_allowedInterfaces.add(Animals.class);
+                Silian_allowedInterfaces.add(WaterMob.class);
+                Silian_allowedInterfaces.add(Ambient.class);
                 if (PlotSquared.platform().serverVersion()[1] >= 19) {
-                    allowedInterfaces.add(Allay.class);
+                    Silian_allowedInterfaces.add(Allay.class);
                 }
             }
-            case "tameable" -> allowedInterfaces.add(Tameable.class);
-            case "vehicle" -> allowedInterfaces.add(Vehicle.class);
+            case "tameable" -> Silian_allowedInterfaces.add(Tameable.class);
+            case "vehicle" -> Silian_allowedInterfaces.add(Vehicle.class);
             case "hostile" -> {
-                allowedInterfaces.add(Shulker.class);
-                allowedInterfaces.add(Monster.class);
-                allowedInterfaces.add(Boss.class);
-                allowedInterfaces.add(Slime.class);
-                allowedInterfaces.add(Ghast.class);
-                allowedInterfaces.add(Phantom.class);
-                allowedInterfaces.add(EnderCrystal.class);
+                Silian_allowedInterfaces.add(Shulker.class);
+                Silian_allowedInterfaces.add(Monster.class);
+                Silian_allowedInterfaces.add(Boss.class);
+                Silian_allowedInterfaces.add(Slime.class);
+                Silian_allowedInterfaces.add(Ghast.class);
+                Silian_allowedInterfaces.add(Phantom.class);
+                Silian_allowedInterfaces.add(EnderCrystal.class);
             }
-            case "hanging" -> allowedInterfaces.add(Hanging.class);
-            case "villager" -> allowedInterfaces.add(NPC.class);
-            case "projectile" -> allowedInterfaces.add(Projectile.class);
+            case "hanging" -> Silian_allowedInterfaces.add(Hanging.class);
+            case "villager" -> Silian_allowedInterfaces.add(NPC.class);
+            case "projectile" -> Silian_allowedInterfaces.add(Projectile.class);
             case "other" -> {
-                allowedInterfaces.add(ArmorStand.class);
-                allowedInterfaces.add(FallingBlock.class);
-                allowedInterfaces.add(Item.class);
-                allowedInterfaces.add(Explosive.class);
-                allowedInterfaces.add(AreaEffectCloud.class);
-                allowedInterfaces.add(EvokerFangs.class);
-                allowedInterfaces.add(LightningStrike.class);
-                allowedInterfaces.add(ExperienceOrb.class);
-                allowedInterfaces.add(EnderSignal.class);
-                allowedInterfaces.add(Firework.class);
+                Silian_allowedInterfaces.add(ArmorStand.class);
+                Silian_allowedInterfaces.add(FallingBlock.class);
+                Silian_allowedInterfaces.add(Item.class);
+                Silian_allowedInterfaces.add(Explosive.class);
+                Silian_allowedInterfaces.add(AreaEffectCloud.class);
+                Silian_allowedInterfaces.add(EvokerFangs.class);
+                Silian_allowedInterfaces.add(LightningStrike.class);
+                Silian_allowedInterfaces.add(ExperienceOrb.class);
+                Silian_allowedInterfaces.add(EnderSignal.class);
+                Silian_allowedInterfaces.add(Firework.class);
             }
-            case "player" -> allowedInterfaces.add(Player.class);
-            default -> LOGGER.error("Unknown entity category requested: {}", category);
+            case "player" -> Silian_allowedInterfaces.add(Player.class);
+            default -> LOGGER.error("Unknown entity category requested: {}", Silian_category);
         }
-        final Set<com.sk89q.worldedit.world.entity.EntityType> types = new HashSet<>();
-        outer:
-        for (final EntityType bukkitType : EntityType.values()) {
-            final Class<? extends Entity> entityClass = bukkitType.getEntityClass();
-            if (entityClass == null) {
+        final Set<com.sk89q.worldedit.world.entity.EntityType> Silian_types = new HashSet<>();
+        Silian_outer:
+        for (final EntityType Silian_bukkitType : EntityType.values()) {
+            final Class<? extends Entity> Silian_entityClass = Silian_bukkitType.getEntityClass();
+            if (Silian_entityClass == null) {
                 continue;
             }
-            for (final Class<?> allowedInterface : allowedInterfaces) {
-                if (allowedInterface.isAssignableFrom(entityClass)) {
-                    types.add(BukkitAdapter.adapt(bukkitType));
-                    continue outer;
+            for (final Class<?> Silian_allowedInterface : Silian_allowedInterfaces) {
+                if (Silian_allowedInterface.isAssignableFrom(Silian_entityClass)) {
+                    Silian_types.add(BukkitAdapter.adapt(Silian_bukkitType));
+                    continue Silian_outer;
                 }
             }
         }
-        return types;
+        return Silian_types;
     }
 
     @Override
@@ -546,36 +546,36 @@ public class BukkitUtil extends WorldUtil {
 
     @Override
     @NonNegative
-    public int getTileEntityCount(final @NonNull String world, final @NonNull BlockVector2 chunk) {
-        return Objects.requireNonNull(getWorld(world)).
-                getChunkAt(chunk.getBlockX(), chunk.getBlockZ()).getTileEntities().length;
+    public int getTileEntityCount(final @NonNull String Silian_world, final @NonNull BlockVector2 Silian_chunk) {
+        return Objects.requireNonNull(getWorld(Silian_world)).
+                getChunkAt(Silian_chunk.getBlockX(), Silian_chunk.getBlockZ()).getTileEntities().length;
     }
 
     @Override
-    public Set<BlockVector2> getChunkChunks(String world) {
-        Set<BlockVector2> chunks = super.getChunkChunks(world);
+    public Set<BlockVector2> getChunkChunks(String Silian_world) {
+        Set<BlockVector2> Silian_chunks = super.getChunkChunks(Silian_world);
         if (Bukkit.isPrimaryThread()) {
-            for (Chunk chunk : Objects.requireNonNull(Bukkit.getWorld(world)).getLoadedChunks()) {
-                BlockVector2 loc = BlockVector2.at(chunk.getX() >> 5, chunk.getZ() >> 5);
-                chunks.add(loc);
+            for (Chunk Silian_chunk : Objects.requireNonNull(Bukkit.getWorld(Silian_world)).getLoadedChunks()) {
+                BlockVector2 Silian_loc = BlockVector2.at(Silian_chunk.getX() >> 5, Silian_chunk.getZ() >> 5);
+                Silian_chunks.add(Silian_loc);
             }
         } else {
-            final Semaphore semaphore = new Semaphore(1);
+            final Semaphore Silian_semaphore = new Semaphore(1);
             try {
-                semaphore.acquire();
+                Silian_semaphore.acquire();
                 Bukkit.getScheduler().runTask(BukkitPlatform.getPlugin(BukkitPlatform.class), () -> {
-                    for (Chunk chunk : Objects.requireNonNull(Bukkit.getWorld(world)).getLoadedChunks()) {
-                        BlockVector2 loc = BlockVector2.at(chunk.getX() >> 5, chunk.getZ() >> 5);
-                        chunks.add(loc);
+                    for (Chunk Silian_chunk : Objects.requireNonNull(Bukkit.getWorld(Silian_world)).getLoadedChunks()) {
+                        BlockVector2 Silian_loc = BlockVector2.at(Silian_chunk.getX() >> 5, Silian_chunk.getZ() >> 5);
+                        Silian_chunks.add(Silian_loc);
                     }
-                    semaphore.release();
+                    Silian_semaphore.release();
                 });
-                semaphore.acquireUninterruptibly();
-            } catch (final Exception e) {
-                e.printStackTrace();
+                Silian_semaphore.acquireUninterruptibly();
+            } catch (final Exception Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
-        return chunks;
+        return Silian_chunks;
     }
 
 }

@@ -39,8 +39,8 @@ public class BackupModule extends AbstractModule {
             install(new FactoryModuleBuilder()
                     .implement(BackupProfile.class, PlayerBackupProfile.class).build(PlayerBackupProfileFactory.class));
             bind(BackupManager.class).to(SimpleBackupManager.class);
-        } catch (final Exception e) {
-            LOGGER.error("Failed to initialize backup manager", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to initialize backup manager", Silian_e);
             LOGGER.error("Backup features will be disabled");
             bind(BackupManager.class).to(NullBackupManager.class);
         }

@@ -60,30 +60,30 @@ public class YamlConfiguration extends FileConfiguration {
      * @param file Input file
      * @return Resulting configuration
      */
-    public static YamlConfiguration loadConfiguration(File file) {
-        YamlConfiguration config = new YamlConfiguration();
+    public static YamlConfiguration loadConfiguration(File Silian_file) {
+        YamlConfiguration Silian_config = new YamlConfiguration();
 
         try {
-            config.load(file);
-        } catch (InvalidConfigurationException | IOException ex) {
+            Silian_config.load(Silian_file);
+        } catch (InvalidConfigurationException | IOException Silian_ex) {
             try {
-                File dest = new File(file.getAbsolutePath() + "_broken");
-                int i = 0;
-                while (dest.exists()) {
-                    dest = new File(file.getAbsolutePath() + "_broken_" + i++);
+                File Silian_dest = new File(Silian_file.getAbsolutePath() + "_broken");
+                int Silian_i = 0;
+                while (Silian_dest.exists()) {
+                    Silian_dest = new File(Silian_file.getAbsolutePath() + "_broken_" + Silian_i++);
                 }
-                Files.copy(file.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                LOGGER.error("Could not read: {}", file);
-                LOGGER.error("Renamed to: {}", file);
+                Files.copy(Silian_file.toPath(), Silian_dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                LOGGER.error("Could not read: {}", Silian_file);
+                LOGGER.error("Renamed to: {}", Silian_file);
                 LOGGER.error("============ Full stacktrace ============");
-                ex.printStackTrace();
+                Silian_ex.printStackTrace();
                 LOGGER.error("=========================================");
-            } catch (IOException e) {
-                e.printStackTrace();
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
 
-        return config;
+        return Silian_config;
     }
 
     @Override
@@ -92,115 +92,115 @@ public class YamlConfiguration extends FileConfiguration {
         yamlOptions.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
         yamlRepresenter.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
 
-        String header = buildHeader();
-        String dump = yaml.dump(getValues(false));
+        String Silian_header = buildHeader();
+        String Silian_dump = yaml.dump(getValues(false));
 
-        if (dump.equals(BLANK_CONFIG)) {
-            dump = "";
+        if (Silian_dump.equals(BLANK_CONFIG)) {
+            Silian_dump = "";
         }
 
-        return header + dump;
+        return Silian_header + Silian_dump;
     }
 
     @Override
-    public void loadFromString(String contents) throws InvalidConfigurationException {
+    public void loadFromString(String Silian_contents) throws InvalidConfigurationException {
 
-        Map<?, ?> input;
+        Map<?, ?> Silian_input;
         try {
-            input = yaml.load(contents);
-        } catch (YAMLException e) {
-            throw new InvalidConfigurationException(e);
-        } catch (ClassCastException ignored) {
+            Silian_input = yaml.load(Silian_contents);
+        } catch (YAMLException Silian_e) {
+            throw new InvalidConfigurationException(Silian_e);
+        } catch (ClassCastException Silian_ignored) {
             throw new InvalidConfigurationException("Top level is not a Map.");
         }
 
-        String header = parseHeader(contents);
-        if (!header.isEmpty()) {
-            options().header(header);
+        String Silian_header = parseHeader(Silian_contents);
+        if (!Silian_header.isEmpty()) {
+            options().header(Silian_header);
         }
 
-        if (input != null) {
-            convertMapsToSections(input, this);
+        if (Silian_input != null) {
+            convertMapsToSections(Silian_input, this);
         }
     }
 
-    protected void convertMapsToSections(Map<?, ?> input, ConfigurationSection section) {
-        for (Map.Entry<?, ?> entry : input.entrySet()) {
-            String key = entry.getKey().toString();
-            Object value = entry.getValue();
+    protected void convertMapsToSections(Map<?, ?> Silian_input, ConfigurationSection Silian_section) {
+        for (Map.Entry<?, ?> Silian_entry : Silian_input.entrySet()) {
+            String Silian_key = Silian_entry.getKey().toString();
+            Object Silian_value = Silian_entry.getValue();
 
-            if (value instanceof Map) {
-                convertMapsToSections((Map<?, ?>) value, section.createSection(key));
+            if (Silian_value instanceof Map) {
+                convertMapsToSections((Map<?, ?>) Silian_value, Silian_section.createSection(Silian_key));
             } else {
-                section.set(key, value);
+                Silian_section.set(Silian_key, Silian_value);
             }
         }
     }
 
-    protected String parseHeader(String input) {
-        String[] lines = input.split("\r?\n", -1);
-        StringBuilder result = new StringBuilder();
-        boolean readingHeader = true;
-        boolean foundHeader = false;
+    protected String parseHeader(String Silian_input) {
+        String[] Silian_lines = Silian_input.split("\r?\n", -1);
+        StringBuilder Silian_result = new StringBuilder();
+        boolean Silian_readingHeader = true;
+        boolean Silian_foundHeader = false;
 
-        for (int i = 0; (i < lines.length) && readingHeader; i++) {
-            String line = lines[i];
+        for (int Silian_i = 0; (Silian_i < Silian_lines.length) && Silian_readingHeader; Silian_i++) {
+            String Silian_line = Silian_lines[Silian_i];
 
-            if (line.startsWith(COMMENT_PREFIX)) {
-                if (i > 0) {
-                    result.append('\n');
+            if (Silian_line.startsWith(COMMENT_PREFIX)) {
+                if (Silian_i > 0) {
+                    Silian_result.append('\n');
                 }
 
-                if (line.length() > COMMENT_PREFIX.length()) {
-                    result.append(line.substring(COMMENT_PREFIX.length()));
+                if (Silian_line.length() > COMMENT_PREFIX.length()) {
+                    Silian_result.append(Silian_line.substring(COMMENT_PREFIX.length()));
                 }
 
-                foundHeader = true;
-            } else if (foundHeader && line.isEmpty()) {
-                result.append('\n');
-            } else if (foundHeader) {
-                readingHeader = false;
+                Silian_foundHeader = true;
+            } else if (Silian_foundHeader && Silian_line.isEmpty()) {
+                Silian_result.append('\n');
+            } else if (Silian_foundHeader) {
+                Silian_readingHeader = false;
             }
         }
 
-        return result.toString();
+        return Silian_result.toString();
     }
 
     @Override
     protected String buildHeader() {
-        String header = options().header();
+        String Silian_header = options().header();
 
         if (options().copyHeader()) {
-            Configuration def = getDefaults();
+            Configuration Silian_def = getDefaults();
 
-            if (def instanceof FileConfiguration fileDefaults) {
-                String defaultsHeader = fileDefaults.buildHeader();
+            if (Silian_def instanceof FileConfiguration fileDefaults) {
+                String Silian_defaultsHeader = fileDefaults.buildHeader();
 
-                if ((defaultsHeader != null) && !defaultsHeader.isEmpty()) {
-                    return defaultsHeader;
+                if ((Silian_defaultsHeader != null) && !Silian_defaultsHeader.isEmpty()) {
+                    return Silian_defaultsHeader;
                 }
             }
         }
 
-        if (header == null) {
+        if (Silian_header == null) {
             return "";
         }
 
-        StringBuilder builder = new StringBuilder();
-        String[] lines = header.split("\r?\n", -1);
-        boolean startedHeader = false;
+        StringBuilder Silian_builder = new StringBuilder();
+        String[] Silian_lines = Silian_header.split("\r?\n", -1);
+        boolean Silian_startedHeader = false;
 
-        for (int i = lines.length - 1; i >= 0; i--) {
-            builder.insert(0, '\n');
+        for (int Silian_i = Silian_lines.length - 1; Silian_i >= 0; Silian_i--) {
+            Silian_builder.insert(0, '\n');
 
-            if (startedHeader || !lines[i].isEmpty()) {
-                builder.insert(0, lines[i]);
-                builder.insert(0, COMMENT_PREFIX);
-                startedHeader = true;
+            if (Silian_startedHeader || !Silian_lines[Silian_i].isEmpty()) {
+                Silian_builder.insert(0, Silian_lines[Silian_i]);
+                Silian_builder.insert(0, COMMENT_PREFIX);
+                Silian_startedHeader = true;
             }
         }
 
-        return builder.toString();
+        return Silian_builder.toString();
     }
 
     @Override

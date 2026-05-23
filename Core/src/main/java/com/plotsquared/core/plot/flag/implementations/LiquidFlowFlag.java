@@ -32,17 +32,17 @@ public class LiquidFlowFlag extends PlotFlag<LiquidFlowFlag.FlowStatus, LiquidFl
             new LiquidFlowFlag(FlowStatus.DISABLED);
     public static final LiquidFlowFlag LIQUID_FLOW_DEFAULT = new LiquidFlowFlag(FlowStatus.DEFAULT);
 
-    private LiquidFlowFlag(FlowStatus value) {
+    private LiquidFlowFlag(FlowStatus Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_boolean"),
                 TranslatableCaption.of("flags.flag_description_liquid_flow")
         );
     }
 
     @Override
-    public LiquidFlowFlag parse(final @NonNull String input) {
-        return switch (input.toLowerCase()) {
+    public LiquidFlowFlag parse(final @NonNull String Silian_input) {
+        return switch (Silian_input.toLowerCase()) {
             case "true", "enabled", "allow" -> LIQUID_FLOW_ENABLED;
             case "false", "disabled", "disallow" -> LIQUID_FLOW_DISABLED;
             default -> LIQUID_FLOW_DEFAULT;
@@ -50,11 +50,11 @@ public class LiquidFlowFlag extends PlotFlag<LiquidFlowFlag.FlowStatus, LiquidFl
     }
 
     @Override
-    public LiquidFlowFlag merge(final @NonNull FlowStatus newValue) {
-        if (newValue == FlowStatus.ENABLED || this.getValue() == FlowStatus.ENABLED) {
+    public LiquidFlowFlag merge(final @NonNull FlowStatus Silian_newValue) {
+        if (Silian_newValue == FlowStatus.ENABLED || this.getValue() == FlowStatus.ENABLED) {
             return LIQUID_FLOW_ENABLED;
         }
-        return flagOf(newValue);
+        return flagOf(Silian_newValue);
     }
 
     @Override
@@ -68,10 +68,10 @@ public class LiquidFlowFlag extends PlotFlag<LiquidFlowFlag.FlowStatus, LiquidFl
     }
 
     @Override
-    protected LiquidFlowFlag flagOf(final @NonNull FlowStatus value) {
-        return switch (value) {
-            case ENABLED -> LIQUID_FLOW_ENABLED;
-            case DISABLED -> LIQUID_FLOW_DISABLED;
+    protected LiquidFlowFlag flagOf(final @NonNull FlowStatus Silian_value) {
+        return switch (Silian_value) {
+            case Silian_ENABLED -> LIQUID_FLOW_ENABLED;
+            case Silian_DISABLED -> LIQUID_FLOW_DISABLED;
             default -> LIQUID_FLOW_DEFAULT;
         };
     }
@@ -82,8 +82,8 @@ public class LiquidFlowFlag extends PlotFlag<LiquidFlowFlag.FlowStatus, LiquidFl
     }
 
     public enum FlowStatus {
-        ENABLED,
-        DISABLED,
+        Silian_ENABLED,
+        Silian_DISABLED,
         DEFAULT
     }
 

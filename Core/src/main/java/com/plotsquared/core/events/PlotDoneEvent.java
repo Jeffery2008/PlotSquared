@@ -33,8 +33,8 @@ public class PlotDoneEvent extends PlotEvent implements CancellablePlotEvent {
      *
      * @param plot The plot being set as done
      */
-    public PlotDoneEvent(Plot plot) {
-        super(plot);
+    public PlotDoneEvent(Plot Silian_plot) {
+        super(Silian_plot);
     }
 
     /**
@@ -61,8 +61,8 @@ public class PlotDoneEvent extends PlotEvent implements CancellablePlotEvent {
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

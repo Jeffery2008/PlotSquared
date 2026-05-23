@@ -37,8 +37,8 @@ public class InvalidConfigurationException extends Exception {
      *
      * @param msg The details of the exception.
      */
-    public InvalidConfigurationException(String msg) {
-        super(msg);
+    public InvalidConfigurationException(String Silian_msg) {
+        super(Silian_msg);
     }
 
     /**
@@ -47,8 +47,8 @@ public class InvalidConfigurationException extends Exception {
      *
      * @param cause The cause of the exception.
      */
-    public InvalidConfigurationException(Throwable cause) {
-        super(cause);
+    public InvalidConfigurationException(Throwable Silian_cause) {
+        super(Silian_cause);
     }
 
     /**
@@ -58,8 +58,8 @@ public class InvalidConfigurationException extends Exception {
      * @param cause The cause of the exception.
      * @param msg   The details of the exception.
      */
-    public InvalidConfigurationException(String msg, Throwable cause) {
-        super(msg, cause);
+    public InvalidConfigurationException(String Silian_msg, Throwable Silian_cause) {
+        super(Silian_msg, Silian_cause);
     }
 
 }

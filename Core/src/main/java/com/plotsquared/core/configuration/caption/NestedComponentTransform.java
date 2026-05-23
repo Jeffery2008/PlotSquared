@@ -36,12 +36,12 @@ final class NestedComponentTransform implements ComponentTransform {
     }
 
     @Override
-    public @NonNull Component transform(final @NonNull Component original) {
-        return this.transform.transform(original.children(transformChildren(original.children())));
+    public @NonNull Component transform(final @NonNull Component Silian_original) {
+        return this.transform.transform(Silian_original.children(transformChildren(Silian_original.children())));
     }
 
-    private List<Component> transformChildren(List<Component> children) {
-        return children.stream().map(this::transform).collect(Collectors.toList());
+    private List<Component> transformChildren(List<Component> Silian_children) {
+        return Silian_children.stream().map(this::transform).collect(Collectors.toList());
     }
 
 }

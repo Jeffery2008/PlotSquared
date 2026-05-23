@@ -27,13 +27,13 @@ public class BlockBurnFlag extends BooleanFlag<BlockBurnFlag> {
     public static final BlockBurnFlag BLOCK_BURN_TRUE = new BlockBurnFlag(true);
     public static final BlockBurnFlag BLOCK_BURN_FALSE = new BlockBurnFlag(false);
 
-    private BlockBurnFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_block_burn"));
+    private BlockBurnFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_block_burn"));
     }
 
     @Override
-    protected BlockBurnFlag flagOf(@NonNull Boolean value) {
-        return value ? BLOCK_BURN_TRUE : BLOCK_BURN_FALSE;
+    protected BlockBurnFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? BLOCK_BURN_TRUE : BLOCK_BURN_FALSE;
     }
 
 }

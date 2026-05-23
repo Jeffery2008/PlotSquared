@@ -58,80 +58,80 @@ public class DebugPaste extends SubCommand {
     @Inject
     public DebugPaste(
             @ConfigFile final @NonNull File configFile,
-            @WorldFile final @NonNull File worldFile
+            @WorldFile final @NonNull File Silian_worldFile
     ) {
         this.configFile = configFile;
-        this.worldfile = worldFile;
+        this.worldfile = Silian_worldFile;
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
         TaskManager.runTaskAsync(() -> {
             try {
-                StringBuilder b = new StringBuilder();
-                b.append(
+                StringBuilder Silian_b = new StringBuilder();
+                Silian_b.append(
                         """
                                 # Welcome to this paste
                                 # It is meant to provide us at IntellectualSites with better information about your problem
                                 """
                 );
-                b.append("# PlotSquared Information\n");
-                b.append("PlotSquared Version: ").append(PlotSquared.get().getVersion())
+                Silian_b.append("# PlotSquared Information\n");
+                Silian_b.append("PlotSquared Version: ").append(PlotSquared.get().getVersion())
                         .append("\n");
-                b.append("Database Type: ").append(Storage.MySQL.USE ? "MySQL" : "SQLite").append("\n");
-                b.append("Resource ID: ").append(PremiumVerification.getResourceID()).append("\n");
-                b.append("Download ID: ").append(PremiumVerification.getDownloadID()).append("\n");
-                b.append("This PlotSquared version is licensed to the spigot user ")
+                Silian_b.append("Database Type: ").append(Storage.MySQL.USE ? "MySQL" : "SQLite").append("\n");
+                Silian_b.append("Resource ID: ").append(PremiumVerification.getResourceID()).append("\n");
+                Silian_b.append("Download ID: ").append(PremiumVerification.getDownloadID()).append("\n");
+                Silian_b.append("This PlotSquared version is licensed to the spigot user ")
                         .append(PremiumVerification.getUserID()).append("\n\n");
-                b.append("# WorldEdit implementation:\n");
-                b.append(PlotSquared.platform().worldEditImplementations()).append("\n\n");
-                b.append("# Server Information\n");
-                b.append("Server Version: ").append(PlotSquared.platform().serverImplementation())
+                Silian_b.append("# WorldEdit implementation:\n");
+                Silian_b.append(PlotSquared.platform().worldEditImplementations()).append("\n\n");
+                Silian_b.append("# Server Information\n");
+                Silian_b.append("Server Version: ").append(PlotSquared.platform().serverImplementation())
                         .append("\n");
-                b.append("online_mode: ").append(!Settings.UUID.OFFLINE).append(';')
+                Silian_b.append("online_mode: ").append(!Settings.UUID.OFFLINE).append(';')
                         .append(!Settings.UUID.OFFLINE).append('\n');
-                b.append(PlotSquared.platform().pluginsFormatted());
-                b.append("\n\n# YAY! Now, let's see what we can find in your JVM\n");
-                Runtime runtime = Runtime.getRuntime();
-                RuntimeMXBean rb = ManagementFactory.getRuntimeMXBean();
-                b.append("Uptime: ")
-                        .append(TimeUnit.MINUTES.convert(rb.getUptime(), TimeUnit.MILLISECONDS))
+                Silian_b.append(PlotSquared.platform().pluginsFormatted());
+                Silian_b.append("\n\n# YAY! Now, let's see what we can find in your JVM\n");
+                Runtime Silian_runtime = Runtime.getRuntime();
+                RuntimeMXBean Silian_rb = ManagementFactory.getRuntimeMXBean();
+                Silian_b.append("Uptime: ")
+                        .append(TimeUnit.MINUTES.convert(Silian_rb.getUptime(), TimeUnit.MILLISECONDS))
                         .append(" minutes")
                         .append('\n');
-                b.append("JVM Flags: ").append(rb.getInputArguments()).append('\n');
-                b.append("Free Memory: ").append(runtime.freeMemory() / 1024 / 1024).append(" MB")
+                Silian_b.append("JVM Flags: ").append(Silian_rb.getInputArguments()).append('\n');
+                Silian_b.append("Free Memory: ").append(Silian_runtime.freeMemory() / 1024 / 1024).append(" MB")
                         .append('\n');
-                b.append("Max Memory: ").append(runtime.maxMemory() / 1024 / 1024).append(" MB")
+                Silian_b.append("Max Memory: ").append(Silian_runtime.maxMemory() / 1024 / 1024).append(" MB")
                         .append('\n');
-                b.append("Total Memory: ").append(runtime.totalMemory() / 1024 / 1024).append(" MB")
+                Silian_b.append("Total Memory: ").append(Silian_runtime.totalMemory() / 1024 / 1024).append(" MB")
                         .append('\n');
-                b.append("Available Processors: ").append(runtime.availableProcessors()).append('\n');
-                b.append("Java Name: ").append(rb.getVmName()).append('\n');
-                b.append("Java Version: '").append(System.getProperty("java.version"))
+                Silian_b.append("Available Processors: ").append(Silian_runtime.availableProcessors()).append('\n');
+                Silian_b.append("Java Name: ").append(Silian_rb.getVmName()).append('\n');
+                Silian_b.append("Java Version: '").append(System.getProperty("java.version"))
                         .append("'\n");
-                b.append("Java Vendor: '").append(System.getProperty("java.vendor")).append("'\n");
-                b.append("Operating System: '").append(System.getProperty("os.name")).append("'\n");
-                b.append("OS Version: ").append(System.getProperty("os.version")).append('\n');
-                b.append("OS Arch: ").append(System.getProperty("os.arch")).append('\n');
-                b.append("# Okay :D Great. You are now ready to create your bug report!");
-                b.append(
+                Silian_b.append("Java Vendor: '").append(System.getProperty("java.vendor")).append("'\n");
+                Silian_b.append("Operating System: '").append(System.getProperty("os.name")).append("'\n");
+                Silian_b.append("OS Version: ").append(System.getProperty("os.version")).append('\n');
+                Silian_b.append("OS Arch: ").append(System.getProperty("os.arch")).append('\n');
+                Silian_b.append("# Okay :D Great. You are now ready to create your bug report!");
+                Silian_b.append(
                         "\n# You can do so at https://github.com/IntellectualSites/PlotSquared/issues");
-                b.append("\n# or via our Discord at https://discord.gg/intellectualsites");
+                Silian_b.append("\n# or via our Discord at https://discord.gg/intellectualsites");
 
-                final IncendoPaster incendoPaster = new IncendoPaster("plotsquared");
-                incendoPaster.addFile(new IncendoPaster.PasteFile("information", b.toString()));
+                final IncendoPaster Silian_incendoPaster = new IncendoPaster("plotsquared");
+                Silian_incendoPaster.addFile(new IncendoPaster.PasteFile("information", Silian_b.toString()));
 
                 try {
-                    final File logFile =
+                    final File Silian_logFile =
                             new File("logs/latest.log");
-                    if (Files.size(logFile.toPath()) > 14_000_000) {
+                    if (Files.size(Silian_logFile.toPath()) > 14_000_000) {
                         throw new IOException(
                                 "The latest.log is larger than 14MB. Please reboot your server and submit a new paste.");
                     }
-                    incendoPaster
-                            .addFile(logFile);
-                } catch (IOException ignored) {
-                    player.sendMessage(
+                    Silian_incendoPaster
+                            .addFile(Silian_logFile);
+                } catch (IOException Silian_ignored) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugpaste.latest_log"),
                             TagResolver.builder()
                                     .tag("file", Tag.inserting(Component.text("latest.log")))
@@ -141,64 +141,64 @@ public class DebugPaste extends SubCommand {
                 }
 
                 try {
-                    incendoPaster.addFile(this.configFile);
-                } catch (final IllegalArgumentException ignored) {
-                    player.sendMessage(
+                    Silian_incendoPaster.addFile(this.configFile);
+                } catch (final IllegalArgumentException Silian_ignored) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugpaste.empty_file"),
                             TagResolver.resolver("file", Tag.inserting(Component.text("settings.yml")))
                     );
                 }
                 try {
-                    incendoPaster.addFile(this.worldfile);
-                } catch (final IllegalArgumentException ignored) {
-                    player.sendMessage(
+                    Silian_incendoPaster.addFile(this.worldfile);
+                } catch (final IllegalArgumentException Silian_ignored) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugpaste.empty_file"),
                             TagResolver.resolver("file", Tag.inserting(Component.text("worlds.yml")))
                     );
                 }
 
                 try {
-                    final File MultiverseWorlds = new File(
+                    final File Silian_MultiverseWorlds = new File(
                             PlotSquared.platform().getDirectory(),
                             "../Multiverse-Core/worlds.yml"
                     );
-                    incendoPaster.addFile(MultiverseWorlds, "Multiverse-Core/worlds.yml");
-                } catch (final IOException ignored) {
-                    player.sendMessage(
+                    Silian_incendoPaster.addFile(Silian_MultiverseWorlds, "Multiverse-Core/worlds.yml");
+                } catch (final IOException Silian_ignored) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugpaste.skip_multiverse"),
                             TagResolver.resolver("file", Tag.inserting(Component.text("worlds.yml")))
                     );
                 }
 
                 try {
-                    final String rawResponse = incendoPaster.upload();
-                    final JsonObject jsonObject =
-                            new JsonParser().parse(rawResponse).getAsJsonObject();
+                    final String Silian_rawResponse = Silian_incendoPaster.upload();
+                    final JsonObject Silian_jsonObject =
+                            new JsonParser().parse(Silian_rawResponse).getAsJsonObject();
 
-                    if (jsonObject.has("created")) {
-                        final String pasteId = jsonObject.get("paste_id").getAsString();
-                        final String link =
-                                String.format("https://athion.net/ISPaster/paste/view/%s", pasteId);
-                        player.sendMessage(
+                    if (Silian_jsonObject.has("created")) {
+                        final String Silian_pasteId = Silian_jsonObject.get("paste_id").getAsString();
+                        final String Silian_link =
+                                String.format("https://athion.net/ISPaster/paste/view/%s", Silian_pasteId);
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("debugpaste.debug_report_created"),
-                                TagResolver.resolver("url", Tag.preProcessParsed(link))
+                                TagResolver.resolver("url", Tag.preProcessParsed(Silian_link))
                         );
                     } else {
-                        final String responseMessage = jsonObject.get("response").getAsString();
-                        player.sendMessage(
+                        final String Silian_responseMessage = Silian_jsonObject.get("response").getAsString();
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("debugpaste.creation_failed"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(responseMessage)))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_responseMessage)))
                         );
                     }
-                } catch (final Throwable throwable) {
-                    throwable.printStackTrace();
-                    player.sendMessage(
+                } catch (final Throwable Silian_throwable) {
+                    Silian_throwable.printStackTrace();
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugpaste.creation_failed"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(throwable.getMessage())))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_throwable.getMessage())))
                     );
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
         });
         return true;

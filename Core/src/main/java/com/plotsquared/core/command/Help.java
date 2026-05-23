@@ -39,98 +39,98 @@ import java.util.concurrent.CompletableFuture;
 
 @CommandDeclaration(command = "help",
         aliases = "?",
-        category = CommandCategory.INFO,
+        Silian_category = CommandCategory.INFO,
         usage = "help [category | #]",
         permission = "plots.use")
 public class Help extends Command {
 
-    public Help(Command parent) {
-        super(parent, true);
+    public Help(Command Silian_parent) {
+        super(Silian_parent, true);
     }
 
     @Override
-    public boolean canExecute(PlotPlayer<?> player, boolean message) {
+    public boolean canExecute(PlotPlayer<?> Silian_player, boolean Silian_message) {
         return true;
     }
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        switch (args.length) {
+        switch (Silian_args.length) {
             case 0 -> {
-                return displayHelp(player, null, 0);
+                return displayHelp(Silian_player, null, 0);
             }
             case 1 -> {
-                if (MathMan.isInteger(args[0])) {
+                if (MathMan.isInteger(Silian_args[0])) {
                     try {
-                        return displayHelp(player, null, Integer.parseInt(args[0]));
-                    } catch (NumberFormatException ignored) {
-                        return displayHelp(player, null, 1);
+                        return displayHelp(Silian_player, null, Integer.parseInt(Silian_args[0]));
+                    } catch (NumberFormatException Silian_ignored) {
+                        return displayHelp(Silian_player, null, 1);
                     }
                 } else {
-                    return displayHelp(player, args[0], 1);
+                    return displayHelp(Silian_player, Silian_args[0], 1);
                 }
             }
             case 2 -> {
-                if (MathMan.isInteger(args[1])) {
+                if (MathMan.isInteger(Silian_args[1])) {
                     try {
-                        return displayHelp(player, args[0], Integer.parseInt(args[1]));
-                    } catch (NumberFormatException ignored) {
-                        return displayHelp(player, args[0], 1);
+                        return displayHelp(Silian_player, Silian_args[0], Integer.parseInt(Silian_args[1]));
+                    } catch (NumberFormatException Silian_ignored) {
+                        return displayHelp(Silian_player, Silian_args[0], 1);
                     }
                 }
                 return CompletableFuture.completedFuture(false);
             }
-            default -> sendUsage(player);
+            default -> sendUsage(Silian_player);
         }
         return CompletableFuture.completedFuture(true);
     }
 
     public CompletableFuture<Boolean> displayHelp(
-            final PlotPlayer<?> player, final String catRaw,
-            final int page
+            final PlotPlayer<?> Silian_player, final String Silian_catRaw,
+            final int Silian_page
     ) {
         return CompletableFuture.supplyAsync(() -> {
-            String cat = catRaw;
+            String Silian_cat = Silian_catRaw;
 
-            CommandCategory catEnum = null;
-            if (cat != null) {
-                if (!"all".equalsIgnoreCase(cat)) {
-                    for (CommandCategory c : CommandCategory.values()) {
-                        if (StringMan.isEqualIgnoreCaseToAny(cat, c.name(), c.toString())) {
-                            catEnum = c;
-                            cat = c.name();
+            CommandCategory Silian_catEnum = null;
+            if (Silian_cat != null) {
+                if (!"all".equalsIgnoreCase(Silian_cat)) {
+                    for (CommandCategory Silian_c : CommandCategory.values()) {
+                        if (StringMan.isEqualIgnoreCaseToAny(Silian_cat, Silian_c.name(), Silian_c.toString())) {
+                            Silian_catEnum = Silian_c;
+                            Silian_cat = Silian_c.name();
                             break;
                         }
                     }
-                    if (catEnum == null) {
-                        cat = null;
+                    if (Silian_catEnum == null) {
+                        Silian_cat = null;
                     }
                 }
             }
-            if (cat == null && page == 0) {
-                TextComponent.Builder builder = Component.text();
-                builder.append(MINI_MESSAGE.deserialize(TranslatableCaption.of("help.help_header").getComponent(player)));
-                for (CommandCategory c : CommandCategory.values()) {
-                    if (!c.canAccess(player)) {
+            if (Silian_cat == null && Silian_page == 0) {
+                TextComponent.Builder Silian_builder = Component.text();
+                Silian_builder.append(MINI_MESSAGE.deserialize(TranslatableCaption.of("help.help_header").getComponent(Silian_player)));
+                for (CommandCategory Silian_c : CommandCategory.values()) {
+                    if (!Silian_c.canAccess(Silian_player)) {
                         continue;
                     }
-                    builder.append(Component.newline()).append(MINI_MESSAGE
+                    Silian_builder.append(Component.newline()).append(MINI_MESSAGE
                             .deserialize(
-                                    TranslatableCaption.of("help.help_info_item").getComponent(player),
+                                    TranslatableCaption.of("help.help_info_item").getComponent(Silian_player),
                                     TagResolver.builder()
                                             .tag("command", Tag.inserting(Component.text("/plot help")))
-                                            .tag("category", Tag.inserting(Component.text(c.name().toLowerCase())))
-                                            .tag("category_desc", Tag.inserting(c.toComponent(player)))
+                                            .tag("category", Tag.inserting(Component.text(Silian_c.name().toLowerCase())))
+                                            .tag("category_desc", Tag.inserting(Silian_c.toComponent(Silian_player)))
                                             .build()
                             ));
                 }
-                builder.append(Component.newline()).append(MINI_MESSAGE
+                Silian_builder.append(Component.newline()).append(MINI_MESSAGE
                         .deserialize(
-                                TranslatableCaption.of("help.help_info_item").getComponent(player),
+                                TranslatableCaption.of("help.help_info_item").getComponent(Silian_player),
                                 TagResolver.builder()
                                         .tag("command", Tag.inserting(Component.text("/plot help")))
                                         .tag("category", Tag.inserting(Component.text("all")))
@@ -138,20 +138,20 @@ public class Help extends Command {
                                                 "category_desc",
                                                 Tag.inserting(TranslatableCaption
                                                         .of("help.help_display_all_commands")
-                                                        .toComponent(player))
+                                                        .toComponent(Silian_player))
                                         )
                                         .build()
                         ));
-                builder.append(Component.newline()).append(MINI_MESSAGE.deserialize(TranslatableCaption
+                Silian_builder.append(Component.newline()).append(MINI_MESSAGE.deserialize(TranslatableCaption
                         .of("help.help_footer")
-                        .getComponent(player)));
-                player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(builder.asComponent())));
+                        .getComponent(Silian_player)));
+                Silian_player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(Silian_builder.asComponent())));
                 return true;
             }
-            new HelpMenu(player).setCategory(catEnum).getCommands().generateMaxPages().generatePage(
-                            page - 1,
+            new HelpMenu(Silian_player).setCategory(Silian_catEnum).getCommands().generateMaxPages().generatePage(
+                            Silian_page - 1,
                             getParent().toString(),
-                            player
+                            Silian_player
                     )
                     .render();
             return true;
@@ -159,27 +159,27 @@ public class Help extends Command {
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        final String argument = args[0].toLowerCase(Locale.ENGLISH);
-        List<Command> result = new ArrayList<>();
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        final String Silian_argument = Silian_args[0].toLowerCase(Locale.ENGLISH);
+        List<Command> Silian_result = new ArrayList<>();
 
-        for (final CommandCategory category : CommandCategory.values()) {
-            if (!category.canAccess(player)) {
+        for (final CommandCategory Silian_category : CommandCategory.values()) {
+            if (!Silian_category.canAccess(Silian_player)) {
                 continue;
             }
-            String name = category.name().toLowerCase();
-            if (!name.startsWith(argument)) {
+            String Silian_name = Silian_category.name().toLowerCase();
+            if (!Silian_name.startsWith(Silian_argument)) {
                 continue;
             }
-            result.add(new Command(null, false, name, "", RequiredType.NONE, null) {
+            Silian_result.add(new Command(null, false, Silian_name, "", RequiredType.NONE, null) {
             });
         }
         // add the category "all"
-        if ("all".startsWith(argument)) {
-            result.add(new Command(null, false, "all", "", RequiredType.NONE, null) {
+        if ("all".startsWith(Silian_argument)) {
+            Silian_result.add(new Command(null, false, "all", "", RequiredType.NONE, null) {
             });
         }
-        return result;
+        return Silian_result;
     }
 
 }

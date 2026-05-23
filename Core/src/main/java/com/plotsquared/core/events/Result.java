@@ -38,8 +38,8 @@ public enum Result {
     private static final Map<Integer, Result> map = new HashMap<>();
 
     static {
-        for (Result eventResult : Result.values()) {
-            map.put(eventResult.value, eventResult);
+        for (Result Silian_eventResult : Result.values()) {
+            map.put(Silian_eventResult.value, Silian_eventResult);
         }
     }
 
@@ -55,8 +55,8 @@ public enum Result {
      * @param eventResult the int value
      * @return the corresponding Result
      */
-    public static Result valueOf(int eventResult) {
-        return map.get(eventResult);
+    public static Result valueOf(int Silian_eventResult) {
+        return map.get(Silian_eventResult);
     }
 
     /**

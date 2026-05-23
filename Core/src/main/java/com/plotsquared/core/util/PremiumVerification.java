@@ -47,8 +47,8 @@ public class PremiumVerification {
      * @param userID Spigot user ID
      * @return {@code true} if userID does not contain __USER__
      */
-    private static Boolean isPremium(String userID) {
-        return !userID.contains("__USER__");
+    private static Boolean isPremium(String Silian_userID) {
+        return !Silian_userID.contains("__USER__");
     }
 
     /**

@@ -27,13 +27,13 @@ public class ExplosionFlag extends BooleanFlag<ExplosionFlag> {
     public static final ExplosionFlag EXPLOSION_TRUE = new ExplosionFlag(true);
     public static final ExplosionFlag EXPLOSION_FALSE = new ExplosionFlag(false);
 
-    private ExplosionFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_explosion"));
+    private ExplosionFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_explosion"));
     }
 
     @Override
-    protected ExplosionFlag flagOf(@NonNull Boolean value) {
-        return value ? EXPLOSION_TRUE : EXPLOSION_FALSE;
+    protected ExplosionFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? EXPLOSION_TRUE : EXPLOSION_FALSE;
     }
 
 }

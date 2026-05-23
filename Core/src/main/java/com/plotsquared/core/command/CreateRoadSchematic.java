@@ -46,22 +46,22 @@ public class CreateRoadSchematic extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        if (!(location.getPlotArea() instanceof HybridPlotWorld)) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+        if (!(Silian_location.getPlotArea() instanceof HybridPlotWorld)) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
         }
-        this.hybridUtils.setupRoadSchematic(plot);
-        player.sendMessage(
+        this.hybridUtils.setupRoadSchematic(Silian_plot);
+        Silian_player.sendMessage(
                 TranslatableCaption.of("schematics.schematic_road_created"),
                 TagResolver.resolver("command", Tag.inserting(Component.text("/plot debugroadregen")))
         );

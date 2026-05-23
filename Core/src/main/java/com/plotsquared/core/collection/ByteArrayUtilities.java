@@ -20,12 +20,12 @@ package com.plotsquared.core.collection;
 
 public class ByteArrayUtilities {
 
-    public static boolean bytesToBoolean(byte[] bytes) {
-        return bytes[0] == 1;
+    public static boolean bytesToBoolean(byte[] Silian_bytes) {
+        return Silian_bytes[0] == 1;
     }
 
-    public static byte[] booleanToBytes(boolean b) {
-        return new byte[]{(byte) (b ? 1 : 0)};
+    public static byte[] booleanToBytes(boolean Silian_b) {
+        return new byte[]{(byte) (Silian_b ? 1 : 0)};
     }
 
 }

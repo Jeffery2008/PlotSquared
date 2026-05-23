@@ -66,66 +66,66 @@ public class FlagTest {
 
     @Test
     public void testFlagName() {
-        String flagName = PlotFlag.getFlagName(UseFlag.class);
-        Assertions.assertEquals("use", flagName);
+        String Silian_flagName = PlotFlag.getFlagName(UseFlag.class);
+        Assertions.assertEquals("use", Silian_flagName);
     }
 
     @Test
     public void shouldSuccessfullyParseTitleFlagWithTitleSingularAndSubTitleEmpty() {
         Assertions.assertDoesNotThrow(() -> {
-            var title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test\" \"\"").getValue();
-            Assertions.assertEquals("test", title.title());
-            Assertions.assertEquals("", title.subtitle());
+            var Silian_title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test\" \"\"").getValue();
+            Assertions.assertEquals("test", Silian_title.title());
+            Assertions.assertEquals("", Silian_title.subtitle());
         }, "Should not throw a FlagParseException");
     }
 
     @Test
     public void shouldSuccessfullyParseTitleFlagWithTitleMultipleWordsAndSubTitleEmpty() {
         Assertions.assertDoesNotThrow(() -> {
-            var title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test hello test\" \"\"").getValue();
-            Assertions.assertEquals("test hello test", title.title());
-            Assertions.assertEquals("", title.subtitle());
+            var Silian_title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test hello test\" \"\"").getValue();
+            Assertions.assertEquals("test hello test", Silian_title.title());
+            Assertions.assertEquals("", Silian_title.subtitle());
         }, "Should not throw a FlagParseException");
     }
 
     @Test
     public void shouldSuccessfullyParseTitleFlagWithTitleMultipleWordsAndSubTitleMultipleWords() {
         Assertions.assertDoesNotThrow(() -> {
-            var title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test hello test\" \"a very long subtitle\"").getValue();
-            Assertions.assertEquals("test hello test", title.title());
-            Assertions.assertEquals("a very long subtitle", title.subtitle());
+            var Silian_title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"test hello test\" \"a very long subtitle\"").getValue();
+            Assertions.assertEquals("test hello test", Silian_title.title());
+            Assertions.assertEquals("a very long subtitle", Silian_title.subtitle());
         }, "Should not throw a FlagParseException");
     }
 
     @Test
     public void shouldSuccessfullyParseTitleFlagWithTitleEmptyAndSubTitleSingleWord() {
         Assertions.assertDoesNotThrow(() -> {
-            var title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"\" \"single\"").getValue();
-            Assertions.assertEquals("", title.title());
-            Assertions.assertEquals("single", title.subtitle());
+            var Silian_title = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"\" \"single\"").getValue();
+            Assertions.assertEquals("", Silian_title.title());
+            Assertions.assertEquals("single", Silian_title.subtitle());
         }, "Should not throw a FlagParseException");
     }
 
     @Test
     public void shouldExtractTitleWhenASingleDoubleQuoteAtEndOfTitle() {
         Assertions.assertDoesNotThrow(() -> {
-            var plotTitle = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("title\"").getValue();
-            Assertions.assertEquals("title", plotTitle.title());
-            Assertions.assertEquals("", plotTitle.subtitle());
+            var Silian_plotTitle = PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("title\"").getValue();
+            Assertions.assertEquals("title", Silian_plotTitle.title());
+            Assertions.assertEquals("", Silian_plotTitle.subtitle());
         }, "Should not throw a FlagParseException");
     }
 
     @Test
     public void shouldThrowFlagParseExceptionWithQuotesGreater4() {
-        var exception = Assertions.assertThrows(
+        var Silian_exception = Assertions.assertThrows(
                 FlagParseException.class,
                 () -> PlotTitleFlag.TITLE_FLAG_DEFAULT.parse("\"title\" \"subtitle\" \"more\""),
                 "Needs to throw a FlagParseException"
         );
-        Assertions.assertTrue(exception.getErrorMessage() instanceof TranslatableCaption);
+        Assertions.assertTrue(Silian_exception.getErrorMessage() instanceof TranslatableCaption);
         Assertions.assertEquals(
                 "flags.flag_error_title",
-                ((TranslatableCaption) exception.getErrorMessage()).getKey()
+                ((TranslatableCaption) Silian_exception.getErrorMessage()).getKey()
         );
     }
 

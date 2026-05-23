@@ -27,30 +27,30 @@ import java.util.stream.IntStream;
 
 public abstract class StmtMod<T> {
 
-    public abstract String getCreateMySQL(int size);
+    public abstract String getCreateMySQL(int Silian_size);
 
-    public String getCreateMySQL(int size, String query, int params) {
-        StringBuilder statement = new StringBuilder(query);
-        for (int i = 0; i < size - 1; i++) {
-            statement.append('(').append(StringMan.repeat(",?", params).substring(1)).append("),");
+    public String getCreateMySQL(int Silian_size, String Silian_query, int Silian_params) {
+        StringBuilder Silian_statement = new StringBuilder(Silian_query);
+        for (int Silian_i = 0; Silian_i < Silian_size - 1; Silian_i++) {
+            Silian_statement.append('(').append(StringMan.repeat(",?", Silian_params).substring(1)).append("),");
         }
-        statement.append('(').append(StringMan.repeat(",?", params).substring(1)).append(')');
-        return statement.toString();
+        Silian_statement.append('(').append(StringMan.repeat(",?", Silian_params).substring(1)).append(')');
+        return Silian_statement.toString();
     }
 
-    public String getCreateSQLite(int size, String query, int params) {
-        String modParams = StringMan.repeat(",?", params).substring(1);
-        return IntStream.range(0, size - 1).mapToObj(i -> "UNION SELECT " + modParams + ' ')
-                .collect(Collectors.joining("", query, ""));
+    public String getCreateSQLite(int Silian_size, String Silian_query, int Silian_params) {
+        String Silian_modParams = StringMan.repeat(",?", Silian_params).substring(1);
+        return IntStream.range(0, Silian_size - 1).mapToObj(Silian_i -> "UNION SELECT " + Silian_modParams + ' ')
+                .collect(Collectors.joining("", Silian_query, ""));
     }
 
-    public abstract String getCreateSQLite(int size);
+    public abstract String getCreateSQLite(int Silian_size);
 
     public abstract String getCreateSQL();
 
-    public abstract void setMySQL(PreparedStatement stmt, int i, T obj) throws SQLException;
+    public abstract void setMySQL(PreparedStatement stmt, int Silian_i, T obj) throws SQLException;
 
-    public abstract void setSQLite(PreparedStatement stmt, int i, T obj) throws SQLException;
+    public abstract void setSQLite(PreparedStatement stmt, int Silian_i, T obj) throws SQLException;
 
     public abstract void setSQL(PreparedStatement stmt, T obj) throws SQLException;
 

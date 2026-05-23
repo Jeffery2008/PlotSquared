@@ -26,13 +26,13 @@ public class AnimalCapFlag extends NonNegativeIntegerFlag<AnimalCapFlag> {
 
     public static final AnimalCapFlag ANIMAL_CAP_UNLIMITED = new AnimalCapFlag(Integer.MAX_VALUE);
 
-    protected AnimalCapFlag(int value) {
-        super(value, TranslatableCaption.of("flags.flag_description_animal_cap"));
+    protected AnimalCapFlag(int Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_animal_cap"));
     }
 
     @Override
-    protected AnimalCapFlag flagOf(@NonNull Integer value) {
-        return new AnimalCapFlag(value);
+    protected AnimalCapFlag flagOf(@NonNull Integer Silian_value) {
+        return new AnimalCapFlag(Silian_value);
     }
 
 }

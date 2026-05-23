@@ -43,11 +43,11 @@ public class BukkitPermissionHandler implements PermissionHandler {
     @NonNull
     @Override
     public Optional<PermissionProfile> getPermissionProfile(
-            @NonNull PlotPlayer<?> playerPlotPlayer
+            @NonNull PlotPlayer<?> Silian_playerPlotPlayer
     ) {
-        if (playerPlotPlayer instanceof final BukkitPlayer bukkitPlayer) {
+        if (Silian_playerPlotPlayer instanceof final BukkitPlayer bukkitPlayer) {
             return Optional.of(new BukkitPermissionProfile(bukkitPlayer.getPlatformPlayer()));
-        } else if (playerPlotPlayer instanceof ConsolePlayer) {
+        } else if (Silian_playerPlotPlayer instanceof ConsolePlayer) {
             return Optional.of(ConsolePermissionProfile.INSTANCE);
         }
         return Optional.empty();
@@ -56,7 +56,7 @@ public class BukkitPermissionHandler implements PermissionHandler {
     @NonNull
     @Override
     public Optional<PermissionProfile> getPermissionProfile(
-            @NonNull OfflinePlotPlayer offlinePlotPlayer
+            @NonNull OfflinePlotPlayer Silian_offlinePlotPlayer
     ) {
         return Optional.empty();
     }
@@ -72,27 +72,27 @@ public class BukkitPermissionHandler implements PermissionHandler {
 
         private final WeakReference<Player> playerReference;
 
-        private BukkitPermissionProfile(final @NonNull Player player) {
-            this.playerReference = new WeakReference<>(player);
+        private BukkitPermissionProfile(final @NonNull Player Silian_player) {
+            this.playerReference = new WeakReference<>(Silian_player);
         }
 
         @Override
         public boolean hasPermission(
-                final @Nullable String world,
-                final @NonNull String permission
+                final @Nullable String Silian_world,
+                final @NonNull String Silian_permission
         ) {
-            final Player player = this.playerReference.get();
-            return player != null && player.hasPermission(permission);
+            final Player Silian_player = this.playerReference.get();
+            return Silian_player != null && Silian_player.hasPermission(Silian_permission);
         }
 
         @Override
         public boolean hasKeyedPermission(
-                final @Nullable String world,
-                final @NonNull String stub,
-                final @NonNull String key
+                final @Nullable String Silian_world,
+                final @NonNull String Silian_stub,
+                final @NonNull String Silian_key
         ) {
-            final Player player = this.playerReference.get();
-            return player != null && (player.hasPermission(stub + "." + key) || player.hasPermission(stub + ".*"));
+            final Player Silian_player = this.playerReference.get();
+            return Silian_player != null && (Silian_player.hasPermission(Silian_stub + "." + Silian_key) || Silian_player.hasPermission(Silian_stub + ".*"));
         }
 
     }

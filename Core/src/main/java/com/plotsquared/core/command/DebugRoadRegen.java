@@ -56,33 +56,33 @@ public class DebugRoadRegen extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (args.length < 1) {
-            player.sendMessage(
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text(DebugRoadRegen.USAGE)))
             );
             return false;
         }
 
-        PlotArea area = player.getPlotAreaAbs();
-        check(area, TranslatableCaption.of("errors.not_in_plot_world"));
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        PlotArea Silian_area = Silian_player.getPlotAreaAbs();
+        check(Silian_area, TranslatableCaption.of("errors.not_in_plot_world"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        String kind = args[0].toLowerCase();
-        switch (kind) {
+        String Silian_kind = Silian_args[0].toLowerCase();
+        switch (Silian_kind) {
             case "plot" -> {
-                return regenPlot(player);
+                return regenPlot(Silian_player);
             }
             case "region" -> {
-                return regenRegion(player, Arrays.copyOfRange(args, 1, args.length));
+                return regenRegion(Silian_player, Arrays.copyOfRange(Silian_args, 1, Silian_args.length));
             }
             default -> {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.command_syntax"),
                         TagResolver.resolver("value", Tag.inserting(Component.text(DebugRoadRegen.USAGE)))
                 );
@@ -91,95 +91,95 @@ public class DebugRoadRegen extends SubCommand {
         }
     }
 
-    public boolean regenPlot(PlotPlayer<?> player) {
-        Location location = player.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+    public boolean regenPlot(PlotPlayer<?> Silian_player) {
+        Location Silian_location = Silian_player.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
             return false;
         }
-        Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
-        } else if (plot.isMerged()) {
-            player.sendMessage(TranslatableCaption.of("debug.requires_unmerged"));
+        Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        } else if (Silian_plot.isMerged()) {
+            Silian_player.sendMessage(TranslatableCaption.of("debug.requires_unmerged"));
         } else {
-            PlotManager manager = area.getPlotManager();
-            QueueCoordinator queue = area.getQueue();
-            queue.setCompleteTask(() -> {
-                player.sendMessage(
+            PlotManager Silian_manager = Silian_area.getPlotManager();
+            QueueCoordinator Silian_queue = Silian_area.getQueue();
+            Silian_queue.setCompleteTask(() -> {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("debugroadregen.regen_done"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(plot.getId().toString())))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                 );
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("debugroadregen.regen_all"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("/plot regenallroads")))
                 );
             });
-            manager.createRoadEast(plot, queue);
-            manager.createRoadSouth(plot, queue);
-            manager.createRoadSouthEast(plot, queue);
-            queue.enqueue();
+            Silian_manager.createRoadEast(Silian_plot, Silian_queue);
+            Silian_manager.createRoadSouth(Silian_plot, Silian_queue);
+            Silian_manager.createRoadSouthEast(Silian_plot, Silian_queue);
+            Silian_queue.enqueue();
         }
         return true;
     }
 
-    public boolean regenRegion(PlotPlayer<?> player, String[] args) {
-        int height = 0;
-        if (args.length == 1) {
+    public boolean regenRegion(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        int Silian_height = 0;
+        if (Silian_args.length == 1) {
             try {
-                height = Integer.parseInt(args[0]);
-            } catch (NumberFormatException ignored) {
-                player.sendMessage(
+                Silian_height = Integer.parseInt(Silian_args[0]);
+            } catch (NumberFormatException Silian_ignored) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("invalid.not_valid_number"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("0, 256")))
                 );
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.command_syntax"),
                         TagResolver.resolver("value", Tag.inserting(Component.text(DebugRoadRegen.USAGE)))
                 );
                 return false;
             }
-        } else if (args.length != 0) {
-            player.sendMessage(
+        } else if (Silian_args.length != 0) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text(DebugRoadRegen.USAGE)))
             );
             return false;
         }
 
-        Location location = player.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+        Location Silian_location = Silian_player.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
         }
-        Plot plot = player.getCurrentPlot();
-        PlotManager manager = area.getPlotManager();
-        if (!(manager instanceof HybridPlotManager)) {
-            player.sendMessage(TranslatableCaption.of("errors.invalid_plot_world"));
+        Plot Silian_plot = Silian_player.getCurrentPlot();
+        PlotManager Silian_manager = Silian_area.getPlotManager();
+        if (!(Silian_manager instanceof HybridPlotManager)) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.invalid_plot_world"));
             return true;
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("debugroadregen.schematic"),
                 TagResolver.resolver("command", Tag.inserting(Component.text("/plot createroadschematic")))
         );
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("debugroadregen.regenallroads"),
                 TagResolver.resolver("command", Tag.inserting(Component.text("/plot regenallroads")))
         );
-        boolean result = this.hybridUtils.scheduleSingleRegionRoadUpdate(plot, height);
-        if (!result) {
-            player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
+        boolean Silian_result = this.hybridUtils.scheduleSingleRegionRoadUpdate(Silian_plot, Silian_height);
+        if (!Silian_result) {
+            Silian_player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
             return false;
         }
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, String[] args, boolean space) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
         return Stream.of("plot", "region")
-                .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "plots.debugroadregen", RequiredType.NONE, null) {
+                .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "plots.debugroadregen", RequiredType.NONE, null) {
                 }).collect(Collectors.toList());
     }
 

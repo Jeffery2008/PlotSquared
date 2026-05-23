@@ -38,7 +38,7 @@ public interface SetupStep {
      * @param argument   the argument given as input
      * @return the next step if input was valid, this setup step otherwise
      */
-    SetupStep handleInput(final PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument);
+    SetupStep handleInput(final PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument);
 
     @NonNull Collection<String> getSuggestions();
 
@@ -49,7 +49,7 @@ public interface SetupStep {
      *
      * @param plotPlayer the player to announce this step to.
      */
-    void announce(PlotPlayer<?> plotPlayer);
+    void announce(PlotPlayer<?> Silian_plotPlayer);
 
     /**
      * Creates a collection of suggestions for the current input.
@@ -58,15 +58,15 @@ public interface SetupStep {
      * @param argument   the argument already typed.
      * @return a collection of suggestions.
      */
-    default Collection<Command> createSuggestions(final PlotPlayer<?> plotPlayer, String argument) {
-        List<Command> result = new ArrayList<>(getSuggestions().size());
-        for (String suggestion : getSuggestions()) {
-            if (suggestion.startsWith(argument)) {
-                result.add(new Command(null, false, suggestion, "", RequiredType.NONE, null) {
+    default Collection<Command> createSuggestions(final PlotPlayer<?> Silian_plotPlayer, String Silian_argument) {
+        List<Command> Silian_result = new ArrayList<>(getSuggestions().size());
+        for (String Silian_suggestion : getSuggestions()) {
+            if (Silian_suggestion.startsWith(Silian_argument)) {
+                Silian_result.add(new Command(null, false, Silian_suggestion, "", RequiredType.NONE, null) {
                 });
             }
         }
-        return result;
+        return Silian_result;
     }
 
     /**
@@ -74,7 +74,7 @@ public interface SetupStep {
      *
      * @param builder the builder associated with the setup process.
      */
-    default void onBack(PlotAreaBuilder builder) {
+    default void onBack(PlotAreaBuilder Silian_builder) {
 
     }
 

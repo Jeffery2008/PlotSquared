@@ -50,41 +50,41 @@ public class Config {
      * @param value value
      * @param root  configuration class
      */
-    public static void set(String key, Object value, Class<? extends Config> root) {
-        String[] split = key.split("\\.");
-        Object instance = getInstance(split, root);
-        if (instance != null) {
-            Field field = getField(split, instance);
-            if (field != null) {
+    public static void set(String Silian_key, Object Silian_value, Class<? extends Config> Silian_root) {
+        String[] Silian_split = Silian_key.split("\\.");
+        Object Silian_instance = getInstance(Silian_split, Silian_root);
+        if (Silian_instance != null) {
+            Field Silian_field = getField(Silian_split, Silian_instance);
+            if (Silian_field != null) {
                 try {
-                    if (field.getAnnotation(Final.class) != null) {
+                    if (Silian_field.getAnnotation(Final.class) != null) {
                         return;
                     }
-                    if (field.getType() == String.class && !(value instanceof String)) {
-                        value = value + "";
+                    if (Silian_field.getType() == String.class && !(Silian_value instanceof String)) {
+                        Silian_value = Silian_value + "";
                     }
-                    field.set(instance, value);
+                    Silian_field.set(Silian_instance, Silian_value);
                     return;
-                } catch (final Throwable e) {
-                    LOGGER.error("Invalid configuration value '{}: {}' in {}", key, value, root.getSimpleName());
-                    e.printStackTrace();
+                } catch (final Throwable Silian_e) {
+                    LOGGER.error("Invalid configuration value '{}: {}' in {}", Silian_key, Silian_value, Silian_root.getSimpleName());
+                    Silian_e.printStackTrace();
                 }
             }
         }
-        LOGGER.error("Failed to set config option '{}: {}' | {}", key, value, instance);
+        LOGGER.error("Failed to set config option '{}: {}' | {}", Silian_key, Silian_value, Silian_instance);
     }
 
-    public static boolean load(File file, Class<? extends Config> root) {
-        if (!file.exists()) {
+    public static boolean load(File Silian_file, Class<? extends Config> Silian_root) {
+        if (!Silian_file.exists()) {
             return false;
         }
-        YamlConfiguration yml = YamlConfiguration.loadConfiguration(file);
-        for (String key : yml.getKeys(true)) {
-            Object value = yml.get(key);
-            if (value instanceof MemorySection) {
+        YamlConfiguration Silian_yml = YamlConfiguration.loadConfiguration(Silian_file);
+        for (String Silian_key : Silian_yml.getKeys(true)) {
+            Object Silian_value = Silian_yml.get(Silian_key);
+            if (Silian_value instanceof MemorySection) {
                 continue;
             }
-            set(key, value, root);
+            set(Silian_key, Silian_value, Silian_root);
         }
         return true;
     }
@@ -95,18 +95,18 @@ public class Config {
      * @param file file
      * @param root configuration file class
      */
-    public static void save(File file, Class<? extends Config> root) {
+    public static void save(File Silian_file, Class<? extends Config> Silian_root) {
         try {
-            if (!file.exists()) {
-                file.getParentFile().mkdirs();
-                file.createNewFile();
+            if (!Silian_file.exists()) {
+                Silian_file.getParentFile().mkdirs();
+                Silian_file.createNewFile();
             }
-            try (PrintWriter writer = new PrintWriter(file)) {
-                Object instance = root.getDeclaredConstructor().newInstance();
-                save(writer, root, instance, 0);
+            try (PrintWriter Silian_writer = new PrintWriter(Silian_file)) {
+                Object Silian_instance = Silian_root.getDeclaredConstructor().newInstance();
+                save(Silian_writer, Silian_root, Silian_instance, 0);
             }
-        } catch (Throwable e) {
-            e.printStackTrace();
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -116,114 +116,114 @@ public class Config {
      * @param clazz config section
      * @return map or string against object of static fields
      */
-    public static Map<String, Object> getFields(Class<Enabled_Components> clazz) {
-        HashMap<String, Object> map = new HashMap<>();
-        for (Field field : clazz.getFields()) {
-            if (java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+    public static Map<String, Object> getFields(Class<Enabled_Components> Silian_clazz) {
+        HashMap<String, Object> Silian_map = new HashMap<>();
+        for (Field Silian_field : Silian_clazz.getFields()) {
+            if (java.lang.reflect.Modifier.isStatic(Silian_field.getModifiers())) {
                 try {
-                    map.put(toNodeName(field.getName()), field.get(null));
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
+                    Silian_map.put(toNodeName(Silian_field.getName()), Silian_field.get(null));
+                } catch (IllegalAccessException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             }
         }
-        return map;
+        return Silian_map;
     }
 
-    private static String toYamlString(Object value, String spacing) {
-        if (value instanceof List) {
-            Collection<?> listValue = (Collection<?>) value;
-            if (listValue.isEmpty()) {
+    private static String toYamlString(Object Silian_value, String Silian_spacing) {
+        if (Silian_value instanceof List) {
+            Collection<?> Silian_listValue = (Collection<?>) Silian_value;
+            if (Silian_listValue.isEmpty()) {
                 return "[]";
             }
-            StringBuilder m = new StringBuilder();
-            for (Object obj : listValue) {
-                m.append(System.lineSeparator()).append(spacing).append("- ").append(toYamlString(obj, spacing));
+            StringBuilder Silian_m = new StringBuilder();
+            for (Object Silian_obj : Silian_listValue) {
+                Silian_m.append(System.lineSeparator()).append(Silian_spacing).append("- ").append(toYamlString(Silian_obj, Silian_spacing));
             }
-            return m.toString();
+            return Silian_m.toString();
         }
-        if (value instanceof String stringValue) {
+        if (Silian_value instanceof String stringValue) {
             if (stringValue.isEmpty()) {
                 return "''";
             }
             return "\"" + stringValue + "\"";
         }
-        return value != null ? value.toString() : "null";
+        return Silian_value != null ? Silian_value.toString() : "null";
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void save(PrintWriter writer, Class<?> clazz, Object instance, int indent) {
+    private static void save(PrintWriter Silian_writer, Class<?> Silian_clazz, Object Silian_instance, int Silian_indent) {
         try {
-            String lineSeparator = System.lineSeparator();
-            String spacing = StringMan.repeat(" ", indent);
-            for (Field field : clazz.getFields()) {
-                if (field.getAnnotation(Ignore.class) != null) {
+            String Silian_lineSeparator = System.lineSeparator();
+            String Silian_spacing = StringMan.repeat(" ", Silian_indent);
+            for (Field Silian_field : Silian_clazz.getFields()) {
+                if (Silian_field.getAnnotation(Ignore.class) != null) {
                     continue;
                 }
-                Comment comment = field.getAnnotation(Comment.class);
-                if (comment != null) {
-                    for (String commentLine : comment.value()) {
-                        writer.write(spacing + "# " + commentLine + lineSeparator);
+                Comment Silian_comment = Silian_field.getAnnotation(Comment.class);
+                if (Silian_comment != null) {
+                    for (String Silian_commentLine : Silian_comment.value()) {
+                        Silian_writer.write(Silian_spacing + "# " + Silian_commentLine + Silian_lineSeparator);
                     }
                 }
-                Create create = field.getAnnotation(Create.class);
-                if (create != null) {
-                    Object value = field.get(instance);
-                    if (value == null && field.getType() != ConfigBlock.class) {
-                        setAccessible(field);
-                        Class<?>[] classes = clazz.getDeclaredClasses();
-                        for (Class<?> current : classes) {
-                            if (StringMan.isEqual(current.getSimpleName(), field.getName())) {
-                                field.set(instance, current.getDeclaredConstructor().newInstance());
+                Create Silian_create = Silian_field.getAnnotation(Create.class);
+                if (Silian_create != null) {
+                    Object Silian_value = Silian_field.get(Silian_instance);
+                    if (Silian_value == null && Silian_field.getType() != ConfigBlock.class) {
+                        setAccessible(Silian_field);
+                        Class<?>[] Silian_classes = Silian_clazz.getDeclaredClasses();
+                        for (Class<?> Silian_current : Silian_classes) {
+                            if (StringMan.isEqual(Silian_current.getSimpleName(), Silian_field.getName())) {
+                                Silian_field.set(Silian_instance, Silian_current.getDeclaredConstructor().newInstance());
                                 break;
                             }
                         }
                     }
                 } else {
-                    writer.write(spacing + toNodeName(field.getName() + ": ") + toYamlString(
-                            field.get(instance), spacing) + lineSeparator);
+                    Silian_writer.write(Silian_spacing + toNodeName(Silian_field.getName() + ": ") + toYamlString(
+                            Silian_field.get(Silian_instance), Silian_spacing) + Silian_lineSeparator);
                 }
             }
-            for (Class<?> current : clazz.getClasses()) {
-                if (current.isInterface() || current.getAnnotation(Ignore.class) != null) {
+            for (Class<?> Silian_current : Silian_clazz.getClasses()) {
+                if (Silian_current.isInterface() || Silian_current.getAnnotation(Ignore.class) != null) {
                     continue;
                 }
-                if (indent == 0) {
-                    writer.write(lineSeparator);
+                if (Silian_indent == 0) {
+                    Silian_writer.write(Silian_lineSeparator);
                 }
-                Comment comment = current.getAnnotation(Comment.class);
-                if (comment != null) {
-                    for (String commentLine : comment.value()) {
-                        writer.write(spacing + "# " + commentLine + lineSeparator);
+                Comment Silian_comment = Silian_current.getAnnotation(Comment.class);
+                if (Silian_comment != null) {
+                    for (String Silian_commentLine : Silian_comment.value()) {
+                        Silian_writer.write(Silian_spacing + "# " + Silian_commentLine + Silian_lineSeparator);
                     }
                 }
-                writer.write(spacing + toNodeName(current.getSimpleName()) + ":" + lineSeparator);
-                BlockName blockNames = current.getAnnotation(BlockName.class);
-                if (blockNames != null) {
-                    Field instanceField =
-                            clazz.getDeclaredField(toFieldName(current.getSimpleName()));
-                    setAccessible(instanceField);
-                    ConfigBlock value = (ConfigBlock<?>) instanceField.get(instance);
-                    if (value == null) {
-                        value = new ConfigBlock();
-                        instanceField.set(instance, value);
-                        for (String blockName : blockNames.value()) {
-                            value.put(blockName, current.getDeclaredConstructor().newInstance());
+                Silian_writer.write(Silian_spacing + toNodeName(Silian_current.getSimpleName()) + ":" + Silian_lineSeparator);
+                BlockName Silian_blockNames = Silian_current.getAnnotation(BlockName.class);
+                if (Silian_blockNames != null) {
+                    Field Silian_instanceField =
+                            Silian_clazz.getDeclaredField(toFieldName(Silian_current.getSimpleName()));
+                    setAccessible(Silian_instanceField);
+                    ConfigBlock Silian_value = (ConfigBlock<?>) Silian_instanceField.get(Silian_instance);
+                    if (Silian_value == null) {
+                        Silian_value = new ConfigBlock();
+                        Silian_instanceField.set(Silian_instance, Silian_value);
+                        for (String Silian_blockName : Silian_blockNames.value()) {
+                            Silian_value.put(Silian_blockName, Silian_current.getDeclaredConstructor().newInstance());
                         }
                     }
                     // Save each instance
-                    for (Map.Entry<String, Object> entry : ((Map<String, Object>) value.getRaw())
+                    for (Map.Entry<String, Object> Silian_entry : ((Map<String, Object>) Silian_value.getRaw())
                             .entrySet()) {
-                        String key = entry.getKey();
-                        writer.write(spacing + "  " + toNodeName(key) + ":" + lineSeparator);
-                        save(writer, current, entry.getValue(), indent + 4);
+                        String Silian_key = Silian_entry.getKey();
+                        Silian_writer.write(Silian_spacing + "  " + toNodeName(Silian_key) + ":" + Silian_lineSeparator);
+                        save(Silian_writer, Silian_current, Silian_entry.getValue(), Silian_indent + 4);
                     }
                 } else {
-                    save(writer, current, current.getDeclaredConstructor().newInstance(), indent + 2);
+                    save(Silian_writer, Silian_current, Silian_current.getDeclaredConstructor().newInstance(), Silian_indent + 2);
                 }
             }
-        } catch (Throwable e) {
-            e.printStackTrace();
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -234,19 +234,19 @@ public class Config {
      * @param split    the node (split by period)
      * @param instance the instance
      */
-    private static Field getField(String[] split, Object instance) {
+    private static Field getField(String[] Silian_split, Object Silian_instance) {
         try {
-            Field field = instance.getClass().getField(toFieldName(split[split.length - 1]));
-            setAccessible(field);
-            return field;
-        } catch (final Throwable e) {
+            Field Silian_field = Silian_instance.getClass().getField(toFieldName(Silian_split[Silian_split.length - 1]));
+            setAccessible(Silian_field);
+            return Silian_field;
+        } catch (final Throwable Silian_e) {
             LOGGER.error("Invalid config field: {} for {}. It's likely you are in the process of updating from an older major " +
                             "release of PlotSquared. The entries named can be removed safely from the settings.yml. They are " +
                             "likely no longer in use, moved to a different location or have been merged with other " +
                             "configuration options. Check the changelog for more information.",
-                    StringMan.join(split, "."), toNodeName(instance.getClass().getSimpleName())
+                    StringMan.join(Silian_split, "."), toNodeName(Silian_instance.getClass().getSimpleName())
             );
-            e.printStackTrace();
+            Silian_e.printStackTrace();
             return null;
         }
     }
@@ -259,61 +259,61 @@ public class Config {
      * @return The instance or null
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static Object getInstance(String[] split, Class<?> root) {
+    private static Object getInstance(String[] Silian_split, Class<?> Silian_root) {
         try {
-            Class<?> clazz = root == null ? MethodHandles.lookup().lookupClass() : root;
-            Object instance = clazz.getDeclaredConstructor().newInstance();
-            while (split.length > 0) {
-                if (split.length == 1) {
-                    return instance;
+            Class<?> Silian_clazz = Silian_root == null ? MethodHandles.lookup().lookupClass() : Silian_root;
+            Object Silian_instance = Silian_clazz.getDeclaredConstructor().newInstance();
+            while (Silian_split.length > 0) {
+                if (Silian_split.length == 1) {
+                    return Silian_instance;
                 }
-                Class<?> found = null;
-                Class<?>[] classes = clazz.getDeclaredClasses();
-                for (Class<?> current : classes) {
-                    if (current.getSimpleName().equalsIgnoreCase(toFieldName(split[0]))) {
-                        found = current;
+                Class<?> Silian_found = null;
+                Class<?>[] Silian_classes = Silian_clazz.getDeclaredClasses();
+                for (Class<?> Silian_current : Silian_classes) {
+                    if (Silian_current.getSimpleName().equalsIgnoreCase(toFieldName(Silian_split[0]))) {
+                        Silian_found = Silian_current;
                         break;
                     }
                 }
                 try {
-                    Field instanceField = clazz.getDeclaredField(toFieldName(split[0]));
-                    setAccessible(instanceField);
-                    if (instanceField.getType() != ConfigBlock.class) {
-                        Object value = instanceField.get(instance);
-                        if (value == null) {
-                            value = found.getDeclaredConstructor().newInstance();
-                            instanceField.set(instance, value);
+                    Field Silian_instanceField = Silian_clazz.getDeclaredField(toFieldName(Silian_split[0]));
+                    setAccessible(Silian_instanceField);
+                    if (Silian_instanceField.getType() != ConfigBlock.class) {
+                        Object Silian_value = Silian_instanceField.get(Silian_instance);
+                        if (Silian_value == null) {
+                            Silian_value = Silian_found.getDeclaredConstructor().newInstance();
+                            Silian_instanceField.set(Silian_instance, Silian_value);
                         }
-                        clazz = found;
-                        instance = value;
-                        split = Arrays.copyOfRange(split, 1, split.length);
+                        Silian_clazz = Silian_found;
+                        Silian_instance = Silian_value;
+                        Silian_split = Arrays.copyOfRange(Silian_split, 1, Silian_split.length);
                         continue;
                     }
-                    ConfigBlock value = (ConfigBlock<?>) instanceField.get(instance);
-                    if (value == null) {
-                        value = new ConfigBlock();
-                        instanceField.set(instance, value);
+                    ConfigBlock Silian_value = (ConfigBlock<?>) Silian_instanceField.get(Silian_instance);
+                    if (Silian_value == null) {
+                        Silian_value = new ConfigBlock();
+                        Silian_instanceField.set(Silian_instance, Silian_value);
                     }
-                    instance = value.get(split[1]);
-                    if (instance == null) {
-                        instance = found.getDeclaredConstructor().newInstance();
-                        value.put(split[1], instance);
+                    Silian_instance = Silian_value.get(Silian_split[1]);
+                    if (Silian_instance == null) {
+                        Silian_instance = Silian_found.getDeclaredConstructor().newInstance();
+                        Silian_value.put(Silian_split[1], Silian_instance);
                     }
-                    clazz = found;
-                    split = Arrays.copyOfRange(split, 2, split.length);
+                    Silian_clazz = Silian_found;
+                    Silian_split = Arrays.copyOfRange(Silian_split, 2, Silian_split.length);
                     continue;
-                } catch (NoSuchFieldException ignore) {
+                } catch (NoSuchFieldException Silian_ignore) {
                 }
-                if (found != null) {
-                    split = Arrays.copyOfRange(split, 1, split.length);
-                    clazz = found;
-                    instance = clazz.getDeclaredConstructor().newInstance();
+                if (Silian_found != null) {
+                    Silian_split = Arrays.copyOfRange(Silian_split, 1, Silian_split.length);
+                    Silian_clazz = Silian_found;
+                    Silian_instance = Silian_clazz.getDeclaredConstructor().newInstance();
                     continue;
                 }
                 return null;
             }
-        } catch (Throwable e) {
-            e.printStackTrace();
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
         }
         return null;
     }
@@ -324,8 +324,8 @@ public class Config {
      * @param node
      * @return
      */
-    private static String toFieldName(String node) {
-        return node.toUpperCase().replaceAll("-", "_");
+    private static String toFieldName(String Silian_node) {
+        return Silian_node.toUpperCase().replaceAll("-", "_");
     }
 
     /**
@@ -334,8 +334,8 @@ public class Config {
      * @param field
      * @return
      */
-    private static String toNodeName(String field) {
-        return field.toLowerCase().replace("_", "-");
+    private static String toNodeName(String Silian_field) {
+        return Silian_field.toLowerCase().replace("_", "-");
     }
 
     /**
@@ -343,8 +343,8 @@ public class Config {
      *
      * @param field
      */
-    private static void setAccessible(Field field) {
-        field.setAccessible(true);
+    private static void setAccessible(Field Silian_field) {
+        Silian_field.setAccessible(true);
     }
 
     /**
@@ -406,12 +406,12 @@ public class Config {
 
         private final HashMap<String, T> INSTANCES = new HashMap<>();
 
-        public T get(String key) {
-            return INSTANCES.get(key);
+        public T get(String Silian_key) {
+            return INSTANCES.get(Silian_key);
         }
 
-        public void put(String key, T value) {
-            INSTANCES.put(key, value);
+        public void put(String Silian_key, T Silian_value) {
+            INSTANCES.put(Silian_key, Silian_value);
         }
 
         public Collection<T> getInstances() {

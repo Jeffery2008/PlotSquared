@@ -66,13 +66,13 @@ public class CaptionUtility {
      * @param message   Message
      * @return Formatted message
      */
-    public static String formatRaw(PlotPlayer<?> recipient, String message) {
-        final ChatFormatter.ChatContext chatContext =
-                new ChatFormatter.ChatContext(recipient, message, true);
-        for (final ChatFormatter chatFormatter : ChatFormatter.formatters) {
-            chatFormatter.format(chatContext);
+    public static String formatRaw(PlotPlayer<?> Silian_recipient, String Silian_message) {
+        final ChatFormatter.ChatContext Silian_chatContext =
+                new ChatFormatter.ChatContext(Silian_recipient, Silian_message, true);
+        for (final ChatFormatter Silian_chatFormatter : ChatFormatter.formatters) {
+            Silian_chatFormatter.format(Silian_chatContext);
         }
-        return chatContext.getMessage();
+        return Silian_chatContext.getMessage();
     }
 
     /**
@@ -83,15 +83,15 @@ public class CaptionUtility {
      * @return Formatted message
      */
     public static String format(
-            final @Nullable PlotPlayer<?> recipient,
-            final @NonNull String message
+            final @Nullable PlotPlayer<?> Silian_recipient,
+            final @NonNull String Silian_message
     ) {
-        final ChatFormatter.ChatContext chatContext =
-                new ChatFormatter.ChatContext(recipient, message, false);
-        for (final ChatFormatter chatFormatter : ChatFormatter.formatters) {
-            chatFormatter.format(chatContext);
+        final ChatFormatter.ChatContext Silian_chatContext =
+                new ChatFormatter.ChatContext(Silian_recipient, Silian_message, false);
+        for (final ChatFormatter Silian_chatFormatter : ChatFormatter.formatters) {
+            Silian_chatFormatter.format(Silian_chatContext);
         }
-        return chatContext.getMessage();
+        return Silian_chatContext.getMessage();
     }
 
     /**
@@ -102,18 +102,18 @@ public class CaptionUtility {
      * @see Settings.Chat#CLICK_EVENT_ACTIONS_TO_REMOVE
      * @since 6.0.10
      */
-    public static String stripClickEvents(final @NonNull String miniMessageString) {
+    public static String stripClickEvents(final @NonNull String Silian_miniMessageString) {
         // parse, transform and serialize again
-        Component component;
+        Component Silian_component;
         try {
-            component = MiniMessage.miniMessage().deserialize(miniMessageString);
-        } catch (ParsingException e) {
+            Silian_component = MiniMessage.miniMessage().deserialize(Silian_miniMessageString);
+        } catch (ParsingException Silian_e) {
             // if the String cannot be parsed, we try stripping legacy colors
-            String legacyStripped = LEGACY_FORMATTING.matcher(miniMessageString).replaceAll("");
-            component = MiniMessage.miniMessage().deserialize(legacyStripped);
+            String Silian_legacyStripped = LEGACY_FORMATTING.matcher(Silian_miniMessageString).replaceAll("");
+            Silian_component = MiniMessage.miniMessage().deserialize(Silian_legacyStripped);
         }
-        component = CLICK_STRIP_TRANSFORM.transform(component);
-        return MiniMessage.miniMessage().serialize(component);
+        Silian_component = CLICK_STRIP_TRANSFORM.transform(Silian_component);
+        return MiniMessage.miniMessage().serialize(Silian_component);
     }
 
     /**
@@ -130,13 +130,13 @@ public class CaptionUtility {
      * @since 6.0.10
      */
     public static String stripClickEvents(
-            final @NonNull PlotFlag<?, ?> flag,
-            final @NonNull String miniMessageString
+            final @NonNull PlotFlag<?, ?> Silian_flag,
+            final @NonNull String Silian_miniMessageString
     ) {
-        if (MINI_MESSAGE_FLAGS.contains(flag.getClass())) {
-            return stripClickEvents(miniMessageString);
+        if (MINI_MESSAGE_FLAGS.contains(Silian_flag.getClass())) {
+            return stripClickEvents(Silian_miniMessageString);
         }
-        return miniMessageString;
+        return Silian_miniMessageString;
     }
 
 }

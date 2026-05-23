@@ -60,124 +60,124 @@ public class Add extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            final PlotPlayer<?> player,
-            String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            final PlotPlayer<?> Silian_player,
+            String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
-        final Plot plot = check(player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
-        checkTrue(plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
+        final Plot Silian_plot = check(Silian_player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
+        checkTrue(Silian_plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
         checkTrue(
-                plot.isOwner(player.getUUID()) || player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_TRUST),
+                Silian_plot.isOwner(Silian_player.getUUID()) || Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_TRUST),
                 TranslatableCaption.of("permission.no_plot_perms")
         );
         checkTrue(
-                args.length == 1,
+                Silian_args.length == 1,
                 TranslatableCaption.of("commandconfig.command_syntax"),
                 TagResolver.resolver("value", Tag.inserting(Component.text("/plot add <player | *>")))
         );
-        final CompletableFuture<Boolean> future = new CompletableFuture<>();
-        PlayerManager.getUUIDsFromString(args[0], (uuids, throwable) -> {
-            if (throwable != null) {
-                if (throwable instanceof TimeoutException) {
-                    player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+        final CompletableFuture<Boolean> Silian_future = new CompletableFuture<>();
+        PlayerManager.getUUIDsFromString(Silian_args[0], (Silian_uuids, Silian_throwable) -> {
+            if (Silian_throwable != null) {
+                if (Silian_throwable instanceof TimeoutException) {
+                    Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("errors.invalid_player"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                     );
                 }
-                future.completeExceptionally(throwable);
+                Silian_future.completeExceptionally(Silian_throwable);
                 return;
             } else {
                 try {
-                    checkTrue(!uuids.isEmpty(), TranslatableCaption.of("errors.invalid_player"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                    checkTrue(!Silian_uuids.isEmpty(), TranslatableCaption.of("errors.invalid_player"),
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                     );
-                    Iterator<UUID> iterator = uuids.iterator();
-                    int size = plot.getTrusted().size() + plot.getMembers().size();
-                    while (iterator.hasNext()) {
-                        UUID uuid = iterator.next();
-                        if (uuid == DBFunc.EVERYONE && !(player.hasPermission(Permission.PERMISSION_TRUST_EVERYONE) || player.hasPermission(
+                    Iterator<UUID> Silian_iterator = Silian_uuids.iterator();
+                    int Silian_size = Silian_plot.getTrusted().size() + Silian_plot.getMembers().size();
+                    while (Silian_iterator.hasNext()) {
+                        UUID Silian_uuid = Silian_iterator.next();
+                        if (Silian_uuid == DBFunc.EVERYONE && !(Silian_player.hasPermission(Permission.PERMISSION_TRUST_EVERYONE) || Silian_player.hasPermission(
                                 Permission.PERMISSION_ADMIN_COMMAND_TRUST))) {
-                            player.sendMessage(
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("errors.invalid_player"),
                                     PlotSquared
                                             .platform()
                                             .playerManager()
-                                            .getUsernameCaption(uuid)
-                                            .thenApply(caption -> TagResolver.resolver(
+                                            .getUsernameCaption(Silian_uuid)
+                                            .thenApply(Silian_caption -> TagResolver.resolver(
                                                     "value",
-                                                    Tag.inserting(caption.toComponent(player))
+                                                    Tag.inserting(Silian_caption.toComponent(Silian_player))
                                             ))
                             );
-                            iterator.remove();
+                            Silian_iterator.remove();
                             continue;
                         }
-                        if (plot.isOwner(uuid)) {
-                            player.sendMessage(
+                        if (Silian_plot.isOwner(Silian_uuid)) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("member.already_added"),
-                                    PlotSquared.platform().playerManager().getUsernameCaption(uuid)
-                                            .thenApply(caption -> TagResolver.resolver(
+                                    PlotSquared.platform().playerManager().getUsernameCaption(Silian_uuid)
+                                            .thenApply(Silian_caption -> TagResolver.resolver(
                                                     "player",
-                                                    Tag.inserting(caption.toComponent(player))
+                                                    Tag.inserting(Silian_caption.toComponent(Silian_player))
                                             ))
                             );
-                            iterator.remove();
+                            Silian_iterator.remove();
                             continue;
                         }
-                        if (plot.getMembers().contains(uuid)) {
-                            player.sendMessage(
+                        if (Silian_plot.getMembers().contains(Silian_uuid)) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("member.already_added"),
-                                    PlotSquared.platform().playerManager().getUsernameCaption(uuid)
-                                            .thenApply(caption -> TagResolver.resolver(
+                                    PlotSquared.platform().playerManager().getUsernameCaption(Silian_uuid)
+                                            .thenApply(Silian_caption -> TagResolver.resolver(
                                                     "player",
-                                                    Tag.inserting(caption.toComponent(player))
+                                                    Tag.inserting(Silian_caption.toComponent(Silian_player))
                                             ))
                             );
-                            iterator.remove();
+                            Silian_iterator.remove();
                             continue;
                         }
-                        size += plot.getTrusted().contains(uuid) ? 0 : 1;
+                        Silian_size += Silian_plot.getTrusted().contains(Silian_uuid) ? 0 : 1;
                     }
-                    checkTrue(!uuids.isEmpty(), null);
-                    int localAddSize = plot.getMembers().size();
-                    int maxAddSize = player.hasPermissionRange(Permission.PERMISSION_ADD, Settings.Limit.MAX_PLOTS);
-                    if (localAddSize >= maxAddSize) {
-                        player.sendMessage(
+                    checkTrue(!Silian_uuids.isEmpty(), null);
+                    int Silian_localAddSize = Silian_plot.getMembers().size();
+                    int Silian_maxAddSize = Silian_player.hasPermissionRange(Permission.PERMISSION_ADD, Settings.Limit.MAX_PLOTS);
+                    if (Silian_localAddSize >= Silian_maxAddSize) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("members.plot_max_members_added"),
-                                TagResolver.resolver("amount", Tag.inserting(Component.text(localAddSize)))
+                                TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_localAddSize)))
                         );
                         return;
                     }
                     // Success
-                    confirm.run(this, () -> {
-                        for (UUID uuid : uuids) {
-                            if (uuid != DBFunc.EVERYONE) {
-                                if (!plot.removeTrusted(uuid)) {
-                                    if (plot.getDenied().contains(uuid)) {
-                                        plot.removeDenied(uuid);
+                    Silian_confirm.run(this, () -> {
+                        for (UUID Silian_uuid : Silian_uuids) {
+                            if (Silian_uuid != DBFunc.EVERYONE) {
+                                if (!Silian_plot.removeTrusted(Silian_uuid)) {
+                                    if (Silian_plot.getDenied().contains(Silian_uuid)) {
+                                        Silian_plot.removeDenied(Silian_uuid);
                                     }
                                 }
                             }
-                            plot.addMember(uuid);
-                            this.eventDispatcher.callMember(player, plot, uuid, true);
-                            player.sendMessage(TranslatableCaption.of("member.member_added"));
+                            Silian_plot.addMember(Silian_uuid);
+                            this.eventDispatcher.callMember(Silian_player, Silian_plot, Silian_uuid, true);
+                            Silian_player.sendMessage(TranslatableCaption.of("member.member_added"));
                         }
                     }, null);
-                } catch (final Throwable exception) {
-                    future.completeExceptionally(exception);
+                } catch (final Throwable Silian_exception) {
+                    Silian_future.completeExceptionally(Silian_exception);
                     return;
                 }
             }
-            future.complete(true);
+            Silian_future.complete(true);
         });
-        return future;
+        return Silian_future;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

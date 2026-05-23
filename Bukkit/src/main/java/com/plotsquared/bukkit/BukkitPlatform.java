@@ -176,7 +176,7 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     static {
         try {
             Settings.load(new File(PlotSquared.platform().getDirectory(), "settings.yml"));
-        } catch (Throwable ignored) {
+        } catch (Throwable Silian_ignored) {
         }
     }
 
@@ -222,14 +222,14 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
         if (this.version == null) {
             try {
                 this.version = new int[3];
-                String[] split = Bukkit.getBukkitVersion().split("-")[0].split("\\.");
-                this.version[0] = Integer.parseInt(split[0]);
-                this.version[1] = Integer.parseInt(split[1]);
-                if (split.length == 3) {
-                    this.version[2] = Integer.parseInt(split[2]);
+                String[] Silian_split = Bukkit.getBukkitVersion().split("-")[0].split("\\.");
+                this.version[0] = Integer.parseInt(Silian_split[0]);
+                this.version[1] = Integer.parseInt(Silian_split[1]);
+                if (Silian_split.length == 3) {
+                    this.version[2] = Integer.parseInt(Silian_split[2]);
                 }
-            } catch (NumberFormatException e) {
-                e.printStackTrace();
+            } catch (NumberFormatException Silian_e) {
+                Silian_e.printStackTrace();
                 return new int[]{1, 13, 0};
             }
         }
@@ -256,27 +256,27 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     public void onEnable() {
         this.pluginName = getDescription().getName();
 
-        final TaskTime.TimeConverter timeConverter;
+        final TaskTime.TimeConverter Silian_timeConverter;
         if (PaperLib.isPaper()) {
-            timeConverter = new PaperTimeConverter();
+            Silian_timeConverter = new PaperTimeConverter();
         } else {
-            timeConverter = new SpigotTimeConverter();
+            Silian_timeConverter = new SpigotTimeConverter();
         }
 
         // Stuff that needs to be created before the PlotSquared instance
         PlotPlayer.registerConverter(Player.class, BukkitUtil::adapt);
-        TaskManager.setPlatformImplementation(new BukkitTaskManager(this, timeConverter));
+        TaskManager.setPlatformImplementation(new BukkitTaskManager(this, Silian_timeConverter));
 
-        final PlotSquared plotSquared = new PlotSquared(this, "Bukkit");
+        final PlotSquared Silian_plotSquared = new PlotSquared(this, "Bukkit");
 
         // FastAsyncWorldEdit
         if (Settings.FAWE_Components.FAWE_HOOK) {
-            Plugin fawe = getServer().getPluginManager().getPlugin("FastAsyncWorldEdit");
-            if (fawe != null) {
+            Plugin Silian_fawe = getServer().getPluginManager().getPlugin("FastAsyncWorldEdit");
+            if (Silian_fawe != null) {
                 try {
                     Class.forName("com.fastasyncworldedit.bukkit.regions.plotsquared.FaweQueueCoordinator");
                     faweHook = true;
-                } catch (Exception ignored) {
+                } catch (Exception Silian_ignored) {
                     LOGGER.error("Incompatible version of FastAsyncWorldEdit to enable hook, please upgrade: https://ci.athion" +
                             ".net/job/FastAsyncWorldEdit/");
                 }
@@ -298,8 +298,8 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
 
         try {
             this.injector.getInstance(TranslationUpdateManager.class).upgradeTranslationFile();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        } catch (IOException Silian_e) {
+            throw new RuntimeException(Silian_e);
         }
 
         this.serverLocale = Locale.forLanguageTag(Settings.Enabled_Components.DEFAULT_LOCALE);
@@ -319,19 +319,19 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
 
         // Database
         if (Settings.Enabled_Components.DATABASE) {
-            plotSquared.setupDatabase();
+            Silian_plotSquared.setupDatabase();
         }
 
         // Check if we need to convert old flag values, etc
-        if (!plotSquared.getConfigurationVersion().equalsIgnoreCase("v5")) {
+        if (!Silian_plotSquared.getConfigurationVersion().equalsIgnoreCase("v5")) {
             // Perform upgrade
             if (DBFunc.dbManager.convertFlags()) {
                 LOGGER.info("Flags were converted successfully!");
                 // Update the config version
                 try {
-                    plotSquared.setConfigurationVersion("v5");
-                } catch (final Exception e) {
-                    e.printStackTrace();
+                    Silian_plotSquared.setConfigurationVersion("v5");
+                } catch (final Exception Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             }
         }
@@ -350,7 +350,7 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
             try {
                 WorldEdit.getInstance().getEventBus().register(this.injector().getInstance(WESubscriber.class));
                 LOGGER.info("{} hooked into WorldEdit", this.pluginName());
-            } catch (Throwable e) {
+            } catch (Throwable Silian_e) {
                 LOGGER.error(
                         "Incompatible version of WorldEdit, please upgrade: https://builds.enginehub.org/job/worldedit?branch=master");
             }
@@ -391,34 +391,34 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
         if (Settings.Enabled_Components.COMPONENT_PRESETS) {
             try {
                 injector().getInstance(ComponentPresetManager.class);
-            } catch (final Exception e) {
-                LOGGER.error("Failed to initialize the preset system", e);
+            } catch (final Exception Silian_e) {
+                LOGGER.error("Failed to initialize the preset system", Silian_e);
             }
         }
 
         // World generators:
-        final ConfigurationSection section = this.worldConfiguration.getConfigurationSection("worlds");
-        final WorldUtil worldUtil = injector().getInstance(WorldUtil.class);
+        final ConfigurationSection Silian_section = this.worldConfiguration.getConfigurationSection("worlds");
+        final WorldUtil Silian_worldUtil = injector().getInstance(WorldUtil.class);
 
-        if (section != null) {
-            for (String world : section.getKeys(false)) {
-                if (world.equals("CheckingPlotSquaredGenerator")) {
+        if (Silian_section != null) {
+            for (String Silian_world : Silian_section.getKeys(false)) {
+                if (Silian_world.equals("CheckingPlotSquaredGenerator")) {
                     continue;
                 }
-                if (worldUtil.isWorld(world)) {
-                    this.setGenerator(world);
+                if (Silian_worldUtil.isWorld(Silian_world)) {
+                    this.setGenerator(Silian_world);
                 }
             }
             TaskManager.runTaskLater(() -> {
-                for (String world : section.getKeys(false)) {
-                    if (world.equals("CheckingPlotSquaredGenerator")) {
+                for (String Silian_world : Silian_section.getKeys(false)) {
+                    if (Silian_world.equals("CheckingPlotSquaredGenerator")) {
                         continue;
                     }
-                    if (!worldUtil.isWorld(world) && !world.equals("*")) {
+                    if (!Silian_worldUtil.isWorld(Silian_world) && !Silian_world.equals("*")) {
                         if (Settings.DEBUG) {
                             LOGGER.warn(
                                     "`{}` was not properly loaded - {} will now try to load it properly",
-                                    world,
+                                    Silian_world,
                                     this.pluginName()
                             );
                             LOGGER.warn(
@@ -427,117 +427,117 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                             LOGGER.warn("- The named world is not a plot world");
                             LOGGER.warn("This message may also be a false positive and could be ignored.");
                         }
-                        this.setGenerator(world);
+                        this.setGenerator(Silian_world);
                     }
                 }
             }, TaskTime.ticks(1L));
         }
 
-        plotSquared.startExpiryTasks();
+        Silian_plotSquared.startExpiryTasks();
 
         // Once the server has loaded force updating all generators known to PlotSquared
         TaskManager.runTaskLater(() -> PlotSquared.platform().setupUtils().updateGenerators(true), TaskTime.ticks(1L));
 
         // Services are accessed in order
-        final CacheUUIDService cacheUUIDService = new CacheUUIDService(Settings.UUID.UUID_CACHE_SIZE);
-        this.impromptuPipeline.registerService(cacheUUIDService);
-        this.backgroundPipeline.registerService(cacheUUIDService);
-        this.impromptuPipeline.registerConsumer(cacheUUIDService);
-        this.backgroundPipeline.registerConsumer(cacheUUIDService);
+        final CacheUUIDService Silian_cacheUUIDService = new CacheUUIDService(Settings.UUID.UUID_CACHE_SIZE);
+        this.impromptuPipeline.registerService(Silian_cacheUUIDService);
+        this.backgroundPipeline.registerService(Silian_cacheUUIDService);
+        this.impromptuPipeline.registerConsumer(Silian_cacheUUIDService);
+        this.backgroundPipeline.registerConsumer(Silian_cacheUUIDService);
 
         // Now, if the server is in offline mode we can only use profiles and direct UUID
         // access, and so we skip the player profile stuff as well as SquirrelID (Mojang lookups)
         if (Settings.UUID.OFFLINE) {
-            final OfflineModeUUIDService offlineModeUUIDService = new OfflineModeUUIDService();
-            this.impromptuPipeline.registerService(offlineModeUUIDService);
-            this.backgroundPipeline.registerService(offlineModeUUIDService);
+            final OfflineModeUUIDService Silian_offlineModeUUIDService = new OfflineModeUUIDService();
+            this.impromptuPipeline.registerService(Silian_offlineModeUUIDService);
+            this.backgroundPipeline.registerService(Silian_offlineModeUUIDService);
             LOGGER.info("(UUID) Using the offline mode UUID service");
         }
 
         if (Settings.UUID.SERVICE_BUKKIT) {
-            final OfflinePlayerUUIDService offlinePlayerUUIDService = new OfflinePlayerUUIDService();
-            this.impromptuPipeline.registerService(offlinePlayerUUIDService);
-            this.backgroundPipeline.registerService(offlinePlayerUUIDService);
+            final OfflinePlayerUUIDService Silian_offlinePlayerUUIDService = new OfflinePlayerUUIDService();
+            this.impromptuPipeline.registerService(Silian_offlinePlayerUUIDService);
+            this.backgroundPipeline.registerService(Silian_offlinePlayerUUIDService);
         }
 
-        final SQLiteUUIDService sqLiteUUIDService = new SQLiteUUIDService("user_cache.db");
+        final SQLiteUUIDService Silian_sqLiteUUIDService = new SQLiteUUIDService("user_cache.db");
 
-        final SQLiteUUIDService legacyUUIDService;
+        final SQLiteUUIDService Silian_legacyUUIDService;
         if (Settings.UUID.LEGACY_DATABASE_SUPPORT && FileUtils
                 .getFile(PlotSquared.platform().getDirectory(), "usercache.db")
                 .exists()) {
-            legacyUUIDService = new SQLiteUUIDService("usercache.db");
+            Silian_legacyUUIDService = new SQLiteUUIDService("usercache.db");
         } else {
-            legacyUUIDService = null;
+            Silian_legacyUUIDService = null;
         }
 
-        final LuckPermsUUIDService luckPermsUUIDService;
+        final LuckPermsUUIDService Silian_luckPermsUUIDService;
         if (Settings.UUID.SERVICE_LUCKPERMS && Bukkit.getPluginManager().getPlugin("LuckPerms") != null) {
-            luckPermsUUIDService = new LuckPermsUUIDService();
+            Silian_luckPermsUUIDService = new LuckPermsUUIDService();
             LOGGER.info("(UUID) Using LuckPerms as a complementary UUID service");
         } else {
-            luckPermsUUIDService = null;
+            Silian_luckPermsUUIDService = null;
         }
 
-        final EssentialsUUIDService essentialsUUIDService;
+        final EssentialsUUIDService Silian_essentialsUUIDService;
         if (Settings.UUID.SERVICE_ESSENTIALSX && Bukkit.getPluginManager().getPlugin("Essentials") != null) {
-            essentialsUUIDService = new EssentialsUUIDService();
+            Silian_essentialsUUIDService = new EssentialsUUIDService();
             LOGGER.info("(UUID) Using EssentialsX as a complementary UUID service");
         } else {
-            essentialsUUIDService = null;
+            Silian_essentialsUUIDService = null;
         }
 
         if (!Settings.UUID.OFFLINE) {
             // If running Paper we'll also try to use their profiles
             if (Bukkit.getOnlineMode() && PaperLib.isPaper() && Settings.UUID.SERVICE_PAPER) {
-                final PaperUUIDService paperUUIDService = new PaperUUIDService();
-                this.impromptuPipeline.registerService(paperUUIDService);
-                this.backgroundPipeline.registerService(paperUUIDService);
+                final PaperUUIDService Silian_paperUUIDService = new PaperUUIDService();
+                this.impromptuPipeline.registerService(Silian_paperUUIDService);
+                this.backgroundPipeline.registerService(Silian_paperUUIDService);
                 LOGGER.info("(UUID) Using Paper as a complementary UUID service");
             }
 
-            this.impromptuPipeline.registerService(sqLiteUUIDService);
-            this.backgroundPipeline.registerService(sqLiteUUIDService);
-            this.impromptuPipeline.registerConsumer(sqLiteUUIDService);
-            this.backgroundPipeline.registerConsumer(sqLiteUUIDService);
+            this.impromptuPipeline.registerService(Silian_sqLiteUUIDService);
+            this.backgroundPipeline.registerService(Silian_sqLiteUUIDService);
+            this.impromptuPipeline.registerConsumer(Silian_sqLiteUUIDService);
+            this.backgroundPipeline.registerConsumer(Silian_sqLiteUUIDService);
 
-            if (legacyUUIDService != null) {
-                this.impromptuPipeline.registerService(legacyUUIDService);
-                this.backgroundPipeline.registerService(legacyUUIDService);
+            if (Silian_legacyUUIDService != null) {
+                this.impromptuPipeline.registerService(Silian_legacyUUIDService);
+                this.backgroundPipeline.registerService(Silian_legacyUUIDService);
             }
 
             // Plugin providers
-            if (luckPermsUUIDService != null) {
-                this.impromptuPipeline.registerService(luckPermsUUIDService);
-                this.backgroundPipeline.registerService(luckPermsUUIDService);
+            if (Silian_luckPermsUUIDService != null) {
+                this.impromptuPipeline.registerService(Silian_luckPermsUUIDService);
+                this.backgroundPipeline.registerService(Silian_luckPermsUUIDService);
             }
-            if (essentialsUUIDService != null) {
-                this.impromptuPipeline.registerService(essentialsUUIDService);
-                this.backgroundPipeline.registerService(essentialsUUIDService);
+            if (Silian_essentialsUUIDService != null) {
+                this.impromptuPipeline.registerService(Silian_essentialsUUIDService);
+                this.backgroundPipeline.registerService(Silian_essentialsUUIDService);
             }
 
             if (Settings.UUID.IMPROMPTU_SERVICE_MOJANG_API) {
-                final SquirrelIdUUIDService impromptuMojangService = new SquirrelIdUUIDService(Settings.UUID.IMPROMPTU_LIMIT);
-                this.impromptuPipeline.registerService(impromptuMojangService);
+                final SquirrelIdUUIDService Silian_impromptuMojangService = new SquirrelIdUUIDService(Settings.UUID.IMPROMPTU_LIMIT);
+                this.impromptuPipeline.registerService(Silian_impromptuMojangService);
             }
-            final SquirrelIdUUIDService backgroundMojangService = new SquirrelIdUUIDService(Settings.UUID.BACKGROUND_LIMIT);
-            this.backgroundPipeline.registerService(backgroundMojangService);
+            final SquirrelIdUUIDService Silian_backgroundMojangService = new SquirrelIdUUIDService(Settings.UUID.BACKGROUND_LIMIT);
+            this.backgroundPipeline.registerService(Silian_backgroundMojangService);
         } else {
-            this.impromptuPipeline.registerService(sqLiteUUIDService);
-            this.backgroundPipeline.registerService(sqLiteUUIDService);
-            this.impromptuPipeline.registerConsumer(sqLiteUUIDService);
-            this.backgroundPipeline.registerConsumer(sqLiteUUIDService);
+            this.impromptuPipeline.registerService(Silian_sqLiteUUIDService);
+            this.backgroundPipeline.registerService(Silian_sqLiteUUIDService);
+            this.impromptuPipeline.registerConsumer(Silian_sqLiteUUIDService);
+            this.backgroundPipeline.registerConsumer(Silian_sqLiteUUIDService);
 
-            if (legacyUUIDService != null) {
-                this.impromptuPipeline.registerService(legacyUUIDService);
-                this.backgroundPipeline.registerService(legacyUUIDService);
+            if (Silian_legacyUUIDService != null) {
+                this.impromptuPipeline.registerService(Silian_legacyUUIDService);
+                this.backgroundPipeline.registerService(Silian_legacyUUIDService);
             }
         }
 
         this.impromptuPipeline.storeImmediately("*", DBFunc.EVERYONE);
 
         if (Settings.UUID.BACKGROUND_CACHING_ENABLED) {
-            this.startUuidCaching(sqLiteUUIDService, cacheUUIDService);
+            this.startUuidCaching(Silian_sqLiteUUIDService, Silian_cacheUUIDService);
         }
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
@@ -555,21 +555,21 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
             try {
                 singleWorldListener = injector().getInstance(SingleWorldListener.class);
                 Bukkit.getPluginManager().registerEvents(singleWorldListener, this);
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (Exception Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
 
         // Clean up potential memory leak
         Bukkit.getScheduler().runTaskTimer(this, () -> {
             try {
-                for (final PlotPlayer<? extends Player> player : this.playerManager().getPlayers()) {
-                    if (player.getPlatformPlayer() == null || !player.getPlatformPlayer().isOnline()) {
-                        this.playerManager().removePlayer(player);
+                for (final PlotPlayer<? extends Player> Silian_player : this.playerManager().getPlayers()) {
+                    if (Silian_player.getPlatformPlayer() == null || !Silian_player.getPlatformPlayer().isOnline()) {
+                        this.playerManager().removePlayer(Silian_player);
                     }
                 }
-            } catch (final Exception e) {
-                getLogger().warning("Failed to clean up players: " + e.getMessage());
+            } catch (final Exception Silian_e) {
+                getLogger().warning("Failed to clean up players: " + Silian_e.getMessage());
             }
         }, 100L, 100L);
 
@@ -581,80 +581,80 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
         if (!this.methodUnloadSetup) {
             this.methodUnloadSetup = true;
             try {
-                ReflectionUtils.RefClass classCraftWorld = getRefClass("{cb}.CraftWorld");
-                this.methodUnloadChunk0 = classCraftWorld.getRealClass().getDeclaredMethod(
+                ReflectionUtils.RefClass Silian_classCraftWorld = getRefClass("{cb}.CraftWorld");
+                this.methodUnloadChunk0 = Silian_classCraftWorld.getRealClass().getDeclaredMethod(
                         "unloadChunk0",
                         int.class,
                         int.class,
                         boolean.class
                 );
                 this.methodUnloadChunk0.setAccessible(true);
-            } catch (Throwable event) {
-                event.printStackTrace();
+            } catch (Throwable Silian_event) {
+                Silian_event.printStackTrace();
             }
         }
 
         if (this.plotAreaManager instanceof SinglePlotAreaManager) {
-            long start = System.currentTimeMillis();
-            final SinglePlotArea area = ((SinglePlotAreaManager) this.plotAreaManager).getArea();
+            long Silian_start = System.currentTimeMillis();
+            final SinglePlotArea Silian_area = ((SinglePlotAreaManager) this.plotAreaManager).getArea();
 
-            outer:
-            for (final World world : Bukkit.getWorlds()) {
-                final String name = world.getName();
-                final char char0 = name.charAt(0);
-                if (!Character.isDigit(char0) && char0 != '-') {
+            Silian_outer:
+            for (final World Silian_world : Bukkit.getWorlds()) {
+                final String Silian_name = Silian_world.getName();
+                final char Silian_char0 = Silian_name.charAt(0);
+                if (!Character.isDigit(Silian_char0) && Silian_char0 != '-') {
                     continue;
                 }
 
-                if (!world.getPlayers().isEmpty()) {
+                if (!Silian_world.getPlayers().isEmpty()) {
                     continue;
                 }
 
-                PlotId id;
+                PlotId Silian_id;
                 try {
-                    id = PlotId.fromString(name);
-                } catch (IllegalArgumentException ignored) {
+                    Silian_id = PlotId.fromString(Silian_name);
+                } catch (IllegalArgumentException Silian_ignored) {
                     continue;
                 }
-                final Plot plot = area.getOwnedPlot(id);
-                if (plot != null) {
-                    if (!plot.getFlag(ServerPlotFlag.class) || PlotSquared
+                final Plot Silian_plot = Silian_area.getOwnedPlot(Silian_id);
+                if (Silian_plot != null) {
+                    if (!Silian_plot.getFlag(ServerPlotFlag.class) || PlotSquared
                             .platform()
                             .playerManager()
-                            .getPlayerIfExists(plot.getOwner()) == null) {
-                        if (world.getKeepSpawnInMemory()) {
-                            world.setKeepSpawnInMemory(false);
+                            .getPlayerIfExists(Silian_plot.getOwner()) == null) {
+                        if (Silian_world.getKeepSpawnInMemory()) {
+                            Silian_world.setKeepSpawnInMemory(false);
                             return;
                         }
-                        final Chunk[] chunks = world.getLoadedChunks();
-                        if (chunks.length == 0) {
-                            if (!Bukkit.unloadWorld(world, true)) {
-                                LOGGER.warn("Failed to unload {}", world.getName());
+                        final Chunk[] Silian_chunks = Silian_world.getLoadedChunks();
+                        if (Silian_chunks.length == 0) {
+                            if (!Bukkit.unloadWorld(Silian_world, true)) {
+                                LOGGER.warn("Failed to unload {}", Silian_world.getName());
                             }
                             return;
                         } else {
-                            int index = 0;
+                            int Silian_index = 0;
                             do {
-                                final Chunk chunkI = chunks[index++];
-                                boolean result;
+                                final Chunk Silian_chunkI = Silian_chunks[Silian_index++];
+                                boolean Silian_result;
                                 if (methodUnloadChunk0 != null) {
                                     try {
-                                        result = (boolean) methodUnloadChunk0.invoke(world, chunkI.getX(), chunkI.getZ(), true);
-                                    } catch (Throwable e) {
+                                        Silian_result = (boolean) methodUnloadChunk0.invoke(Silian_world, Silian_chunkI.getX(), Silian_chunkI.getZ(), true);
+                                    } catch (Throwable Silian_e) {
                                         methodUnloadChunk0 = null;
-                                        e.printStackTrace();
-                                        continue outer;
+                                        Silian_e.printStackTrace();
+                                        continue Silian_outer;
                                     }
                                 } else {
-                                    result = world.unloadChunk(chunkI.getX(), chunkI.getZ(), true);
+                                    Silian_result = Silian_world.unloadChunk(Silian_chunkI.getX(), Silian_chunkI.getZ(), true);
                                 }
-                                if (!result) {
-                                    continue outer;
+                                if (!Silian_result) {
+                                    continue Silian_outer;
                                 }
-                                if (System.currentTimeMillis() - start > 5) {
+                                if (System.currentTimeMillis() - Silian_start > 5) {
                                     return;
                                 }
-                            } while (index < chunks.length);
+                            } while (Silian_index < Silian_chunks.length);
                         }
                     }
                 }
@@ -663,63 +663,63 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     }
 
     private void startUuidCaching(
-            final @NonNull SQLiteUUIDService sqLiteUUIDService,
-            final @NonNull CacheUUIDService cacheUUIDService
+            final @NonNull SQLiteUUIDService Silian_sqLiteUUIDService,
+            final @NonNull CacheUUIDService Silian_cacheUUIDService
     ) {
         // Record all unique UUID's and put them into a queue
-        final Set<UUID> uuidSet = new HashSet<>();
-        PlotSquared.get().forEachPlotRaw(plot -> {
-            uuidSet.add(plot.getOwnerAbs());
-            uuidSet.addAll(plot.getMembers());
-            uuidSet.addAll(plot.getTrusted());
-            uuidSet.addAll(plot.getDenied());
+        final Set<UUID> Silian_uuidSet = new HashSet<>();
+        PlotSquared.get().forEachPlotRaw(Silian_plot -> {
+            Silian_uuidSet.add(Silian_plot.getOwnerAbs());
+            Silian_uuidSet.addAll(Silian_plot.getMembers());
+            Silian_uuidSet.addAll(Silian_plot.getTrusted());
+            Silian_uuidSet.addAll(Silian_plot.getDenied());
         });
-        final Queue<UUID> uuidQueue = new LinkedBlockingQueue<>(uuidSet);
+        final Queue<UUID> Silian_uuidQueue = new LinkedBlockingQueue<>(Silian_uuidSet);
 
-        LOGGER.info("(UUID) {} UUIDs will be cached", uuidQueue.size());
+        LOGGER.info("(UUID) {} UUIDs will be cached", Silian_uuidQueue.size());
 
         Executors.newSingleThreadScheduledExecutor().schedule(() -> {
             // Begin by reading all the SQLite cache at once
-            cacheUUIDService.accept(sqLiteUUIDService.getAll());
+            Silian_cacheUUIDService.accept(Silian_sqLiteUUIDService.getAll());
             // Now fetch names for all known UUIDs
-            final int totalSize = uuidQueue.size();
-            int read = 0;
+            final int Silian_totalSize = Silian_uuidQueue.size();
+            int Silian_read = 0;
             LOGGER.info("(UUID) PlotSquared will fetch UUIDs in groups of {}", Settings.UUID.BACKGROUND_LIMIT);
-            final List<UUID> uuidList = new ArrayList<>(Settings.UUID.BACKGROUND_LIMIT);
+            final List<UUID> Silian_uuidList = new ArrayList<>(Settings.UUID.BACKGROUND_LIMIT);
 
             // Used to indicate that the second retrieval has been attempted
-            boolean secondRun = false;
+            boolean Silian_secondRun = false;
 
-            while (!uuidQueue.isEmpty() || !uuidList.isEmpty()) {
-                if (!uuidList.isEmpty() && secondRun) {
+            while (!Silian_uuidQueue.isEmpty() || !Silian_uuidList.isEmpty()) {
+                if (!Silian_uuidList.isEmpty() && Silian_secondRun) {
                     LOGGER.warn("(UUID) Giving up on last batch. Fetching new batch instead");
-                    uuidList.clear();
+                    Silian_uuidList.clear();
                 }
-                if (uuidList.isEmpty()) {
+                if (Silian_uuidList.isEmpty()) {
                     // Retrieve the secondRun variable to indicate that we're retrieving a
                     // fresh batch
-                    secondRun = false;
+                    Silian_secondRun = false;
                     // Populate the request list
-                    for (int i = 0; i < Settings.UUID.BACKGROUND_LIMIT && !uuidQueue.isEmpty(); i++) {
-                        uuidList.add(uuidQueue.poll());
-                        read++;
+                    for (int Silian_i = 0; Silian_i < Settings.UUID.BACKGROUND_LIMIT && !Silian_uuidQueue.isEmpty(); Silian_i++) {
+                        Silian_uuidList.add(Silian_uuidQueue.poll());
+                        Silian_read++;
                     }
                 } else {
                     // If the list isn't empty then this is a second run for
                     // an old batch, so we re-use the patch
-                    secondRun = true;
+                    Silian_secondRun = true;
                 }
                 try {
-                    PlotSquared.get().getBackgroundUUIDPipeline().getNames(uuidList).get();
+                    PlotSquared.get().getBackgroundUUIDPipeline().getNames(Silian_uuidList).get();
                     // Clear the list if we successfully index all the names
-                    uuidList.clear();
+                    Silian_uuidList.clear();
                     // Print progress
-                    final double percentage = ((double) read / (double) totalSize) * 100.0D;
+                    final double Silian_percentage = ((double) Silian_read / (double) Silian_totalSize) * 100.0D;
                     if (Settings.DEBUG) {
-                        LOGGER.info("(UUID) PlotSquared has cached {} of UUIDs", String.format("%.1f%%", percentage));
+                        LOGGER.info("(UUID) PlotSquared has cached {} of UUIDs", String.format("%.1f%%", Silian_percentage));
                     }
-                } catch (final InterruptedException | ExecutionException e) {
-                    LOGGER.error("(UUID) Failed to retrieve last batch. Will try again", e);
+                } catch (final InterruptedException | ExecutionException Silian_e) {
+                    LOGGER.error("(UUID) Failed to retrieve last batch. Will try again", Silian_e);
                 }
             }
             LOGGER.info("(UUID) PlotSquared has cached all UUIDs");
@@ -743,12 +743,12 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     }
 
     private void registerCommands() {
-        final BukkitCommand bukkitCommand = new BukkitCommand();
-        final PluginCommand plotCommand = getCommand("plots");
-        if (plotCommand != null) {
-            plotCommand.setExecutor(bukkitCommand);
-            plotCommand.setAliases(Arrays.asList("p", "ps", "plotme", "plot"));
-            plotCommand.setTabCompleter(bukkitCommand);
+        final BukkitCommand Silian_bukkitCommand = new BukkitCommand();
+        final PluginCommand Silian_plotCommand = getCommand("plots");
+        if (Silian_plotCommand != null) {
+            Silian_plotCommand.setExecutor(Silian_bukkitCommand);
+            Silian_plotCommand.setAliases(Arrays.asList("p", "ps", "plotme", "plot"));
+            Silian_plotCommand.setTabCompleter(Silian_bukkitCommand);
         }
     }
 
@@ -764,17 +764,17 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
 
     @SuppressWarnings("deprecation")
     private void runEntityTask() {
-        TaskManager.runTaskRepeat(() -> this.plotAreaManager.forEachPlotArea(plotArea -> {
-            final World world = Bukkit.getWorld(plotArea.getWorldName());
+        TaskManager.runTaskRepeat(() -> this.plotAreaManager.forEachPlotArea(Silian_plotArea -> {
+            final World Silian_world = Bukkit.getWorld(Silian_plotArea.getWorldName());
             try {
-                if (world == null) {
+                if (Silian_world == null) {
                     return;
                 }
-                List<Entity> entities = world.getEntities();
-                Iterator<Entity> iterator = entities.iterator();
-                while (iterator.hasNext()) {
-                    Entity entity = iterator.next();
-                    switch (entity.getType().toString()) {
+                List<Entity> Silian_entities = Silian_world.getEntities();
+                Iterator<Entity> Silian_iterator = Silian_entities.iterator();
+                while (Silian_iterator.hasNext()) {
+                    Entity Silian_entity = Silian_iterator.next();
+                    switch (Silian_entity.getType().toString()) {
                         case "EGG":
                         case "FISHING_HOOK":
                         case "ENDER_SIGNAL":
@@ -815,27 +815,27 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                         case "MINECART_TNT":
                         case "BOAT":
                             if (Settings.Enabled_Components.KILL_ROAD_VEHICLES) {
-                                com.plotsquared.core.location.Location location = BukkitUtil.adapt(entity.getLocation());
-                                Plot plot = location.getPlot();
-                                if (plot == null) {
-                                    if (location.isPlotArea()) {
-                                        if (entity.hasMetadata("ps-tmp-teleport")) {
+                                com.plotsquared.core.location.Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+                                Plot Silian_plot = Silian_location.getPlot();
+                                if (Silian_plot == null) {
+                                    if (Silian_location.isPlotArea()) {
+                                        if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                                             continue;
                                         }
-                                        this.removeRoadEntity(entity, iterator);
+                                        this.removeRoadEntity(Silian_entity, Silian_iterator);
                                     }
                                     continue;
                                 }
-                                List<MetadataValue> meta = entity.getMetadata("plot");
-                                if (meta.isEmpty()) {
+                                List<MetadataValue> Silian_meta = Silian_entity.getMetadata("plot");
+                                if (Silian_meta.isEmpty()) {
                                     continue;
                                 }
-                                Plot origin = (Plot) meta.get(0).value();
-                                if (!plot.equals(origin.getBasePlot(false))) {
-                                    if (entity.hasMetadata("ps-tmp-teleport")) {
+                                Plot Silian_origin = (Plot) Silian_meta.get(0).value();
+                                if (!Silian_plot.equals(Silian_origin.getBasePlot(false))) {
+                                    if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                                         continue;
                                     }
-                                    this.removeRoadEntity(entity, iterator);
+                                    this.removeRoadEntity(Silian_entity, Silian_iterator);
                                 }
                             }
                             continue;
@@ -844,8 +844,8 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                         case "DRAGON_FIREBALL":
                         case "DROPPED_ITEM":
                             if (Settings.Enabled_Components.KILL_ROAD_ITEMS
-                                    && plotArea.getOwnedPlotAbs(BukkitUtil.adapt(entity.getLocation())) == null) {
-                                this.removeRoadEntity(entity, iterator);
+                                    && Silian_plotArea.getOwnedPlotAbs(BukkitUtil.adapt(Silian_entity.getLocation())) == null) {
+                                this.removeRoadEntity(Silian_entity, Silian_iterator);
                             }
                             // dropped item
                             continue;
@@ -854,42 +854,42 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                             // managed elsewhere
                             continue;
                         case "SHULKER":
-                            if (Settings.Enabled_Components.KILL_ROAD_MOBS && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS || entity.getCustomName() == null)) {
-                                LivingEntity livingEntity = (LivingEntity) entity;
-                                List<MetadataValue> meta = entity.getMetadata("shulkerPlot");
-                                if (!meta.isEmpty()) {
-                                    if (livingEntity.isLeashed() && !Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS) {
+                            if (Settings.Enabled_Components.KILL_ROAD_MOBS && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS || Silian_entity.getCustomName() == null)) {
+                                LivingEntity Silian_livingEntity = (LivingEntity) Silian_entity;
+                                List<MetadataValue> Silian_meta = Silian_entity.getMetadata("shulkerPlot");
+                                if (!Silian_meta.isEmpty()) {
+                                    if (Silian_livingEntity.isLeashed() && !Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS) {
                                         continue;
                                     }
-                                    List<MetadataValue> keep = entity.getMetadata("keep");
-                                    if (!keep.isEmpty()) {
+                                    List<MetadataValue> Silian_keep = Silian_entity.getMetadata("keep");
+                                    if (!Silian_keep.isEmpty()) {
                                         continue;
                                     }
 
-                                    PlotId originalPlotId = (PlotId) meta.get(0).value();
-                                    if (originalPlotId != null) {
-                                        com.plotsquared.core.location.Location pLoc = BukkitUtil.adapt(entity.getLocation());
-                                        PlotArea area = pLoc.getPlotArea();
-                                        if (area != null) {
-                                            Plot currentPlot = area.getPlotAbs(pLoc);
-                                            if (currentPlot == null || !originalPlotId.equals(currentPlot.getId())) {
-                                                if (entity.hasMetadata("ps-tmp-teleport")) {
+                                    PlotId Silian_originalPlotId = (PlotId) Silian_meta.get(0).value();
+                                    if (Silian_originalPlotId != null) {
+                                        com.plotsquared.core.location.Location Silian_pLoc = BukkitUtil.adapt(Silian_entity.getLocation());
+                                        PlotArea Silian_area = Silian_pLoc.getPlotArea();
+                                        if (Silian_area != null) {
+                                            Plot Silian_currentPlot = Silian_area.getPlotAbs(Silian_pLoc);
+                                            if (Silian_currentPlot == null || !Silian_originalPlotId.equals(Silian_currentPlot.getId())) {
+                                                if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                                                     continue;
                                                 }
-                                                this.removeRoadEntity(entity, iterator);
+                                                this.removeRoadEntity(Silian_entity, Silian_iterator);
                                             }
                                         }
                                     }
                                 } else {
                                     //This is to apply the metadata to already spawned shulkers (see EntitySpawnListener.java)
-                                    com.plotsquared.core.location.Location pLoc = BukkitUtil.adapt(entity.getLocation());
-                                    PlotArea area = pLoc.getPlotArea();
-                                    if (area != null) {
-                                        Plot currentPlot = area.getPlotAbs(pLoc);
-                                        if (currentPlot != null) {
-                                            entity.setMetadata(
+                                    com.plotsquared.core.location.Location Silian_pLoc = BukkitUtil.adapt(Silian_entity.getLocation());
+                                    PlotArea Silian_area = Silian_pLoc.getPlotArea();
+                                    if (Silian_area != null) {
+                                        Plot Silian_currentPlot = Silian_area.getPlotAbs(Silian_pLoc);
+                                        if (Silian_currentPlot != null) {
+                                            Silian_entity.setMetadata(
                                                     "shulkerPlot",
-                                                    new FixedMetadataValue((Plugin) PlotSquared.platform(), currentPlot.getId())
+                                                    new FixedMetadataValue((Plugin) PlotSquared.platform(), Silian_currentPlot.getId())
                                             );
                                         }
                                     }
@@ -968,31 +968,31 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                         case "ZOGLIN":
                         default: {
                             if (Settings.Enabled_Components.KILL_ROAD_MOBS) {
-                                Location location = entity.getLocation();
-                                if (BukkitUtil.adapt(location).isPlotRoad()) {
-                                    if (entity instanceof LivingEntity livingEntity) {
-                                        if ((Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS || !livingEntity.isLeashed())
-                                                || !entity.hasMetadata("keep")) {
-                                            Entity passenger = entity.getPassenger();
+                                Location Silian_location = Silian_entity.getLocation();
+                                if (BukkitUtil.adapt(Silian_location).isPlotRoad()) {
+                                    if (Silian_entity instanceof LivingEntity Silian_livingEntity) {
+                                        if ((Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS || !Silian_livingEntity.isLeashed())
+                                                || !Silian_entity.hasMetadata("keep")) {
+                                            Entity Silian_passenger = Silian_entity.getPassenger();
                                             if ((Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS
-                                                    || !((passenger instanceof Player) || livingEntity.isLeashed()))
-                                                    && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS || entity.getCustomName() == null)
-                                                    && entity.getMetadata("keep").isEmpty()) {
-                                                if (entity.hasMetadata("ps-tmp-teleport")) {
+                                                    || !((Silian_passenger instanceof Player) || Silian_livingEntity.isLeashed()))
+                                                    && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS || Silian_entity.getCustomName() == null)
+                                                    && Silian_entity.getMetadata("keep").isEmpty()) {
+                                                if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                                                     continue;
                                                 }
-                                                this.removeRoadEntity(entity, iterator);
+                                                this.removeRoadEntity(Silian_entity, Silian_iterator);
                                             }
                                         }
                                     } else {
-                                        Entity passenger = entity.getPassenger();
-                                        if ((Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS || !(passenger instanceof Player))
-                                                && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS && entity.getCustomName() != null)
-                                                && entity.getMetadata("keep").isEmpty()) {
-                                            if (entity.hasMetadata("ps-tmp-teleport")) {
+                                        Entity Silian_passenger = Silian_entity.getPassenger();
+                                        if ((Settings.Enabled_Components.KILL_OWNED_ROAD_MOBS || !(Silian_passenger instanceof Player))
+                                                && (Settings.Enabled_Components.KILL_NAMED_ROAD_MOBS && Silian_entity.getCustomName() != null)
+                                                && Silian_entity.getMetadata("keep").isEmpty()) {
+                                            if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                                                 continue;
                                             }
-                                            this.removeRoadEntity(entity, iterator);
+                                            this.removeRoadEntity(Silian_entity, Silian_iterator);
                                         }
                                     }
                                 }
@@ -1000,59 +1000,59 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
                         }
                     }
                 }
-            } catch (Throwable e) {
-                e.printStackTrace();
+            } catch (Throwable Silian_e) {
+                Silian_e.printStackTrace();
             }
         }), TaskTime.seconds(1L));
     }
 
-    private void removeRoadEntity(Entity entity, Iterator<Entity> entityIterator) {
-        RemoveRoadEntityEvent event = eventDispatcher.callRemoveRoadEntity(BukkitAdapter.adapt(entity));
+    private void removeRoadEntity(Entity Silian_entity, Iterator<Entity> Silian_entityIterator) {
+        RemoveRoadEntityEvent Silian_event = eventDispatcher.callRemoveRoadEntity(BukkitAdapter.adapt(Silian_entity));
 
-        if (event.getEventResult() == Result.DENY) {
+        if (Silian_event.getEventResult() == Result.DENY) {
             return;
         }
 
-        entityIterator.remove();
-        entity.remove();
+        Silian_entityIterator.remove();
+        Silian_entity.remove();
     }
 
     @Override
     public @Nullable
     final ChunkGenerator getDefaultWorldGenerator(
-            final @NonNull String worldName,
-            final @Nullable String id
+            final @NonNull String Silian_worldName,
+            final @Nullable String Silian_id
     ) {
-        final IndependentPlotGenerator result;
-        if (id != null && id.equalsIgnoreCase("single")) {
-            result = injector().getInstance(SingleWorldGenerator.class);
+        final IndependentPlotGenerator Silian_result;
+        if (Silian_id != null && Silian_id.equalsIgnoreCase("single")) {
+            Silian_result = injector().getInstance(SingleWorldGenerator.class);
         } else {
-            result = injector().getInstance(Key.get(IndependentPlotGenerator.class, DefaultGenerator.class));
-            if (!PlotSquared.get().setupPlotWorld(worldName, id, result)) {
+            Silian_result = injector().getInstance(Key.get(IndependentPlotGenerator.class, DefaultGenerator.class));
+            if (!PlotSquared.get().setupPlotWorld(Silian_worldName, Silian_id, Silian_result)) {
                 return null;
             }
         }
-        return (ChunkGenerator) result.specify(worldName);
+        return (ChunkGenerator) Silian_result.specify(Silian_worldName);
     }
 
     @Override
     public @Nullable GeneratorWrapper<?> getGenerator(
-            final @NonNull String world,
-            final @Nullable String name
+            final @NonNull String Silian_world,
+            final @Nullable String Silian_name
     ) {
-        if (name == null) {
+        if (Silian_name == null) {
             return null;
         }
-        final Plugin genPlugin = Bukkit.getPluginManager().getPlugin(name);
-        if (genPlugin != null && genPlugin.isEnabled()) {
-            ChunkGenerator gen = genPlugin.getDefaultWorldGenerator(world, "");
-            if (gen instanceof GeneratorWrapper<?>) {
-                return (GeneratorWrapper<?>) gen;
+        final Plugin Silian_genPlugin = Bukkit.getPluginManager().getPlugin(Silian_name);
+        if (Silian_genPlugin != null && Silian_genPlugin.isEnabled()) {
+            ChunkGenerator Silian_gen = Silian_genPlugin.getDefaultWorldGenerator(Silian_world, "");
+            if (Silian_gen instanceof GeneratorWrapper<?>) {
+                return (GeneratorWrapper<?>) Silian_gen;
             }
-            return new BukkitPlotGenerator(world, gen, this.plotAreaManager);
+            return new BukkitPlotGenerator(Silian_world, Silian_gen, this.plotAreaManager);
         } else {
             return new BukkitPlotGenerator(
-                    world,
+                    Silian_world,
                     injector().getInstance(Key.get(IndependentPlotGenerator.class, DefaultGenerator.class)),
                     this.plotAreaManager
             );
@@ -1065,149 +1065,149 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
             return;
         }
         this.metricsStarted = true;
-        Metrics metrics = new Metrics(this, BSTATS_ID); // bstats
-        metrics.addCustomChart(new DrilldownPie("area_types", () -> {
-            final Map<String, Map<String, Integer>> map = new HashMap<>();
-            for (final PlotAreaType plotAreaType : PlotAreaType.values()) {
-                final Map<String, Integer> terrainTypes = new HashMap<>();
-                for (final PlotAreaTerrainType plotAreaTerrainType : PlotAreaTerrainType.values()) {
-                    terrainTypes.put(plotAreaTerrainType.name().toLowerCase(), 0);
+        Metrics Silian_metrics = new Metrics(this, BSTATS_ID); // bstats
+        Silian_metrics.addCustomChart(new DrilldownPie("area_types", () -> {
+            final Map<String, Map<String, Integer>> Silian_map = new HashMap<>();
+            for (final PlotAreaType Silian_plotAreaType : PlotAreaType.values()) {
+                final Map<String, Integer> Silian_terrainTypes = new HashMap<>();
+                for (final PlotAreaTerrainType Silian_plotAreaTerrainType : PlotAreaTerrainType.values()) {
+                    Silian_terrainTypes.put(Silian_plotAreaTerrainType.name().toLowerCase(), 0);
                 }
-                map.put(plotAreaType.name().toLowerCase(), terrainTypes);
+                Silian_map.put(Silian_plotAreaType.name().toLowerCase(), Silian_terrainTypes);
             }
-            for (final PlotArea plotArea : this.plotAreaManager.getAllPlotAreas()) {
-                final Map<String, Integer> terrainTypeMap = map.get(plotArea.getType().name().toLowerCase());
-                terrainTypeMap.put(
-                        plotArea.getTerrain().name().toLowerCase(),
-                        terrainTypeMap.get(plotArea.getTerrain().name().toLowerCase()) + 1
+            for (final PlotArea Silian_plotArea : this.plotAreaManager.getAllPlotAreas()) {
+                final Map<String, Integer> Silian_terrainTypeMap = Silian_map.get(Silian_plotArea.getType().name().toLowerCase());
+                Silian_terrainTypeMap.put(
+                        Silian_plotArea.getTerrain().name().toLowerCase(),
+                        Silian_terrainTypeMap.get(Silian_plotArea.getTerrain().name().toLowerCase()) + 1
                 );
             }
-            return map;
+            return Silian_map;
         }));
-        metrics.addCustomChart(new SimplePie(
+        Silian_metrics.addCustomChart(new SimplePie(
                 "premium",
                 () -> PremiumVerification.isPremium() ? "Premium" : "Non-Premium"
         ));
-        metrics.addCustomChart(new SimplePie("worlds", () -> Settings.Enabled_Components.WORLDS ? "true" : "false"));
-        metrics.addCustomChart(new SimplePie("economy", () -> Settings.Enabled_Components.ECONOMY ? "true" : "false"));
-        metrics.addCustomChart(new SimplePie(
+        Silian_metrics.addCustomChart(new SimplePie("worlds", () -> Settings.Enabled_Components.WORLDS ? "true" : "false"));
+        Silian_metrics.addCustomChart(new SimplePie("economy", () -> Settings.Enabled_Components.ECONOMY ? "true" : "false"));
+        Silian_metrics.addCustomChart(new SimplePie(
                 "plot_expiry",
                 () -> Settings.Enabled_Components.PLOT_EXPIRY ? "true" : "false"
         ));
-        metrics.addCustomChart(new SimplePie("database_type", () -> Storage.MySQL.USE ? "MySQL" : "SQLite"));
-        metrics.addCustomChart(new SimplePie(
+        Silian_metrics.addCustomChart(new SimplePie("database_type", () -> Storage.MySQL.USE ? "MySQL" : "SQLite"));
+        Silian_metrics.addCustomChart(new SimplePie(
                 "worldedit_implementation",
                 () -> Bukkit.getPluginManager().getPlugin("FastAsyncWorldEdit") != null ? "FastAsyncWorldEdit" : "WorldEdit"
         ));
-        metrics.addCustomChart(new SimplePie("offline_mode", () -> Settings.UUID.OFFLINE ? "true" : "false"));
-        metrics.addCustomChart(new SimplePie("offline_mode_force", () -> Settings.UUID.FORCE_LOWERCASE ? "true" : "false"));
+        Silian_metrics.addCustomChart(new SimplePie("offline_mode", () -> Settings.UUID.OFFLINE ? "true" : "false"));
+        Silian_metrics.addCustomChart(new SimplePie("offline_mode_force", () -> Settings.UUID.FORCE_LOWERCASE ? "true" : "false"));
     }
 
     @Override
-    public void unregister(final @NonNull PlotPlayer<?> player) {
-        PlotSquared.platform().playerManager().removePlayer(player.getUUID());
+    public void unregister(final @NonNull PlotPlayer<?> Silian_player) {
+        PlotSquared.platform().playerManager().removePlayer(Silian_player.getUUID());
     }
 
     @Override
-    public void setGenerator(final @NonNull String worldName) {
-        World world = BukkitUtil.getWorld(worldName);
-        if (world == null) {
+    public void setGenerator(final @NonNull String Silian_worldName) {
+        World Silian_world = BukkitUtil.getWorld(Silian_worldName);
+        if (Silian_world == null) {
             // create world
-            ConfigurationSection worldConfig = this.worldConfiguration.getConfigurationSection("worlds." + worldName);
-            String manager = worldConfig.getString("generator.plugin", pluginName());
-            PlotAreaBuilder builder =
-                    PlotAreaBuilder.newBuilder().plotManager(manager).generatorName(worldConfig.getString(
+            ConfigurationSection Silian_worldConfig = this.worldConfiguration.getConfigurationSection("worlds." + Silian_worldName);
+            String Silian_manager = Silian_worldConfig.getString("generator.plugin", pluginName());
+            PlotAreaBuilder Silian_builder =
+                    PlotAreaBuilder.newBuilder().plotManager(Silian_manager).generatorName(Silian_worldConfig.getString(
                                     "generator.init",
-                                    manager
+                                    Silian_manager
                             ))
-                            .plotAreaType(ConfigurationUtil.getType(worldConfig)).terrainType(ConfigurationUtil.getTerrain(
-                                    worldConfig))
-                            .settingsNodesWrapper(new SettingsNodesWrapper(new ConfigurationNode[0], null)).worldName(worldName);
-            injector().getInstance(SetupUtils.class).setupWorld(builder);
-            world = Bukkit.getWorld(worldName);
+                            .plotAreaType(ConfigurationUtil.getType(Silian_worldConfig)).terrainType(ConfigurationUtil.getTerrain(
+                                    Silian_worldConfig))
+                            .settingsNodesWrapper(new SettingsNodesWrapper(new ConfigurationNode[0], null)).worldName(Silian_worldName);
+            injector().getInstance(SetupUtils.class).setupWorld(Silian_builder);
+            Silian_world = Bukkit.getWorld(Silian_worldName);
         } else {
             try {
-                if (!this.plotAreaManager.hasPlotArea(worldName)) {
-                    SetGenCB.setGenerator(BukkitUtil.getWorld(worldName));
+                if (!this.plotAreaManager.hasPlotArea(Silian_worldName)) {
+                    SetGenCB.setGenerator(BukkitUtil.getWorld(Silian_worldName));
                 }
-            } catch (final Exception e) {
-                LOGGER.error("Failed to reload world: {} | {}", world, e.getMessage());
-                Bukkit.getServer().unloadWorld(world, false);
+            } catch (final Exception Silian_e) {
+                LOGGER.error("Failed to reload world: {} | {}", Silian_world, Silian_e.getMessage());
+                Bukkit.getServer().unloadWorld(Silian_world, false);
                 return;
             }
         }
-        assert world != null;
-        ChunkGenerator gen = world.getGenerator();
-        if (gen instanceof BukkitPlotGenerator) {
-            PlotSquared.get().loadWorld(worldName, (BukkitPlotGenerator) gen);
-        } else if (gen != null) {
-            PlotSquared.get().loadWorld(worldName, new BukkitPlotGenerator(worldName, gen, this.plotAreaManager));
-        } else if (this.worldConfiguration.contains("worlds." + worldName)) {
-            PlotSquared.get().loadWorld(worldName, null);
+        assert Silian_world != null;
+        ChunkGenerator Silian_gen = Silian_world.getGenerator();
+        if (Silian_gen instanceof BukkitPlotGenerator) {
+            PlotSquared.get().loadWorld(Silian_worldName, (BukkitPlotGenerator) Silian_gen);
+        } else if (Silian_gen != null) {
+            PlotSquared.get().loadWorld(Silian_worldName, new BukkitPlotGenerator(Silian_worldName, Silian_gen, this.plotAreaManager));
+        } else if (this.worldConfiguration.contains("worlds." + Silian_worldName)) {
+            PlotSquared.get().loadWorld(Silian_worldName, null);
         }
     }
 
     @Override
     public @NonNull String serverNativePackage() {
-        final String name = Bukkit.getServer().getClass().getPackage().getName();
-        return name.substring(name.lastIndexOf('.') + 1);
+        final String Silian_name = Bukkit.getServer().getClass().getPackage().getName();
+        return Silian_name.substring(Silian_name.lastIndexOf('.') + 1);
     }
 
     @Override
     public @NonNull GeneratorWrapper<?> wrapPlotGenerator(
-            final @NonNull String world,
-            final @NonNull IndependentPlotGenerator generator
+            final @NonNull String Silian_world,
+            final @NonNull IndependentPlotGenerator Silian_generator
     ) {
-        return new BukkitPlotGenerator(world, generator, this.plotAreaManager);
+        return new BukkitPlotGenerator(Silian_world, Silian_generator, this.plotAreaManager);
     }
 
     @SuppressWarnings("deprecation") // Paper deprecation
     @Override
     public @NonNull String pluginsFormatted() {
-        StringBuilder msg = new StringBuilder();
-        List<Plugin> plugins = new ArrayList<>();
-        Collections.addAll(plugins, Bukkit.getServer().getPluginManager().getPlugins());
-        plugins.sort(Comparator.comparing(Plugin::getName));
-        msg.append("Plugins (").append(plugins.size()).append("): \n");
-        for (Plugin p : plugins) {
-            msg.append(" - ").append(p.getName()).append(":").append("\n")
-                    .append("  • Version: ").append(p.getDescription().getVersion()).append("\n")
-                    .append("  • Enabled: ").append(p.isEnabled()).append("\n")
-                    .append("  • Main: ").append(p.getDescription().getMain()).append("\n")
-                    .append("  • Authors: ").append(p.getDescription().getAuthors()).append("\n")
-                    .append("  • Load Before: ").append(p.getDescription().getLoadBefore()).append("\n")
-                    .append("  • Dependencies: ").append(p.getDescription().getDepend()).append("\n")
-                    .append("  • Soft Dependencies: ").append(p.getDescription().getSoftDepend()).append("\n");
+        StringBuilder Silian_msg = new StringBuilder();
+        List<Plugin> Silian_plugins = new ArrayList<>();
+        Collections.addAll(Silian_plugins, Bukkit.getServer().getPluginManager().getPlugins());
+        Silian_plugins.sort(Comparator.comparing(Plugin::getName));
+        Silian_msg.append("Plugins (").append(Silian_plugins.size()).append("): \n");
+        for (Plugin Silian_p : Silian_plugins) {
+            Silian_msg.append(" - ").append(Silian_p.getName()).append(":").append("\n")
+                    .append("  • Version: ").append(Silian_p.getDescription().getVersion()).append("\n")
+                    .append("  • Enabled: ").append(Silian_p.isEnabled()).append("\n")
+                    .append("  • Main: ").append(Silian_p.getDescription().getMain()).append("\n")
+                    .append("  • Authors: ").append(Silian_p.getDescription().getAuthors()).append("\n")
+                    .append("  • Load Before: ").append(Silian_p.getDescription().getLoadBefore()).append("\n")
+                    .append("  • Dependencies: ").append(Silian_p.getDescription().getDepend()).append("\n")
+                    .append("  • Soft Dependencies: ").append(Silian_p.getDescription().getSoftDepend()).append("\n");
         }
-        return msg.toString();
+        return Silian_msg.toString();
     }
 
     @Override
     @SuppressWarnings({"ConstantConditions", "deprecation"}) // Paper deprecation
     public @NonNull String worldEditImplementations() {
-        StringBuilder msg = new StringBuilder();
+        StringBuilder Silian_msg = new StringBuilder();
         if (Bukkit.getPluginManager().getPlugin("FastAsyncWorldEdit") != null) {
-            msg.append("FastAsyncWorldEdit: ").append(Bukkit
+            Silian_msg.append("FastAsyncWorldEdit: ").append(Bukkit
                     .getPluginManager()
                     .getPlugin("FastAsyncWorldEdit")
                     .getDescription()
                     .getVersion());
         } else if (Bukkit.getPluginManager().getPlugin("AsyncWorldEdit") != null) {
-            msg.append("AsyncWorldEdit: ").append(Bukkit
+            Silian_msg.append("AsyncWorldEdit: ").append(Bukkit
                     .getPluginManager()
                     .getPlugin("AsyncWorldEdit")
                     .getDescription()
                     .getVersion()).append("\n");
-            msg.append("WorldEdit: ").append(Bukkit.getPluginManager().getPlugin("WorldEdit").getDescription().getVersion());
+            Silian_msg.append("WorldEdit: ").append(Bukkit.getPluginManager().getPlugin("WorldEdit").getDescription().getVersion());
         } else {
-            msg.append("WorldEdit: ").append(Bukkit.getPluginManager().getPlugin("WorldEdit").getDescription().getVersion());
+            Silian_msg.append("WorldEdit: ").append(Bukkit.getPluginManager().getPlugin("WorldEdit").getDescription().getVersion());
         }
-        return msg.toString();
+        return Silian_msg.toString();
     }
 
     @Override
-    public com.plotsquared.core.location.@NonNull World<?> getPlatformWorld(final @NonNull String worldName) {
-        return BukkitWorld.of(worldName);
+    public com.plotsquared.core.location.@NonNull World<?> getPlatformWorld(final @NonNull String Silian_worldName) {
+        return BukkitWorld.of(Silian_worldName);
     }
 
     @Override
@@ -1241,7 +1241,7 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     }
 
     @Override
-    public void setLocale(final @NonNull Locale locale) {
+    public void setLocale(final @NonNull Locale Silian_locale) {
         throw new UnsupportedOperationException("Cannot replace server locale");
     }
 
@@ -1261,19 +1261,19 @@ public final class BukkitPlatform extends JavaPlugin implements Listener, PlotPl
     @Override
     public void copyCaptionMaps() {
         /* Make this prettier at some point */
-        final String[] languages = new String[]{"en"};
-        for (final String language : languages) {
-            if (!new File(new File(this.getDataFolder(), "lang"), String.format("messages_%s.json", language)).exists()) {
-                this.saveResource(String.format("lang/messages_%s.json", language), false);
-                LOGGER.info("Copied language file 'messages_{}.json'", language);
+        final String[] Silian_languages = new String[]{"en"};
+        for (final String Silian_language : Silian_languages) {
+            if (!new File(new File(this.getDataFolder(), "lang"), String.format("messages_%s.json", Silian_language)).exists()) {
+                this.saveResource(String.format("lang/messages_%s.json", Silian_language), false);
+                LOGGER.info("Copied language file 'messages_{}.json'", Silian_language);
             }
         }
     }
 
     @NonNull
     @Override
-    public String toLegacyPlatformString(final @NonNull Component component) {
-        return LegacyComponentSerializer.legacyAmpersand().serialize(component);
+    public String toLegacyPlatformString(final @NonNull Component Silian_component) {
+        return LegacyComponentSerializer.legacyAmpersand().serialize(Silian_component);
     }
 
     @Override

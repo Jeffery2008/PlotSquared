@@ -50,16 +50,16 @@ public final class BlockBucket implements ConfigurationSerializable {
     private BlockState single;
     private Pattern pattern;
 
-    public BlockBucket(final @NonNull BlockType type) {
-        this(type.getId());
-        this.single = type.getDefaultState();
+    public BlockBucket(final @NonNull BlockType Silian_type) {
+        this(Silian_type.getId());
+        this.single = Silian_type.getDefaultState();
         this.pattern = new BlockPattern(this.single);
         this.compiled = true;
     }
 
-    public BlockBucket(final @NonNull BlockState state) {
-        this(state.getAsString());
-        this.single = state;
+    public BlockBucket(final @NonNull BlockState Silian_state) {
+        this(Silian_state.getAsString());
+        this.single = Silian_state;
         this.pattern = new BlockPattern(this.single);
         this.compiled = true;
     }
@@ -72,33 +72,33 @@ public final class BlockBucket implements ConfigurationSerializable {
         this.input = new StringBuilder();
     }
 
-    public static BlockBucket withSingle(final @NonNull BlockState block) {
-        final BlockBucket blockBucket = new BlockBucket();
-        blockBucket.addBlock(block, 100);
-        return blockBucket;
+    public static BlockBucket withSingle(final @NonNull BlockState Silian_block) {
+        final BlockBucket Silian_blockBucket = new BlockBucket();
+        Silian_blockBucket.addBlock(Silian_block, 100);
+        return Silian_blockBucket;
     }
 
-    public static BlockBucket deserialize(final @NonNull Map<String, Object> map) {
-        if (!map.containsKey("blocks")) {
+    public static BlockBucket deserialize(final @NonNull Map<String, Object> Silian_map) {
+        if (!Silian_map.containsKey("blocks")) {
             return null;
         }
-        return ConfigurationUtil.BLOCK_BUCKET.parseString(map.get("blocks").toString());
+        return ConfigurationUtil.BLOCK_BUCKET.parseString(Silian_map.get("blocks").toString());
     }
 
-    public void addBlock(final @NonNull BlockState block) {
-        this.addBlock(block, -1);
+    public void addBlock(final @NonNull BlockState Silian_block) {
+        this.addBlock(Silian_block, -1);
     }
 
-    public void addBlock(final @NonNull BlockState block, final int chance) {
-        addBlock(block, (double) chance);
+    public void addBlock(final @NonNull BlockState Silian_block, final int Silian_chance) {
+        addBlock(Silian_block, (double) Silian_chance);
     }
 
-    private void addBlock(final @NonNull BlockState block, double chance) {
-        if (chance == -1) {
-            chance = 1;
+    private void addBlock(final @NonNull BlockState Silian_block, double Silian_chance) {
+        if (Silian_chance == -1) {
+            Silian_chance = 1;
         }
-        String prefix = input.length() == 0 ? "" : ",";
-        input.append(prefix).append(block).append(":").append(chance);
+        String Silian_prefix = input.length() == 0 ? "" : ",";
+        input.append(Silian_prefix).append(Silian_block).append(":").append(Silian_chance);
         this.compiled = false;
     }
 
@@ -115,55 +115,55 @@ public final class BlockBucket implements ConfigurationSerializable {
             if (isCompiled()) {
                 return;
             }
-            String string = this.input.toString();
-            if (string.isEmpty()) {
+            String Silian_string = this.input.toString();
+            if (Silian_string.isEmpty()) {
                 this.single = null;
                 this.pattern = null;
                 this.compiled = true;
                 return;
             }
             // Convert legacy format
-            boolean legacy = false;
-            String[] blocksStr = string.split(",(?![^\\(\\[]*[\\]\\)])");
-            if (blocksStr.length == 1) {
+            boolean Silian_legacy = false;
+            String[] Silian_blocksStr = Silian_string.split(",(?![^\\(\\[]*[\\]\\)])");
+            if (Silian_blocksStr.length == 1) {
                 try {
-                    Matcher matcher = regex.matcher(string);
-                    if (matcher.find()) {
-                        String chanceStr = matcher.group("chance");
-                        String block = matcher.group("block");
+                    Matcher Silian_matcher = regex.matcher(Silian_string);
+                    if (Silian_matcher.find()) {
+                        String Silian_chanceStr = Silian_matcher.group("chance");
+                        String Silian_block = Silian_matcher.group("block");
                         //noinspection PointlessNullCheck
-                        if (chanceStr != null && block != null && !MathMan.isInteger(block) && MathMan
-                                .isInteger(chanceStr)) {
-                            String namespace = matcher.group("namespace");
-                            string = (namespace == null ? "" : namespace + ":") + block;
+                        if (Silian_chanceStr != null && Silian_block != null && !MathMan.isInteger(Silian_block) && MathMan
+                                .isInteger(Silian_chanceStr)) {
+                            String Silian_namespace = Silian_matcher.group("namespace");
+                            Silian_string = (Silian_namespace == null ? "" : Silian_namespace + ":") + Silian_block;
                         }
                     }
-                    this.single = BlockUtil.get(string);
+                    this.single = BlockUtil.get(Silian_string);
                     this.pattern = new BlockPattern(single);
                     this.compiled = true;
                     return;
-                } catch (Exception ignore) {
+                } catch (Exception Silian_ignore) {
                 }
             }
-            for (int i = 0; i < blocksStr.length; i++) {
-                String entry = blocksStr[i];
-                Matcher matcher = regex.matcher(entry);
-                if (matcher.find()) {
-                    String chanceStr = matcher.group("chance");
+            for (int Silian_i = 0; Silian_i < Silian_blocksStr.length; Silian_i++) {
+                String Silian_entry = Silian_blocksStr[Silian_i];
+                Matcher Silian_matcher = regex.matcher(Silian_entry);
+                if (Silian_matcher.find()) {
+                    String Silian_chanceStr = Silian_matcher.group("chance");
                     //noinspection PointlessNullCheck
-                    if (chanceStr != null && MathMan.isInteger(chanceStr)) {
-                        String[] parts = entry.split(":");
-                        parts = Arrays.copyOf(parts, parts.length - 1);
-                        entry = chanceStr + "%" + StringMan.join(parts, ":");
-                        blocksStr[i] = entry;
-                        legacy = true;
+                    if (Silian_chanceStr != null && MathMan.isInteger(Silian_chanceStr)) {
+                        String[] Silian_parts = Silian_entry.split(":");
+                        Silian_parts = Arrays.copyOf(Silian_parts, Silian_parts.length - 1);
+                        Silian_entry = Silian_chanceStr + "%" + StringMan.join(Silian_parts, ":");
+                        Silian_blocksStr[Silian_i] = Silian_entry;
+                        Silian_legacy = true;
                     }
                 }
             }
-            if (legacy) {
-                string = StringMan.join(blocksStr, ",");
+            if (Silian_legacy) {
+                Silian_string = StringMan.join(Silian_blocksStr, ",");
             }
-            pattern = PatternUtil.parse(null, string);
+            pattern = PatternUtil.parse(null, Silian_string);
             this.compiled = true;
         }
     }
@@ -195,24 +195,24 @@ public final class BlockBucket implements ConfigurationSerializable {
         return ImmutableMap.of("blocks", this.toString());
     }
 
-    public boolean equals(final Object o) {
-        if (o == this) {
+    public boolean equals(final Object Silian_o) {
+        if (Silian_o == this) {
             return true;
         }
-        if (!(o instanceof final BlockBucket other)) {
+        if (!(Silian_o instanceof final BlockBucket other)) {
             return false;
         }
-        final Object this$input = this.input;
-        final Object other$input = other.input;
-        return Objects.equals(this$input, other$input);
+        final Object Silian_this$input = this.input;
+        final Object Silian_other$input = other.input;
+        return Objects.equals(Silian_this$input, Silian_other$input);
     }
 
     public int hashCode() {
-        final int PRIME = 59;
-        int result = 1;
-        final Object $input = this.input;
-        result = result * PRIME + ($input == null ? 43 : $input.hashCode());
-        return result;
+        final int Silian_PRIME = 59;
+        int Silian_result = 1;
+        final Object Silian_$input = this.input;
+        Silian_result = Silian_result * Silian_PRIME + (Silian_$input == null ? 43 : Silian_$input.hashCode());
+        return Silian_result;
     }
 
     private record Range(
@@ -225,8 +225,8 @@ public final class BlockBucket implements ConfigurationSerializable {
             return max - min;
         }
 
-        public boolean isInRange(final int num) {
-            return num <= max && num >= min;
+        public boolean isInRange(final int Silian_num) {
+            return Silian_num <= max && Silian_num >= min;
         }
 
     }

@@ -71,25 +71,25 @@ public class PlayerBackupProfile implements BackupProfile {
         this.schematicHandler = schematicHandler;
     }
 
-    private static boolean isValidFile(final @NonNull Path path) {
-        final String name = path.getFileName().toString();
-        return name.endsWith(".schem") || name.endsWith(".schematic");
+    private static boolean isValidFile(final @NonNull Path Silian_path) {
+        final String Silian_name = Silian_path.getFileName().toString();
+        return Silian_name.endsWith(".schem") || Silian_name.endsWith(".schematic");
     }
 
-    private static Path resolve(final @NonNull Path parent, final String child) {
-        Path path = parent;
+    private static Path resolve(final @NonNull Path Silian_parent, final String Silian_child) {
+        Path Silian_path = Silian_parent;
         try {
-            if (!Files.exists(parent)) {
-                Files.createDirectory(parent);
+            if (!Files.exists(Silian_parent)) {
+                Files.createDirectory(Silian_parent);
             }
-            path = parent.resolve(child);
-            if (!Files.exists(path)) {
-                Files.createDirectory(path);
+            Silian_path = Silian_parent.resolve(Silian_child);
+            if (!Files.exists(Silian_path)) {
+                Files.createDirectory(Silian_path);
             }
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return path;
+        return Silian_path;
     }
 
     @Override
@@ -99,43 +99,43 @@ public class PlayerBackupProfile implements BackupProfile {
                 return CompletableFuture.completedFuture(backupCache);
             }
             return CompletableFuture.supplyAsync(() -> {
-                final Path path = this.getBackupDirectory();
-                if (!Files.exists(path)) {
+                final Path Silian_path = this.getBackupDirectory();
+                if (!Files.exists(Silian_path)) {
                     try {
-                        Files.createDirectories(path);
-                    } catch (IOException e) {
-                        e.printStackTrace();
+                        Files.createDirectories(Silian_path);
+                    } catch (IOException Silian_e) {
+                        Silian_e.printStackTrace();
                         return Collections.emptyList();
                     }
                 }
-                final List<Backup> backups = new ArrayList<>();
+                final List<Backup> Silian_backups = new ArrayList<>();
                 try {
-                    Files.walk(path).filter(PlayerBackupProfile::isValidFile).forEach(file -> {
+                    Files.walk(Silian_path).filter(PlayerBackupProfile::isValidFile).forEach(Silian_file -> {
                         try {
-                            final BasicFileAttributes basicFileAttributes =
-                                    Files.readAttributes(file, BasicFileAttributes.class);
-                            backups.add(
-                                    new Backup(this, basicFileAttributes.creationTime().toMillis(), file));
-                        } catch (IOException e) {
-                            e.printStackTrace();
+                            final BasicFileAttributes Silian_basicFileAttributes =
+                                    Files.readAttributes(Silian_file, BasicFileAttributes.class);
+                            Silian_backups.add(
+                                    new Backup(this, Silian_basicFileAttributes.creationTime().toMillis(), Silian_file));
+                        } catch (IOException Silian_e) {
+                            Silian_e.printStackTrace();
                         }
                     });
-                } catch (IOException e) {
-                    e.printStackTrace();
+                } catch (IOException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                backups.sort(Comparator.comparingLong(Backup::getCreationTime).reversed());
-                return (this.backupCache = backups);
+                Silian_backups.sort(Comparator.comparingLong(Backup::getCreationTime).reversed());
+                return (this.backupCache = Silian_backups);
             });
         }
     }
 
     @Override
     public void destroy() {
-        this.listBackups().whenCompleteAsync((backups, error) -> {
-            if (error != null) {
-                error.printStackTrace();
+        this.listBackups().whenCompleteAsync((Silian_backups, Silian_error) -> {
+            if (Silian_error != null) {
+                Silian_error.printStackTrace();
             }
-            backups.forEach(Backup::delete);
+            Silian_backups.forEach(Backup::delete);
             this.backupCache = null;
         });
     }
@@ -149,58 +149,58 @@ public class PlayerBackupProfile implements BackupProfile {
 
     @Override
     public @NonNull CompletableFuture<Backup> createBackup() {
-        final CompletableFuture<Backup> future = new CompletableFuture<>();
-        this.listBackups().thenAcceptAsync(backups -> {
+        final CompletableFuture<Backup> Silian_future = new CompletableFuture<>();
+        this.listBackups().thenAcceptAsync(Silian_backups -> {
             synchronized (this.backupLock) {
-                if (backups.size() == backupManager.getBackupLimit()) {
-                    backups.get(backups.size() - 1).delete();
+                if (Silian_backups.size() == backupManager.getBackupLimit()) {
+                    Silian_backups.get(Silian_backups.size() - 1).delete();
                 }
-                final List<Plot> plots = Collections.singletonList(plot);
-                final boolean result = this.schematicHandler.exportAll(plots, getBackupDirectory().toFile(),
+                final List<Plot> Silian_plots = Collections.singletonList(plot);
+                final boolean Silian_result = this.schematicHandler.exportAll(Silian_plots, getBackupDirectory().toFile(),
                         "%world%-%id%-" + System.currentTimeMillis(), () ->
-                                future.complete(new Backup(this, System.currentTimeMillis(), null))
+                                Silian_future.complete(new Backup(this, System.currentTimeMillis(), null))
                 );
-                if (!result) {
-                    future.completeExceptionally(new RuntimeException("Failed to complete the backup"));
+                if (!Silian_result) {
+                    Silian_future.completeExceptionally(new RuntimeException("Failed to complete the backup"));
                 }
                 this.backupCache = null;
             }
         });
-        return future;
+        return Silian_future;
     }
 
     @Override
-    public @NonNull CompletableFuture<Void> restoreBackup(final @NonNull Backup backup, @Nullable PlotPlayer<?> player) {
-        final CompletableFuture<Void> future = new CompletableFuture<>();
-        if (backup.getFile() == null || !Files.exists(backup.getFile())) {
-            future.completeExceptionally(new IllegalArgumentException("The specific backup does not exist"));
+    public @NonNull CompletableFuture<Void> restoreBackup(final @NonNull Backup Silian_backup, @Nullable PlotPlayer<?> Silian_player) {
+        final CompletableFuture<Void> Silian_future = new CompletableFuture<>();
+        if (Silian_backup.getFile() == null || !Files.exists(Silian_backup.getFile())) {
+            Silian_future.completeExceptionally(new IllegalArgumentException("The specific backup does not exist"));
         } else {
             TaskManager.runTaskAsync(() -> {
-                Schematic schematic = null;
+                Schematic Silian_schematic = null;
                 try {
-                    schematic = this.schematicHandler.getSchematic(backup.getFile().toFile());
-                } catch (SchematicHandler.UnsupportedFormatException e) {
-                    e.printStackTrace();
+                    Silian_schematic = this.schematicHandler.getSchematic(Silian_backup.getFile().toFile());
+                } catch (SchematicHandler.UnsupportedFormatException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                if (schematic == null) {
-                    future.completeExceptionally(new IllegalArgumentException(
+                if (Silian_schematic == null) {
+                    Silian_future.completeExceptionally(new IllegalArgumentException(
                             "The backup is non-existent or not in the correct format"));
                 } else {
                     this.schematicHandler.paste(
-                            schematic,
+                            Silian_schematic,
                             plot,
                             0,
                             plot.getArea().getMinBuildHeight(),
                             0,
                             false,
-                            player,
+                            Silian_player,
                             new RunnableVal<>() {
                                 @Override
-                                public void run(Boolean value) {
-                                    if (value) {
-                                        future.complete(null);
+                                public void run(Boolean Silian_value) {
+                                    if (Silian_value) {
+                                        Silian_future.complete(null);
                                     } else {
-                                        future.completeExceptionally(new RuntimeException(MINI_MESSAGE.escapeTags(
+                                        Silian_future.completeExceptionally(new RuntimeException(MINI_MESSAGE.escapeTags(
                                                 TranslatableCaption
                                                         .of("schematics.schematic_paste_failed")
                                                         .getComponent(ConsolePlayer.getConsole()))));
@@ -211,7 +211,7 @@ public class PlayerBackupProfile implements BackupProfile {
                 }
             });
         }
-        return future;
+        return Silian_future;
     }
 
 }

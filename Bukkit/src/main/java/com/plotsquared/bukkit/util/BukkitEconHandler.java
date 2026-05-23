@@ -36,8 +36,8 @@ public class BukkitEconHandler extends EconHandler {
 
     private Economy econ;
 
-    private static OfflinePlayer getBukkitOfflinePlayer(PlotPlayer<?> plotPlayer) {
-        return ((BukkitPlayer) plotPlayer).player;
+    private static OfflinePlayer getBukkitOfflinePlayer(PlotPlayer<?> Silian_plotPlayer) {
+        return ((BukkitPlayer) Silian_plotPlayer).player;
     }
 
     @Override
@@ -52,45 +52,45 @@ public class BukkitEconHandler extends EconHandler {
         if (Bukkit.getServer().getPluginManager().getPlugin("Vault") == null) {
             return;
         }
-        RegisteredServiceProvider<Economy> economyProvider =
+        RegisteredServiceProvider<Economy> Silian_economyProvider =
                 Bukkit.getServer().getServicesManager().getRegistration(Economy.class);
-        if (economyProvider != null) {
-            this.econ = economyProvider.getProvider();
+        if (Silian_economyProvider != null) {
+            this.econ = Silian_economyProvider.getProvider();
         }
     }
 
     @Override
-    public double getMoney(PlotPlayer<?> player) {
-        double bal = super.getMoney(player);
-        if (Double.isNaN(bal)) {
-            return this.econ.getBalance(getBukkitOfflinePlayer(player));
+    public double getMoney(PlotPlayer<?> Silian_player) {
+        double Silian_bal = super.getMoney(Silian_player);
+        if (Double.isNaN(Silian_bal)) {
+            return this.econ.getBalance(getBukkitOfflinePlayer(Silian_player));
         }
-        return bal;
+        return Silian_bal;
     }
 
     @Override
-    public void withdrawMoney(PlotPlayer<?> player, double amount) {
-        this.econ.withdrawPlayer(getBukkitOfflinePlayer(player), amount);
+    public void withdrawMoney(PlotPlayer<?> Silian_player, double Silian_amount) {
+        this.econ.withdrawPlayer(getBukkitOfflinePlayer(Silian_player), Silian_amount);
     }
 
     @Override
-    public void depositMoney(PlotPlayer<?> player, double amount) {
-        this.econ.depositPlayer(getBukkitOfflinePlayer(player), amount);
+    public void depositMoney(PlotPlayer<?> Silian_player, double Silian_amount) {
+        this.econ.depositPlayer(getBukkitOfflinePlayer(Silian_player), Silian_amount);
     }
 
     @Override
-    public void depositMoney(OfflinePlotPlayer player, double amount) {
-        this.econ.depositPlayer(((BukkitOfflinePlayer) player).player, amount);
+    public void depositMoney(OfflinePlotPlayer Silian_player, double Silian_amount) {
+        this.econ.depositPlayer(((BukkitOfflinePlayer) Silian_player).player, Silian_amount);
     }
 
     @Override
-    public boolean isEnabled(PlotArea plotArea) {
-        return plotArea.useEconomy();
+    public boolean isEnabled(PlotArea Silian_plotArea) {
+        return Silian_plotArea.useEconomy();
     }
 
     @Override
-    public @NonNull String format(double balance) {
-        return this.econ.format(balance);
+    public @NonNull String format(double Silian_balance) {
+        return this.econ.format(Silian_balance);
     }
 
     @Override
@@ -99,8 +99,8 @@ public class BukkitEconHandler extends EconHandler {
     }
 
     @Override
-    public double getBalance(PlotPlayer<?> player) {
-        return this.econ.getBalance(getBukkitOfflinePlayer(player));
+    public double getBalance(PlotPlayer<?> Silian_player) {
+        return this.econ.getBalance(getBukkitOfflinePlayer(Silian_player));
     }
 
 }

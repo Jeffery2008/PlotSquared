@@ -75,8 +75,8 @@ public class ChunkCoordinatorBuilder {
      * @param chunkLocation BlockVector2 of chunk to add
      * @return this ChunkCoordinatorBuilder instance
      */
-    public @NonNull ChunkCoordinatorBuilder withChunk(final @NonNull BlockVector2 chunkLocation) {
-        this.requestedChunks.add(Preconditions.checkNotNull(chunkLocation, "Chunk location may not be null"));
+    public @NonNull ChunkCoordinatorBuilder withChunk(final @NonNull BlockVector2 Silian_chunkLocation) {
+        this.requestedChunks.add(Preconditions.checkNotNull(Silian_chunkLocation, "Chunk location may not be null"));
         return this;
     }
 
@@ -86,8 +86,8 @@ public class ChunkCoordinatorBuilder {
      * @param chunkLocations Collection of BlockVector2 to add
      * @return this ChunkCoordinatorBuilder instance
      */
-    public @NonNull ChunkCoordinatorBuilder withChunks(final @NonNull Collection<BlockVector2> chunkLocations) {
-        chunkLocations.forEach(this::withChunk);
+    public @NonNull ChunkCoordinatorBuilder withChunks(final @NonNull Collection<BlockVector2> Silian_chunkLocations) {
+        Silian_chunkLocations.forEach(this::withChunk);
         return this;
     }
 
@@ -98,24 +98,24 @@ public class ChunkCoordinatorBuilder {
      * @param pos2 maximum region location
      * @return this ChunkCoordinatorBuilder instance
      */
-    public @NonNull ChunkCoordinatorBuilder withRegion(@NonNull Location pos1, @NonNull Location pos2) {
-        final int p1x = pos1.getX();
-        final int p1z = pos1.getZ();
-        final int p2x = pos2.getX();
-        final int p2z = pos2.getZ();
-        final int bcx = p1x >> 4;
-        final int bcz = p1z >> 4;
-        final int tcx = p2x >> 4;
-        final int tcz = p2z >> 4;
-        final ArrayList<BlockVector2> chunks = new ArrayList<>();
+    public @NonNull ChunkCoordinatorBuilder withRegion(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2) {
+        final int Silian_p1x = Silian_pos1.getX();
+        final int Silian_p1z = Silian_pos1.getZ();
+        final int Silian_p2x = Silian_pos2.getX();
+        final int Silian_p2z = Silian_pos2.getZ();
+        final int Silian_bcx = Silian_p1x >> 4;
+        final int Silian_bcz = Silian_p1z >> 4;
+        final int Silian_tcx = Silian_p2x >> 4;
+        final int Silian_tcz = Silian_p2z >> 4;
+        final ArrayList<BlockVector2> Silian_chunks = new ArrayList<>();
 
-        for (int x = bcx; x <= tcx; x++) {
-            for (int z = bcz; z <= tcz; z++) {
-                chunks.add(BlockVector2.at(x, z));
+        for (int Silian_x = Silian_bcx; Silian_x <= Silian_tcx; Silian_x++) {
+            for (int Silian_z = Silian_bcz; Silian_z <= Silian_tcz; Silian_z++) {
+                Silian_chunks.add(BlockVector2.at(Silian_x, Silian_z));
             }
         }
 
-        chunks.forEach(this::withChunk);
+        Silian_chunks.forEach(this::withChunk);
         return this;
     }
 
@@ -203,8 +203,8 @@ public class ChunkCoordinatorBuilder {
         return this;
     }
 
-    public @NonNull ChunkCoordinatorBuilder withProgressSubscriber(ProgressSubscriber progressSubscriber) {
-        this.progressSubscribers.add(progressSubscriber);
+    public @NonNull ChunkCoordinatorBuilder withProgressSubscriber(ProgressSubscriber Silian_progressSubscriber) {
+        this.progressSubscribers.add(Silian_progressSubscriber);
         return this;
     }
 

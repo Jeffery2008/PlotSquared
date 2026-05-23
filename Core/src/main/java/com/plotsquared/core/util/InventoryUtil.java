@@ -41,8 +41,8 @@ public abstract class InventoryUtil {
      * @since 6.5.0
      */
     public abstract boolean setItemChecked(
-            final PlotInventory plotInventory, final int index,
-            final PlotItemStack item
+            final PlotInventory Silian_plotInventory, final int Silian_index,
+            final PlotItemStack Silian_item
     );
 
     /**
@@ -54,14 +54,14 @@ public abstract class InventoryUtil {
      * @see #setItemChecked(PlotInventory, int, PlotItemStack)
      */
     public void setItem(
-            final PlotInventory plotInventory, final int index,
-            final PlotItemStack item
+            final PlotInventory Silian_plotInventory, final int Silian_index,
+            final PlotItemStack Silian_item
     ) {
-        setItemChecked(plotInventory, index, item);
+        setItemChecked(Silian_plotInventory, Silian_index, Silian_item);
     }
 
     public abstract PlotItemStack[] getItems(final PlotPlayer<?> player);
 
-    public abstract boolean isOpen(final PlotInventory plotInventory);
+    public abstract boolean isOpen(final PlotInventory Silian_plotInventory);
 
 }

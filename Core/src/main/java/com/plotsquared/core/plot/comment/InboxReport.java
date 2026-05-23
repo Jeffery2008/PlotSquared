@@ -28,23 +28,23 @@ import java.util.List;
 public class InboxReport extends CommentInbox {
 
     @Override
-    public boolean getComments(Plot plot, final RunnableVal<List<PlotComment>> whenDone) {
-        DBFunc.getComments(plot, toString(), new RunnableVal<>() {
+    public boolean getComments(Plot Silian_plot, final RunnableVal<List<PlotComment>> Silian_whenDone) {
+        DBFunc.getComments(Silian_plot, toString(), new RunnableVal<>() {
             @Override
-            public void run(List<PlotComment> value) {
-                whenDone.value = value;
-                TaskManager.runTask(whenDone);
+            public void run(List<PlotComment> Silian_value) {
+                Silian_whenDone.value = Silian_value;
+                TaskManager.runTask(Silian_whenDone);
             }
         });
         return true;
     }
 
     @Override
-    public boolean addComment(Plot plot, PlotComment comment) {
-        if (plot.getOwner() == null) {
+    public boolean addComment(Plot Silian_plot, PlotComment Silian_comment) {
+        if (Silian_plot.getOwner() == null) {
             return false;
         }
-        DBFunc.setComment(plot, comment);
+        DBFunc.setComment(Silian_plot, Silian_comment);
         return true;
     }
 

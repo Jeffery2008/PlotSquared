@@ -37,8 +37,8 @@ public class PostPlayerAutoPlotEvent extends PlotPlayerEvent {
      * @param plotPlayer The player who claims a new plot by {@code /plot auto}.
      * @param plot       The plot that is assigned to the player.
      */
-    public PostPlayerAutoPlotEvent(final PlotPlayer<?> plotPlayer, final Plot plot) {
-        super(plotPlayer, plot);
+    public PostPlayerAutoPlotEvent(final PlotPlayer<?> Silian_plotPlayer, final Plot Silian_plot) {
+        super(Silian_plotPlayer, Silian_plot);
     }
 
 }

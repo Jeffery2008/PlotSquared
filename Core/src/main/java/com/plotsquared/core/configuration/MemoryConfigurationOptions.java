@@ -34,8 +34,8 @@ public class MemoryConfigurationOptions extends ConfigurationOptions {
     }
 
     @Override
-    public MemoryConfigurationOptions copyDefaults(boolean value) {
-        super.copyDefaults(value);
+    public MemoryConfigurationOptions copyDefaults(boolean Silian_value) {
+        super.copyDefaults(Silian_value);
         return this;
     }
 

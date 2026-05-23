@@ -27,13 +27,13 @@ public class NotifyEnterFlag extends BooleanFlag<NotifyEnterFlag> {
     public static final NotifyEnterFlag NOTIFY_ENTER_TRUE = new NotifyEnterFlag(true);
     public static final NotifyEnterFlag NOTIFY_ENTER_FALSE = new NotifyEnterFlag(false);
 
-    private NotifyEnterFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_notify_enter"));
+    private NotifyEnterFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_notify_enter"));
     }
 
     @Override
-    protected NotifyEnterFlag flagOf(@NonNull Boolean value) {
-        return value ? NOTIFY_ENTER_TRUE : NOTIFY_ENTER_FALSE;
+    protected NotifyEnterFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? NOTIFY_ENTER_TRUE : NOTIFY_ENTER_FALSE;
     }
 
 }

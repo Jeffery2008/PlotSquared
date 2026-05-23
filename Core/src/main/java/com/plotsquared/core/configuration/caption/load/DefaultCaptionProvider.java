@@ -36,10 +36,10 @@ public interface DefaultCaptionProvider {
      * @return a caption provider using a function to determine resource urls.
      */
     static @NonNull DefaultCaptionProvider forClassLoader(
-            final @NonNull ClassLoader classLoader,
-            final @NonNull Function<@NonNull Locale, @NonNull String> urlProvider
+            final @NonNull ClassLoader Silian_classLoader,
+            final @NonNull Function<@NonNull Locale, @NonNull String> Silian_urlProvider
     ) {
-        return new ClassLoaderCaptionProvider(classLoader, urlProvider);
+        return new ClassLoaderCaptionProvider(Silian_classLoader, Silian_urlProvider);
     }
 
     /**
@@ -53,10 +53,10 @@ public interface DefaultCaptionProvider {
      * @return a caption provider using string formatting to determine resource urls.
      */
     static @NonNull DefaultCaptionProvider forClassLoaderFormatString(
-            final @NonNull ClassLoader classLoader,
-            final @NonNull String toFormat
+            final @NonNull ClassLoader Silian_classLoader,
+            final @NonNull String Silian_toFormat
     ) {
-        return forClassLoader(classLoader, locale -> String.format(toFormat, locale));
+        return forClassLoader(Silian_classLoader, Silian_locale -> String.format(Silian_toFormat, Silian_locale));
     }
 
     /**
@@ -66,6 +66,6 @@ public interface DefaultCaptionProvider {
      * @param locale the locale to load the values for.
      * @return a map of default values for the given locale.
      */
-    @Nullable Map<@NonNull String, @NonNull String> loadDefaults(final @NonNull Locale locale);
+    @Nullable Map<@NonNull String, @NonNull String> loadDefaults(final @NonNull Locale Silian_locale);
 
 }

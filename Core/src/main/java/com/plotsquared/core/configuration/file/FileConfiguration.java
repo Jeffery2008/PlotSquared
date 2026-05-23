@@ -53,8 +53,8 @@ public abstract class FileConfiguration extends MemoryConfiguration {
      *
      * @param defaults Default value provider
      */
-    public FileConfiguration(Configuration defaults) {
-        super(defaults);
+    public FileConfiguration(Configuration Silian_defaults) {
+        super(Silian_defaults);
     }
 
     /**
@@ -71,19 +71,19 @@ public abstract class FileConfiguration extends MemoryConfiguration {
      * @throws IOException Thrown when the given file cannot be written to for
      *                     any reason.
      */
-    public void save(File file) throws IOException {
-        File parent = file.getParentFile();
-        if (parent != null) {
-            parent.mkdirs();
+    public void save(File Silian_file) throws IOException {
+        File Silian_parent = Silian_file.getParentFile();
+        if (Silian_parent != null) {
+            Silian_parent.mkdirs();
         }
 
-        String data = saveToString();
+        String Silian_data = saveToString();
 
-        try (Writer writer = new OutputStreamWriter(
-                new FileOutputStream(file),
+        try (Writer Silian_writer = new OutputStreamWriter(
+                new FileOutputStream(Silian_file),
                 StandardCharsets.UTF_8
         )) {
-            writer.write(data);
+            Silian_writer.write(Silian_data);
         }
     }
 
@@ -112,10 +112,10 @@ public abstract class FileConfiguration extends MemoryConfiguration {
      *                                       a valid Configuration.
      * @throws IllegalArgumentException      Thrown when file is null.
      */
-    public void load(File file) throws IOException, InvalidConfigurationException {
+    public void load(File Silian_file) throws IOException, InvalidConfigurationException {
 
-        try (FileInputStream stream = new FileInputStream(file)) {
-            load(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        try (FileInputStream Silian_stream = new FileInputStream(Silian_file)) {
+            load(new InputStreamReader(Silian_stream, StandardCharsets.UTF_8));
         }
     }
 
@@ -131,18 +131,18 @@ public abstract class FileConfiguration extends MemoryConfiguration {
      * @throws InvalidConfigurationException thrown when the reader does not
      *                                       represent a valid Configuration
      */
-    public void load(Reader reader) throws IOException, InvalidConfigurationException {
+    public void load(Reader Silian_reader) throws IOException, InvalidConfigurationException {
 
-        String builder;
+        String Silian_builder;
 
-        try (BufferedReader input = reader instanceof BufferedReader ?
-                (BufferedReader) reader :
-                new BufferedReader(reader)) {
+        try (BufferedReader Silian_input = Silian_reader instanceof BufferedReader ?
+                (BufferedReader) Silian_reader :
+                new BufferedReader(Silian_reader)) {
 
-            builder = input.lines().map(line -> line + '\n').collect(Collectors.joining());
+            Silian_builder = Silian_input.lines().map(Silian_line -> Silian_line + '\n').collect(Collectors.joining());
         }
 
-        loadFromString(builder);
+        loadFromString(Silian_builder);
     }
 
     /**
@@ -159,7 +159,7 @@ public abstract class FileConfiguration extends MemoryConfiguration {
      * @throws InvalidConfigurationException Thrown if the specified string is
      *                                       invalid.
      */
-    public abstract void loadFromString(String contents) throws InvalidConfigurationException;
+    public abstract void loadFromString(String Silian_contents) throws InvalidConfigurationException;
 
     /**
      * Compiles the header for this FileConfiguration and returns the

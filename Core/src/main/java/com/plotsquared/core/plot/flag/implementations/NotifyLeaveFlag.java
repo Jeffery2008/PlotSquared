@@ -27,13 +27,13 @@ public class NotifyLeaveFlag extends BooleanFlag<NotifyLeaveFlag> {
     public static final NotifyLeaveFlag NOTIFY_LEAVE_TRUE = new NotifyLeaveFlag(true);
     public static final NotifyLeaveFlag NOTIFY_LEAVE_FALSE = new NotifyLeaveFlag(false);
 
-    private NotifyLeaveFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_notify_leave"));
+    private NotifyLeaveFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_notify_leave"));
     }
 
     @Override
-    protected NotifyLeaveFlag flagOf(@NonNull Boolean value) {
-        return value ? NOTIFY_LEAVE_TRUE : NOTIFY_LEAVE_FALSE;
+    protected NotifyLeaveFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? NOTIFY_LEAVE_TRUE : NOTIFY_LEAVE_FALSE;
     }
 
 }

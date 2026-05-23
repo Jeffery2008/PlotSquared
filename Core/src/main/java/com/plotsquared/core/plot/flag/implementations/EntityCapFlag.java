@@ -26,13 +26,13 @@ public class EntityCapFlag extends NonNegativeIntegerFlag<EntityCapFlag> {
 
     public static final EntityCapFlag ENTITY_CAP_UNLIMITED = new EntityCapFlag(Integer.MAX_VALUE);
 
-    protected EntityCapFlag(int value) {
-        super(value, TranslatableCaption.of("flags.flag_description_entity_cap"));
+    protected EntityCapFlag(int Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_entity_cap"));
     }
 
     @Override
-    protected EntityCapFlag flagOf(@NonNull Integer value) {
-        return new EntityCapFlag(value);
+    protected EntityCapFlag flagOf(@NonNull Integer Silian_value) {
+        return new EntityCapFlag(Silian_value);
     }
 
 }

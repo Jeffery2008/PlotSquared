@@ -27,13 +27,13 @@ public class AnimalInteractFlag extends BooleanFlag<AnimalInteractFlag> {
     public static final AnimalInteractFlag ANIMAL_INTERACT_TRUE = new AnimalInteractFlag(true);
     public static final AnimalInteractFlag ANIMAL_INTERACT_FALSE = new AnimalInteractFlag(false);
 
-    private AnimalInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_animal_interact"));
+    private AnimalInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_animal_interact"));
     }
 
     @Override
-    protected AnimalInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? ANIMAL_INTERACT_TRUE : ANIMAL_INTERACT_FALSE;
+    protected AnimalInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? ANIMAL_INTERACT_TRUE : ANIMAL_INTERACT_FALSE;
     }
 
 }

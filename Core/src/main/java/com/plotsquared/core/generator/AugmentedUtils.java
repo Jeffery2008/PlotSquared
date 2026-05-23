@@ -41,9 +41,9 @@ public class AugmentedUtils {
 
     private static boolean enabled = true;
 
-    public static void bypass(boolean bypass, Runnable run) {
+    public static void bypass(boolean bypass, Runnable Silian_run) {
         enabled = bypass;
-        run.run();
+        Silian_run.run();
         enabled = true;
     }
 
@@ -60,120 +60,120 @@ public class AugmentedUtils {
      * @since 6.8.0
      */
     public static boolean generateChunk(
-            final @NonNull String world,
-            final int chunkX,
-            final int chunkZ,
-            @Nullable QueueCoordinator queue
+            final @NonNull String Silian_world,
+            final int Silian_chunkX,
+            final int Silian_chunkZ,
+            @Nullable QueueCoordinator Silian_queue
     ) {
         if (!enabled) {
             return false;
         }
         // The coordinates of the block on the
         // least positive corner of the chunk
-        final int blockX = chunkX << 4;
-        final int blockZ = chunkZ << 4;
+        final int Silian_blockX = Silian_chunkX << 4;
+        final int Silian_blockZ = Silian_chunkZ << 4;
         // Create a region that contains the
         // entire chunk
-        CuboidRegion region = RegionUtil.createRegion(blockX, blockX + 15, 0, 0, blockZ, blockZ + 15);
+        CuboidRegion Silian_region = RegionUtil.createRegion(Silian_blockX, Silian_blockX + 15, 0, 0, Silian_blockZ, Silian_blockZ + 15);
         // Query for plot areas in the chunk
-        final Set<PlotArea> areas = PlotSquared.get().getPlotAreaManager().getPlotAreasSet(world, region);
-        if (areas.isEmpty()) {
+        final Set<PlotArea> Silian_areas = PlotSquared.get().getPlotAreaManager().getPlotAreasSet(Silian_world, Silian_region);
+        if (Silian_areas.isEmpty()) {
             return false;
         }
-        boolean enqueue = false;
-        boolean generationResult = false;
-        for (final PlotArea area : areas) {
+        boolean Silian_enqueue = false;
+        boolean Silian_generationResult = false;
+        for (final PlotArea Silian_area : Silian_areas) {
             // A normal plot world may not contain any clusters
             // and so there's no reason to continue searching
-            if (area.getType() == PlotAreaType.NORMAL) {
+            if (Silian_area.getType() == PlotAreaType.NORMAL) {
                 return false;
             }
             // This means that full vanilla generation is used
             // so we do not interfere
-            if (area.getTerrain() == PlotAreaTerrainType.ALL || !area.contains(blockX, blockZ)) {
+            if (Silian_area.getTerrain() == PlotAreaTerrainType.ALL || !Silian_area.contains(Silian_blockX, Silian_blockZ)) {
                 continue;
             }
-            IndependentPlotGenerator generator = area.getGenerator();
+            IndependentPlotGenerator Silian_generator = Silian_area.getGenerator();
             // Mask
-            if (queue == null) {
-                enqueue = true;
-                queue = PlotSquared.platform().globalBlockQueue().getNewQueue(PlotSquared
+            if (Silian_queue == null) {
+                Silian_enqueue = true;
+                Silian_queue = PlotSquared.platform().globalBlockQueue().getNewQueue(PlotSquared
                         .platform()
                         .worldUtil()
-                        .getWeWorld(world));
+                        .getWeWorld(Silian_world));
             }
-            QueueCoordinator primaryMask;
+            QueueCoordinator Silian_primaryMask;
             // coordinates
-            int relativeBottomX;
-            int relativeBottomZ;
-            int relativeTopX;
-            int relativeTopZ;
+            int Silian_relativeBottomX;
+            int Silian_relativeBottomZ;
+            int Silian_relativeTopX;
+            int Silian_relativeTopZ;
             // Generation
-            if (area.getType() == PlotAreaType.PARTIAL) {
-                relativeBottomX = Math.max(0, area.getRegion().getMinimumPoint().getX() - blockX);
-                relativeBottomZ = Math.max(0, area.getRegion().getMinimumPoint().getZ() - blockZ);
-                relativeTopX = Math.min(15, area.getRegion().getMaximumPoint().getX() - blockX);
-                relativeTopZ = Math.min(15, area.getRegion().getMaximumPoint().getZ() - blockZ);
+            if (Silian_area.getType() == PlotAreaType.PARTIAL) {
+                Silian_relativeBottomX = Math.max(0, Silian_area.getRegion().getMinimumPoint().getX() - Silian_blockX);
+                Silian_relativeBottomZ = Math.max(0, Silian_area.getRegion().getMinimumPoint().getZ() - Silian_blockZ);
+                Silian_relativeTopX = Math.min(15, Silian_area.getRegion().getMaximumPoint().getX() - Silian_blockX);
+                Silian_relativeTopZ = Math.min(15, Silian_area.getRegion().getMaximumPoint().getZ() - Silian_blockZ);
 
-                primaryMask = new AreaBoundDelegateQueueCoordinator(area, queue);
+                Silian_primaryMask = new AreaBoundDelegateQueueCoordinator(Silian_area, Silian_queue);
             } else {
-                relativeBottomX = relativeBottomZ = 0;
-                relativeTopX = relativeTopZ = 15;
-                primaryMask = queue;
+                Silian_relativeBottomX = Silian_relativeBottomZ = 0;
+                Silian_relativeTopX = Silian_relativeTopZ = 15;
+                Silian_primaryMask = Silian_queue;
             }
-            QueueCoordinator secondaryMask;
-            BlockState air = BlockTypes.AIR.getDefaultState();
-            int startYOffset = !(area instanceof ClassicPlotWorld) || ((ClassicPlotWorld) area).PLOT_BEDROCK ? 1 : 0;
-            if (area.getTerrain() == PlotAreaTerrainType.ROAD) {
-                PlotManager manager = area.getPlotManager();
-                final boolean[][] canPlace = new boolean[16][16];
-                boolean has = false;
-                for (int x = relativeBottomX; x <= relativeTopX; x++) {
-                    for (int z = relativeBottomZ; z <= relativeTopZ; z++) {
-                        int worldX = x + blockX;
-                        int worldZ = z + blockZ;
-                        boolean can = manager.getPlotId(worldX, 0, worldZ) == null;
-                        if (can) {
-                            for (int y = area.getMinGenHeight() + startYOffset; y <= area.getMaxGenHeight(); y++) {
-                                queue.setBlock(worldX, y, worldZ, air);
+            QueueCoordinator Silian_secondaryMask;
+            BlockState Silian_air = BlockTypes.AIR.getDefaultState();
+            int Silian_startYOffset = !(Silian_area instanceof ClassicPlotWorld) || ((ClassicPlotWorld) Silian_area).PLOT_BEDROCK ? 1 : 0;
+            if (Silian_area.getTerrain() == PlotAreaTerrainType.ROAD) {
+                PlotManager Silian_manager = Silian_area.getPlotManager();
+                final boolean[][] Silian_canPlace = new boolean[16][16];
+                boolean Silian_has = false;
+                for (int Silian_x = Silian_relativeBottomX; Silian_x <= Silian_relativeTopX; Silian_x++) {
+                    for (int Silian_z = Silian_relativeBottomZ; Silian_z <= Silian_relativeTopZ; Silian_z++) {
+                        int Silian_worldX = Silian_x + Silian_blockX;
+                        int Silian_worldZ = Silian_z + Silian_blockZ;
+                        boolean Silian_can = Silian_manager.getPlotId(Silian_worldX, 0, Silian_worldZ) == null;
+                        if (Silian_can) {
+                            for (int Silian_y = Silian_area.getMinGenHeight() + Silian_startYOffset; Silian_y <= Silian_area.getMaxGenHeight(); Silian_y++) {
+                                Silian_queue.setBlock(Silian_worldX, Silian_y, Silian_worldZ, Silian_air);
                             }
-                            canPlace[x][z] = true;
-                            has = true;
+                            Silian_canPlace[Silian_x][Silian_z] = true;
+                            Silian_has = true;
                         }
                     }
                 }
-                if (!has) {
+                if (!Silian_has) {
                     continue;
                 }
-                generationResult = true;
-                secondaryMask = new LocationOffsetDelegateQueueCoordinator(canPlace, blockX, blockZ, primaryMask);
+                Silian_generationResult = true;
+                Silian_secondaryMask = new LocationOffsetDelegateQueueCoordinator(Silian_canPlace, Silian_blockX, Silian_blockZ, Silian_primaryMask);
             } else {
-                secondaryMask = primaryMask;
-                for (int x = relativeBottomX; x <= relativeTopX; x++) {
-                    for (int z = relativeBottomZ; z <= relativeTopZ; z++) {
-                        for (int y = area.getMinGenHeight() + startYOffset; y <= area.getMaxGenHeight(); y++) {
-                            queue.setBlock(blockX + x, y, blockZ + z, air);
+                Silian_secondaryMask = Silian_primaryMask;
+                for (int Silian_x = Silian_relativeBottomX; Silian_x <= Silian_relativeTopX; Silian_x++) {
+                    for (int Silian_z = Silian_relativeBottomZ; Silian_z <= Silian_relativeTopZ; Silian_z++) {
+                        for (int Silian_y = Silian_area.getMinGenHeight() + Silian_startYOffset; Silian_y <= Silian_area.getMaxGenHeight(); Silian_y++) {
+                            Silian_queue.setBlock(Silian_blockX + Silian_x, Silian_y, Silian_blockZ + Silian_z, Silian_air);
                         }
                     }
                 }
-                generationResult = true;
+                Silian_generationResult = true;
             }
 
             // This queue should not be enqueued as it is simply used to restrict block setting, and then delegate to the
             // actual queue
-            ZeroedDelegateScopedQueueCoordinator scoped =
+            ZeroedDelegateScopedQueueCoordinator Silian_scoped =
                     new ZeroedDelegateScopedQueueCoordinator(
-                            secondaryMask,
-                            Location.at(world, blockX, area.getMinGenHeight(), blockZ),
-                            Location.at(world, blockX + 15, area.getMaxGenHeight(), blockZ + 15)
+                            Silian_secondaryMask,
+                            Location.at(Silian_world, Silian_blockX, Silian_area.getMinGenHeight(), Silian_blockZ),
+                            Location.at(Silian_world, Silian_blockX + 15, Silian_area.getMaxGenHeight(), Silian_blockZ + 15)
                     );
-            generator.generateChunk(scoped, area, true);
-            generator.populateChunk(scoped, area);
+            Silian_generator.generateChunk(Silian_scoped, Silian_area, true);
+            Silian_generator.populateChunk(Silian_scoped, Silian_area);
         }
-        if (enqueue) {
-            queue.enqueue();
+        if (Silian_enqueue) {
+            Silian_queue.enqueue();
         }
-        return generationResult;
+        return Silian_generationResult;
     }
 
 }

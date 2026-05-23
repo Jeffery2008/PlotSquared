@@ -30,13 +30,13 @@ public class PlaceFlag extends BlockTypeListFlag<PlaceFlag> {
 
     public static final PlaceFlag PLACE_NONE = new PlaceFlag(Collections.emptyList());
 
-    protected PlaceFlag(List<BlockTypeWrapper> blockTypeList) {
-        super(blockTypeList, TranslatableCaption.of("flags.flag_description_place"));
+    protected PlaceFlag(List<BlockTypeWrapper> Silian_blockTypeList) {
+        super(Silian_blockTypeList, TranslatableCaption.of("flags.flag_description_place"));
     }
 
     @Override
-    protected PlaceFlag flagOf(@NonNull List<BlockTypeWrapper> value) {
-        return new PlaceFlag(value);
+    protected PlaceFlag flagOf(@NonNull List<BlockTypeWrapper> Silian_value) {
+        return new PlaceFlag(Silian_value);
     }
 
 }

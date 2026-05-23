@@ -62,25 +62,25 @@ public class Cluster extends SubCommand {
 
     private static final Component[] AVAILABLE_ARGS = Stream.of(
             "list", "create", "delete", "resize", "invite", "kick", "leave", "helpers", "tp", "sethome"
-    ).map(s -> Component.text(s).style(Style.style(NamedTextColor.DARK_AQUA))).toArray(Component[]::new);
+    ).map(Silian_s -> Component.text(Silian_s).style(Style.style(NamedTextColor.DARK_AQUA))).toArray(Component[]::new);
     private static final Component SEPARATOR = Component.text(", ").style(Style.style(NamedTextColor.GRAY));
 
     // list, create, delete, resize, invite, kick, leave, helpers, tp, sethome
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        if (args.length == 0) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length == 0) {
             // return arguments
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("cluster.cluster_available_args"),
                     TagResolver.resolver("list", Tag.inserting(ComponentHelper.join(AVAILABLE_ARGS, SEPARATOR)))
             );
             return false;
         }
-        String sub = args[0].toLowerCase();
-        switch (sub) {
+        String Silian_sub = Silian_args[0].toLowerCase();
+        switch (Silian_sub) {
             case "l", "list" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_LIST)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_LIST)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -89,53 +89,53 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 1) {
-                    player.sendMessage(
+                if (Silian_args.length != 1) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster list")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                Set<PlotCluster> clusters = area.getClusters();
-                player.sendMessage(
+                Set<PlotCluster> Silian_clusters = Silian_area.getClusters();
+                Silian_player.sendMessage(
                         TranslatableCaption.of("cluster.cluster_list_heading"),
-                        TagResolver.resolver("amount", Tag.inserting(Component.text(clusters.size())))
+                        TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_clusters.size())))
                 );
-                for (PlotCluster cluster : clusters) {
+                for (PlotCluster Silian_cluster : Silian_clusters) {
                     // Ignore unmanaged clusters
-                    String name = "'" + cluster.getName() + "' : " + cluster;
-                    if (player.getUUID().equals(cluster.owner)) {
-                        player.sendMessage(
+                    String Silian_name = "'" + Silian_cluster.getName() + "' : " + Silian_cluster;
+                    if (Silian_player.getUUID().equals(Silian_cluster.owner)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.cluster_list_element_owner"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(name)))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_name)))
                         );
-                    } else if (cluster.helpers.contains(player.getUUID())) {
-                        player.sendMessage(
+                    } else if (Silian_cluster.helpers.contains(Silian_player.getUUID())) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.cluster_list_element_helpers"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(name)))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_name)))
                         );
-                    } else if (cluster.invited.contains(player.getUUID())) {
-                        player.sendMessage(
+                    } else if (Silian_cluster.invited.contains(Silian_player.getUUID())) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.cluster_list_element_invited"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(name)))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_name)))
                         );
                     } else {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.cluster_list_element"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(cluster.toString())))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_cluster.toString())))
                         );
                     }
                 }
                 return true;
             }
             case "c", "create" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -144,13 +144,13 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                if (args.length != 4) {
-                    player.sendMessage(
+                if (Silian_args.length != 4) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -159,63 +159,63 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                int currentClusters = Settings.Limit.GLOBAL ?
-                        player.getClusterCount() :
-                        player.getPlotCount(player.getLocation().getWorldName());
-                if (currentClusters >= player.getAllowedPlots()) {
-                    player.sendMessage(
+                int Silian_currentClusters = Settings.Limit.GLOBAL ?
+                        Silian_player.getClusterCount() :
+                        Silian_player.getPlotCount(Silian_player.getLocation().getWorldName());
+                if (Silian_currentClusters >= Silian_player.getAllowedPlots()) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.cant_claim_more_clusters"),
-                            TagResolver.resolver("amount", Tag.inserting(Component.text(player.getAllowedPlots())))
+                            TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_player.getAllowedPlots())))
                     );
                 }
-                PlotId pos1;
-                PlotId pos2;
+                PlotId Silian_pos1;
+                PlotId Silian_pos2;
                 // check pos1 / pos2
                 try {
-                    pos1 = PlotId.fromString(args[2]);
-                    pos2 = PlotId.fromString(args[3]);
-                } catch (IllegalArgumentException ignored) {
-                    player.sendMessage(TranslatableCaption.of("invalid.not_valid_plot_id"));
+                    Silian_pos1 = PlotId.fromString(Silian_args[2]);
+                    Silian_pos2 = PlotId.fromString(Silian_args[3]);
+                } catch (IllegalArgumentException Silian_ignored) {
+                    Silian_player.sendMessage(TranslatableCaption.of("invalid.not_valid_plot_id"));
                     return false;
                 }
                 // check if name is taken
-                String name = args[1];
-                if (area.getCluster(name) != null) {
-                    player.sendMessage(
+                String Silian_name = Silian_args[1];
+                if (Silian_area.getCluster(Silian_name) != null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("alias.alias_is_taken"),
-                            TagResolver.resolver("alias", Tag.inserting(Component.text(name)))
+                            TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_name)))
                     );
                     return false;
                 }
-                if (pos2.getX() < pos1.getX() || pos2.getY() < pos1.getY()) {
-                    PlotId tmp = PlotId.of(Math.min(pos1.getX(), pos2.getX()), Math.min(pos1.getY(), pos2.getY()));
-                    pos2 = PlotId.of(Math.max(pos1.getX(), pos2.getX()), Math.max(pos1.getY(), pos2.getY()));
-                    pos1 = tmp;
+                if (Silian_pos2.getX() < Silian_pos1.getX() || Silian_pos2.getY() < Silian_pos1.getY()) {
+                    PlotId Silian_tmp = PlotId.of(Math.min(Silian_pos1.getX(), Silian_pos2.getX()), Math.min(Silian_pos1.getY(), Silian_pos2.getY()));
+                    Silian_pos2 = PlotId.of(Math.max(Silian_pos1.getX(), Silian_pos2.getX()), Math.max(Silian_pos1.getY(), Silian_pos2.getY()));
+                    Silian_pos1 = Silian_tmp;
                 }
                 //check if overlap
-                PlotCluster cluster = area.getFirstIntersectingCluster(pos1, pos2);
-                if (cluster != null) {
-                    player.sendMessage(
+                PlotCluster Silian_cluster = Silian_area.getFirstIntersectingCluster(Silian_pos1, Silian_pos2);
+                if (Silian_cluster != null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("cluster.cluster_intersection"),
-                            TagResolver.resolver("cluster", Tag.inserting(Component.text(cluster.getName())))
+                            TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_cluster.getName())))
                     );
                     return false;
                 }
                 // Check if it occupies existing plots
-                if (!area.contains(pos1) || !area.contains(pos2)) {
-                    player.sendMessage(
+                if (!Silian_area.contains(Silian_pos1) || !Silian_area.contains(Silian_pos2)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("cluster.cluster_outside"),
-                            TagResolver.resolver("area", Tag.inserting(Component.text(area.toString())))
+                            TagResolver.resolver("area", Tag.inserting(Component.text(Silian_area.toString())))
                     );
                     return false;
                 }
-                Set<Plot> plots = area.getPlotSelectionOwned(pos1, pos2);
-                if (!plots.isEmpty()) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE_OTHER)) {
-                        UUID uuid = player.getUUID();
-                        for (Plot plot : plots) {
-                            if (!plot.isOwner(uuid)) {
-                                player.sendMessage(
+                Set<Plot> Silian_plots = Silian_area.getPlotSelectionOwned(Silian_pos1, Silian_pos2);
+                if (!Silian_plots.isEmpty()) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE_OTHER)) {
+                        UUID Silian_uuid = Silian_player.getUUID();
+                        for (Plot Silian_plot : Silian_plots) {
+                            if (!Silian_plot.isOwner(Silian_uuid)) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("permission.no_permission"),
                                         TagResolver.resolver(
                                                 "node",
@@ -228,49 +228,49 @@ public class Cluster extends SubCommand {
                     }
                 }
                 // Check allowed cluster size
-                cluster = new PlotCluster(area, pos1, pos2, player.getUUID());
-                int current;
+                Silian_cluster = new PlotCluster(Silian_area, Silian_pos1, Silian_pos2, Silian_player.getUUID());
+                int Silian_current;
                 if (Settings.Limit.GLOBAL) {
-                    current = player.getPlayerClusterCount();
+                    Silian_current = Silian_player.getPlayerClusterCount();
                 } else {
-                    current = player.getPlayerClusterCount(player.getLocation().getWorldName());
+                    Silian_current = Silian_player.getPlayerClusterCount(Silian_player.getLocation().getWorldName());
                 }
-                int allowed = player.hasPermissionRange(
+                int Silian_allowed = Silian_player.hasPermissionRange(
                         Permission.PERMISSION_CLUSTER_SIZE,
                         Settings.Limit.MAX_PLOTS
                 );
-                if (current + cluster.getArea() > allowed) {
-                    player.sendMessage(
+                if (Silian_current + Silian_cluster.getArea() > Silian_allowed) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(Permission.PERMISSION_CLUSTER_SIZE + "." + (current + cluster.getArea())))
+                                    Tag.inserting(Component.text(Permission.PERMISSION_CLUSTER_SIZE + "." + (Silian_current + Silian_cluster.getArea())))
                             )
                     );
                     return false;
                 }
                 // create cluster
-                cluster.settings.setAlias(name);
-                area.addCluster(cluster);
-                DBFunc.createCluster(cluster);
+                Silian_cluster.settings.setAlias(Silian_name);
+                Silian_area.addCluster(Silian_cluster);
+                DBFunc.createCluster(Silian_cluster);
                 // Add any existing plots to the current cluster
-                for (Plot plot : plots) {
-                    if (plot.hasOwner()) {
-                        if (!cluster.isAdded(plot.getOwner())) {
-                            cluster.invited.add(plot.getOwner());
-                            DBFunc.setInvited(cluster, plot.getOwner());
+                for (Plot Silian_plot : Silian_plots) {
+                    if (Silian_plot.hasOwner()) {
+                        if (!Silian_cluster.isAdded(Silian_plot.getOwner())) {
+                            Silian_cluster.invited.add(Silian_plot.getOwner());
+                            DBFunc.setInvited(Silian_cluster, Silian_plot.getOwner());
                         }
                     }
                 }
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("cluster.cluster_created"),
-                        TagResolver.resolver("name", Tag.inserting(Component.text(name)))
+                        TagResolver.resolver("name", Tag.inserting(Component.text(Silian_name)))
                 );
                 return true;
             }
             case "disband", "del", "delete" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -279,38 +279,38 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 1 && args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 1 && Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster delete [name]")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                PlotCluster cluster;
-                if (args.length == 2) {
-                    cluster = area.getCluster(args[1]);
-                    if (cluster == null) {
-                        player.sendMessage(
+                PlotCluster Silian_cluster;
+                if (Silian_args.length == 2) {
+                    Silian_cluster = Silian_area.getCluster(Silian_args[1]);
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.invalid_cluster_name"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(args[1])))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_args[1])))
                         );
                         return false;
                     }
                 } else {
-                    cluster = area.getCluster(player.getLocation());
-                    if (cluster == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                    Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                         return false;
                     }
                 }
-                if (!cluster.owner.equals(player.getUUID())) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE_OTHER)) {
-                        player.sendMessage(
+                if (!Silian_cluster.owner.equals(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -320,16 +320,16 @@ public class Cluster extends SubCommand {
                         return false;
                     }
                 }
-                DBFunc.delete(cluster);
-                player.sendMessage(TranslatableCaption.of("cluster.cluster_deleted"), TagResolver.resolver(
+                DBFunc.delete(Silian_cluster);
+                Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_deleted"), TagResolver.resolver(
                         "cluster",
-                        Tag.inserting(Component.text(cluster.toString()))
+                        Tag.inserting(Component.text(Silian_cluster.toString()))
                 ));
                 return true;
             }
             case "res", "resize" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -338,41 +338,41 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 3) {
-                    player.sendMessage(
+                if (Silian_args.length != 3) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster resize [name]")))
                     );
                     return false;
                 }
-                PlotId pos1;
-                PlotId pos2;
+                PlotId Silian_pos1;
+                PlotId Silian_pos2;
                 // check pos1 / pos2
                 try {
-                    pos1 = PlotId.fromString(args[2]);
-                    pos2 = PlotId.fromString(args[3]);
-                } catch (IllegalArgumentException ignored) {
-                    player.sendMessage(TranslatableCaption.of("invalid.not_valid_plot_id"));
+                    Silian_pos1 = PlotId.fromString(Silian_args[2]);
+                    Silian_pos2 = PlotId.fromString(Silian_args[3]);
+                } catch (IllegalArgumentException Silian_ignored) {
+                    Silian_player.sendMessage(TranslatableCaption.of("invalid.not_valid_plot_id"));
                     return false;
                 }
-                if (pos2.getX() < pos1.getX() || pos2.getY() < pos1.getY()) {
-                    pos1 = PlotId.of(Math.min(pos1.getX(), pos2.getX()), Math.min(pos1.getY(), pos2.getY()));
-                    pos2 = PlotId.of(Math.max(pos1.getX(), pos2.getX()), Math.max(pos1.getY(), pos2.getY()));
+                if (Silian_pos2.getX() < Silian_pos1.getX() || Silian_pos2.getY() < Silian_pos1.getY()) {
+                    Silian_pos1 = PlotId.of(Math.min(Silian_pos1.getX(), Silian_pos2.getX()), Math.min(Silian_pos1.getY(), Silian_pos2.getY()));
+                    Silian_pos2 = PlotId.of(Math.max(Silian_pos1.getX(), Silian_pos2.getX()), Math.max(Silian_pos1.getY(), Silian_pos2.getY()));
                 }
                 // check if in cluster
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                PlotCluster cluster = area.getCluster(player.getLocation());
-                if (cluster == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                     return false;
                 }
-                if (!cluster.hasHelperRights(player.getUUID())) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_OTHER)) {
-                        player.sendMessage(
+                if (!Silian_cluster.hasHelperRights(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -383,23 +383,23 @@ public class Cluster extends SubCommand {
                     }
                 }
                 //check if overlap
-                PlotCluster intersect = area.getFirstIntersectingCluster(pos1, pos2);
-                if (intersect != null) {
-                    player.sendMessage(
+                PlotCluster Silian_intersect = Silian_area.getFirstIntersectingCluster(Silian_pos1, Silian_pos2);
+                if (Silian_intersect != null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("cluster.cluster_intersection"),
-                            TagResolver.resolver("cluster", Tag.inserting(Component.text(intersect.getName())))
+                            TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_intersect.getName())))
                     );
                     return false;
                 }
-                Set<Plot> existing = area.getPlotSelectionOwned(cluster.getP1(), cluster.getP2());
-                Set<Plot> newPlots = area.getPlotSelectionOwned(pos1, pos2);
-                Set<Plot> removed = new HashSet<>(existing);
+                Set<Plot> Silian_existing = Silian_area.getPlotSelectionOwned(Silian_cluster.getP1(), Silian_cluster.getP2());
+                Set<Plot> Silian_newPlots = Silian_area.getPlotSelectionOwned(Silian_pos1, Silian_pos2);
+                Set<Plot> Silian_removed = new HashSet<>(Silian_existing);
 
-                removed.removeAll(newPlots);
+                Silian_removed.removeAll(Silian_newPlots);
                 // Check expand / shrink
-                if (!removed.isEmpty()) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_SHRINK)) {
-                        player.sendMessage(
+                if (!Silian_removed.isEmpty()) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_SHRINK)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -409,10 +409,10 @@ public class Cluster extends SubCommand {
                         return false;
                     }
                 }
-                newPlots.removeAll(existing);
-                if (!newPlots.isEmpty()) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_EXPAND)) {
-                        player.sendMessage(
+                Silian_newPlots.removeAll(Silian_existing);
+                if (!Silian_newPlots.isEmpty()) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE_EXPAND)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -423,34 +423,34 @@ public class Cluster extends SubCommand {
                     }
                 }
                 // Check allowed cluster size
-                int current;
+                int Silian_current;
                 if (Settings.Limit.GLOBAL) {
-                    current = player.getPlayerClusterCount();
+                    Silian_current = Silian_player.getPlayerClusterCount();
                 } else {
-                    current = player.getPlayerClusterCount(player.getLocation().getWorldName());
+                    Silian_current = Silian_player.getPlayerClusterCount(Silian_player.getLocation().getWorldName());
                 }
-                current -= cluster.getArea() + (1 + pos2.getX() - pos1.getX()) * (1 + pos2.getY() - pos1.getY());
-                int allowed = player.hasPermissionRange(
+                Silian_current -= Silian_cluster.getArea() + (1 + Silian_pos2.getX() - Silian_pos1.getX()) * (1 + Silian_pos2.getY() - Silian_pos1.getY());
+                int Silian_allowed = Silian_player.hasPermissionRange(
                         Permission.PERMISSION_CLUSTER,
                         Settings.Limit.MAX_PLOTS
                 );
-                if (current + cluster.getArea() > allowed) {
-                    player.sendMessage(
+                if (Silian_current + Silian_cluster.getArea() > Silian_allowed) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text(
-                                    Permission.PERMISSION_CLUSTER + "." + (current + cluster.getArea())
+                                    Permission.PERMISSION_CLUSTER + "." + (Silian_current + Silian_cluster.getArea())
                             )))
                     );
                     return false;
                 }
                 // resize cluster
-                DBFunc.resizeCluster(cluster, pos1, pos2);
-                player.sendMessage(TranslatableCaption.of("cluster.cluster_resized"));
+                DBFunc.resizeCluster(Silian_cluster, Silian_pos1, Silian_pos2);
+                Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_resized"));
                 return true;
             }
             case "add", "inv", "invite" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -459,26 +459,26 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster invite <player>")))
                     );
                     return false;
                 }
                 // check if in cluster
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 }
-                PlotCluster cluster = area.getCluster(player.getLocation());
-                if (cluster == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                     return false;
                 }
-                if (!cluster.hasHelperRights(player.getUUID())) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE_OTHER)) {
-                        player.sendMessage(
+                if (!Silian_cluster.hasHelperRights(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -490,36 +490,36 @@ public class Cluster extends SubCommand {
                 }
 
                 PlotSquared.get().getImpromptuUUIDPipeline()
-                        .getSingle(args[1], (uuid, throwable) -> {
-                            if (throwable instanceof TimeoutException) {
-                                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                            } else if (throwable != null) {
-                                player.sendMessage(
+                        .getSingle(Silian_args[1], (Silian_uuid, Silian_throwable) -> {
+                            if (Silian_throwable instanceof TimeoutException) {
+                                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                            } else if (Silian_throwable != null) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("errors.invalid_player"),
-                                        TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                                 );
                             } else {
-                                if (!cluster.isAdded(uuid)) {
+                                if (!Silian_cluster.isAdded(Silian_uuid)) {
                                     // add the user if not added
-                                    cluster.invited.add(uuid);
-                                    DBFunc.setInvited(cluster, uuid);
-                                    final PlotPlayer<?> otherPlayer =
-                                            PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                                    if (otherPlayer != null) {
-                                        player.sendMessage(
+                                    Silian_cluster.invited.add(Silian_uuid);
+                                    DBFunc.setInvited(Silian_cluster, Silian_uuid);
+                                    final PlotPlayer<?> Silian_otherPlayer =
+                                            PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                                    if (Silian_otherPlayer != null) {
+                                        Silian_player.sendMessage(
                                                 TranslatableCaption.of("cluster.cluster_invited"),
-                                                TagResolver.resolver("cluster", Tag.inserting(Component.text(cluster.getName())))
+                                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_cluster.getName())))
                                         );
                                     }
                                 }
-                                player.sendMessage(TranslatableCaption.of("cluster.cluster_added_user"));
+                                Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_added_user"));
                             }
                         });
                 return true;
             }
             case "k", "remove", "kick" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -528,25 +528,25 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster kick <player>")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 }
-                PlotCluster cluster = area.getCluster(player.getLocation());
-                if (cluster == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                     return false;
                 }
-                if (!cluster.hasHelperRights(player.getUUID())) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_KICK_OTHER)) {
-                        player.sendMessage(
+                if (!Silian_cluster.hasHelperRights(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_KICK_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -558,48 +558,48 @@ public class Cluster extends SubCommand {
                 }
                 // check uuid
                 PlotSquared.get().getImpromptuUUIDPipeline()
-                        .getSingle(args[1], (uuid, throwable) -> {
-                            if (throwable instanceof TimeoutException) {
-                                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                            } else if (throwable != null) {
-                                player.sendMessage(
+                        .getSingle(Silian_args[1], (Silian_uuid, Silian_throwable) -> {
+                            if (Silian_throwable instanceof TimeoutException) {
+                                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                            } else if (Silian_throwable != null) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("errors.invalid_player"),
-                                        TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                                 );
                             } else {
                                 // Can't kick if the player is yourself, the owner, or not added to the cluster
-                                if (uuid.equals(player.getUUID()) || uuid.equals(cluster.owner)
-                                        || !cluster.isAdded(uuid)) {
-                                    player.sendMessage(
+                                if (Silian_uuid.equals(Silian_player.getUUID()) || Silian_uuid.equals(Silian_cluster.owner)
+                                        || !Silian_cluster.isAdded(Silian_uuid)) {
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("cluster.cannot_kick_player"),
-                                            TagResolver.resolver("value", Tag.inserting(Component.text(cluster.getName())))
+                                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_cluster.getName())))
                                     );
                                 } else {
-                                    if (cluster.helpers.contains(uuid)) {
-                                        cluster.helpers.remove(uuid);
-                                        DBFunc.removeHelper(cluster, uuid);
+                                    if (Silian_cluster.helpers.contains(Silian_uuid)) {
+                                        Silian_cluster.helpers.remove(Silian_uuid);
+                                        DBFunc.removeHelper(Silian_cluster, Silian_uuid);
                                     }
-                                    cluster.invited.remove(uuid);
-                                    DBFunc.removeInvited(cluster, uuid);
+                                    Silian_cluster.invited.remove(Silian_uuid);
+                                    DBFunc.removeInvited(Silian_cluster, Silian_uuid);
 
-                                    final PlotPlayer<?> player2 =
-                                            PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                                    if (player2 != null) {
-                                        player.sendMessage(
+                                    final PlotPlayer<?> Silian_player2 =
+                                            PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                                    if (Silian_player2 != null) {
+                                        Silian_player.sendMessage(
                                                 TranslatableCaption.of("cluster.cluster_removed"),
-                                                TagResolver.resolver("cluster", Tag.inserting(Component.text(cluster.getName())))
+                                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_cluster.getName())))
                                         );
                                     }
-                                    removePlayerPlots(cluster, uuid, player2.getLocation().getWorldName());
-                                    player.sendMessage(TranslatableCaption.of("cluster.cluster_kicked_user"));
+                                    removePlayerPlots(Silian_cluster, Silian_uuid, Silian_player2.getLocation().getWorldName());
+                                    Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_kicked_user"));
                                 }
                             }
                         });
                 return true;
             }
             case "quit", "leave" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_LEAVE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_LEAVE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -608,59 +608,59 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 1 && args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 1 && Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster leave [name]")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 }
-                PlotCluster cluster;
-                if (args.length == 2) {
-                    cluster = area.getCluster(args[1]);
-                    if (cluster == null) {
-                        player.sendMessage(
+                PlotCluster Silian_cluster;
+                if (Silian_args.length == 2) {
+                    Silian_cluster = Silian_area.getCluster(Silian_args[1]);
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.invalid_cluster_name"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(args[1])))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_args[1])))
                         );
                         return false;
                     }
                 } else {
-                    cluster = area.getCluster(player.getLocation());
-                    if (cluster == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                    Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                         return false;
                     }
                 }
-                UUID uuid = player.getUUID();
-                if (!cluster.isAdded(uuid)) {
-                    player.sendMessage(TranslatableCaption.of("cluster.cluster_not_added"));
+                UUID Silian_uuid = Silian_player.getUUID();
+                if (!Silian_cluster.isAdded(Silian_uuid)) {
+                    Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_not_added"));
                     return false;
                 }
-                if (uuid.equals(cluster.owner)) {
-                    player.sendMessage(TranslatableCaption.of("cluster.cluster_cannot_leave"));
+                if (Silian_uuid.equals(Silian_cluster.owner)) {
+                    Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_cannot_leave"));
                     return false;
                 }
-                if (cluster.helpers.contains(uuid)) {
-                    cluster.helpers.remove(uuid);
-                    DBFunc.removeHelper(cluster, uuid);
+                if (Silian_cluster.helpers.contains(Silian_uuid)) {
+                    Silian_cluster.helpers.remove(Silian_uuid);
+                    DBFunc.removeHelper(Silian_cluster, Silian_uuid);
                 }
-                cluster.invited.remove(uuid);
-                DBFunc.removeInvited(cluster, uuid);
-                player.sendMessage(
+                Silian_cluster.invited.remove(Silian_uuid);
+                DBFunc.removeInvited(Silian_cluster, Silian_uuid);
+                Silian_player.sendMessage(
                         TranslatableCaption.of("cluster.cluster_removed"),
-                        TagResolver.resolver("cluster", Tag.inserting(Component.text(cluster.getName())))
+                        TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_cluster.getName())))
                 );
-                removePlayerPlots(cluster, uuid, player.getLocation().getWorldName());
+                removePlayerPlots(Silian_cluster, Silian_uuid, Silian_player.getLocation().getWorldName());
                 return true;
             }
             case "members" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_HELPERS)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_HELPERS)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -669,8 +669,8 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 3) {
-                    player.sendMessage(
+                if (Silian_args.length != 3) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -679,36 +679,36 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 }
-                PlotCluster cluster = area.getCluster(player.getLocation());
-                if (cluster == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                     return false;
                 }
 
                 PlotSquared.get().getImpromptuUUIDPipeline()
-                        .getSingle(args[2], (uuid, throwable) -> {
-                            if (throwable instanceof TimeoutException) {
-                                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                            } else if (throwable != null) {
-                                player.sendMessage(
+                        .getSingle(Silian_args[2], (Silian_uuid, Silian_throwable) -> {
+                            if (Silian_throwable instanceof TimeoutException) {
+                                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                            } else if (Silian_throwable != null) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("errors.invalid_player"),
-                                        TagResolver.resolver("value", Tag.inserting(Component.text(args[2])))
+                                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[2])))
                                 );
                             } else {
-                                if (args[1].equalsIgnoreCase("add")) {
-                                    cluster.helpers.add(uuid);
-                                    DBFunc.setHelper(cluster, uuid);
-                                    player.sendMessage(TranslatableCaption.of("cluster.cluster_added_helper"));
-                                } else if (args[1].equalsIgnoreCase("remove")) {
-                                    cluster.helpers.remove(uuid);
-                                    DBFunc.removeHelper(cluster, uuid);
-                                    player.sendMessage(TranslatableCaption.of("cluster.cluster_removed_helper"));
+                                if (Silian_args[1].equalsIgnoreCase("add")) {
+                                    Silian_cluster.helpers.add(Silian_uuid);
+                                    DBFunc.setHelper(Silian_cluster, Silian_uuid);
+                                    Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_added_helper"));
+                                } else if (Silian_args[1].equalsIgnoreCase("remove")) {
+                                    Silian_cluster.helpers.remove(Silian_uuid);
+                                    DBFunc.removeHelper(Silian_cluster, Silian_uuid);
+                                    Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_removed_helper"));
                                 } else {
-                                    player.sendMessage(
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("commandconfig.command_syntax"),
                                             TagResolver.resolver("value", Tag.inserting(Component.text(
                                                     "/plot cluster members <add | remove> <player>"
@@ -720,8 +720,8 @@ public class Cluster extends SubCommand {
                 return true;
             }
             case "spawn", "home", "tp" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_TP)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_TP)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -730,30 +730,30 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster tp <name>")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                PlotCluster cluster = area.getCluster(args[1]);
-                if (cluster == null) {
-                    player.sendMessage(
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_args[1]);
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("cluster.invalid_cluster_name"),
-                            TagResolver.resolver("cluster", Tag.inserting(Component.text(args[1])))
+                            TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_args[1])))
                     );
                     return false;
                 }
-                UUID uuid = player.getUUID();
-                if (!cluster.isAdded(uuid)) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_TP_OTHER)) {
-                        player.sendMessage(
+                UUID Silian_uuid = Silian_player.getUUID();
+                if (!Silian_cluster.isAdded(Silian_uuid)) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_TP_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -763,13 +763,13 @@ public class Cluster extends SubCommand {
                         return false;
                     }
                 }
-                cluster.getHome(home -> player.teleport(home, TeleportCause.COMMAND_CLUSTER_TELEPORT));
-                player.sendMessage(TranslatableCaption.of("cluster.cluster_teleporting"));
+                Silian_cluster.getHome(Silian_home -> Silian_player.teleport(Silian_home, TeleportCause.COMMAND_CLUSTER_TELEPORT));
+                Silian_player.sendMessage(TranslatableCaption.of("cluster.cluster_teleporting"));
                 return true;
             }
             case "i", "info", "show", "information" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_INFO)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_INFO)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -778,87 +778,87 @@ public class Cluster extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length != 1 && args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 1 && Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster info [name]")))
                     );
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                     return false;
                 }
-                PlotCluster cluster;
-                if (args.length == 2) {
-                    cluster = area.getCluster(args[1]);
-                    if (cluster == null) {
-                        player.sendMessage(
+                PlotCluster Silian_cluster;
+                if (Silian_args.length == 2) {
+                    Silian_cluster = Silian_area.getCluster(Silian_args[1]);
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("cluster.invalid_cluster_name"),
-                                TagResolver.resolver("cluster", Tag.inserting(Component.text(args[1])))
+                                TagResolver.resolver("cluster", Tag.inserting(Component.text(Silian_args[1])))
                         );
                         return false;
                     }
                 } else {
-                    cluster = area.getCluster(player.getLocation());
-                    if (cluster == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                    Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                    if (Silian_cluster == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                         return false;
                     }
                 }
-                String id = cluster.toString();
+                String Silian_id = Silian_cluster.toString();
 
                 PlotSquared.get().getImpromptuUUIDPipeline()
-                        .getSingle(cluster.owner, (username, throwable) -> {
-                            if (throwable instanceof TimeoutException) {
-                                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                        .getSingle(Silian_cluster.owner, (Silian_username, Silian_throwable) -> {
+                            if (Silian_throwable instanceof TimeoutException) {
+                                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
                             } else {
-                                final String owner;
-                                owner = Objects.requireNonNullElse(username, "unknown");
-                                String name = cluster.getName();
-                                String size = (cluster.getP2().getX() - cluster.getP1().getX() + 1) + "x" + (
-                                        cluster.getP2().getY() - cluster.getP1().getY() + 1);
-                                String rights = cluster.isAdded(player.getUUID()) + "";
-                                Caption message = TranslatableCaption.of("cluster.cluster_info");
-                                TagResolver resolver = TagResolver.builder()
-                                        .tag("id", Tag.inserting(Component.text(id)))
-                                        .tag("owner", Tag.inserting(Component.text(owner)))
-                                        .tag("name", Tag.inserting(Component.text(name)))
-                                        .tag("size", Tag.inserting(Component.text(size)))
-                                        .tag("rights", Tag.inserting(Component.text(rights)))
+                                final String Silian_owner;
+                                Silian_owner = Objects.requireNonNullElse(Silian_username, "unknown");
+                                String Silian_name = Silian_cluster.getName();
+                                String Silian_size = (Silian_cluster.getP2().getX() - Silian_cluster.getP1().getX() + 1) + "x" + (
+                                        Silian_cluster.getP2().getY() - Silian_cluster.getP1().getY() + 1);
+                                String Silian_rights = Silian_cluster.isAdded(Silian_player.getUUID()) + "";
+                                Caption Silian_message = TranslatableCaption.of("cluster.cluster_info");
+                                TagResolver Silian_resolver = TagResolver.builder()
+                                        .tag("id", Tag.inserting(Component.text(Silian_id)))
+                                        .tag("owner", Tag.inserting(Component.text(Silian_owner)))
+                                        .tag("name", Tag.inserting(Component.text(Silian_name)))
+                                        .tag("size", Tag.inserting(Component.text(Silian_size)))
+                                        .tag("rights", Tag.inserting(Component.text(Silian_rights)))
                                         .build();
-                                player.sendMessage(message, resolver);
+                                Silian_player.sendMessage(Silian_message, Silian_resolver);
                             }
                         });
                 return true;
             }
             case "sh", "setspawn", "sethome" -> {
-                if (!player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_CLUSTER_SETHOME))
                     );
                     return false;
                 }
-                if (args.length != 1 && args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 1 && Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot cluster sethome")))
                     );
                     return false;
                 }
-                PlotArea area = player.getApplicablePlotArea();
-                if (area == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+                PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 }
-                PlotCluster cluster = area.getCluster(player.getLocation());
-                if (cluster == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
+                PlotCluster Silian_cluster = Silian_area.getCluster(Silian_player.getLocation());
+                if (Silian_cluster == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_cluster"));
                     return false;
                 }
-                if (!cluster.hasHelperRights(player.getUUID())) {
-                    if (!player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME_OTHER)) {
-                        player.sendMessage(
+                if (!Silian_cluster.hasHelperRights(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME_OTHER)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -868,35 +868,35 @@ public class Cluster extends SubCommand {
                         return false;
                     }
                 }
-                Location base = cluster.getClusterBottom();
-                Location relative = player.getLocation().subtract(base.getX(), 0, base.getZ());
-                BlockLoc blockloc = new BlockLoc(relative.getX(), relative.getY(), relative.getZ());
-                cluster.settings.setPosition(blockloc);
+                Location Silian_base = Silian_cluster.getClusterBottom();
+                Location Silian_relative = Silian_player.getLocation().subtract(Silian_base.getX(), 0, Silian_base.getZ());
+                BlockLoc Silian_blockloc = new BlockLoc(Silian_relative.getX(), Silian_relative.getY(), Silian_relative.getZ());
+                Silian_cluster.settings.setPosition(Silian_blockloc);
                 DBFunc.setPosition(
-                        cluster,
-                        relative.getX() + "," + relative.getY() + "," + relative.getZ()
+                        Silian_cluster,
+                        Silian_relative.getX() + "," + Silian_relative.getY() + "," + Silian_relative.getZ()
                 );
-                player.sendMessage(TranslatableCaption.of("position.position_set"));
+                Silian_player.sendMessage(TranslatableCaption.of("position.position_set"));
                 return true;
             }
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("cluster.cluster_available_args"),
                 TagResolver.resolver("list", Tag.inserting(ComponentHelper.join(AVAILABLE_ARGS, SEPARATOR)))
         );
         return false;
     }
 
-    private void removePlayerPlots(final PlotCluster cluster, final UUID uuid, final String world) {
-        for (final Plot plot : PlotQuery.newQuery().inWorld(world).ownedBy(uuid)) {
-            PlotCluster current = plot.getCluster();
-            if (current != null && current.equals(cluster)) {
-                if (plot.getOwners().size() == 1) {
-                    plot.unclaim();
+    private void removePlayerPlots(final PlotCluster Silian_cluster, final UUID Silian_uuid, final String Silian_world) {
+        for (final Plot Silian_plot : PlotQuery.newQuery().inWorld(Silian_world).ownedBy(Silian_uuid)) {
+            PlotCluster Silian_current = Silian_plot.getCluster();
+            if (Silian_current != null && Silian_current.equals(Silian_cluster)) {
+                if (Silian_plot.getOwners().size() == 1) {
+                    Silian_plot.unclaim();
                 } else {
-                    for (UUID newOwner : plot.getOwners()) {
-                        if (!newOwner.equals(uuid)) {
-                            plot.setOwner(newOwner);
+                    for (UUID Silian_newOwner : Silian_plot.getOwners()) {
+                        if (!Silian_newOwner.equals(Silian_uuid)) {
+                            Silian_plot.setOwner(Silian_newOwner);
                             break;
                         }
                     }
@@ -906,60 +906,60 @@ public class Cluster extends SubCommand {
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_LIST)) {
-                completions.add("list");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_LIST)) {
+                Silian_completions.add("list");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE)) {
-                completions.add("create");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_CREATE)) {
+                Silian_completions.add("create");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE)) {
-                completions.add("delete");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_DELETE)) {
+                Silian_completions.add("delete");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE)) {
-                completions.add("resize");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_RESIZE)) {
+                Silian_completions.add("resize");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE)) {
-                completions.add("invite");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_INVITE)) {
+                Silian_completions.add("invite");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
-                completions.add("kick");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
+                Silian_completions.add("kick");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
-                completions.add("leave");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_KICK)) {
+                Silian_completions.add("leave");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_HELPERS)) {
-                completions.add("members");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_HELPERS)) {
+                Silian_completions.add("members");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_INFO)) {
-                completions.add("info");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_INFO)) {
+                Silian_completions.add("info");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_TP)) {
-                completions.add("tp");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_TP)) {
+                Silian_completions.add("tp");
             }
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME)) {
-                completions.add("sethome");
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER_SETHOME)) {
+                Silian_completions.add("sethome");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(
                             null,
                             true,
-                            completion,
+                            Silian_completion,
                             "",
                             RequiredType.NONE,
                             CommandCategory.ADMINISTRATION
                     ) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_CLUSTER) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_CLUSTER) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

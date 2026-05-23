@@ -32,15 +32,15 @@ public class BlockedCmdsFlag extends ListFlag<String, BlockedCmdsFlag> {
     public static final BlockedCmdsFlag BLOCKED_CMDS_FLAG_NONE =
             new BlockedCmdsFlag(Collections.emptyList());
 
-    protected BlockedCmdsFlag(List<String> valueList) {
-        super(valueList, TranslatableCaption.of("flags.flag_category_string_list"),
+    protected BlockedCmdsFlag(List<String> Silian_valueList) {
+        super(Silian_valueList, TranslatableCaption.of("flags.flag_category_string_list"),
                 TranslatableCaption.of("flags.flag_description_blocked_cmds")
         );
     }
 
     @Override
-    public BlockedCmdsFlag parse(@NonNull String input) throws FlagParseException {
-        return flagOf(Arrays.asList(input.split(",")));
+    public BlockedCmdsFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        return flagOf(Arrays.asList(Silian_input.split(",")));
     }
 
     @Override
@@ -49,8 +49,8 @@ public class BlockedCmdsFlag extends ListFlag<String, BlockedCmdsFlag> {
     }
 
     @Override
-    protected BlockedCmdsFlag flagOf(@NonNull List<String> value) {
-        return new BlockedCmdsFlag(value);
+    protected BlockedCmdsFlag flagOf(@NonNull List<String> Silian_value) {
+        return new BlockedCmdsFlag(Silian_value);
 
     }
 

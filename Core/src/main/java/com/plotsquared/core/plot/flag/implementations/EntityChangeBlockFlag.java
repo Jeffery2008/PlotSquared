@@ -27,13 +27,13 @@ public class EntityChangeBlockFlag extends BooleanFlag<EntityChangeBlockFlag> {
     public static final EntityChangeBlockFlag ENTITY_CHANGE_BLOCK_TRUE = new EntityChangeBlockFlag(true);
     public static final EntityChangeBlockFlag ENTITY_CHANGE_BLOCK_FALSE = new EntityChangeBlockFlag(false);
 
-    private EntityChangeBlockFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_entity_change_block"));
+    private EntityChangeBlockFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_entity_change_block"));
     }
 
     @Override
-    protected EntityChangeBlockFlag flagOf(@NonNull Boolean value) {
-        return value ? ENTITY_CHANGE_BLOCK_TRUE : ENTITY_CHANGE_BLOCK_FALSE;
+    protected EntityChangeBlockFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? ENTITY_CHANGE_BLOCK_TRUE : ENTITY_CHANGE_BLOCK_FALSE;
     }
 
 }

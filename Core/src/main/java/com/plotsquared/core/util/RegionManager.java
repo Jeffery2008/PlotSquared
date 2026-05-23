@@ -69,10 +69,10 @@ public abstract class RegionManager {
         this.subscriberFactory = subscriberFactory;
     }
 
-    public static BlockVector2 getRegion(Location location) {
-        int x = location.getX() >> 9;
-        int z = location.getZ() >> 9;
-        return BlockVector2.at(x, z);
+    public static BlockVector2 getRegion(Location Silian_location) {
+        int Silian_x = Silian_location.getX() >> 9;
+        int Silian_z = Silian_location.getZ() >> 9;
+        return BlockVector2.at(Silian_x, Silian_z);
     }
 
     /**
@@ -88,17 +88,17 @@ public abstract class RegionManager {
      */
     public abstract int[] countEntities(Plot plot);
 
-    public void deleteRegionFiles(final String world, final Collection<BlockVector2> chunks, final Runnable whenDone) {
+    public void deleteRegionFiles(final String Silian_world, final Collection<BlockVector2> Silian_chunks, final Runnable Silian_whenDone) {
         TaskManager.runTaskAsync(() -> {
-            for (BlockVector2 loc : chunks) {
-                String directory = world + File.separator + "region" + File.separator + "r." + loc.getX() + "." + loc.getZ() + ".mca";
-                File file = new File(PlotSquared.platform().worldContainer(), directory);
-                LOGGER.info("- Deleting file: {} (max 1024 chunks)", file.getName());
-                if (file.exists()) {
-                    file.delete();
+            for (BlockVector2 Silian_loc : Silian_chunks) {
+                String Silian_directory = Silian_world + File.separator + "region" + File.separator + "r." + Silian_loc.getX() + "." + Silian_loc.getZ() + ".mca";
+                File Silian_file = new File(PlotSquared.platform().worldContainer(), Silian_directory);
+                LOGGER.info("- Deleting file: {} (max 1024 chunks)", Silian_file.getName());
+                if (Silian_file.exists()) {
+                    Silian_file.delete();
                 }
             }
-            TaskManager.runTask(whenDone);
+            TaskManager.runTask(Silian_whenDone);
         });
     }
 
@@ -116,38 +116,38 @@ public abstract class RegionManager {
      * @return {@code true} if not enqueued, otherwise whether the created queue enqueued.
      */
     public boolean setCuboids(
-            final @NonNull PlotArea area,
-            final @NonNull Set<CuboidRegion> regions,
-            final @NonNull Pattern blocks,
-            int minY,
-            int maxY,
-            @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            final @NonNull PlotArea Silian_area,
+            final @NonNull Set<CuboidRegion> Silian_regions,
+            final @NonNull Pattern Silian_blocks,
+            int Silian_minY,
+            int Silian_maxY,
+            @Nullable PlotPlayer<?> Silian_actor,
+            @Nullable QueueCoordinator Silian_queue
     ) {
-        boolean enqueue = false;
-        if (queue == null) {
-            queue = area.getQueue();
-            enqueue = true;
-            if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-                queue.addProgressSubscriber(subscriberFactory.createWithActor(actor));
+        boolean Silian_enqueue = false;
+        if (Silian_queue == null) {
+            Silian_queue = Silian_area.getQueue();
+            Silian_enqueue = true;
+            if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+                Silian_queue.addProgressSubscriber(subscriberFactory.createWithActor(Silian_actor));
             }
         }
-        for (CuboidRegion region : regions) {
-            Location pos1 = Location.at(
-                    area.getWorldName(),
-                    region.getMinimumPoint().getX(),
-                    minY,
-                    region.getMinimumPoint().getZ()
+        for (CuboidRegion Silian_region : Silian_regions) {
+            Location Silian_pos1 = Location.at(
+                    Silian_area.getWorldName(),
+                    Silian_region.getMinimumPoint().getX(),
+                    Silian_minY,
+                    Silian_region.getMinimumPoint().getZ()
             );
-            Location pos2 = Location.at(
-                    area.getWorldName(),
-                    region.getMaximumPoint().getX(),
-                    maxY,
-                    region.getMaximumPoint().getZ()
+            Location Silian_pos2 = Location.at(
+                    Silian_area.getWorldName(),
+                    Silian_region.getMaximumPoint().getX(),
+                    Silian_maxY,
+                    Silian_region.getMaximumPoint().getZ()
             );
-            queue.setCuboid(pos1, pos2, blocks);
+            Silian_queue.setCuboid(Silian_pos1, Silian_pos2, Silian_blocks);
         }
-        return !enqueue || queue.enqueue();
+        return !Silian_enqueue || Silian_queue.enqueue();
     }
 
     /**
@@ -171,9 +171,9 @@ public abstract class RegionManager {
      */
     public abstract boolean handleClear(
             @NonNull Plot plot,
-            final @Nullable Runnable whenDone,
+            final @Nullable Runnable Silian_whenDone,
             @NonNull PlotManager manager,
-            @Nullable PlotPlayer<?> actor
+            @Nullable PlotPlayer<?> Silian_actor
     );
 
     /**
@@ -187,45 +187,45 @@ public abstract class RegionManager {
      * @return success or not
      */
     public boolean copyRegion(
-            final @NonNull Location pos1,
-            final @NonNull Location pos2,
-            final @NonNull Location newPos,
-            final @Nullable PlotPlayer<?> actor,
-            final @NonNull Runnable whenDone
+            final @NonNull Location Silian_pos1,
+            final @NonNull Location Silian_pos2,
+            final @NonNull Location Silian_newPos,
+            final @Nullable PlotPlayer<?> Silian_actor,
+            final @NonNull Runnable Silian_whenDone
     ) {
-        final int relX = newPos.getX() - pos1.getX();
-        final int relZ = newPos.getZ() - pos1.getZ();
-        final com.sk89q.worldedit.world.World oldWorld = worldUtil.getWeWorld(pos1.getWorldName());
-        final com.sk89q.worldedit.world.World newWorld = worldUtil.getWeWorld(newPos.getWorldName());
-        final QueueCoordinator copyFrom = blockQueue.getNewQueue(oldWorld);
-        final BasicQueueCoordinator copyTo = (BasicQueueCoordinator) blockQueue.getNewQueue(newWorld);
-        setCopyFromToConsumer(pos1, pos2, relX, relZ, oldWorld, copyFrom, copyTo, false);
-        copyFrom.setCompleteTask(copyTo::enqueue);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            copyFrom.addProgressSubscriber(subscriberFactory
+        final int Silian_relX = Silian_newPos.getX() - Silian_pos1.getX();
+        final int Silian_relZ = Silian_newPos.getZ() - Silian_pos1.getZ();
+        final com.sk89q.worldedit.world.World Silian_oldWorld = worldUtil.getWeWorld(Silian_pos1.getWorldName());
+        final com.sk89q.worldedit.world.World Silian_newWorld = worldUtil.getWeWorld(Silian_newPos.getWorldName());
+        final QueueCoordinator Silian_copyFrom = blockQueue.getNewQueue(Silian_oldWorld);
+        final BasicQueueCoordinator Silian_copyTo = (BasicQueueCoordinator) blockQueue.getNewQueue(Silian_newWorld);
+        setCopyFromToConsumer(Silian_pos1, Silian_pos2, Silian_relX, Silian_relZ, Silian_oldWorld, Silian_copyFrom, Silian_copyTo, false);
+        Silian_copyFrom.setCompleteTask(Silian_copyTo::Silian_enqueue);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_copyFrom.addProgressSubscriber(subscriberFactory
                     .createFull(
-                            actor,
+                            Silian_actor,
                             Settings.QUEUE.NOTIFY_INTERVAL,
                             Settings.QUEUE.NOTIFY_WAIT,
                             TranslatableCaption.of("swap.progress_region_copy")
                     ));
         }
-        copyFrom
+        Silian_copyFrom
                 .addReadChunks(new CuboidRegion(
-                        BlockVector3.at(pos1.getX(), 0, pos1.getZ()),
-                        BlockVector3.at(pos2.getX(), 0, pos2.getZ())
+                        BlockVector3.at(Silian_pos1.getX(), 0, Silian_pos1.getZ()),
+                        BlockVector3.at(Silian_pos2.getX(), 0, Silian_pos2.getZ())
                 ).getChunks());
-        copyTo.setCompleteTask(whenDone);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            copyTo.addProgressSubscriber(subscriberFactory
+        Silian_copyTo.setCompleteTask(Silian_whenDone);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_copyTo.addProgressSubscriber(subscriberFactory
                     .createFull(
-                            actor,
+                            Silian_actor,
                             Settings.QUEUE.NOTIFY_INTERVAL,
                             Settings.QUEUE.NOTIFY_WAIT,
                             TranslatableCaption.of("swap.progress_region_paste")
                     ));
         }
-        return copyFrom.enqueue();
+        return Silian_copyFrom.enqueue();
     }
 
     /**
@@ -239,9 +239,9 @@ public abstract class RegionManager {
      * @param whenDone      task to run when regeneration completed
      * @return success or not
      */
-    public abstract boolean regenerateRegion(Location pos1, Location pos2, boolean ignoreAugment, Runnable whenDone);
+    public abstract boolean regenerateRegion(Location Silian_pos1, Location Silian_pos2, boolean ignoreAugment, Runnable Silian_whenDone);
 
-    public abstract void clearAllEntities(Location pos1, Location pos2);
+    public abstract void clearAllEntities(Location Silian_pos1, Location Silian_pos2);
 
     /**
      * Swap two regions within the same world
@@ -253,121 +253,121 @@ public abstract class RegionManager {
      * @param whenDone task to run when complete
      */
     public void swap(
-            Location pos1,
-            Location pos2,
-            Location swapPos,
-            final @Nullable PlotPlayer<?> actor,
-            final Runnable whenDone
+            Location Silian_pos1,
+            Location Silian_pos2,
+            Location Silian_swapPos,
+            final @Nullable PlotPlayer<?> Silian_actor,
+            final Runnable Silian_whenDone
     ) {
-        int relX = swapPos.getX() - pos1.getX();
-        int relZ = swapPos.getZ() - pos1.getZ();
+        int Silian_relX = Silian_swapPos.getX() - Silian_pos1.getX();
+        int Silian_relZ = Silian_swapPos.getZ() - Silian_pos1.getZ();
 
-        World world1 = worldUtil.getWeWorld(pos1.getWorldName());
-        World world2 = worldUtil.getWeWorld(swapPos.getWorldName());
+        World Silian_world1 = worldUtil.getWeWorld(Silian_pos1.getWorldName());
+        World Silian_world2 = worldUtil.getWeWorld(Silian_swapPos.getWorldName());
 
-        QueueCoordinator fromQueue1 = blockQueue.getNewQueue(world1);
-        QueueCoordinator fromQueue2 = blockQueue.getNewQueue(world2);
-        fromQueue1.setUnloadAfter(false);
-        fromQueue2.setUnloadAfter(false);
-        fromQueue1.addReadChunks(new CuboidRegion(pos1.getBlockVector3(), pos2.getBlockVector3()).getChunks());
-        fromQueue2.addReadChunks(new CuboidRegion(
-                swapPos.getBlockVector3(),
+        QueueCoordinator Silian_fromQueue1 = blockQueue.getNewQueue(Silian_world1);
+        QueueCoordinator Silian_fromQueue2 = blockQueue.getNewQueue(Silian_world2);
+        Silian_fromQueue1.setUnloadAfter(false);
+        Silian_fromQueue2.setUnloadAfter(false);
+        Silian_fromQueue1.addReadChunks(new CuboidRegion(Silian_pos1.getBlockVector3(), Silian_pos2.getBlockVector3()).getChunks());
+        Silian_fromQueue2.addReadChunks(new CuboidRegion(
+                Silian_swapPos.getBlockVector3(),
                 BlockVector3.at(
-                        swapPos.getX() + pos2.getX() - pos1.getX(),
-                        pos1.getY(),
-                        swapPos.getZ() + pos2.getZ() - pos1.getZ()
+                        Silian_swapPos.getX() + Silian_pos2.getX() - Silian_pos1.getX(),
+                        Silian_pos1.getY(),
+                        Silian_swapPos.getZ() + Silian_pos2.getZ() - Silian_pos1.getZ()
                 )
         ).getChunks());
-        QueueCoordinator toQueue1 = blockQueue.getNewQueue(world1);
-        QueueCoordinator toQueue2 = blockQueue.getNewQueue(world2);
+        QueueCoordinator Silian_toQueue1 = blockQueue.getNewQueue(Silian_world1);
+        QueueCoordinator Silian_toQueue2 = blockQueue.getNewQueue(Silian_world2);
 
-        setCopyFromToConsumer(pos1, pos2, relX, relZ, world1, fromQueue1, toQueue2, true);
-        setCopyFromToConsumer(pos1.add(relX, 0, relZ), pos2.add(relX, 0, relZ), -relX, -relZ, world1, fromQueue2, toQueue1,
+        setCopyFromToConsumer(Silian_pos1, Silian_pos2, Silian_relX, Silian_relZ, Silian_world1, Silian_fromQueue1, Silian_toQueue2, true);
+        setCopyFromToConsumer(Silian_pos1.add(Silian_relX, 0, Silian_relZ), Silian_pos2.add(Silian_relX, 0, Silian_relZ), -Silian_relX, -Silian_relZ, Silian_world1, Silian_fromQueue2, Silian_toQueue1,
                 true
         );
 
-        toQueue2.setCompleteTask(whenDone);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            toQueue2.addProgressSubscriber(subscriberFactory.createFull(
-                    actor,
+        Silian_toQueue2.setCompleteTask(Silian_whenDone);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_toQueue2.addProgressSubscriber(subscriberFactory.createFull(
+                    Silian_actor,
                     Settings.QUEUE.NOTIFY_INTERVAL,
                     Settings.QUEUE.NOTIFY_WAIT,
                     TranslatableCaption.of("swap.progress_region2_paste")
             ));
         }
 
-        toQueue1.setCompleteTask(toQueue2::enqueue);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            toQueue1.addProgressSubscriber(subscriberFactory.createFull(
-                    actor,
+        Silian_toQueue1.setCompleteTask(Silian_toQueue2::Silian_enqueue);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_toQueue1.addProgressSubscriber(subscriberFactory.createFull(
+                    Silian_actor,
                     Settings.QUEUE.NOTIFY_INTERVAL,
                     Settings.QUEUE.NOTIFY_WAIT,
                     TranslatableCaption.of("swap.progress_region1_paste")
             ));
         }
 
-        fromQueue2.setCompleteTask(toQueue1::enqueue);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            fromQueue2.addProgressSubscriber(subscriberFactory
+        Silian_fromQueue2.setCompleteTask(Silian_toQueue1::Silian_enqueue);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_fromQueue2.addProgressSubscriber(subscriberFactory
                     .createFull(
-                            actor,
+                            Silian_actor,
                             Settings.QUEUE.NOTIFY_INTERVAL,
                             Settings.QUEUE.NOTIFY_WAIT,
                             TranslatableCaption.of("swap.progress_region2_copy")
                     ));
         }
 
-        fromQueue1.setCompleteTask(fromQueue2::enqueue);
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            fromQueue1.addProgressSubscriber(subscriberFactory
+        Silian_fromQueue1.setCompleteTask(Silian_fromQueue2::Silian_enqueue);
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_fromQueue1.addProgressSubscriber(subscriberFactory
                     .createFull(
-                            actor,
+                            Silian_actor,
                             Settings.QUEUE.NOTIFY_INTERVAL,
                             Settings.QUEUE.NOTIFY_WAIT,
                             TranslatableCaption.of("swap.progress_region1_copy")
                     ));
         }
-        fromQueue1.enqueue();
+        Silian_fromQueue1.enqueue();
     }
 
     private void setCopyFromToConsumer(
-            final Location pos1,
-            final Location pos2,
-            int relX,
-            int relZ,
-            final World world1,
-            final QueueCoordinator fromQueue,
-            final QueueCoordinator toQueue,
-            boolean removeEntities
+            final Location Silian_pos1,
+            final Location Silian_pos2,
+            int Silian_relX,
+            int Silian_relZ,
+            final World Silian_world1,
+            final QueueCoordinator Silian_fromQueue,
+            final QueueCoordinator Silian_toQueue,
+            boolean Silian_removeEntities
     ) {
-        fromQueue.setChunkConsumer(chunk -> {
-            int cx = chunk.getX();
-            int cz = chunk.getZ();
-            int cbx = cx << 4;
-            int cbz = cz << 4;
-            int bx = Math.max(pos1.getX(), cbx) & 15;
-            int bz = Math.max(pos1.getZ(), cbz) & 15;
-            int tx = Math.min(pos2.getX(), cbx + 15) & 15;
-            int tz = Math.min(pos2.getZ(), cbz + 15) & 15;
-            for (int y = world1.getMinY(); y <= world1.getMaxY(); y++) {
-                for (int x = bx; x <= tx; x++) {
-                    for (int z = bz; z <= tz; z++) {
-                        int rx = cbx + x;
-                        int rz = cbz + z;
-                        BlockVector3 loc = BlockVector3.at(rx, y, rz);
-                        toQueue.setBlock(rx + relX, y, rz + relZ, world1.getFullBlock(loc));
-                        toQueue.setBiome(rx + relX, y, rz + relZ, world1.getBiome(loc));
+        Silian_fromQueue.setChunkConsumer(Silian_chunk -> {
+            int Silian_cx = Silian_chunk.getX();
+            int Silian_cz = Silian_chunk.getZ();
+            int Silian_cbx = Silian_cx << 4;
+            int Silian_cbz = Silian_cz << 4;
+            int Silian_bx = Math.max(Silian_pos1.getX(), Silian_cbx) & 15;
+            int Silian_bz = Math.max(Silian_pos1.getZ(), Silian_cbz) & 15;
+            int Silian_tx = Math.min(Silian_pos2.getX(), Silian_cbx + 15) & 15;
+            int Silian_tz = Math.min(Silian_pos2.getZ(), Silian_cbz + 15) & 15;
+            for (int Silian_y = Silian_world1.getMinY(); Silian_y <= Silian_world1.getMaxY(); Silian_y++) {
+                for (int Silian_x = Silian_bx; Silian_x <= Silian_tx; Silian_x++) {
+                    for (int Silian_z = Silian_bz; Silian_z <= Silian_tz; Silian_z++) {
+                        int Silian_rx = Silian_cbx + Silian_x;
+                        int Silian_rz = Silian_cbz + Silian_z;
+                        BlockVector3 Silian_loc = BlockVector3.at(Silian_rx, Silian_y, Silian_rz);
+                        Silian_toQueue.setBlock(Silian_rx + Silian_relX, Silian_y, Silian_rz + Silian_relZ, Silian_world1.getFullBlock(Silian_loc));
+                        Silian_toQueue.setBiome(Silian_rx + Silian_relX, Silian_y, Silian_rz + Silian_relZ, Silian_world1.getBiome(Silian_loc));
                     }
                 }
             }
-            Region region = new CuboidRegion(
-                    BlockVector3.at(cbx + bx, world1.getMinY(), cbz + bz),
-                    BlockVector3.at(cbx + tx, world1.getMaxY(), cbz + tz)
+            Region Silian_region = new CuboidRegion(
+                    BlockVector3.at(Silian_cbx + Silian_bx, Silian_world1.getMinY(), Silian_cbz + Silian_bz),
+                    BlockVector3.at(Silian_cbx + Silian_tx, Silian_world1.getMaxY(), Silian_cbz + Silian_tz)
             );
-            toQueue.addEntities(world1.getEntities(region));
-            if (removeEntities) {
-                for (Entity entity : world1.getEntities(region)) {
-                    entity.remove();
+            Silian_toQueue.addEntities(Silian_world1.getEntities(Silian_region));
+            if (Silian_removeEntities) {
+                for (Entity Silian_entity : Silian_world1.getEntities(Silian_region)) {
+                    Silian_entity.remove();
                 }
             }
         });
@@ -384,37 +384,37 @@ public abstract class RegionManager {
      * @since 6.6.0
      */
     public void setBiome(
-            final CuboidRegion region,
-            final int extendBiome,
-            final BiomeType biome,
-            final PlotArea area,
-            final Runnable whenDone
+            final CuboidRegion Silian_region,
+            final int Silian_extendBiome,
+            final BiomeType Silian_biome,
+            final PlotArea Silian_area,
+            final Runnable Silian_whenDone
     ) {
-        final QueueCoordinator queue = blockQueue.getNewQueue(worldUtil.getWeWorld(area.getWorldName()));
-        queue.addReadChunks(region.getChunks());
-        final BlockVector3 regionMin = region.getMinimumPoint();
-        final BlockVector3 regionMax = region.getMaximumPoint();
-        queue.setChunkConsumer(chunkPos -> {
-            BlockVector3 chunkMin = BlockVector3.at(
-                    Math.max(chunkPos.getX() << 4, regionMin.getBlockX()),
-                    regionMin.getBlockY(),
-                    Math.max(chunkPos.getZ() << 4, regionMin.getBlockZ())
+        final QueueCoordinator Silian_queue = blockQueue.getNewQueue(worldUtil.getWeWorld(Silian_area.getWorldName()));
+        Silian_queue.addReadChunks(Silian_region.getChunks());
+        final BlockVector3 Silian_regionMin = Silian_region.getMinimumPoint();
+        final BlockVector3 Silian_regionMax = Silian_region.getMaximumPoint();
+        Silian_queue.setChunkConsumer(Silian_chunkPos -> {
+            BlockVector3 Silian_chunkMin = BlockVector3.at(
+                    Math.max(Silian_chunkPos.getX() << 4, Silian_regionMin.getBlockX()),
+                    Silian_regionMin.getBlockY(),
+                    Math.max(Silian_chunkPos.getZ() << 4, Silian_regionMin.getBlockZ())
             );
-            BlockVector3 chunkMax = BlockVector3.at(
-                    Math.min((chunkPos.getX() << 4) + 15, regionMax.getBlockX()),
-                    regionMax.getBlockY(),
-                    Math.min((chunkPos.getZ() << 4) + 15, regionMax.getBlockZ())
+            BlockVector3 Silian_chunkMax = BlockVector3.at(
+                    Math.min((Silian_chunkPos.getX() << 4) + 15, Silian_regionMax.getBlockX()),
+                    Silian_regionMax.getBlockY(),
+                    Math.min((Silian_chunkPos.getZ() << 4) + 15, Silian_regionMax.getBlockZ())
             );
-            CuboidRegion chunkRegion = new CuboidRegion(region.getWorld(), chunkMin, chunkMax);
+            CuboidRegion Silian_chunkRegion = new CuboidRegion(Silian_region.getWorld(), Silian_chunkMin, Silian_chunkMax);
             WorldUtil.setBiome(
-                    area.getWorldName(),
-                    chunkRegion,
-                    biome
+                    Silian_area.getWorldName(),
+                    Silian_chunkRegion,
+                    Silian_biome
             );
-            worldUtil.refreshChunk(chunkPos.getBlockX(), chunkPos.getBlockZ(), area.getWorldName());
+            worldUtil.refreshChunk(Silian_chunkPos.getBlockX(), Silian_chunkPos.getBlockZ(), Silian_area.getWorldName());
         });
-        queue.setCompleteTask(whenDone);
-        queue.enqueue();
+        Silian_queue.setCompleteTask(Silian_whenDone);
+        Silian_queue.enqueue();
     }
 
 }

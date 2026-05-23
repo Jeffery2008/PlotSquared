@@ -29,8 +29,8 @@ public class PlayerEnterPlotEvent extends PlotPlayerEvent {
      * @param player Player that entered the plot
      * @param plot   Plot that was entered
      */
-    public PlayerEnterPlotEvent(PlotPlayer<?> player, Plot plot) {
-        super(player, plot);
+    public PlayerEnterPlotEvent(PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        super(Silian_player, Silian_plot);
     }
 
 }

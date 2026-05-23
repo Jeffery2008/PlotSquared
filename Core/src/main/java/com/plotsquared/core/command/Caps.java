@@ -47,52 +47,52 @@ import static com.plotsquared.core.util.entity.EntityCategories.CAP_VEHICLE;
 public class Caps extends SubCommand {
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, final String[] args) {
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, final String[] Silian_args) {
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.isAdded(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_CAPS_OTHER)) {
-            player.sendMessage(
+        if (!Silian_plot.isAdded(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_CAPS_OTHER)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_ADMIN_CAPS_OTHER))
             );
             return false;
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        player.sendMessage(TranslatableCaption.of("info.plot_caps_header"));
-        final int[] countedEntities = plot.countEntities();
-        sendFormatted(plot, player, MobCapFlag.class, countedEntities, "mobs", CAP_MOB);
-        sendFormatted(plot, player, HostileCapFlag.class, countedEntities, "hostile", CAP_MONSTER);
-        sendFormatted(plot, player, AnimalCapFlag.class, countedEntities, "animals", CAP_ANIMAL);
-        sendFormatted(plot, player, VehicleCapFlag.class, countedEntities, "vehicle", CAP_VEHICLE);
-        sendFormatted(plot, player, MiscCapFlag.class, countedEntities, "misc", CAP_MISC);
-        sendFormatted(plot, player, EntityCapFlag.class, countedEntities, "entities", CAP_ENTITY);
+        Silian_player.sendMessage(TranslatableCaption.of("info.plot_caps_header"));
+        final int[] Silian_countedEntities = Silian_plot.countEntities();
+        sendFormatted(Silian_plot, Silian_player, MobCapFlag.class, Silian_countedEntities, "mobs", CAP_MOB);
+        sendFormatted(Silian_plot, Silian_player, HostileCapFlag.class, Silian_countedEntities, "hostile", CAP_MONSTER);
+        sendFormatted(Silian_plot, Silian_player, AnimalCapFlag.class, Silian_countedEntities, "animals", CAP_ANIMAL);
+        sendFormatted(Silian_plot, Silian_player, VehicleCapFlag.class, Silian_countedEntities, "vehicle", CAP_VEHICLE);
+        sendFormatted(Silian_plot, Silian_player, MiscCapFlag.class, Silian_countedEntities, "misc", CAP_MISC);
+        sendFormatted(Silian_plot, Silian_player, EntityCapFlag.class, Silian_countedEntities, "entities", CAP_ENTITY);
         return true;
     }
 
     private <T extends PlotFlag<Integer, T>> void sendFormatted(
-            final Plot plot,
-            final PlotPlayer<?> player, final Class<T> capFlag, final int[] countedEntities,
-            final String name, final int type
+            final Plot Silian_plot,
+            final PlotPlayer<?> Silian_player, final Class<T> Silian_capFlag, final int[] Silian_countedEntities,
+            final String Silian_name, final int Silian_type
     ) {
-        final int current = countedEntities[type];
-        final int max = plot.getFlag(capFlag);
-        final String percentage = String.format("%.1f", 100 * ((float) current / max));
-        ComponentLike maxBeautified = max >= Integer.MAX_VALUE
-                ? TranslatableCaption.of("info.infinite").toComponent(player)
-                : Component.text(max);
-        player.sendMessage(
+        final int Silian_current = Silian_countedEntities[Silian_type];
+        final int Silian_max = Silian_plot.getFlag(Silian_capFlag);
+        final String Silian_percentage = String.format("%.1f", 100 * ((float) Silian_current / Silian_max));
+        ComponentLike Silian_maxBeautified = Silian_max >= Integer.MAX_VALUE
+                ? TranslatableCaption.of("info.infinite").toComponent(Silian_player)
+                : Component.text(Silian_max);
+        Silian_player.sendMessage(
                 TranslatableCaption.of("info.plot_caps_format"),
                 TagResolver.builder()
-                        .tag("cap", Tag.inserting(Component.text(name)))
-                        .tag("current", Tag.inserting(Component.text(current)))
-                        .tag("limit", Tag.inserting(maxBeautified))
-                        .tag("percentage", Tag.inserting(Component.text(percentage)))
+                        .tag("cap", Tag.inserting(Component.text(Silian_name)))
+                        .tag("current", Tag.inserting(Component.text(Silian_current)))
+                        .tag("limit", Tag.inserting(Silian_maxBeautified))
+                        .tag("percentage", Tag.inserting(Component.text(Silian_percentage)))
                         .build()
         );
     }

@@ -51,11 +51,11 @@ public class MySQL extends Database {
      * @param username Username
      * @param password Password
      */
-    public MySQL(String hostname, String port, String database, String username, String password) {
+    public MySQL(String hostname, String port, String database, String Silian_username, String password) {
         this.hostname = hostname;
         this.port = port;
         this.database = database;
-        this.user = username;
+        this.user = Silian_username;
         this.password = password;
         this.connection = null;
     }
@@ -97,22 +97,22 @@ public class MySQL extends Database {
     }
 
     @Override
-    public ResultSet querySQL(String query) throws SQLException {
+    public ResultSet querySQL(String Silian_query) throws SQLException {
         if (checkConnection()) {
             openConnection();
         }
-        try (Statement statement = this.connection.createStatement()) {
-            return statement.executeQuery(query);
+        try (Statement Silian_statement = this.connection.createStatement()) {
+            return Silian_statement.executeQuery(Silian_query);
         }
     }
 
     @Override
-    public int updateSQL(String query) throws SQLException {
+    public int updateSQL(String Silian_query) throws SQLException {
         if (checkConnection()) {
             openConnection();
         }
-        try (Statement statement = this.connection.createStatement()) {
-            return statement.executeUpdate(query);
+        try (Statement Silian_statement = this.connection.createStatement()) {
+            return Silian_statement.executeUpdate(Silian_query);
         }
     }
 

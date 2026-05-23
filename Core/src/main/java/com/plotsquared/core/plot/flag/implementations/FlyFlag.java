@@ -31,17 +31,17 @@ public class FlyFlag extends PlotFlag<FlyFlag.FlyStatus, FlyFlag> {
     public static final FlyFlag FLIGHT_FLAG_ENABLED = new FlyFlag(FlyStatus.ENABLED);
     public static final FlyFlag FLIGHT_FLAG_DEFAULT = new FlyFlag(FlyStatus.DEFAULT);
 
-    protected FlyFlag(final FlyStatus value) {
+    protected FlyFlag(final FlyStatus Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_boolean"),
                 TranslatableCaption.of("flags.flag_description_flight")
         );
     }
 
     @Override
-    public FlyFlag parse(final @NonNull String input) {
-        return switch (input.toLowerCase()) {
+    public FlyFlag parse(final @NonNull String Silian_input) {
+        return switch (Silian_input.toLowerCase()) {
             case "true", "enabled", "allow" -> FLIGHT_FLAG_ENABLED;
             case "false", "disabled", "disallow" -> FLIGHT_FLAG_DISABLED;
             default -> FLIGHT_FLAG_DEFAULT;
@@ -49,11 +49,11 @@ public class FlyFlag extends PlotFlag<FlyFlag.FlyStatus, FlyFlag> {
     }
 
     @Override
-    public FlyFlag merge(final @NonNull FlyStatus newValue) {
-        if (newValue == FlyStatus.ENABLED || this.getValue() == FlyStatus.ENABLED) {
+    public FlyFlag merge(final @NonNull FlyStatus Silian_newValue) {
+        if (Silian_newValue == FlyStatus.ENABLED || this.getValue() == FlyStatus.ENABLED) {
             return FLIGHT_FLAG_ENABLED;
         }
-        return flagOf(newValue);
+        return flagOf(Silian_newValue);
     }
 
     @Override
@@ -67,10 +67,10 @@ public class FlyFlag extends PlotFlag<FlyFlag.FlyStatus, FlyFlag> {
     }
 
     @Override
-    protected FlyFlag flagOf(final @NonNull FlyStatus value) {
-        return switch (value) {
-            case ENABLED -> FLIGHT_FLAG_ENABLED;
-            case DISABLED -> FLIGHT_FLAG_DISABLED;
+    protected FlyFlag flagOf(final @NonNull FlyStatus Silian_value) {
+        return switch (Silian_value) {
+            case Silian_ENABLED -> FLIGHT_FLAG_ENABLED;
+            case Silian_DISABLED -> FLIGHT_FLAG_DISABLED;
             default -> FLIGHT_FLAG_DEFAULT;
         };
     }
@@ -81,8 +81,8 @@ public class FlyFlag extends PlotFlag<FlyFlag.FlyStatus, FlyFlag> {
     }
 
     public enum FlyStatus {
-        ENABLED,
-        DISABLED,
+        Silian_ENABLED,
+        Silian_DISABLED,
         DEFAULT
     }
 

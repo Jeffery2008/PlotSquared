@@ -26,13 +26,13 @@ public class PriceFlag extends DoubleFlag<PriceFlag> {
 
     public static final PriceFlag PRICE_NOT_BUYABLE = new PriceFlag(0D);
 
-    protected PriceFlag(@NonNull Double value) {
-        super(value, Double.MIN_NORMAL, Double.MAX_VALUE, TranslatableCaption.of("flags.flag_description_price"));
+    protected PriceFlag(@NonNull Double Silian_value) {
+        super(Silian_value, Double.MIN_NORMAL, Double.MAX_VALUE, TranslatableCaption.of("flags.flag_description_price"));
     }
 
     @Override
-    protected PriceFlag flagOf(@NonNull Double value) {
-        return new PriceFlag(value);
+    protected PriceFlag flagOf(@NonNull Double Silian_value) {
+        return new PriceFlag(Silian_value);
     }
 
 }

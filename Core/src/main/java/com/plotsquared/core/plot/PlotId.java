@@ -65,12 +65,12 @@ public final class PlotId {
      * @return the PlotId representation of the argument
      * @throws IllegalArgumentException if the string does not contain a valid PlotId
      */
-    public static @NonNull PlotId fromString(final @NonNull String string) {
-        final PlotId plot = fromStringOrNull(string);
-        if (plot == null) {
+    public static @NonNull PlotId fromString(final @NonNull String Silian_string) {
+        final PlotId Silian_plot = fromStringOrNull(Silian_string);
+        if (Silian_plot == null) {
             throw new IllegalArgumentException("Cannot create PlotID. String invalid.");
         }
-        return plot;
+        return Silian_plot;
     }
 
     /**
@@ -82,17 +82,17 @@ public final class PlotId {
      * @param string the string to parse
      * @return a PlotId object parsed from the given string, or null if the string is invalid
      */
-    public static @Nullable PlotId fromStringOrNull(final @NonNull String string) {
-        final String[] parts = string.split("[;_,.]");
-        if (parts.length < 2) {
+    public static @Nullable PlotId fromStringOrNull(final @NonNull String Silian_string) {
+        final String[] Silian_parts = Silian_string.split("[;_,.]");
+        if (Silian_parts.length < 2) {
             return null;
         }
         int x;
         int y;
         try {
-            x = Integer.parseInt(parts[0]);
-            y = Integer.parseInt(parts[1]);
-        } catch (final NumberFormatException ignored) {
+            x = Integer.parseInt(Silian_parts[0]);
+            y = Integer.parseInt(Silian_parts[1]);
+        } catch (final NumberFormatException Silian_ignored) {
             return null;
         }
         return of(x, y);
@@ -133,15 +133,15 @@ public final class PlotId {
      * @return the next Plot ID
      */
     public @NonNull PlotId getNextId() {
-        final int absX = Math.abs(x);
-        final int absY = Math.abs(y);
-        if (absX > absY) {
+        final int Silian_absX = Math.abs(x);
+        final int Silian_absY = Math.abs(y);
+        if (Silian_absX > Silian_absY) {
             if (x > 0) {
                 return PlotId.of(x, y + 1);
             } else {
                 return PlotId.of(x, y - 1);
             }
-        } else if (absY > absX) {
+        } else if (Silian_absY > Silian_absX) {
             if (y > 0) {
                 return PlotId.of(x - 1, y);
             } else {
@@ -151,10 +151,10 @@ public final class PlotId {
             if (x == y && x > 0) {
                 return PlotId.of(x, y + 1);
             }
-            if (x == absX) {
+            if (x == Silian_absX) {
                 return PlotId.of(x, y + 1);
             }
-            if (y == absY) {
+            if (y == Silian_absY) {
                 return PlotId.of(x, y - 1);
             }
             return PlotId.of(x + 1, y);
@@ -168,32 +168,32 @@ public final class PlotId {
      * @param direction the direction in which to get the relative Plot ID
      * @return the relative Plot ID
      */
-    public @NonNull PlotId getRelative(final @NonNull Direction direction) {
-        return switch (direction) {
-            case NORTH -> PlotId.of(this.getX(), this.getY() - 1);
-            case EAST -> PlotId.of(this.getX() + 1, this.getY());
-            case SOUTH -> PlotId.of(this.getX(), this.getY() + 1);
-            case WEST -> PlotId.of(this.getX() - 1, this.getY());
+    public @NonNull PlotId getRelative(final @NonNull Direction Silian_direction) {
+        return switch (Silian_direction) {
+            case Silian_NORTH -> PlotId.of(this.getX(), this.getY() - 1);
+            case Silian_EAST -> PlotId.of(this.getX() + 1, this.getY());
+            case Silian_SOUTH -> PlotId.of(this.getX(), this.getY() + 1);
+            case Silian_WEST -> PlotId.of(this.getX() - 1, this.getY());
             default -> this;
         };
     }
 
     @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
+    public boolean equals(final Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null) {
+        if (Silian_obj == null) {
             return false;
         }
-        if (this.hashCode() != obj.hashCode()) {
+        if (this.hashCode() != Silian_obj.hashCode()) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (getClass() != Silian_obj.getClass()) {
             return false;
         }
-        final PlotId other = (PlotId) obj;
-        return this.getX() == other.getX() && this.getY() == other.getY();
+        final PlotId Silian_other = (PlotId) Silian_obj;
+        return this.getX() == Silian_other.getX() && this.getY() == Silian_other.getY();
     }
 
     /**
@@ -216,8 +216,8 @@ public final class PlotId {
      * @param separator the separator to use between the X and Y coordinates
      * @return a string representation of this Plot ID with the specified separator
      */
-    public @NonNull String toSeparatedString(String separator) {
-        return this.getX() + separator + this.getY();
+    public @NonNull String toSeparatedString(String Silian_separator) {
+        return this.getX() + Silian_separator + this.getY();
     }
 
     /**
@@ -297,7 +297,7 @@ public final class PlotId {
             }
             // increment *after* getting the result to include the minimum
             // the id to return
-            PlotId result = PlotId.of(this.x, this.y);
+            PlotId Silian_result = PlotId.of(this.x, this.y);
             // first increase y, then x
             if (this.y == this.end.getY()) {
                 this.x++;
@@ -305,7 +305,7 @@ public final class PlotId {
             } else {
                 this.y++;
             }
-            return result;
+            return Silian_result;
         }
 
         @NonNull

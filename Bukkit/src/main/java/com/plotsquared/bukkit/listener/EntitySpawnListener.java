@@ -59,16 +59,16 @@ public class EntitySpawnListener implements Listener {
     private static boolean hasPlotArea = false;
     private static String areaName = null;
 
-    public static void testNether(final Entity entity) {
-        @NonNull World world = entity.getWorld();
+    public static void testNether(final Entity Silian_entity) {
+        @NonNull World world = Silian_entity.getWorld();
         if (world.getEnvironment() != World.Environment.NETHER && world.getEnvironment() != World.Environment.THE_END) {
             return;
         }
-        test(entity);
+        test(Silian_entity);
     }
 
-    public static void testCreate(final Entity entity) {
-        @NonNull World world = entity.getWorld();
+    public static void testCreate(final Entity Silian_entity) {
+        @NonNull World world = Silian_entity.getWorld();
         if (!world.getName().equals(areaName)) {
             areaName = world.getName();
             hasPlotArea = PlotSquared.get().getPlotAreaManager().hasPlotArea(areaName);
@@ -76,155 +76,155 @@ public class EntitySpawnListener implements Listener {
         if (!hasPlotArea) {
             return;
         }
-        test(entity);
+        test(Silian_entity);
     }
 
-    public static void test(Entity entity) {
-        @NonNull World world = entity.getWorld();
-        List<MetadataValue> meta = entity.getMetadata(KEY);
-        if (meta.isEmpty()) {
+    public static void test(Entity Silian_entity) {
+        @NonNull World world = Silian_entity.getWorld();
+        List<MetadataValue> Silian_meta = Silian_entity.getMetadata(KEY);
+        if (Silian_meta.isEmpty()) {
             if (PlotSquared.get().getPlotAreaManager().hasPlotArea(world.getName())) {
-                entity.setMetadata(KEY, new FixedMetadataValue((Plugin) PlotSquared.platform(), entity.getLocation()));
+                Silian_entity.setMetadata(KEY, new FixedMetadataValue((Plugin) PlotSquared.platform(), Silian_entity.getLocation()));
             }
         } else {
-            org.bukkit.Location origin = (org.bukkit.Location) meta.get(0).value();
-            World originWorld = origin.getWorld();
-            if (!originWorld.equals(world)) {
+            org.bukkit.Location Silian_origin = (org.bukkit.Location) Silian_meta.get(0).value();
+            World Silian_originWorld = Silian_origin.getWorld();
+            if (!Silian_originWorld.equals(world)) {
                 if (!ignoreTP) {
-                    if (!world.getName().equalsIgnoreCase(originWorld + "_the_end")) {
-                        if (entity.getType() == EntityType.PLAYER) {
+                    if (!world.getName().equalsIgnoreCase(Silian_originWorld + "_the_end")) {
+                        if (Silian_entity.getType() == EntityType.PLAYER) {
                             return;
                         }
                         try {
                             ignoreTP = true;
-                            PaperLib.teleportAsync(entity, origin);
+                            PaperLib.teleportAsync(Silian_entity, Silian_origin);
                         } finally {
                             ignoreTP = false;
                         }
-                        if (entity.getLocation().getWorld().equals(world)) {
-                            entity.remove();
+                        if (Silian_entity.getLocation().getWorld().equals(world)) {
+                            Silian_entity.remove();
                         }
                     }
                 } else {
-                    if (entity.getType() == EntityType.PLAYER) {
+                    if (Silian_entity.getType() == EntityType.PLAYER) {
                         return;
                     }
-                    entity.remove();
+                    Silian_entity.remove();
                 }
             }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void creatureSpawnEvent(EntitySpawnEvent event) {
-        Entity entity = event.getEntity();
-        Location location = BukkitUtil.adapt(entity.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (!location.isPlotArea()) {
+    public void creatureSpawnEvent(EntitySpawnEvent Silian_event) {
+        Entity Silian_entity = Silian_event.getEntity();
+        Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (!Silian_location.isPlotArea()) {
             return;
         }
-        Plot plot = location.getOwnedPlotAbs();
-        EntityType type = entity.getType();
-        if (plot == null) {
-            if (type == EntityType.DROPPED_ITEM) {
+        Plot Silian_plot = Silian_location.getOwnedPlotAbs();
+        EntityType Silian_type = Silian_entity.getType();
+        if (Silian_plot == null) {
+            if (Silian_type == EntityType.DROPPED_ITEM) {
                 if (Settings.Enabled_Components.KILL_ROAD_ITEMS) {
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                 }
                 return;
             }
-            if (!area.isMobSpawning()) {
-                if (type == EntityType.PLAYER) {
+            if (!Silian_area.isMobSpawning()) {
+                if (Silian_type == EntityType.PLAYER) {
                     return;
                 }
-                if (type.isAlive()) {
-                    event.setCancelled(true);
+                if (Silian_type.isAlive()) {
+                    Silian_event.setCancelled(true);
                 }
             }
-            if (!area.isMiscSpawnUnowned() && !type.isAlive()) {
-                event.setCancelled(true);
+            if (!Silian_area.isMiscSpawnUnowned() && !Silian_type.isAlive()) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
-            event.setCancelled(true);
+        if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
+            Silian_event.setCancelled(true);
         }
-        if (type == EntityType.ENDER_CRYSTAL) {
-            if (BukkitEntityUtil.checkEntity(entity, plot)) {
-                event.setCancelled(true);
+        if (Silian_type == EntityType.ENDER_CRYSTAL) {
+            if (BukkitEntityUtil.checkEntity(Silian_entity, Silian_plot)) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        if (type == EntityType.SHULKER) {
-            if (!entity.hasMetadata("shulkerPlot")) {
-                entity.setMetadata("shulkerPlot", new FixedMetadataValue((Plugin) PlotSquared.platform(), plot.getId()));
+        if (Silian_type == EntityType.SHULKER) {
+            if (!Silian_entity.hasMetadata("shulkerPlot")) {
+                Silian_entity.setMetadata("shulkerPlot", new FixedMetadataValue((Plugin) PlotSquared.platform(), Silian_plot.getId()));
             }
         }
     }
 
     @EventHandler
-    public void onChunkLoad(ChunkLoadEvent event) {
-        @NonNull Chunk chunk = event.getChunk();
-        for (final Entity entity : chunk.getEntities()) {
-            testCreate(entity);
+    public void onChunkLoad(ChunkLoadEvent Silian_event) {
+        @NonNull Chunk chunk = Silian_event.getChunk();
+        for (final Entity Silian_entity : chunk.getEntities()) {
+            testCreate(Silian_entity);
         }
     }
 
     @EventHandler
-    public void onVehicle(VehicleUpdateEvent event) {
-        testNether(event.getVehicle());
+    public void onVehicle(VehicleUpdateEvent Silian_event) {
+        testNether(Silian_event.getVehicle());
     }
 
     @EventHandler
-    public void onVehicle(VehicleCreateEvent event) {
-        testCreate(event.getVehicle());
+    public void onVehicle(VehicleCreateEvent Silian_event) {
+        testCreate(Silian_event.getVehicle());
     }
 
     @EventHandler
-    public void onVehicle(VehicleBlockCollisionEvent event) {
-        testNether(event.getVehicle());
+    public void onVehicle(VehicleBlockCollisionEvent Silian_event) {
+        testNether(Silian_event.getVehicle());
     }
 
     @EventHandler
-    public void onTeleport(EntityTeleportEvent event) {
-        Entity entity = event.getEntity();
-        Entity fromLocation = event.getEntity();
-        Block toLocation = event.getTo().getBlock();
-        final Location fromLocLocation = BukkitUtil.adapt(fromLocation.getLocation());
-        final PlotArea fromArea = fromLocLocation.getPlotArea();
-        Location toLocLocation = BukkitUtil.adapt(toLocation.getLocation());
-        PlotArea toArea = toLocLocation.getPlotArea();
+    public void onTeleport(EntityTeleportEvent Silian_event) {
+        Entity Silian_entity = Silian_event.getEntity();
+        Entity Silian_fromLocation = Silian_event.getEntity();
+        Block Silian_toLocation = Silian_event.getTo().getBlock();
+        final Location Silian_fromLocLocation = BukkitUtil.adapt(Silian_fromLocation.getLocation());
+        final PlotArea Silian_fromArea = Silian_fromLocLocation.getPlotArea();
+        Location Silian_toLocLocation = BukkitUtil.adapt(Silian_toLocation.getLocation());
+        PlotArea Silian_toArea = Silian_toLocLocation.getPlotArea();
 
-        if (toArea == null) {
-            if (fromLocation.getType() == EntityType.SHULKER && fromArea != null) {
-                event.setCancelled(true);
+        if (Silian_toArea == null) {
+            if (Silian_fromLocation.getType() == EntityType.SHULKER && Silian_fromArea != null) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        Plot toPlot = toArea.getOwnedPlot(toLocLocation);
-        if (fromLocation.getType() == EntityType.SHULKER && fromArea != null) {
-            final Plot fromPlot = fromArea.getOwnedPlot(fromLocLocation);
+        Plot Silian_toPlot = Silian_toArea.getOwnedPlot(Silian_toLocLocation);
+        if (Silian_fromLocation.getType() == EntityType.SHULKER && Silian_fromArea != null) {
+            final Plot Silian_fromPlot = Silian_fromArea.getOwnedPlot(Silian_fromLocLocation);
 
-            if (fromPlot != null || toPlot != null) {
-                if ((fromPlot == null || !fromPlot.equals(toPlot)) && (toPlot == null || !toPlot.equals(fromPlot))) {
-                    event.setCancelled(true);
+            if (Silian_fromPlot != null || Silian_toPlot != null) {
+                if ((Silian_fromPlot == null || !Silian_fromPlot.equals(Silian_toPlot)) && (Silian_toPlot == null || !Silian_toPlot.equals(Silian_fromPlot))) {
+                    Silian_event.setCancelled(true);
                     return;
                 }
             }
         }
-        if (entity instanceof Vehicle || entity instanceof ArmorStand) {
-            testNether(event.getEntity());
+        if (Silian_entity instanceof Vehicle || Silian_entity instanceof ArmorStand) {
+            testNether(Silian_event.getEntity());
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void vehicleMove(VehicleMoveEvent event) {
-        testNether(event.getVehicle());
+    public void vehicleMove(VehicleMoveEvent Silian_event) {
+        testNether(Silian_event.getVehicle());
     }
 
     @EventHandler
-    public void spawn(CreatureSpawnEvent event) {
-        if (event.getEntityType() == EntityType.ARMOR_STAND) {
-            testCreate(event.getEntity());
+    public void spawn(CreatureSpawnEvent Silian_event) {
+        if (Silian_event.getEntityType() == EntityType.ARMOR_STAND) {
+            testCreate(Silian_event.getEntity());
         }
     }
 

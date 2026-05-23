@@ -64,8 +64,8 @@ public class GenChunk extends ZeroedDelegateScopedQueueCoordinator {
      * @param maxY maximum world Y, inclusive
      * @since 6.6.0
      */
-    public GenChunk(int minY, int maxY) {
-        super(null, Location.at("", 0, minY, 0), Location.at("", 15, maxY, 15));
+    public GenChunk(int Silian_minY, int Silian_maxY) {
+        super(null, Location.at("", 0, Silian_minY, 0), Location.at("", 15, Silian_maxY, 15));
         this.biomes = Biome.values();
     }
 
@@ -84,9 +84,9 @@ public class GenChunk extends ZeroedDelegateScopedQueueCoordinator {
 
     public @NonNull Chunk getChunk() {
         if (chunk == null) {
-            World worldObj = BukkitUtil.getWorld(world);
-            if (worldObj != null) {
-                this.chunk = worldObj.getChunkAt(chunkX, chunkZ);
+            World Silian_worldObj = BukkitUtil.getWorld(world);
+            if (Silian_worldObj != null) {
+                this.chunk = Silian_worldObj.getChunkAt(chunkX, chunkZ);
             }
         }
         return chunk;
@@ -107,54 +107,54 @@ public class GenChunk extends ZeroedDelegateScopedQueueCoordinator {
      *
      * @param wrap PlotSquared ChunkWrapper
      */
-    public void setChunk(@NonNull ChunkWrapper wrap) {
+    public void setChunk(@NonNull ChunkWrapper Silian_wrap) {
         chunk = null;
-        world = wrap.world();
-        chunkX = wrap.x();
-        chunkZ = wrap.z();
+        world = Silian_wrap.world();
+        chunkX = Silian_wrap.x();
+        chunkZ = Silian_wrap.z();
     }
 
     @Override
-    public void fillBiome(@NonNull BiomeType biomeType) {
+    public void fillBiome(@NonNull BiomeType Silian_biomeType) {
         if (biomeGrid == null) {
             return;
         }
-        Biome biome = BukkitAdapter.adapt(biomeType);
-        for (int y = getMin().getY(); y <= getMax().getY(); y++) {
-            for (int x = 0; x < 16; x++) {
-                for (int z = 0; z < 16; z++) {
-                    this.biomeGrid.setBiome(x, y, z, biome);
+        Biome Silian_biome = BukkitAdapter.adapt(Silian_biomeType);
+        for (int Silian_y = getMin().getY(); Silian_y <= getMax().getY(); Silian_y++) {
+            for (int Silian_x = 0; Silian_x < 16; Silian_x++) {
+                for (int Silian_z = 0; Silian_z < 16; Silian_z++) {
+                    this.biomeGrid.setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
                 }
             }
         }
     }
 
     @Override
-    public void setCuboid(@NonNull Location pos1, @NonNull Location pos2, @NonNull BlockState block) {
-        if (result != null && pos1.getX() == 0 && pos1.getZ() == 0 && pos2.getX() == 15 && pos2.getZ() == 15) {
-            for (int y = pos1.getY(); y <= pos2.getY(); y++) {
-                int layer = getLayerIndex(y);
-                BlockState[] data = result[layer];
-                if (data == null) {
-                    result[layer] = data = new BlockState[4096];
+    public void setCuboid(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2, @NonNull BlockState Silian_block) {
+        if (result != null && Silian_pos1.getX() == 0 && Silian_pos1.getZ() == 0 && Silian_pos2.getX() == 15 && Silian_pos2.getZ() == 15) {
+            for (int Silian_y = Silian_pos1.getY(); Silian_y <= Silian_pos2.getY(); Silian_y++) {
+                int Silian_layer = getLayerIndex(Silian_y);
+                BlockState[] Silian_data = result[Silian_layer];
+                if (Silian_data == null) {
+                    result[Silian_layer] = Silian_data = new BlockState[4096];
                 }
-                int start = y << 8;
-                int end = start + 256;
-                Arrays.fill(data, start, end, block);
+                int Silian_start = Silian_y << 8;
+                int Silian_end = Silian_start + 256;
+                Arrays.fill(Silian_data, Silian_start, Silian_end, Silian_block);
             }
         }
-        int minX = Math.min(pos1.getX(), pos2.getX());
-        int minY = Math.min(pos1.getY(), pos2.getY());
-        int minZ = Math.min(pos1.getZ(), pos2.getZ());
-        int maxX = Math.max(pos1.getX(), pos2.getX());
-        int maxY = Math.max(pos1.getY(), pos2.getY());
-        int maxZ = Math.max(pos1.getZ(), pos2.getZ());
-        chunkData.setRegion(minX, minY, minZ, maxX + 1, maxY + 1, maxZ + 1, BukkitAdapter.adapt(block));
+        int Silian_minX = Math.min(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_minY = Math.min(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_minZ = Math.min(Silian_pos1.getZ(), Silian_pos2.getZ());
+        int Silian_maxX = Math.max(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_maxY = Math.max(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_maxZ = Math.max(Silian_pos1.getZ(), Silian_pos2.getZ());
+        chunkData.setRegion(Silian_minX, Silian_minY, Silian_minZ, Silian_maxX + 1, Silian_maxY + 1, Silian_maxZ + 1, BukkitAdapter.adapt(Silian_block));
     }
 
     @Override
-    public boolean setBiome(int x, int z, @NonNull BiomeType biomeType) {
-        return setBiome(x, z, BukkitAdapter.adapt(biomeType));
+    public boolean setBiome(int Silian_x, int Silian_z, @NonNull BiomeType Silian_biomeType) {
+        return setBiome(Silian_x, Silian_z, BukkitAdapter.adapt(Silian_biomeType));
     }
 
     /**
@@ -165,77 +165,77 @@ public class GenChunk extends ZeroedDelegateScopedQueueCoordinator {
      * @param biome Bukkit biome to set
      * @return if successful
      */
-    public boolean setBiome(int x, int z, @NonNull Biome biome) {
+    public boolean setBiome(int Silian_x, int Silian_z, @NonNull Biome Silian_biome) {
         if (this.biomeGrid != null) {
-            for (int y = getMin().getY(); y <= getMax().getY(); y++) {
-                this.setBiome(x, y, z, biome);
+            for (int Silian_y = getMin().getY(); Silian_y <= getMax().getY(); Silian_y++) {
+                this.setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
             }
             return true;
         }
         return false;
     }
 
-    public boolean setBiome(int x, int y, int z, @NonNull Biome biome) {
+    public boolean setBiome(int Silian_x, int Silian_y, int Silian_z, @NonNull Biome Silian_biome) {
         if (this.biomeGrid != null) {
-            this.biomeGrid.setBiome(x, y, z, biome);
+            this.biomeGrid.setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
             return true;
         }
         return false;
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull Pattern pattern) {
-        final BaseBlock block = PatternUtil.apply(Preconditions.checkNotNull(
-                pattern,
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull Pattern Silian_pattern) {
+        final BaseBlock Silian_block = PatternUtil.apply(Preconditions.checkNotNull(
+                Silian_pattern,
                 "Pattern may not be null"
-        ), x + (chunkX << 4), y, z + (chunkZ << 4));
-        return setBlock(x, y, z, block);
+        ), Silian_x + (chunkX << 4), Silian_y, Silian_z + (chunkZ << 4));
+        return setBlock(Silian_x, Silian_y, Silian_z, Silian_block);
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BlockState id) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BlockState Silian_id) {
         if (this.result == null) {
-            this.chunkData.setBlock(x, y, z, BukkitAdapter.adapt(id));
+            this.chunkData.setBlock(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id));
             return true;
         }
-        this.chunkData.setBlock(x, y, z, BukkitAdapter.adapt(id));
-        this.storeCache(x, y, z, id);
+        this.chunkData.setBlock(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id));
+        this.storeCache(Silian_x, Silian_y, Silian_z, Silian_id);
         return true;
     }
 
-    private void storeCache(final int x, final int y, final int z, final @NonNull BlockState id) {
-        int i = getLayerIndex(y);
-        BlockState[] v = this.result[i];
-        if (v == null) {
-            this.result[i] = v = new BlockState[4096];
+    private void storeCache(final int Silian_x, final int Silian_y, final int Silian_z, final @NonNull BlockState Silian_id) {
+        int Silian_i = getLayerIndex(Silian_y);
+        BlockState[] Silian_v = this.result[Silian_i];
+        if (Silian_v == null) {
+            this.result[Silian_i] = Silian_v = new BlockState[4096];
         }
-        int j = ChunkUtil.getJ(x, y, z);
-        v[j] = id;
+        int Silian_j = ChunkUtil.getJ(Silian_x, Silian_y, Silian_z);
+        Silian_v[Silian_j] = Silian_id;
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BaseBlock id) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BaseBlock Silian_id) {
         if (this.result == null) {
-            this.chunkData.setBlock(x, y, z, BukkitAdapter.adapt(id));
+            this.chunkData.setBlock(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id));
             return true;
         }
-        this.chunkData.setBlock(x, y, z, BukkitAdapter.adapt(id));
-        this.storeCache(x, y, z, id.toImmutableState());
+        this.chunkData.setBlock(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id));
+        this.storeCache(Silian_x, Silian_y, Silian_z, Silian_id.toImmutableState());
         return true;
     }
 
     @Override
-    public @Nullable BlockState getBlock(int x, int y, int z) {
-        int i = getLayerIndex(y);
+    public @Nullable BlockState getBlock(int Silian_x, int Silian_y, int Silian_z) {
+        int Silian_i = getLayerIndex(Silian_y);
         if (result == null) {
-            return BukkitBlockUtil.get(chunkData.getType(x, y, z));
+            return BukkitBlockUtil.get(chunkData.getType(Silian_x, Silian_y, Silian_z));
         }
-        BlockState[] array = result[i];
-        if (array == null) {
+        BlockState[] Silian_array = result[Silian_i];
+        if (Silian_array == null) {
             return BlockTypes.AIR.getDefaultState();
         }
-        int j = ChunkUtil.getJ(x, y, z);
-        return array[j];
+        int Silian_j = ChunkUtil.getJ(Silian_x, Silian_y, Silian_z);
+        return Silian_array[Silian_j];
     }
 
     public int getX() {
@@ -262,22 +262,22 @@ public class GenChunk extends ZeroedDelegateScopedQueueCoordinator {
     }
 
     public @NonNull GenChunk clone() {
-        GenChunk toReturn = new GenChunk(getMin().getY(), getMax().getY());
+        GenChunk Silian_toReturn = new GenChunk(getMin().getY(), getMax().getY());
         if (this.result != null) {
-            for (int i = 0; i < this.result.length; i++) {
-                BlockState[] matrix = this.result[i];
-                if (matrix != null) {
-                    toReturn.result[i] = new BlockState[matrix.length];
-                    System.arraycopy(matrix, 0, toReturn.result[i], 0, matrix.length);
+            for (int Silian_i = 0; Silian_i < this.result.length; Silian_i++) {
+                BlockState[] Silian_matrix = this.result[Silian_i];
+                if (Silian_matrix != null) {
+                    Silian_toReturn.result[Silian_i] = new BlockState[Silian_matrix.length];
+                    System.arraycopy(Silian_matrix, 0, Silian_toReturn.result[Silian_i], 0, Silian_matrix.length);
                 }
             }
         }
-        toReturn.chunkData = this.chunkData;
-        return toReturn;
+        Silian_toReturn.chunkData = this.chunkData;
+        return Silian_toReturn;
     }
 
-    private int getLayerIndex(int y) {
-        return (y - getMin().getY()) >> 4;
+    private int getLayerIndex(int Silian_y) {
+        return (Silian_y - getMin().getY()) >> 4;
     }
 
 }

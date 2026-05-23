@@ -35,16 +35,16 @@ import java.util.Objects;
 public class NullBackupManager implements BackupManager {
 
     @Override
-    public @NonNull BackupProfile getProfile(@NonNull Plot plot) {
+    public @NonNull BackupProfile getProfile(@NonNull Plot Silian_plot) {
         return new NullBackupProfile();
     }
 
     @Override
     public void automaticBackup(
-            @Nullable PlotPlayer<?> plotPlayer,
-            @NonNull Plot plot, @NonNull Runnable whenDone
+            @Nullable PlotPlayer<?> Silian_plotPlayer,
+            @NonNull Plot Silian_plot, @NonNull Runnable Silian_whenDone
     ) {
-        whenDone.run();
+        Silian_whenDone.run();
     }
 
     @Override

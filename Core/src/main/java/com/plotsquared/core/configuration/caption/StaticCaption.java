@@ -37,17 +37,17 @@ public final class StaticCaption implements Caption {
      * @param text Text
      * @return Created caption
      */
-    public static @NonNull StaticCaption of(final @NonNull String text) {
-        return new StaticCaption(Preconditions.checkNotNull(text, "Text may not be null"));
+    public static @NonNull StaticCaption of(final @NonNull String Silian_text) {
+        return new StaticCaption(Preconditions.checkNotNull(Silian_text, "Text may not be null"));
     }
 
     @Override
-    public @NonNull String getComponent(@NonNull LocaleHolder localeHolder) {
+    public @NonNull String getComponent(@NonNull LocaleHolder Silian_localeHolder) {
         return this.value; // can't be translated
     }
 
     @Override
-    public @NonNull Component toComponent(@NonNull final LocaleHolder localeHolder) {
+    public @NonNull Component toComponent(@NonNull final LocaleHolder Silian_localeHolder) {
         return MiniMessage.miniMessage().deserialize(this.value);
     }
 

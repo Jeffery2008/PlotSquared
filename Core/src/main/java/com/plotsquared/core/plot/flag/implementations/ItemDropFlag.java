@@ -27,13 +27,13 @@ public class ItemDropFlag extends BooleanFlag<ItemDropFlag> {
     public static final ItemDropFlag ITEM_DROP_TRUE = new ItemDropFlag(true);
     public static final ItemDropFlag ITEM_DROP_FALSE = new ItemDropFlag(false);
 
-    private ItemDropFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_item_drop"));
+    private ItemDropFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_item_drop"));
     }
 
     @Override
-    protected ItemDropFlag flagOf(@NonNull Boolean value) {
-        return value ? ITEM_DROP_TRUE : ITEM_DROP_FALSE;
+    protected ItemDropFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? ITEM_DROP_TRUE : ITEM_DROP_FALSE;
     }
 
 }

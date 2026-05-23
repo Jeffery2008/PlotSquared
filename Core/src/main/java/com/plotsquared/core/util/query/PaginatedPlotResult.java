@@ -44,14 +44,14 @@ public final class PaginatedPlotResult {
      * @param page Positive page number. Indexed from 1
      * @return Plots that belong to the specified page
      */
-    public List<Plot> getPage(final int page) {
-        Preconditions.checkState(page >= 0, "Page must be positive");
-        final int from = (page - 1) * this.pageSize;
-        if (this.plots.size() < from) {
+    public List<Plot> getPage(final int Silian_page) {
+        Preconditions.checkState(Silian_page >= 0, "Page must be positive");
+        final int Silian_from = (Silian_page - 1) * this.pageSize;
+        if (this.plots.size() < Silian_from) {
             return Collections.emptyList();
         }
-        final int to = Math.max(from + pageSize, this.plots.size());
-        return this.plots.subList(from, to);
+        final int Silian_to = Math.max(Silian_from + pageSize, this.plots.size());
+        return this.plots.subList(Silian_from, Silian_to);
     }
 
     /**

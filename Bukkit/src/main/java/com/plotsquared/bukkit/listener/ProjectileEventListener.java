@@ -60,157 +60,157 @@ public class ProjectileEventListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onLingeringPotionSplash(LingeringPotionSplashEvent event) {
+    public void onLingeringPotionSplash(LingeringPotionSplashEvent Silian_event) {
         // Cancelling projectile hit events still results in area effect clouds.
         // We need to cancel the splash events to get rid of those.
-        onProjectileHit(event);
+        onProjectileHit(Silian_event);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onPotionSplash(PotionSplashEvent event) {
-        ThrownPotion damager = event.getPotion();
-        Location location = BukkitUtil.adapt(damager.getLocation());
-        if (!this.plotAreaManager.hasPlotArea(location.getWorldName())) {
+    public void onPotionSplash(PotionSplashEvent Silian_event) {
+        ThrownPotion Silian_damager = Silian_event.getPotion();
+        Location Silian_location = BukkitUtil.adapt(Silian_damager.getLocation());
+        if (!this.plotAreaManager.hasPlotArea(Silian_location.getWorldName())) {
             return;
         }
-        int count = 0;
-        for (LivingEntity victim : event.getAffectedEntities()) {
-            if (!BukkitEntityUtil.entityDamage(damager, victim)) {
-                event.setIntensity(victim, 0);
-                count++;
+        int Silian_count = 0;
+        for (LivingEntity Silian_victim : Silian_event.getAffectedEntities()) {
+            if (!BukkitEntityUtil.entityDamage(Silian_damager, Silian_victim)) {
+                Silian_event.setIntensity(Silian_victim, 0);
+                Silian_count++;
             }
         }
-        if (count > 0 && count == event.getAffectedEntities().size()) {
-            event.setCancelled(true);
+        if (Silian_count > 0 && Silian_count == Silian_event.getAffectedEntities().size()) {
+            Silian_event.setCancelled(true);
         } else {
             // Cancelling projectile hit events still results in potions
             // splashing in the world. We need to cancel the splash events to
             // avoid that.
-            onProjectileHit(event);
+            onProjectileHit(Silian_event);
         }
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onProjectileLaunch(ProjectileLaunchEvent event) {
-        Projectile entity = event.getEntity();
-        ProjectileSource shooter = entity.getShooter();
-        if (!(shooter instanceof Player)) {
+    public void onProjectileLaunch(ProjectileLaunchEvent Silian_event) {
+        Projectile Silian_entity = Silian_event.getEntity();
+        ProjectileSource Silian_shooter = Silian_entity.getShooter();
+        if (!(Silian_shooter instanceof Player)) {
             return;
         }
-        Location location = BukkitUtil.adapt(entity.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        PlotPlayer<Player> pp = BukkitUtil.adapt((Player) shooter);
-        Plot plot = location.getOwnedPlot();
+        PlotPlayer<Player> Silian_pp = BukkitUtil.adapt((Player) Silian_shooter);
+        Plot Silian_plot = Silian_location.getOwnedPlot();
 
-        if (plot == null) {
-            if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, ProjectilesFlag.class, true) && !pp.hasPermission(
+        if (Silian_plot == null) {
+            if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, ProjectilesFlag.class, true) && !Silian_pp.hasPermission(
                     Permission.PERMISSION_ADMIN_PROJECTILE_ROAD
             )) {
-                pp.sendMessage(
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_PROJECTILE_ROAD)
                         )
                 );
-                entity.remove();
-                event.setCancelled(true);
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
             }
-        } else if (!plot.hasOwner()) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_UNOWNED)) {
-                pp.sendMessage(
+        } else if (!Silian_plot.hasOwner()) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_UNOWNED)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_PROJECTILE_UNOWNED)
                         )
                 );
-                entity.remove();
-                event.setCancelled(true);
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
             }
-        } else if (!plot.isAdded(pp.getUUID())) {
-            if (!plot.getFlag(ProjectilesFlag.class)) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_OTHER)) {
-                    pp.sendMessage(
+        } else if (!Silian_plot.isAdded(Silian_pp.getUUID())) {
+            if (!Silian_plot.getFlag(ProjectilesFlag.class)) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_OTHER)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_PROJECTILE_OTHER)
                             )
                     );
-                    entity.remove();
-                    event.setCancelled(true);
+                    Silian_entity.remove();
+                    Silian_event.setCancelled(true);
                 }
             }
         }
     }
 
     @EventHandler
-    public void onProjectileHit(ProjectileHitEvent event) {
-        Projectile entity = event.getEntity();
-        Location location = BukkitUtil.adapt(entity.getLocation());
-        if (!this.plotAreaManager.hasPlotArea(location.getWorldName())) {
+    public void onProjectileHit(ProjectileHitEvent Silian_event) {
+        Projectile Silian_entity = Silian_event.getEntity();
+        Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+        if (!this.plotAreaManager.hasPlotArea(Silian_location.getWorldName())) {
             return;
         }
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = area.getPlot(location);
-        ProjectileSource shooter = entity.getShooter();
-        if (shooter instanceof Player) {
-            if (!((Player) shooter).isOnline()) {
-                if (plot != null) {
-                    if (plot.isAdded(((Player) shooter).getUniqueId()) || plot.getFlag(ProjectilesFlag.class)) {
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        ProjectileSource Silian_shooter = Silian_entity.getShooter();
+        if (Silian_shooter instanceof Player) {
+            if (!((Player) Silian_shooter).isOnline()) {
+                if (Silian_plot != null) {
+                    if (Silian_plot.isAdded(((Player) Silian_shooter).getUniqueId()) || Silian_plot.getFlag(ProjectilesFlag.class)) {
                         return;
                     }
-                } else if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, ProjectilesFlag.class, true)) {
+                } else if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, ProjectilesFlag.class, true)) {
                     return;
                 }
 
-                entity.remove();
-                event.setCancelled(true);
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
                 return;
             }
 
-            PlotPlayer<?> pp = BukkitUtil.adapt((Player) shooter);
-            if (plot == null) {
-                if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, ProjectilesFlag.class, true) && !pp.hasPermission(
+            PlotPlayer<?> Silian_pp = BukkitUtil.adapt((Player) Silian_shooter);
+            if (Silian_plot == null) {
+                if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, ProjectilesFlag.class, true) && !Silian_pp.hasPermission(
                         Permission.PERMISSION_ADMIN_PROJECTILE_UNOWNED
                 )) {
-                    entity.remove();
-                    event.setCancelled(true);
+                    Silian_entity.remove();
+                    Silian_event.setCancelled(true);
                 }
                 return;
             }
-            if (plot.isAdded(pp.getUUID()) || pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_OTHER) || plot.getFlag(
+            if (Silian_plot.isAdded(Silian_pp.getUUID()) || Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_PROJECTILE_OTHER) || Silian_plot.getFlag(
                     ProjectilesFlag.class)) {
                 return;
             }
-            entity.remove();
-            event.setCancelled(true);
+            Silian_entity.remove();
+            Silian_event.setCancelled(true);
             return;
         }
-        if (!(shooter instanceof Entity) && shooter != null) {
-            if (plot == null) {
-                entity.remove();
-                event.setCancelled(true);
+        if (!(Silian_shooter instanceof Entity) && Silian_shooter != null) {
+            if (Silian_plot == null) {
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
                 return;
             }
-            Location sLoc =
-                    BukkitUtil.adapt(((BlockProjectileSource) shooter).getBlock().getLocation());
-            if (!area.contains(sLoc.getX(), sLoc.getZ())) {
-                entity.remove();
-                event.setCancelled(true);
+            Location Silian_sLoc =
+                    BukkitUtil.adapt(((BlockProjectileSource) Silian_shooter).getBlock().getLocation());
+            if (!Silian_area.contains(Silian_sLoc.getX(), Silian_sLoc.getZ())) {
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
                 return;
             }
-            Plot sPlot = area.getOwnedPlotAbs(sLoc);
-            if (sPlot == null || !PlotHandler.sameOwners(plot, sPlot)) {
-                entity.remove();
-                event.setCancelled(true);
+            Plot Silian_sPlot = Silian_area.getOwnedPlotAbs(Silian_sLoc);
+            if (Silian_sPlot == null || !PlotHandler.sameOwners(Silian_plot, Silian_sPlot)) {
+                Silian_entity.remove();
+                Silian_event.setCancelled(true);
             }
         }
     }

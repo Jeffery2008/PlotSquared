@@ -66,9 +66,9 @@ public class Condense extends SubCommand {
 
     @SuppressWarnings("unchecked")
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length != 2 && args.length != 3) {
-            player.sendMessage(
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length != 2 && Silian_args.length != 3) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text(
                             "/plot condense <area> <start | stop | info> [radius]"
@@ -76,142 +76,142 @@ public class Condense extends SubCommand {
             );
             return false;
         }
-        PlotArea area = this.plotAreaManager.getPlotAreaByString(args[0]);
-        if (area == null || !this.worldUtil.isWorld(area.getWorldName())) {
-            player.sendMessage(TranslatableCaption.of("invalid.invalid_area"));
+        PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_args[0]);
+        if (Silian_area == null || !this.worldUtil.isWorld(Silian_area.getWorldName())) {
+            Silian_player.sendMessage(TranslatableCaption.of("invalid.invalid_area"));
             return false;
         }
-        switch (args[1].toLowerCase()) {
+        switch (Silian_args[1].toLowerCase()) {
             case "start" -> {
-                if (args.length == 2) {
-                    player.sendMessage(
+                if (Silian_args.length == 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
-                                    Tag.inserting(Component.text("/plot condense" + area + " start " + "<radius>"))
+                                    Tag.inserting(Component.text("/plot condense" + Silian_area + " start " + "<radius>"))
                             )
                     );
                     return false;
                 }
                 if (Condense.TASK) {
-                    player.sendMessage(TranslatableCaption.of("condense.task_already_started"));
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.task_already_started"));
                     return false;
                 }
-                if (!MathMan.isInteger(args[2])) {
-                    player.sendMessage(TranslatableCaption.of("condense.invalid_radius"));
+                if (!MathMan.isInteger(Silian_args[2])) {
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.invalid_radius"));
                     return false;
                 }
-                int radius = Integer.parseInt(args[2]);
+                int Silian_radius = Integer.parseInt(Silian_args[2]);
 
-                final List<Plot> plots = new ArrayList<>(area.getPlots());
+                final List<Plot> Silian_plots = new ArrayList<>(Silian_area.getPlots());
                 // remove non base plots
-                Iterator<Plot> iterator = plots.iterator();
-                int maxSize = 0;
-                ArrayList<Integer> sizes = new ArrayList<>();
-                while (iterator.hasNext()) {
-                    Plot plot = iterator.next();
-                    if (!plot.isBasePlot()) {
-                        iterator.remove();
+                Iterator<Plot> Silian_iterator = Silian_plots.iterator();
+                int Silian_maxSize = 0;
+                ArrayList<Integer> Silian_sizes = new ArrayList<>();
+                while (Silian_iterator.hasNext()) {
+                    Plot Silian_plot = Silian_iterator.next();
+                    if (!Silian_plot.isBasePlot()) {
+                        Silian_iterator.remove();
                         continue;
                     }
-                    int size = plot.getConnectedPlots().size();
-                    if (size > maxSize) {
-                        maxSize = size;
+                    int Silian_size = Silian_plot.getConnectedPlots().size();
+                    if (Silian_size > Silian_maxSize) {
+                        Silian_maxSize = Silian_size;
                     }
-                    sizes.add(size - 1);
+                    Silian_sizes.add(Silian_size - 1);
                 }
                 // Sort plots by size (buckets?)]
-                ArrayList<Plot>[] buckets = new ArrayList[maxSize];
-                for (int i = 0; i < plots.size(); i++) {
-                    Plot plot = plots.get(i);
-                    int size = sizes.get(i);
-                    ArrayList<Plot> array = buckets[size];
-                    if (array == null) {
-                        array = new ArrayList<>();
-                        buckets[size] = array;
+                ArrayList<Plot>[] Silian_buckets = new ArrayList[Silian_maxSize];
+                for (int Silian_i = 0; Silian_i < Silian_plots.size(); Silian_i++) {
+                    Plot Silian_plot = Silian_plots.get(Silian_i);
+                    int Silian_size = Silian_sizes.get(Silian_i);
+                    ArrayList<Plot> Silian_array = Silian_buckets[Silian_size];
+                    if (Silian_array == null) {
+                        Silian_array = new ArrayList<>();
+                        Silian_buckets[Silian_size] = Silian_array;
                     }
-                    array.add(plot);
+                    Silian_array.add(Silian_plot);
                 }
-                final ArrayList<Plot> allPlots = new ArrayList<>(plots.size());
-                for (int i = buckets.length - 1; i >= 0; i--) {
-                    ArrayList<Plot> array = buckets[i];
-                    if (array != null) {
-                        allPlots.addAll(array);
+                final ArrayList<Plot> Silian_allPlots = new ArrayList<>(Silian_plots.size());
+                for (int Silian_i = Silian_buckets.length - 1; Silian_i >= 0; Silian_i--) {
+                    ArrayList<Plot> Silian_array = Silian_buckets[Silian_i];
+                    if (Silian_array != null) {
+                        Silian_allPlots.addAll(Silian_array);
                     }
                 }
-                int size = allPlots.size();
-                int minimumRadius = (int) Math.ceil(Math.sqrt(size) / 2 + 1);
-                if (radius < minimumRadius) {
-                    player.sendMessage(TranslatableCaption.of("condense.radius_too_small"));
+                int Silian_size = Silian_allPlots.size();
+                int Silian_minimumRadius = (int) Math.ceil(Math.sqrt(Silian_size) / 2 + 1);
+                if (Silian_radius < Silian_minimumRadius) {
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.radius_too_small"));
                     return false;
                 }
-                List<PlotId> toMove = new ArrayList<>(getPlots(allPlots, radius));
-                final List<PlotId> free = new ArrayList<>();
-                PlotId start = PlotId.of(0, 0);
-                while (start.getX() <= minimumRadius && start.getY() <= minimumRadius) {
-                    Plot plot = area.getPlotAbs(start);
-                    if (plot != null && !plot.hasOwner()) {
-                        free.add(plot.getId());
+                List<PlotId> Silian_toMove = new ArrayList<>(getPlots(Silian_allPlots, Silian_radius));
+                final List<PlotId> Silian_free = new ArrayList<>();
+                PlotId Silian_start = PlotId.of(0, 0);
+                while (Silian_start.getX() <= Silian_minimumRadius && Silian_start.getY() <= Silian_minimumRadius) {
+                    Plot Silian_plot = Silian_area.getPlotAbs(Silian_start);
+                    if (Silian_plot != null && !Silian_plot.hasOwner()) {
+                        Silian_free.add(Silian_plot.getId());
                     }
-                    start = start.getNextId();
+                    Silian_start = Silian_start.getNextId();
                 }
-                if (free.isEmpty() || toMove.isEmpty()) {
-                    player.sendMessage(TranslatableCaption.of("condense.no_free_plots_found"));
+                if (Silian_free.isEmpty() || Silian_toMove.isEmpty()) {
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.no_free_plots_found"));
                     return false;
                 }
-                player.sendMessage(TranslatableCaption.of("condense.task_started"));
+                Silian_player.sendMessage(TranslatableCaption.of("condense.task_started"));
                 Condense.TASK = true;
                 Runnable run = new Runnable() {
                     @Override
                     public void run() {
                         if (!Condense.TASK) {
-                            player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
+                            Silian_player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
                         }
-                        if (allPlots.isEmpty()) {
+                        if (Silian_allPlots.isEmpty()) {
                             Condense.TASK = false;
-                            player.sendMessage(TranslatableCaption.of("condense.task_complete"));
+                            Silian_player.sendMessage(TranslatableCaption.of("condense.task_complete"));
                             return;
                         }
-                        final Runnable task = this;
-                        final Plot origin = allPlots.remove(0);
-                        int i = 0;
-                        while (free.size() > i) {
-                            final Plot possible = origin.getArea().getPlotAbs(free.get(i));
-                            if (possible.hasOwner()) {
-                                free.remove(i);
+                        final Runnable Silian_task = this;
+                        final Plot Silian_origin = Silian_allPlots.remove(0);
+                        int Silian_i = 0;
+                        while (Silian_free.size() > Silian_i) {
+                            final Plot Silian_possible = Silian_origin.getArea().getPlotAbs(Silian_free.get(Silian_i));
+                            if (Silian_possible.hasOwner()) {
+                                Silian_free.remove(Silian_i);
                                 continue;
                             }
-                            i++;
-                            final AtomicBoolean result = new AtomicBoolean(false);
+                            Silian_i++;
+                            final AtomicBoolean Silian_result = new AtomicBoolean(false);
                             try {
-                                result.set(origin.getPlotModificationManager().move(possible, player, () -> {
-                                    if (result.get()) {
-                                        player.sendMessage(
+                                Silian_result.set(Silian_origin.getPlotModificationManager().move(Silian_possible, Silian_player, () -> {
+                                    if (Silian_result.get()) {
+                                        Silian_player.sendMessage(
                                                 TranslatableCaption.of("condense.moving"),
                                                 TagResolver.builder()
-                                                        .tag("origin", Tag.inserting(Component.text(origin.toString())))
-                                                        .tag("possible", Tag.inserting(Component.text(possible.toString())))
+                                                        .tag("origin", Tag.inserting(Component.text(Silian_origin.toString())))
+                                                        .tag("possible", Tag.inserting(Component.text(Silian_possible.toString())))
                                                         .build()
                                         );
-                                        TaskManager.runTaskLater(task, TaskTime.ticks(1L));
+                                        TaskManager.runTaskLater(Silian_task, TaskTime.ticks(1L));
                                     }
                                 }, false).get());
-                            } catch (InterruptedException | ExecutionException e) {
-                                e.printStackTrace();
+                            } catch (InterruptedException | ExecutionException Silian_e) {
+                                Silian_e.printStackTrace();
                             }
-                            if (result.get()) {
+                            if (Silian_result.get()) {
                                 break;
                             }
                         }
-                        if (free.isEmpty()) {
+                        if (Silian_free.isEmpty()) {
                             Condense.TASK = false;
-                            player.sendMessage(TranslatableCaption.of("condense.task_failed"));
+                            Silian_player.sendMessage(TranslatableCaption.of("condense.task_failed"));
                             return;
                         }
-                        if (i >= free.size()) {
-                            player.sendMessage(
+                        if (Silian_i >= Silian_free.size()) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("condense.skipping"),
-                                    TagResolver.resolver("plot", Tag.inserting(Component.text(origin.toString())))
+                                    TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_origin.toString())))
                             );
                         }
                     }
@@ -221,80 +221,80 @@ public class Condense extends SubCommand {
             }
             case "stop" -> {
                 if (!Condense.TASK) {
-                    player.sendMessage(TranslatableCaption.of("condense.task_stopped"));
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.task_stopped"));
                     return false;
                 }
                 Condense.TASK = false;
-                player.sendMessage(TranslatableCaption.of("condense.task_stopped"));
+                Silian_player.sendMessage(TranslatableCaption.of("condense.task_stopped"));
                 return true;
             }
             case "info" -> {
-                if (args.length == 2) {
-                    player.sendMessage(
+                if (Silian_args.length == 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
-                                    Tag.inserting(Component.text("/plot condense " + area + " info <radius>"))
+                                    Tag.inserting(Component.text("/plot condense " + Silian_area + " info <radius>"))
                             )
                     );
                     return false;
                 }
-                if (!MathMan.isInteger(args[2])) {
-                    player.sendMessage(TranslatableCaption.of("condense.invalid_radius"));
+                if (!MathMan.isInteger(Silian_args[2])) {
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.invalid_radius"));
                     return false;
                 }
-                int radius = Integer.parseInt(args[2]);
-                Collection<Plot> plots = area.getPlots();
-                int size = plots.size();
-                int minimumRadius = (int) Math.ceil(Math.sqrt(size) / 2 + 1);
-                if (radius < minimumRadius) {
-                    player.sendMessage(TranslatableCaption.of("condense.radius_too_small"));
+                int Silian_radius = Integer.parseInt(Silian_args[2]);
+                Collection<Plot> Silian_plots = Silian_area.getPlots();
+                int Silian_size = Silian_plots.size();
+                int Silian_minimumRadius = (int) Math.ceil(Math.sqrt(Silian_size) / 2 + 1);
+                if (Silian_radius < Silian_minimumRadius) {
+                    Silian_player.sendMessage(TranslatableCaption.of("condense.radius_too_small"));
                     return false;
                 }
-                int maxMove = getPlots(plots, minimumRadius).size();
-                int userMove = getPlots(plots, radius).size();
-                player.sendMessage(TranslatableCaption.of("condense.default_eval"));
-                player.sendMessage(
+                int Silian_maxMove = getPlots(Silian_plots, Silian_minimumRadius).size();
+                int Silian_userMove = getPlots(Silian_plots, Silian_radius).size();
+                Silian_player.sendMessage(TranslatableCaption.of("condense.default_eval"));
+                Silian_player.sendMessage(
                         TranslatableCaption.of("condense.minimum_radius"),
-                        TagResolver.resolver("minimumRadius", Tag.inserting(Component.text(minimumRadius)))
+                        TagResolver.resolver("minimumRadius", Tag.inserting(Component.text(Silian_minimumRadius)))
                 );
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("condense.maximum_moved"),
-                        TagResolver.resolver("maxMove", Tag.inserting(Component.text(maxMove)))
+                        TagResolver.resolver("maxMove", Tag.inserting(Component.text(Silian_maxMove)))
                 );
-                player.sendMessage(TranslatableCaption.of("condense.input_eval"));
-                player.sendMessage(
+                Silian_player.sendMessage(TranslatableCaption.of("condense.input_eval"));
+                Silian_player.sendMessage(
                         TranslatableCaption.of("condense.input_radius"),
-                        TagResolver.resolver("radius", Tag.inserting(Component.text(radius)))
+                        TagResolver.resolver("radius", Tag.inserting(Component.text(Silian_radius)))
                 );
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("condense.estimated_moves"),
-                        TagResolver.resolver("userMove", Tag.inserting(Component.text(userMove)))
+                        TagResolver.resolver("userMove", Tag.inserting(Component.text(Silian_userMove)))
                 );
-                player.sendMessage(TranslatableCaption.of("condense.eta"));
-                player.sendMessage(TranslatableCaption.of("condense.radius_measured"));
+                Silian_player.sendMessage(TranslatableCaption.of("condense.eta"));
+                Silian_player.sendMessage(TranslatableCaption.of("condense.radius_measured"));
                 return true;
             }
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("commandconfig.command_syntax"),
                 TagResolver.resolver(
                         "value",
-                        Tag.inserting(Component.text("/plot condense " + area.getWorldName() + " <start | stop | info> [radius]"))
+                        Tag.inserting(Component.text("/plot condense " + Silian_area.getWorldName() + " <start | stop | info> [radius]"))
                 )
         );
         return false;
     }
 
-    public Set<PlotId> getPlots(Collection<Plot> plots, int radius) {
-        HashSet<PlotId> outside = new HashSet<>();
-        for (Plot plot : plots) {
-            if (plot.getId().getX() > radius || plot.getId().getX() < -radius || plot.getId().getY() > radius
-                    || plot.getId().getY() < -radius) {
-                outside.add(plot.getId());
+    public Set<PlotId> getPlots(Collection<Plot> Silian_plots, int Silian_radius) {
+        HashSet<PlotId> Silian_outside = new HashSet<>();
+        for (Plot Silian_plot : Silian_plots) {
+            if (Silian_plot.getId().getX() > Silian_radius || Silian_plot.getId().getX() < -Silian_radius || Silian_plot.getId().getY() > Silian_radius
+                    || Silian_plot.getId().getY() < -Silian_radius) {
+                Silian_outside.add(Silian_plot.getId());
             }
         }
-        return outside;
+        return Silian_outside;
     }
 
 }

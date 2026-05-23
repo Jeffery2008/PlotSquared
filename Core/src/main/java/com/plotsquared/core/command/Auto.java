@@ -80,66 +80,66 @@ public class Auto extends SubCommand {
         this.econHandler = econHandler;
         this.servicePipeline = servicePipeline;
         this.servicePipeline.registerServiceType(TypeToken.get(AutoService.class), new AutoService.DefaultAutoService());
-        final AutoService.MultiPlotService multiPlotService = new AutoService.MultiPlotService();
-        this.servicePipeline.registerServiceImplementation(AutoService.class, multiPlotService,
-                Collections.singletonList(multiPlotService)
+        final AutoService.MultiPlotService Silian_multiPlotService = new AutoService.MultiPlotService();
+        this.servicePipeline.registerServiceImplementation(AutoService.class, Silian_multiPlotService,
+                Collections.singletonList(Silian_multiPlotService)
         );
-        final AutoService.SinglePlotService singlePlotService = new AutoService.SinglePlotService();
-        this.servicePipeline.registerServiceImplementation(AutoService.class, singlePlotService,
-                Collections.singletonList(singlePlotService)
+        final AutoService.SinglePlotService Silian_singlePlotService = new AutoService.SinglePlotService();
+        this.servicePipeline.registerServiceImplementation(AutoService.class, Silian_singlePlotService,
+                Collections.singletonList(Silian_singlePlotService)
         );
     }
 
     public static boolean checkAllowedPlots(
-            PlotPlayer<?> player, PlotArea plotarea,
-            @Nullable Integer allowedPlots, int sizeX, int sizeZ
+            PlotPlayer<?> Silian_player, PlotArea Silian_plotarea,
+            @Nullable Integer Silian_allowedPlots, int Silian_sizeX, int Silian_sizeZ
     ) {
-        if (allowedPlots == null) {
-            allowedPlots = player.getAllowedPlots();
+        if (Silian_allowedPlots == null) {
+            Silian_allowedPlots = Silian_player.getAllowedPlots();
         }
-        int currentPlots;
+        int Silian_currentPlots;
         if (Settings.Limit.GLOBAL) {
-            currentPlots = player.getPlotCount();
+            Silian_currentPlots = Silian_player.getPlotCount();
         } else {
-            currentPlots = player.getPlotCount(plotarea.getWorldName());
+            Silian_currentPlots = Silian_player.getPlotCount(Silian_plotarea.getWorldName());
         }
-        int diff = allowedPlots - currentPlots;
-        if (diff - sizeX * sizeZ < 0) {
-            try (final MetaDataAccess<Integer> metaDataAccess = player.accessPersistentMetaData(
+        int Silian_diff = Silian_allowedPlots - Silian_currentPlots;
+        if (Silian_diff - Silian_sizeX * Silian_sizeZ < 0) {
+            try (final MetaDataAccess<Integer> Silian_metaDataAccess = Silian_player.accessPersistentMetaData(
                     PlayerMetaDataKeys.PERSISTENT_GRANTED_PLOTS)) {
-                if (metaDataAccess.isPresent()) {
-                    int grantedPlots = metaDataAccess.get().orElse(0);
-                    if (diff < 0 && grantedPlots < sizeX * sizeZ) {
-                        player.sendMessage(
+                if (Silian_metaDataAccess.isPresent()) {
+                    int Silian_grantedPlots = Silian_metaDataAccess.get().orElse(0);
+                    if (Silian_diff < 0 && Silian_grantedPlots < Silian_sizeX * Silian_sizeZ) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.cant_claim_more_plots"),
-                                TagResolver.resolver("amount", Tag.inserting(Component.text(diff + grantedPlots)))
+                                TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_diff + Silian_grantedPlots)))
                         );
                         return false;
-                    } else if (diff >= 0 && grantedPlots + diff < sizeX * sizeZ) {
-                        player.sendMessage(
+                    } else if (Silian_diff >= 0 && Silian_grantedPlots + Silian_diff < Silian_sizeX * Silian_sizeZ) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.cant_claim_more_plots"),
-                                TagResolver.resolver("amount", Tag.inserting(Component.text(diff + grantedPlots)))
+                                TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_diff + Silian_grantedPlots)))
                         );
                         return false;
                     } else {
-                        int left = grantedPlots + diff < 0 ? 0 : diff - sizeX * sizeZ;
-                        if (left == 0) {
-                            metaDataAccess.remove();
+                        int Silian_left = Silian_grantedPlots + Silian_diff < 0 ? 0 : Silian_diff - Silian_sizeX * Silian_sizeZ;
+                        if (Silian_left == 0) {
+                            Silian_metaDataAccess.remove();
                         } else {
-                            metaDataAccess.set(left);
+                            Silian_metaDataAccess.set(Silian_left);
                         }
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("economy.removed_granted_plot"),
                                 TagResolver.builder()
-                                        .tag("used_grants", Tag.inserting(Component.text(grantedPlots - left)))
-                                        .tag("remaining_grants", Tag.inserting(Component.text(left)))
+                                        .tag("used_grants", Tag.inserting(Component.text(Silian_grantedPlots - Silian_left)))
+                                        .tag("remaining_grants", Tag.inserting(Component.text(Silian_left)))
                                         .build()
                         );
                     }
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.cant_claim_more_plots"),
-                            TagResolver.resolver("amount", Tag.inserting(Component.text(player.getAllowedPlots())))
+                            TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_player.getAllowedPlots())))
                     );
                     return false;
                 }
@@ -149,220 +149,220 @@ public class Auto extends SubCommand {
     }
 
     private void claimSingle(
-            final @NonNull PlotPlayer<?> player, final @NonNull Plot plot,
-            final @NonNull PlotArea plotArea, final @Nullable String schematic
+            final @NonNull PlotPlayer<?> Silian_player, final @NonNull Plot Silian_plot,
+            final @NonNull PlotArea Silian_plotArea, final @Nullable String Silian_schematic
     ) {
-        try (final MetaDataAccess<Boolean> metaDataAccess =
-                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_AUTO)) {
-            metaDataAccess.set(true);
+        try (final MetaDataAccess<Boolean> Silian_metaDataAccess =
+                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_AUTO)) {
+            Silian_metaDataAccess.set(true);
         }
-        plot.setOwnerAbs(player.getUUID());
+        Silian_plot.setOwnerAbs(Silian_player.getUUID());
 
-        final RunnableVal<Plot> runnableVal = new RunnableVal<>() {
+        final RunnableVal<Plot> Silian_runnableVal = new RunnableVal<>() {
             {
-                this.value = plot;
+                this.value = Silian_plot;
             }
 
             @Override
-            public void run(final Plot plot) {
+            public void run(final Plot Silian_plot) {
                 try {
                     TaskManager.getPlatformImplementation().sync(
-                            new AutoClaimFinishTask(player, plot, plotArea, schematic,
+                            new AutoClaimFinishTask(Silian_player, Silian_plot, Silian_plotArea, Silian_schematic,
                                     PlotSquared.get().getEventDispatcher()
                             ));
-                } catch (final Exception e) {
-                    e.printStackTrace();
+                } catch (final Exception Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             }
         };
 
-        DBFunc.createPlotSafe(plot, runnableVal, () -> claimSingle(player, plot, plotArea, schematic));
+        DBFunc.createPlotSafe(Silian_plot, Silian_runnableVal, () -> claimSingle(Silian_player, Silian_plot, Silian_plotArea, Silian_schematic));
 
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        PlotArea plotarea = player.getApplicablePlotArea();
-        if (plotarea == null) {
-            final PermissionHandler permissionHandler = PlotSquared.platform().permissionHandler();
-            if (permissionHandler.hasCapability(
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        PlotArea Silian_plotarea = Silian_player.getApplicablePlotArea();
+        if (Silian_plotarea == null) {
+            final PermissionHandler Silian_permissionHandler = PlotSquared.platform().permissionHandler();
+            if (Silian_permissionHandler.hasCapability(
                     PermissionHandler.PermissionHandlerCapability.PER_WORLD_PERMISSIONS)) {
-                for (final PlotArea area : this.plotAreaManager.getAllPlotAreas()) {
-                    if (player.hasPermission(area.getWorldName(), "plots.auto")) {
-                        if (plotarea != null) {
-                            plotarea = null;
+                for (final PlotArea Silian_area : this.plotAreaManager.getAllPlotAreas()) {
+                    if (Silian_player.hasPermission(Silian_area.getWorldName(), "plots.auto")) {
+                        if (Silian_plotarea != null) {
+                            Silian_plotarea = null;
                             break;
                         }
-                        plotarea = area;
+                        Silian_plotarea = Silian_area;
                     }
                 }
             }
             if (this.plotAreaManager.getAllPlotAreas().length == 1) {
-                plotarea = this.plotAreaManager.getAllPlotAreas()[0];
+                Silian_plotarea = this.plotAreaManager.getAllPlotAreas()[0];
             }
-            if (plotarea == null) {
-                player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+            if (Silian_plotarea == null) {
+                Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
                 return false;
             }
         }
-        int sizeX = 1;
-        int sizeZ = 1;
-        String schematic = null;
-        boolean mega = false;
-        if (args.length > 0) {
+        int Silian_sizeX = 1;
+        int Silian_sizeZ = 1;
+        String Silian_schematic = null;
+        boolean Silian_mega = false;
+        if (Silian_args.length > 0) {
             try {
-                String[] split = args[0].split("[,;]");
-                if (split.length == 2) {
-                    sizeX = Integer.parseInt(split[0]);
-                    sizeZ = Integer.parseInt(split[1]);
+                String[] Silian_split = Silian_args[0].split("[,;]");
+                if (Silian_split.length == 2) {
+                    Silian_sizeX = Integer.parseInt(Silian_split[0]);
+                    Silian_sizeZ = Integer.parseInt(Silian_split[1]);
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text(getUsage())))
                     );
                     return true;
                 }
-                if (sizeX < 1 || sizeZ < 1) {
-                    player.sendMessage(TranslatableCaption.of("error.plot_size_negative"));
+                if (Silian_sizeX < 1 || Silian_sizeZ < 1) {
+                    Silian_player.sendMessage(TranslatableCaption.of("error.plot_size_negative"));
                     return true;
                 }
-                if (args.length > 1) {
-                    schematic = args[1];
+                if (Silian_args.length > 1) {
+                    Silian_schematic = Silian_args[1];
                 }
-                mega = true;
-            } catch (NumberFormatException ignored) {
-                sizeX = 1;
-                sizeZ = 1;
-                schematic = args[0];
+                Silian_mega = true;
+            } catch (NumberFormatException Silian_ignored) {
+                Silian_sizeX = 1;
+                Silian_sizeZ = 1;
+                Silian_schematic = Silian_args[0];
             }
         }
-        PlayerAutoPlotEvent event = this.eventDispatcher
-                .callAuto(player, plotarea, schematic, sizeX, sizeZ);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        PlayerAutoPlotEvent Silian_event = this.eventDispatcher
+                .callAuto(Silian_player, Silian_plotarea, Silian_schematic, Silian_sizeX, Silian_sizeZ);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Auto claim")))
             );
             return true;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        sizeX = event.getSizeX();
-        sizeZ = event.getSizeZ();
-        schematic = event.getSchematic();
-        if (!force && mega && !player.hasPermission(Permission.PERMISSION_AUTO_MEGA)) {
-            player.sendMessage(
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        Silian_sizeX = Silian_event.getSizeX();
+        Silian_sizeZ = Silian_event.getSizeZ();
+        Silian_schematic = Silian_event.getSchematic();
+        if (!Silian_force && Silian_mega && !Silian_player.hasPermission(Permission.PERMISSION_AUTO_MEGA)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_AUTO_MEGA))
             );
             return false;
         }
-        if (!force && sizeX * sizeZ > Settings.Claim.MAX_AUTO_AREA) {
-            player.sendMessage(
+        if (!Silian_force && Silian_sizeX * Silian_sizeZ > Settings.Claim.MAX_AUTO_AREA) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.cant_claim_more_plots_num"),
                     TagResolver.resolver("amount", Tag.inserting(Component.text(Settings.Claim.MAX_AUTO_AREA)))
             );
             return false;
         }
-        final int allowed_plots = player.getAllowedPlots();
-        try (final MetaDataAccess<Boolean> metaDataAccess =
-                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_AUTO)) {
-            if (!force && (metaDataAccess.get().orElse(false) || !checkAllowedPlots(player,
-                    plotarea, allowed_plots, sizeX, sizeZ
+        final int Silian_allowed_plots = Silian_player.getAllowedPlots();
+        try (final MetaDataAccess<Boolean> Silian_metaDataAccess =
+                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_AUTO)) {
+            if (!Silian_force && (Silian_metaDataAccess.get().orElse(false) || !checkAllowedPlots(Silian_player,
+                    Silian_plotarea, Silian_allowed_plots, Silian_sizeX, Silian_sizeZ
             ))) {
                 return false;
             }
         }
 
-        if (schematic != null && !schematic.isEmpty()) {
-            if (!plotarea.hasSchematic(schematic)) {
-                player.sendMessage(
+        if (Silian_schematic != null && !Silian_schematic.isEmpty()) {
+            if (!Silian_plotarea.hasSchematic(Silian_schematic)) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("schematics.schematic_invalid_named"),
                         TagResolver.builder()
-                                .tag("schemname", Tag.inserting(Component.text(schematic)))
+                                .tag("schemname", Tag.inserting(Component.text(Silian_schematic)))
                                 .tag("reason", Tag.inserting(Component.text("non-existent")))
                                 .build()
                 );
                 return true;
             }
-            if (!force && !player.hasPermission(
-                    Permission.PERMISSION_CLAIM_SCHEMATIC.format(schematic)
-            ) && !player.hasPermission("plots.admin.command.schematic")) {
-                player.sendMessage(
+            if (!Silian_force && !Silian_player.hasPermission(
+                    Permission.PERMISSION_CLAIM_SCHEMATIC.format(Silian_schematic)
+            ) && !Silian_player.hasPermission("plots.admin.command.schematic")) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver("node", Tag.inserting(Component.text("plots.claim.%s0")))
                 );
                 return true;
             }
         }
-        if (this.econHandler != null && plotarea.useEconomy() && !player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
-            PlotExpression costExp = plotarea.getPrices().get("claim");
-            PlotExpression mergeCostExp = plotarea.getPrices().get("merge");
-            int size = sizeX * sizeZ;
-            double mergeCost = size <= 1 || mergeCostExp == null ? 0d : mergeCostExp.evaluate(size);
-            double cost = costExp.evaluate(Settings.Limit.GLOBAL ?
-                    player.getPlotCount() :
-                    player.getPlotCount(plotarea.getWorldName()));
-            cost = size * cost + mergeCost;
-            if (cost > 0d) {
+        if (this.econHandler != null && Silian_plotarea.useEconomy() && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
+            PlotExpression Silian_costExp = Silian_plotarea.getPrices().get("claim");
+            PlotExpression Silian_mergeCostExp = Silian_plotarea.getPrices().get("merge");
+            int Silian_size = Silian_sizeX * Silian_sizeZ;
+            double Silian_mergeCost = Silian_size <= 1 || Silian_mergeCostExp == null ? 0d : Silian_mergeCostExp.evaluate(Silian_size);
+            double Silian_cost = Silian_costExp.evaluate(Settings.Limit.GLOBAL ?
+                    Silian_player.getPlotCount() :
+                    Silian_player.getPlotCount(Silian_plotarea.getWorldName()));
+            Silian_cost = Silian_size * Silian_cost + Silian_mergeCost;
+            if (Silian_cost > 0d) {
                 if (!this.econHandler.isSupported()) {
-                    player.sendMessage(TranslatableCaption.of("economy.vault_or_consumer_null"));
+                    Silian_player.sendMessage(TranslatableCaption.of("economy.vault_or_consumer_null"));
                     return false;
                 }
-                if (!force && this.econHandler.getMoney(player) < cost) {
-                    player.sendMessage(
+                if (!Silian_force && this.econHandler.getMoney(Silian_player) < Silian_cost) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("economy.cannot_afford_plot"),
                             TagResolver.builder()
-                                    .tag("money", Tag.inserting(Component.text(this.econHandler.format(cost))))
+                                    .tag("money", Tag.inserting(Component.text(this.econHandler.format(Silian_cost))))
                                     .tag(
                                             "balance",
-                                            Tag.inserting(Component.text(this.econHandler.format(this.econHandler.getMoney(player))))
+                                            Tag.inserting(Component.text(this.econHandler.format(this.econHandler.getMoney(Silian_player))))
                                     )
                                     .build()
                     );
                     return false;
                 }
-                this.econHandler.withdrawMoney(player, cost);
-                player.sendMessage(
+                this.econHandler.withdrawMoney(Silian_player, Silian_cost);
+                Silian_player.sendMessage(
                         TranslatableCaption.of("economy.removed_balance"),
-                        TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(cost))))
+                        TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(Silian_cost))))
                 );
             }
         }
 
-        List<Plot> plots = this.servicePipeline
-                .pump(new AutoQuery(player, null, sizeX, sizeZ, plotarea))
+        List<Plot> Silian_plots = this.servicePipeline
+                .pump(new AutoQuery(Silian_player, null, Silian_sizeX, Silian_sizeZ, Silian_plotarea))
                 .through(AutoService.class)
                 .getResult();
 
-        plots = this.eventDispatcher.callAutoPlotsChosen(player, plots).getPlots();
+        Silian_plots = this.eventDispatcher.callAutoPlotsChosen(Silian_player, Silian_plots).getPlots();
 
-        if (plots.isEmpty()) {
-            player.sendMessage(TranslatableCaption.of("errors.no_free_plots"));
+        if (Silian_plots.isEmpty()) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.no_free_plots"));
             return false;
-        } else if (plots.size() == 1) {
-            this.claimSingle(player, plots.get(0), plotarea, schematic);
+        } else if (Silian_plots.size() == 1) {
+            this.claimSingle(Silian_player, Silian_plots.get(0), Silian_plotarea, Silian_schematic);
         } else {
-            final Iterator<Plot> plotIterator = plots.iterator();
-            while (plotIterator.hasNext()) {
-                Plot plot = plotIterator.next();
-                if (!plot.canClaim(player)) {
+            final Iterator<Plot> Silian_plotIterator = Silian_plots.iterator();
+            while (Silian_plotIterator.hasNext()) {
+                Plot Silian_plot = Silian_plotIterator.next();
+                if (!Silian_plot.canClaim(Silian_player)) {
                     continue;
                 }
-                plot.claim(player, !plotIterator.hasNext(), null, true, true);
-                eventDispatcher.callPostAuto(player, plot);
+                Silian_plot.claim(Silian_player, !Silian_plotIterator.hasNext(), null, true, true);
+                eventDispatcher.callPostAuto(Silian_player, Silian_plot);
             }
-            final PlotAutoMergeEvent mergeEvent = this.eventDispatcher.callAutoMerge(
-                    plots.get(0),
-                    plots.stream().map(Plot::getId).collect(Collectors.toList())
+            final PlotAutoMergeEvent Silian_mergeEvent = this.eventDispatcher.callAutoMerge(
+                    Silian_plots.get(0),
+                    Silian_plots.stream().map(Plot::getId).collect(Collectors.toList())
             );
-            if (!force && mergeEvent.getEventResult() == Result.DENY) {
-                player.sendMessage(
+            if (!Silian_force && Silian_mergeEvent.getEventResult() == Result.DENY) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("events.event_denied"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("Auto merge")))
                 );
                 return false;
             }
-            return plotarea.mergePlots(mergeEvent.getPlots(), true);
+            return Silian_plotarea.mergePlots(Silian_mergeEvent.getPlots(), true);
         }
         return true;
     }

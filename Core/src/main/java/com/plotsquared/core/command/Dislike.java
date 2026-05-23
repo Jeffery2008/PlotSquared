@@ -45,28 +45,28 @@ public class Dislike extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        return this.like.handleLike(player, args, false);
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        return this.like.handleLike(Silian_player, Silian_args, false);
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
-                completions.add("purge");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
+                Silian_completions.add("purge");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(null, true, completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_RATE) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_RATE) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

@@ -57,7 +57,7 @@ public class Reload extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
         try {
             // The following won't affect world generation, as that has to be
             // loaded during startup unfortunately.
@@ -65,58 +65,58 @@ public class Reload extends SubCommand {
             this.worldConfiguration = PlotSquared.get().getWorldConfiguration();
             this.worldFile = PlotSquared.get().getWorldsFile();
             PlotSquared.get().loadCaptionMap();
-            this.plotAreaManager.forEachPlotArea(area -> {
-                ConfigurationSection worldSection = this.worldConfiguration
-                        .getConfigurationSection("worlds." + area.getWorldName());
-                if (worldSection == null) {
+            this.plotAreaManager.forEachPlotArea(Silian_area -> {
+                ConfigurationSection Silian_worldSection = this.worldConfiguration
+                        .getConfigurationSection("worlds." + Silian_area.getWorldName());
+                if (Silian_worldSection == null) {
                     return;
                 }
-                if (area.getType() != PlotAreaType.PARTIAL || !worldSection.contains("areas")) {
-                    area.saveConfiguration(worldSection);
-                    area.loadDefaultConfiguration(worldSection);
+                if (Silian_area.getType() != PlotAreaType.PARTIAL || !Silian_worldSection.contains("areas")) {
+                    Silian_area.saveConfiguration(Silian_worldSection);
+                    Silian_area.loadDefaultConfiguration(Silian_worldSection);
                 } else {
-                    ConfigurationSection areaSection = worldSection.getConfigurationSection(
-                            "areas." + area.getId() + "-" + area.getMin() + "-" + area.getMax());
-                    YamlConfiguration clone = new YamlConfiguration();
-                    for (String key : areaSection.getKeys(true)) {
-                        if (areaSection.get(key) instanceof MemorySection) {
+                    ConfigurationSection Silian_areaSection = Silian_worldSection.getConfigurationSection(
+                            "areas." + Silian_area.getId() + "-" + Silian_area.getMin() + "-" + Silian_area.getMax());
+                    YamlConfiguration Silian_clone = new YamlConfiguration();
+                    for (String Silian_key : Silian_areaSection.getKeys(true)) {
+                        if (Silian_areaSection.get(Silian_key) instanceof MemorySection) {
                             continue;
                         }
-                        if (!clone.contains(key)) {
-                            clone.set(key, areaSection.get(key));
+                        if (!Silian_clone.contains(Silian_key)) {
+                            Silian_clone.set(Silian_key, Silian_areaSection.get(Silian_key));
                         }
                     }
-                    for (String key : worldSection.getKeys(true)) {
-                        if (worldSection.get(key) instanceof MemorySection) {
+                    for (String Silian_key : Silian_worldSection.getKeys(true)) {
+                        if (Silian_worldSection.get(Silian_key) instanceof MemorySection) {
                             continue;
                         }
-                        if (!key.startsWith("areas") && !clone.contains(key)) {
-                            clone.set(key, worldSection.get(key));
+                        if (!Silian_key.startsWith("areas") && !Silian_clone.contains(Silian_key)) {
+                            Silian_clone.set(Silian_key, Silian_worldSection.get(Silian_key));
                         }
                     }
-                    area.saveConfiguration(clone);
+                    Silian_area.saveConfiguration(Silian_clone);
                     // netSections is the combination of
-                    for (String key : clone.getKeys(true)) {
-                        if (clone.get(key) instanceof MemorySection) {
+                    for (String Silian_key : Silian_clone.getKeys(true)) {
+                        if (Silian_clone.get(Silian_key) instanceof MemorySection) {
                             continue;
                         }
-                        if (!worldSection.contains(key)) {
-                            worldSection.set(key, clone.get(key));
+                        if (!Silian_worldSection.contains(Silian_key)) {
+                            Silian_worldSection.set(Silian_key, Silian_clone.get(Silian_key));
                         } else {
-                            Object value = worldSection.get(key);
-                            if (Objects.equals(value, clone.get(key))) {
-                                areaSection.set(key, clone.get(key));
+                            Object Silian_value = Silian_worldSection.get(Silian_key);
+                            if (Objects.equals(Silian_value, Silian_clone.get(Silian_key))) {
+                                Silian_areaSection.set(Silian_key, Silian_clone.get(Silian_key));
                             }
                         }
                     }
-                    area.loadDefaultConfiguration(clone);
+                    Silian_area.loadDefaultConfiguration(Silian_clone);
                 }
             });
             this.worldConfiguration.save(this.worldFile);
-            player.sendMessage(TranslatableCaption.of("reload.reloaded_configs"));
-        } catch (Exception e) {
-            e.printStackTrace();
-            player.sendMessage(TranslatableCaption.of("reload.reload_failed"));
+            Silian_player.sendMessage(TranslatableCaption.of("reload.reloaded_configs"));
+        } catch (Exception Silian_e) {
+            Silian_e.printStackTrace();
+            Silian_player.sendMessage(TranslatableCaption.of("reload.reload_failed"));
         }
         return true;
     }

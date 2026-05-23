@@ -39,29 +39,29 @@ public abstract class SquarePlotWorld extends GridPlotWorld {
     public int ROAD_OFFSET_Z = 0;
 
     public SquarePlotWorld(
-            final String worldName,
-            final @Nullable String id,
-            final @NonNull IndependentPlotGenerator generator,
-            final @Nullable PlotId min,
-            final @Nullable PlotId max,
-            @WorldConfig final @NonNull YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            final String Silian_worldName,
+            final @Nullable String Silian_id,
+            final @NonNull IndependentPlotGenerator Silian_generator,
+            final @Nullable PlotId Silian_min,
+            final @Nullable PlotId Silian_max,
+            @WorldConfig final @NonNull YamlConfiguration Silian_worldConfiguration,
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
-        super(worldName, id, generator, min, max, worldConfiguration, blockQueue);
+        super(Silian_worldName, Silian_id, Silian_generator, Silian_min, Silian_max, Silian_worldConfiguration, Silian_blockQueue);
     }
 
     @Override
-    public void loadConfiguration(ConfigurationSection config) {
-        if (!config.contains("plot.height")) {
+    public void loadConfiguration(ConfigurationSection Silian_config) {
+        if (!Silian_config.contains("plot.height")) {
             if (Settings.DEBUG) {
-                LOGGER.info("- Configuration is null? ({})", config.getCurrentPath());
+                LOGGER.info("- Configuration is null? ({})", Silian_config.getCurrentPath());
             }
 
         }
-        this.PLOT_WIDTH = config.getInt("plot.size");
-        this.ROAD_WIDTH = config.getInt("road.width");
-        this.ROAD_OFFSET_X = config.getInt("road.offset.x");
-        this.ROAD_OFFSET_Z = config.getInt("road.offset.z");
+        this.PLOT_WIDTH = Silian_config.getInt("plot.size");
+        this.ROAD_WIDTH = Silian_config.getInt("road.width");
+        this.ROAD_OFFSET_X = Silian_config.getInt("road.offset.x");
+        this.ROAD_OFFSET_Z = Silian_config.getInt("road.offset.z");
         this.SIZE = (short) (this.PLOT_WIDTH + this.ROAD_WIDTH);
     }
 

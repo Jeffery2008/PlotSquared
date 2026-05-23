@@ -27,13 +27,13 @@ public class HostileInteractFlag extends BooleanFlag<HostileInteractFlag> {
     public static final HostileInteractFlag HOSTILE_INTERACT_TRUE = new HostileInteractFlag(true);
     public static final HostileInteractFlag HOSTILE_INTERACT_FALSE = new HostileInteractFlag(false);
 
-    private HostileInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hostile_interact"));
+    private HostileInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hostile_interact"));
     }
 
     @Override
-    protected HostileInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? HOSTILE_INTERACT_TRUE : HOSTILE_INTERACT_FALSE;
+    protected HostileInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? HOSTILE_INTERACT_TRUE : HOSTILE_INTERACT_FALSE;
     }
 
 }

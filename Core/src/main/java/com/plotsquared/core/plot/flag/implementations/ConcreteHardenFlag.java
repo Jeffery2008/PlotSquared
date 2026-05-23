@@ -27,13 +27,13 @@ public class ConcreteHardenFlag extends BooleanFlag<ConcreteHardenFlag> {
     public static final ConcreteHardenFlag CONCRETE_HARDEN_TRUE = new ConcreteHardenFlag(true);
     public static final ConcreteHardenFlag CONCRETE_HARDEN_FALSE = new ConcreteHardenFlag(false);
 
-    private ConcreteHardenFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_concrete_harden"));
+    private ConcreteHardenFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_concrete_harden"));
     }
 
     @Override
-    protected ConcreteHardenFlag flagOf(@NonNull Boolean value) {
-        return value ? CONCRETE_HARDEN_TRUE : CONCRETE_HARDEN_FALSE;
+    protected ConcreteHardenFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? CONCRETE_HARDEN_TRUE : CONCRETE_HARDEN_FALSE;
     }
 
 }

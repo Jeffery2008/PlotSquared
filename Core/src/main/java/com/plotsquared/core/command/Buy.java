@@ -62,34 +62,34 @@ public class Buy extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            final PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
 
-        PlotArea area = player.getPlotAreaAbs();
-        check(area, TranslatableCaption.of("errors.not_in_plot_world"));
-        check(this.econHandler.isEnabled(area), TranslatableCaption.of("economy.econ_disabled"));
-        final Plot plot;
-        if (args.length != 0) {
-            if (args.length != 1) {
-                sendUsage(player);
+        PlotArea Silian_area = Silian_player.getPlotAreaAbs();
+        check(Silian_area, TranslatableCaption.of("errors.not_in_plot_world"));
+        check(this.econHandler.isEnabled(Silian_area), TranslatableCaption.of("economy.econ_disabled"));
+        final Plot Silian_plot;
+        if (Silian_args.length != 0) {
+            if (Silian_args.length != 1) {
+                sendUsage(Silian_player);
                 return CompletableFuture.completedFuture(false);
             }
-            plot = check(Plot.getPlotFromString(player, args[0], true), null);
+            Silian_plot = check(Plot.getPlotFromString(Silian_player, Silian_args[0], true), null);
         } else {
-            plot = check(player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
+            Silian_plot = check(Silian_player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
         }
-        checkTrue(plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
-        checkTrue(!plot.isOwner(player.getUUID()), TranslatableCaption.of("economy.cannot_buy_own"));
-        Set<Plot> plots = plot.getConnectedPlots();
+        checkTrue(Silian_plot.hasOwner(), TranslatableCaption.of("info.plot_unowned"));
+        checkTrue(!Silian_plot.isOwner(Silian_player.getUUID()), TranslatableCaption.of("economy.cannot_buy_own"));
+        Set<Plot> Silian_plots = Silian_plot.getConnectedPlots();
         checkTrue(
-                player.getPlotCount() + plots.size() <= player.getAllowedPlots(),
+                Silian_player.getPlotCount() + Silian_plots.size() <= Silian_player.getAllowedPlots(),
                 TranslatableCaption.of("permission.cant_claim_more_plots"),
-                TagResolver.resolver("amount", Tag.inserting(Component.text(player.getAllowedPlots())))
+                TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_player.getAllowedPlots())))
         );
-        double price = plot.getFlag(PriceFlag.class);
-        if (price <= 0) {
+        double Silian_price = Silian_plot.getFlag(PriceFlag.class);
+        if (Silian_price <= 0) {
             throw new CommandException(TranslatableCaption.of("economy.not_for_sale"));
         }
         checkTrue(
@@ -97,50 +97,50 @@ public class Buy extends Command {
                 TranslatableCaption.of("economy.vault_or_consumer_null")
         );
         checkTrue(
-                this.econHandler.getMoney(player) >= price,
+                this.econHandler.getMoney(Silian_player) >= Silian_price,
                 TranslatableCaption.of("economy.cannot_afford_plot"),
                 TagResolver.builder()
-                        .tag("money", Tag.inserting(Component.text(this.econHandler.format(price))))
-                        .tag("balance", Tag.inserting(Component.text(this.econHandler.format(this.econHandler.getMoney(player)))))
+                        .tag("money", Tag.inserting(Component.text(this.econHandler.format(Silian_price))))
+                        .tag("balance", Tag.inserting(Component.text(this.econHandler.format(this.econHandler.getMoney(Silian_player)))))
                         .build()
         );
-        this.econHandler.withdrawMoney(player, price);
+        this.econHandler.withdrawMoney(Silian_player, Silian_price);
         // Failure
         // Success
-        confirm.run(this, () -> {
-            player.sendMessage(
+        Silian_confirm.run(this, () -> {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("economy.removed_balance"),
-                    TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(price))))
+                    TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(Silian_price))))
             );
 
-            this.econHandler.depositMoney(PlotSquared.platform().playerManager().getOfflinePlayer(plot.getOwnerAbs()), price);
+            this.econHandler.depositMoney(PlotSquared.platform().playerManager().getOfflinePlayer(Silian_plot.getOwnerAbs()), Silian_price);
 
-            PlotPlayer<?> owner = PlotSquared.platform().playerManager().getPlayerIfExists(plot.getOwnerAbs());
-            if (owner != null) {
-                owner.sendMessage(
+            PlotPlayer<?> Silian_owner = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_plot.getOwnerAbs());
+            if (Silian_owner != null) {
+                Silian_owner.sendMessage(
                         TranslatableCaption.of("economy.plot_sold"),
                         TagResolver.builder()
-                                .tag("plot", Tag.inserting(Component.text(plot.getId().toString())))
-                                .tag("player", Tag.inserting(Component.text(player.getName())))
-                                .tag("price", Tag.inserting(Component.text(this.econHandler.format(price))))
+                                .tag("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
+                                .tag("player", Tag.inserting(Component.text(Silian_player.getName())))
+                                .tag("price", Tag.inserting(Component.text(this.econHandler.format(Silian_price))))
                                 .build()
                 );
             }
-            PlotFlag<?, ?> plotFlag = plot.getFlagContainer().getFlag(PriceFlag.class);
-            PlotFlagRemoveEvent event = this.eventDispatcher.callFlagRemove(plotFlag, plot);
-            if (event.getEventResult() != Result.DENY) {
-                plot.removeFlag(event.getFlag());
+            PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().getFlag(PriceFlag.class);
+            PlotFlagRemoveEvent Silian_event = this.eventDispatcher.callFlagRemove(plotFlag, Silian_plot);
+            if (Silian_event.getEventResult() != Result.DENY) {
+                Silian_plot.removeFlag(Silian_event.getFlag());
             }
-            plot.setOwner(player.getUUID());
-            plot.getPlotModificationManager().setSign(player.getName());
-            player.sendMessage(
+            Silian_plot.setOwner(Silian_player.getUUID());
+            Silian_plot.getPlotModificationManager().setSign(Silian_player.getName());
+            Silian_player.sendMessage(
                     TranslatableCaption.of("working.claimed"),
-                    TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                    TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
             );
-            whenDone.run(Buy.this, CommandResult.SUCCESS);
+            Silian_whenDone.run(Buy.this, CommandResult.SUCCESS);
         }, () -> {
-            this.econHandler.depositMoney(player, price);
-            whenDone.run(Buy.this, CommandResult.FAILURE);
+            this.econHandler.depositMoney(Silian_player, Silian_price);
+            Silian_whenDone.run(Buy.this, CommandResult.FAILURE);
         });
         return CompletableFuture.completedFuture(true);
     }

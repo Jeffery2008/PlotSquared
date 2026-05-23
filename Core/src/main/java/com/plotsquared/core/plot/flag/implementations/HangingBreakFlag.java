@@ -27,13 +27,13 @@ public class HangingBreakFlag extends BooleanFlag<HangingBreakFlag> {
     public static final HangingBreakFlag HANGING_BREAK_TRUE = new HangingBreakFlag(true);
     public static final HangingBreakFlag HANGING_BREAK_FALSE = new HangingBreakFlag(false);
 
-    private HangingBreakFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hanging_break"));
+    private HangingBreakFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hanging_break"));
     }
 
     @Override
-    protected HangingBreakFlag flagOf(@NonNull Boolean value) {
-        return value ? HANGING_BREAK_TRUE : HANGING_BREAK_FALSE;
+    protected HangingBreakFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? HANGING_BREAK_TRUE : HANGING_BREAK_FALSE;
     }
 
 }

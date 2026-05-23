@@ -79,91 +79,91 @@ public class ListCmd extends SubCommand {
         this.econHandler = econHandler;
     }
 
-    private String[] getArgumentList(PlotPlayer<?> player) {
-        List<String> args = new ArrayList<>();
-        if (this.econHandler != null && player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
-            args.add("forsale");
+    private String[] getArgumentList(PlotPlayer<?> Silian_player) {
+        List<String> Silian_args = new ArrayList<>();
+        if (this.econHandler != null && Silian_player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
+            Silian_args.add("forsale");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
-            args.add("mine");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
+            Silian_args.add("mine");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
-            args.add("shared");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
+            Silian_args.add("shared");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
-            args.add("world");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
+            Silian_args.add("world");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
-            args.add("top");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
+            Silian_args.add("top");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
-            args.add("all");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
+            Silian_args.add("all");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
-            args.add("unowned");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
+            Silian_args.add("unowned");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_PLAYER)) {
-            args.add("<player>");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_PLAYER)) {
+            Silian_args.add("<player>");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
-            args.add("<world>");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
+            Silian_args.add("<world>");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
-            args.add("done");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
+            Silian_args.add("done");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
-            args.add("expired");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
+            Silian_args.add("expired");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_FUZZY)) {
-            args.add("fuzzy <search...>");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_FUZZY)) {
+            Silian_args.add("fuzzy <search...>");
         }
-        return args.toArray(new String[args.size()]);
+        return Silian_args.toArray(new String[Silian_args.size()]);
     }
 
-    public void noArgs(PlotPlayer<?> player) {
-        player.sendMessage(
+    public void noArgs(PlotPlayer<?> Silian_player) {
+        Silian_player.sendMessage(
                 TranslatableCaption.of("commandconfig.subcommand_set_options_header"),
-                TagResolver.resolver("values", Tag.inserting(Component.text(Arrays.toString(getArgumentList(player)))))
+                TagResolver.resolver("values", Tag.inserting(Component.text(Arrays.toString(getArgumentList(Silian_player)))))
         );
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        if (args.length < 1) {
-            noArgs(player);
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length < 1) {
+            noArgs(Silian_player);
             return false;
         }
 
-        final int page;
-        if (args.length > 1) {
-            int tempPage = -1;
+        final int Silian_page;
+        if (Silian_args.length > 1) {
+            int Silian_tempPage = -1;
             try {
-                tempPage = Integer.parseInt(args[args.length - 1]);
-                --tempPage;
-                if (tempPage < 0) {
-                    tempPage = 0;
+                Silian_tempPage = Integer.parseInt(Silian_args[Silian_args.length - 1]);
+                --Silian_tempPage;
+                if (Silian_tempPage < 0) {
+                    Silian_tempPage = 0;
                 }
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException Silian_ignored) {
             }
-            page = tempPage;
+            Silian_page = Silian_tempPage;
         } else {
-            page = 0;
+            Silian_page = 0;
         }
 
-        String world = player.getLocation().getWorldName();
-        PlotArea area = player.getApplicablePlotArea();
-        String arg = args[0].toLowerCase();
-        final boolean[] sort = new boolean[]{true};
+        String Silian_world = Silian_player.getLocation().getWorldName();
+        PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+        String Silian_arg = Silian_args[0].toLowerCase();
+        final boolean[] Silian_sort = new boolean[]{true};
 
-        final Consumer<PlotQuery> plotConsumer = query -> {
-            if (query == null) {
-                player.sendMessage(
+        final Consumer<PlotQuery> Silian_plotConsumer = Silian_query -> {
+            if (Silian_query == null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.did_you_mean"),
                         TagResolver.resolver(
                                 "value",
                                 Tag.inserting(Component.text(
                                         new StringComparison<>(
-                                                args[0],
+                                                Silian_args[0],
                                                 new String[]{"mine", "shared", "world", "all"}
                                         ).getBestMatch()
                                 ))
@@ -172,143 +172,143 @@ public class ListCmd extends SubCommand {
                 return;
             }
 
-            if (area != null) {
-                query.relativeToArea(area);
+            if (Silian_area != null) {
+                Silian_query.relativeToArea(Silian_area);
             }
 
-            if (sort[0]) {
-                query.withSortingStrategy(SortingStrategy.SORT_BY_CREATION);
+            if (Silian_sort[0]) {
+                Silian_query.withSortingStrategy(SortingStrategy.SORT_BY_CREATION);
             }
 
-            final List<Plot> plots = query.asList();
+            final List<Plot> Silian_plots = Silian_query.asList();
 
-            if (plots.isEmpty()) {
-                player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+            if (Silian_plots.isEmpty()) {
+                Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
                 return;
             }
-            displayPlots(player, plots, 12, page, args);
+            displayPlots(Silian_player, Silian_plots, 12, Silian_page, Silian_args);
         };
 
-        switch (arg) {
+        switch (Silian_arg) {
             case "mine" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.mine")))
                     );
                     return false;
                 }
-                sort[0] = false;
-                plotConsumer.accept(PlotQuery
+                Silian_sort[0] = false;
+                Silian_plotConsumer.accept(PlotQuery
                         .newQuery()
-                        .ownersInclude(player)
+                        .ownersInclude(Silian_player)
                         .whereBasePlot()
                         .withSortingStrategy(SortingStrategy.SORT_BY_TEMP));
             }
             case "shared" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.shared")))
                     );
                     return false;
                 }
-                plotConsumer.accept(PlotQuery
+                Silian_plotConsumer.accept(PlotQuery
                         .newQuery()
-                        .withMember(player.getUUID())
-                        .thatPasses(plot -> !plot.isOwnerAbs(player.getUUID())));
+                        .withMember(Silian_player.getUUID())
+                        .thatPasses(Silian_plot -> !Silian_plot.isOwnerAbs(Silian_player.getUUID())));
             }
             case "world" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world")))
                     );
                     return false;
                 }
-                if (!player.hasPermission("plots.list.world." + world)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission("plots.list.world." + Silian_world)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
-                            TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + world)))
+                            TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + Silian_world)))
                     );
                     return false;
                 }
-                plotConsumer.accept(PlotQuery.newQuery().inWorld(world));
+                Silian_plotConsumer.accept(PlotQuery.newQuery().inWorld(Silian_world));
             }
             case "expired" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.expired")))
                     );
                     return false;
                 }
                 if (PlotSquared.platform().expireManager() == null) {
-                    plotConsumer.accept(PlotQuery.newQuery().noPlots());
+                    Silian_plotConsumer.accept(PlotQuery.newQuery().noPlots());
                 } else {
-                    plotConsumer.accept(PlotQuery.newQuery().expiredPlots());
+                    Silian_plotConsumer.accept(PlotQuery.newQuery().expiredPlots());
                 }
             }
             case "area" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_AREA)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_AREA)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.area")))
                     );
                     return false;
                 }
-                if (!player.hasPermission("plots.list.world." + world)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission("plots.list.world." + Silian_world)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
-                            TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + world)))
+                            TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + Silian_world)))
                     );
                     return false;
                 }
-                if (area == null) {
-                    plotConsumer.accept(PlotQuery.newQuery().noPlots());
+                if (Silian_area == null) {
+                    Silian_plotConsumer.accept(PlotQuery.newQuery().noPlots());
                 } else {
-                    plotConsumer.accept(PlotQuery.newQuery().inArea(area));
+                    Silian_plotConsumer.accept(PlotQuery.newQuery().inArea(Silian_area));
                 }
             }
             case "all" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.all")))
                     );
                     return false;
                 }
-                plotConsumer.accept(PlotQuery.newQuery().allPlots());
+                Silian_plotConsumer.accept(PlotQuery.newQuery().allPlots());
             }
             case "done" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.done")))
                     );
                     return false;
                 }
-                sort[0] = false;
-                plotConsumer.accept(PlotQuery
+                Silian_sort[0] = false;
+                Silian_plotConsumer.accept(PlotQuery
                         .newQuery()
                         .allPlots()
                         .thatPasses(DoneFlag::isDone)
                         .withSortingStrategy(SortingStrategy.SORT_BY_DONE));
             }
             case "top" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.top")))
                     );
                     return false;
                 }
-                sort[0] = false;
-                plotConsumer.accept(PlotQuery.newQuery().allPlots().withSortingStrategy(SortingStrategy.SORT_BY_RATING));
+                Silian_sort[0] = false;
+                Silian_plotConsumer.accept(PlotQuery.newQuery().allPlots().withSortingStrategy(SortingStrategy.SORT_BY_RATING));
             }
             case "forsale" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.forsale")))
                     );
@@ -317,88 +317,88 @@ public class ListCmd extends SubCommand {
                 if (this.econHandler.isSupported()) {
                     break;
                 }
-                plotConsumer.accept(PlotQuery.newQuery().allPlots().thatPasses(plot -> plot.getFlag(PriceFlag.class) > 0));
+                Silian_plotConsumer.accept(PlotQuery.newQuery().allPlots().thatPasses(Silian_plot -> Silian_plot.getFlag(PriceFlag.class) > 0));
             }
             case "unowned" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.unowned")))
                     );
                     return false;
                 }
-                plotConsumer.accept(PlotQuery.newQuery().allPlots().thatPasses(plot -> plot.getOwner() == null));
+                Silian_plotConsumer.accept(PlotQuery.newQuery().allPlots().thatPasses(Silian_plot -> Silian_plot.getOwner() == null));
             }
             case "fuzzy" -> {
-                if (!player.hasPermission(Permission.PERMISSION_LIST_FUZZY)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_FUZZY)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.fuzzy")))
                     );
                     return false;
                 }
-                if (args.length < (page == -1 ? 2 : 3)) {
-                    player.sendMessage(
+                if (Silian_args.length < (Silian_page == -1 ? 2 : 3)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot list fuzzy <search...> [#]")))
                     );
                     return false;
                 }
-                String term;
-                if (MathMan.isInteger(args[args.length - 1])) {
-                    term = StringMan.join(Arrays.copyOfRange(args, 1, args.length - 1), " ");
+                String Silian_term;
+                if (MathMan.isInteger(Silian_args[Silian_args.length - 1])) {
+                    Silian_term = StringMan.join(Arrays.copyOfRange(Silian_args, 1, Silian_args.length - 1), " ");
                 } else {
-                    term = StringMan.join(Arrays.copyOfRange(args, 1, args.length), " ");
+                    Silian_term = StringMan.join(Arrays.copyOfRange(Silian_args, 1, Silian_args.length), " ");
                 }
-                sort[0] = false;
-                plotConsumer.accept(PlotQuery.newQuery().plotsBySearch(term));
+                Silian_sort[0] = false;
+                Silian_plotConsumer.accept(PlotQuery.newQuery().plotsBySearch(Silian_term));
             }
             default -> {
-                if (this.plotAreaManager.hasPlotArea(args[0])) {
-                    if (!player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
-                        player.sendMessage(
+                if (this.plotAreaManager.hasPlotArea(Silian_args[0])) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world")))
                         );
                         return false;
                     }
-                    if (!player.hasPermission("plots.list.world." + args[0])) {
-                        player.sendMessage(
+                    if (!Silian_player.hasPermission("plots.list.world." + Silian_args[0])) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
-                                TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + args[0])))
+                                TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.world." + Silian_args[0])))
                         );
                         return false;
                     }
-                    plotConsumer.accept(PlotQuery.newQuery().inWorld(args[0]));
+                    Silian_plotConsumer.accept(PlotQuery.newQuery().inWorld(Silian_args[0]));
                     break;
                 }
-                PlotSquared.get().getImpromptuUUIDPipeline().getSingle(args[0], (uuid, throwable) -> {
-                    if (throwable instanceof TimeoutException) {
-                        player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                    } else if (throwable != null) {
-                        if (uuid == null) {
+                PlotSquared.get().getImpromptuUUIDPipeline().getSingle(Silian_args[0], (Silian_uuid, Silian_throwable) -> {
+                    if (Silian_throwable instanceof TimeoutException) {
+                        Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                    } else if (Silian_throwable != null) {
+                        if (Silian_uuid == null) {
                             try {
-                                uuid = UUID.fromString(args[0]);
-                            } catch (Exception ignored) {
+                                Silian_uuid = UUID.fromString(Silian_args[0]);
+                            } catch (Exception Silian_ignored) {
                             }
                         }
                     }
-                    if (uuid == null) {
-                        player.sendMessage(
+                    if (Silian_uuid == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                         );
                     } else {
-                        if (!player.hasPermission(Permission.PERMISSION_LIST_PLAYER)) {
-                            player.sendMessage(
+                        if (!Silian_player.hasPermission(Permission.PERMISSION_LIST_PLAYER)) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("permission.no_permission"),
                                     TagResolver.resolver("node", Tag.inserting(Component.text("plots.list.player")))
                             );
                         } else {
-                            sort[0] = false;
-                            plotConsumer.accept(PlotQuery
+                            Silian_sort[0] = false;
+                            Silian_plotConsumer.accept(PlotQuery
                                     .newQuery()
-                                    .ownersInclude(uuid)
+                                    .ownersInclude(Silian_uuid)
                                     .whereBasePlot()
                                     .withSortingStrategy(SortingStrategy.SORT_BY_TEMP));
                         }
@@ -410,162 +410,162 @@ public class ListCmd extends SubCommand {
         return true;
     }
 
-    public void displayPlots(final PlotPlayer<?> player, List<Plot> plots, int pageSize, int page, String[] args) {
+    public void displayPlots(final PlotPlayer<?> Silian_player, List<Plot> Silian_plots, int Silian_pageSize, int Silian_page, String[] Silian_args) {
         // Header
-        plots.removeIf(plot -> !plot.isBasePlot());
-        this.paginate(player, plots, pageSize, page, new RunnableVal3<>() {
+        Silian_plots.removeIf(Silian_plot -> !Silian_plot.isBasePlot());
+        this.paginate(Silian_player, Silian_plots, Silian_pageSize, Silian_page, new RunnableVal3<>() {
             @Override
-            public void run(Integer i, Plot plot, CaptionHolder caption) {
-                Caption color;
-                if (plot.getOwner() == null) {
-                    color = TranslatableCaption.of("info.plot_list_no_owner");
-                } else if (plot.isOwner(player.getUUID()) || plot.getOwner().equals(DBFunc.EVERYONE)) {
-                    color = TranslatableCaption.of("info.plot_list_owned_by");
-                } else if (plot.isAdded(player.getUUID())) {
-                    color = TranslatableCaption.of("info.plot_list_added_to");
-                } else if (plot.isDenied(player.getUUID())) {
-                    color = TranslatableCaption.of("info.plot_list_denied_on");
+            public void run(Integer Silian_i, Plot Silian_plot, CaptionHolder Silian_caption) {
+                Caption Silian_color;
+                if (Silian_plot.getOwner() == null) {
+                    Silian_color = TranslatableCaption.of("info.plot_list_no_owner");
+                } else if (Silian_plot.isOwner(Silian_player.getUUID()) || Silian_plot.getOwner().equals(DBFunc.EVERYONE)) {
+                    Silian_color = TranslatableCaption.of("info.plot_list_owned_by");
+                } else if (Silian_plot.isAdded(Silian_player.getUUID())) {
+                    Silian_color = TranslatableCaption.of("info.plot_list_added_to");
+                } else if (Silian_plot.isDenied(Silian_player.getUUID())) {
+                    Silian_color = TranslatableCaption.of("info.plot_list_denied_on");
                 } else {
-                    color = TranslatableCaption.of("info.plot_list_default");
+                    Silian_color = TranslatableCaption.of("info.plot_list_default");
                 }
-                Component trusted = MINI_MESSAGE.deserialize(
-                        TranslatableCaption.of("info.plot_info_trusted").getComponent(player),
-                        TagResolver.resolver("trusted", Tag.inserting(PlayerManager.getPlayerList(plot.getTrusted(), player)))
+                Component Silian_trusted = MINI_MESSAGE.deserialize(
+                        TranslatableCaption.of("info.plot_info_trusted").getComponent(Silian_player),
+                        TagResolver.resolver("trusted", Tag.inserting(PlayerManager.getPlayerList(Silian_plot.getTrusted(), Silian_player)))
                 );
-                Component members = MINI_MESSAGE.deserialize(
-                        TranslatableCaption.of("info.plot_info_members").getComponent(player),
-                        TagResolver.resolver("members", Tag.inserting(PlayerManager.getPlayerList(plot.getMembers(), player)))
+                Component Silian_members = MINI_MESSAGE.deserialize(
+                        TranslatableCaption.of("info.plot_info_members").getComponent(Silian_player),
+                        TagResolver.resolver("members", Tag.inserting(PlayerManager.getPlayerList(Silian_plot.getMembers(), Silian_player)))
                 );
-                TagResolver.Builder finalResolver = TagResolver.builder();
-                finalResolver.tag(
+                TagResolver.Builder Silian_finalResolver = TagResolver.builder();
+                Silian_finalResolver.tag(
                         "command_tp",
-                        Tag.preProcessParsed("/plot visit " + plot.getArea() + ";" + plot.getId())
+                        Tag.preProcessParsed("/plot visit " + Silian_plot.getArea() + ";" + Silian_plot.getId())
                 );
-                finalResolver.tag(
+                Silian_finalResolver.tag(
                         "command_info",
-                        Tag.preProcessParsed("/plot info " + plot.getArea() + ";" + plot.getId())
+                        Tag.preProcessParsed("/plot info " + Silian_plot.getArea() + ";" + Silian_plot.getId())
                 );
-                finalResolver.tag("hover_info", Tag.inserting(
+                Silian_finalResolver.tag("hover_info", Tag.inserting(
                         Component.text()
-                                .append(trusted)
+                                .append(Silian_trusted)
                                 .append(Component.newline())
-                                .append(members)
+                                .append(Silian_members)
                                 .asComponent()
                 ));
-                finalResolver.tag("number", Tag.inserting(Component.text(i)));
-                finalResolver.tag("plot", Tag.inserting(MINI_MESSAGE.deserialize(
-                        color.getComponent(player), TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                Silian_finalResolver.tag("number", Tag.inserting(Component.text(Silian_i)));
+                Silian_finalResolver.tag("plot", Tag.inserting(MINI_MESSAGE.deserialize(
+                        Silian_color.getComponent(Silian_player), TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                 )));
-                String prefix = "";
-                String online = TranslatableCaption.of("info.plot_list_player_online").getComponent(player);
-                String offline = TranslatableCaption.of("info.plot_list_player_offline").getComponent(player);
-                String unknown = TranslatableCaption.of("info.plot_list_player_unknown").getComponent(player);
-                String server = TranslatableCaption.of("info.plot_list_player_server").getComponent(player);
-                String everyone = TranslatableCaption.of("info.plot_list_player_everyone").getComponent(player);
-                TextComponent.Builder builder = Component.text();
-                if (plot.getFlag(ServerPlotFlag.class)) {
-                    TagResolver serverResolver = TagResolver.resolver(
+                String Silian_prefix = "";
+                String Silian_online = TranslatableCaption.of("info.plot_list_player_online").getComponent(Silian_player);
+                String Silian_offline = TranslatableCaption.of("info.plot_list_player_offline").getComponent(Silian_player);
+                String Silian_unknown = TranslatableCaption.of("info.plot_list_player_unknown").getComponent(Silian_player);
+                String Silian_server = TranslatableCaption.of("info.plot_list_player_server").getComponent(Silian_player);
+                String Silian_everyone = TranslatableCaption.of("info.plot_list_player_everyone").getComponent(Silian_player);
+                TextComponent.Builder Silian_builder = Component.text();
+                if (Silian_plot.getFlag(ServerPlotFlag.class)) {
+                    TagResolver Silian_serverResolver = TagResolver.resolver(
                             "info.server",
-                            Tag.inserting(TranslatableCaption.of("info.server").toComponent(player))
+                            Tag.inserting(TranslatableCaption.of("info.server").toComponent(Silian_player))
                     );
-                    builder.append(MINI_MESSAGE.deserialize(server, serverResolver));
+                    Silian_builder.append(MINI_MESSAGE.deserialize(Silian_server, Silian_serverResolver));
                 } else {
                     try {
-                        final List<UUIDMapping> names = PlotSquared.get().getImpromptuUUIDPipeline().getNames(plot.getOwners())
+                        final List<UUIDMapping> Silian_names = PlotSquared.get().getImpromptuUUIDPipeline().getNames(Silian_plot.getOwners())
                                 .get(Settings.UUID.BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS);
-                        for (final UUIDMapping uuidMapping : names) {
-                            PlotPlayer<?> pp = PlotSquared.platform().playerManager().getPlayerIfExists(uuidMapping.uuid());
-                            TagResolver resolver = TagResolver.builder()
-                                    .tag("prefix", Tag.inserting(Component.text(prefix)))
-                                    .tag("player", Tag.inserting(Component.text(uuidMapping.username())))
+                        for (final UUIDMapping Silian_uuidMapping : Silian_names) {
+                            PlotPlayer<?> Silian_pp = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuidMapping.uuid());
+                            TagResolver Silian_resolver = TagResolver.builder()
+                                    .tag("prefix", Tag.inserting(Component.text(Silian_prefix)))
+                                    .tag("player", Tag.inserting(Component.text(Silian_uuidMapping.username())))
                                     .build();
-                            if (pp != null) {
-                                builder.append(MINI_MESSAGE.deserialize(online, resolver));
-                            } else if (uuidMapping.username().equalsIgnoreCase("unknown")) {
-                                TagResolver unknownResolver = TagResolver.resolver(
+                            if (Silian_pp != null) {
+                                Silian_builder.append(MINI_MESSAGE.deserialize(Silian_online, Silian_resolver));
+                            } else if (Silian_uuidMapping.username().equalsIgnoreCase("unknown")) {
+                                TagResolver Silian_unknownResolver = TagResolver.resolver(
                                         "info.unknown",
-                                        Tag.inserting(TranslatableCaption.of("info.unknown").toComponent(player))
+                                        Tag.inserting(TranslatableCaption.of("info.unknown").toComponent(Silian_player))
                                 );
-                                builder.append(MINI_MESSAGE.deserialize(unknown, unknownResolver));
-                            } else if (uuidMapping.uuid().equals(DBFunc.EVERYONE)) {
-                                TagResolver everyoneResolver = TagResolver.resolver(
+                                Silian_builder.append(MINI_MESSAGE.deserialize(Silian_unknown, Silian_unknownResolver));
+                            } else if (Silian_uuidMapping.uuid().equals(DBFunc.EVERYONE)) {
+                                TagResolver Silian_everyoneResolver = TagResolver.resolver(
                                         "info.everyone",
-                                        Tag.inserting(TranslatableCaption.of("info.everyone").toComponent(player))
+                                        Tag.inserting(TranslatableCaption.of("info.everyone").toComponent(Silian_player))
                                 );
-                                builder.append(MINI_MESSAGE.deserialize(everyone, everyoneResolver));
+                                Silian_builder.append(MINI_MESSAGE.deserialize(Silian_everyone, Silian_everyoneResolver));
                             } else {
-                                builder.append(MINI_MESSAGE.deserialize(offline, resolver));
+                                Silian_builder.append(MINI_MESSAGE.deserialize(Silian_offline, Silian_resolver));
                             }
-                            prefix = ", ";
+                            Silian_prefix = ", ";
                         }
-                    } catch (InterruptedException | ExecutionException e) {
-                        final StringBuilder playerBuilder = new StringBuilder();
-                        final Iterator<UUID> uuidIterator = plot.getOwners().iterator();
-                        while (uuidIterator.hasNext()) {
-                            final UUID uuid = uuidIterator.next();
-                            playerBuilder.append(uuid);
-                            if (uuidIterator.hasNext()) {
-                                playerBuilder.append(", ");
+                    } catch (InterruptedException | ExecutionException Silian_e) {
+                        final StringBuilder Silian_playerBuilder = new StringBuilder();
+                        final Iterator<UUID> Silian_uuidIterator = Silian_plot.getOwners().iterator();
+                        while (Silian_uuidIterator.hasNext()) {
+                            final UUID Silian_uuid = Silian_uuidIterator.next();
+                            Silian_playerBuilder.append(Silian_uuid);
+                            if (Silian_uuidIterator.hasNext()) {
+                                Silian_playerBuilder.append(", ");
                             }
                         }
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(playerBuilder.toString())))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_playerBuilder.toString())))
                         );
-                    } catch (TimeoutException e) {
-                        player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                    } catch (TimeoutException Silian_e) {
+                        Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
                     }
                 }
-                finalResolver.tag("players", Tag.inserting(builder.asComponent()));
-                finalResolver.tag("size", Tag.inserting(Component.text(plot.getConnectedPlots().size())));
-                caption.set(TranslatableCaption.of("info.plot_list_item"));
-                caption.setTagResolvers(finalResolver.build());
+                Silian_finalResolver.tag("players", Tag.inserting(Silian_builder.asComponent()));
+                Silian_finalResolver.tag("size", Tag.inserting(Component.text(Silian_plot.getConnectedPlots().size())));
+                Silian_caption.set(TranslatableCaption.of("info.plot_list_item"));
+                Silian_caption.setTagResolvers(Silian_finalResolver.build());
             }
-        }, "/plot list " + args[0], TranslatableCaption.of("list.plot_list_header_paged"));
+        }, "/plot list " + Silian_args[0], TranslatableCaption.of("list.plot_list_header_paged"));
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        final List<String> completions = new LinkedList<>();
-        if (this.econHandler.isSupported() && player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
-            completions.add("forsale");
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        final List<String> Silian_completions = new LinkedList<>();
+        if (this.econHandler.isSupported() && Silian_player.hasPermission(Permission.PERMISSION_LIST_FOR_SALE)) {
+            Silian_completions.add("forsale");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
-            completions.add("mine");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_MINE)) {
+            Silian_completions.add("mine");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
-            completions.add("shared");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_SHARED)) {
+            Silian_completions.add("shared");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
-            completions.addAll(PlotSquared.platform().worldManager().getWorlds());
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_WORLD)) {
+            Silian_completions.addAll(PlotSquared.platform().worldManager().getWorlds());
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
-            completions.add("top");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_TOP)) {
+            Silian_completions.add("top");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
-            completions.add("all");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_ALL)) {
+            Silian_completions.add("all");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
-            completions.add("unowned");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_UNOWNED)) {
+            Silian_completions.add("unowned");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
-            completions.add("done");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_DONE)) {
+            Silian_completions.add("done");
         }
-        if (player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
-            completions.add("expired");
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_EXPIRED)) {
+            Silian_completions.add("expired");
         }
 
-        final List<Command> commands = completions.stream().filter(completion -> completion
+        final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                         .toLowerCase()
-                        .startsWith(args[0].toLowerCase()))
-                .map(completion -> new Command(null, true, completion, "", RequiredType.NONE, CommandCategory.TELEPORT) {
+                        .startsWith(Silian_args[0].toLowerCase()))
+                .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.NONE, CommandCategory.TELEPORT) {
                 }).collect(Collectors.toCollection(LinkedList::new));
 
-        if (player.hasPermission(Permission.PERMISSION_LIST_PLAYER) && args[0].length() > 0) {
-            commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+        if (Silian_player.hasPermission(Permission.PERMISSION_LIST_PLAYER) && Silian_args[0].length() > 0) {
+            Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
         }
 
-        return commands;
+        return Silian_commands;
     }
 
 }

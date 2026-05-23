@@ -27,13 +27,13 @@ public class PveFlag extends BooleanFlag<PveFlag> {
     public static final PveFlag PVE_TRUE = new PveFlag(true);
     public static final PveFlag PVE_FALSE = new PveFlag(false);
 
-    private PveFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_pve"));
+    private PveFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_pve"));
     }
 
     @Override
-    protected PveFlag flagOf(@NonNull Boolean value) {
-        return value ? PVE_TRUE : PVE_FALSE;
+    protected PveFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? PVE_TRUE : PVE_FALSE;
     }
 
 }

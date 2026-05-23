@@ -58,79 +58,79 @@ public class Grant extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            final PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            final PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
         checkTrue(
-                args.length >= 1 && args.length <= 2,
+                Silian_args.length >= 1 && Silian_args.length <= 2,
                 TranslatableCaption.of("commandconfig.command_syntax"),
                 TagResolver.resolver("value", Tag.inserting(Component.text("/plot grant <check | add> [player]")))
         );
-        final String arg0 = args[0].toLowerCase();
-        switch (arg0) {
+        final String Silian_arg0 = Silian_args[0].toLowerCase();
+        switch (Silian_arg0) {
             case "add", "check" -> {
-                if (!player.hasPermission(Permission.PERMISSION_GRANT.format(arg0))) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_GRANT.format(Silian_arg0))) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
-                            TagResolver.resolver("node", Tag.inserting(Component.text(Permission.PERMISSION_GRANT.format(arg0))))
+                            TagResolver.resolver("node", Tag.inserting(Component.text(Permission.PERMISSION_GRANT.format(Silian_arg0))))
                     );
                     return CompletableFuture.completedFuture(false);
                 }
-                if (args.length != 2) {
+                if (Silian_args.length != 2) {
                     break;
                 }
-                PlayerManager.getUUIDsFromString(args[1], (uuids, throwable) -> {
-                    if (throwable instanceof TimeoutException) {
-                        player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                    } else if (throwable != null || uuids.size() != 1) {
-                        player.sendMessage(
+                PlayerManager.getUUIDsFromString(Silian_args[1], (Silian_uuids, Silian_throwable) -> {
+                    if (Silian_throwable instanceof TimeoutException) {
+                        Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                    } else if (Silian_throwable != null || Silian_uuids.size() != 1) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(String.valueOf(uuids))))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(String.valueOf(Silian_uuids))))
                         );
                     } else {
-                        final UUID uuid = uuids.iterator().next();
-                        PlotPlayer<?> pp = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                        if (pp != null) {
-                            try (final MetaDataAccess<Integer> access = pp.accessPersistentMetaData(
+                        final UUID Silian_uuid = Silian_uuids.iterator().next();
+                        PlotPlayer<?> Silian_pp = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                        if (Silian_pp != null) {
+                            try (final MetaDataAccess<Integer> Silian_access = Silian_pp.accessPersistentMetaData(
                                     PlayerMetaDataKeys.PERSISTENT_GRANTED_PLOTS)) {
-                                if (args[0].equalsIgnoreCase("check")) {
-                                    player.sendMessage(
+                                if (Silian_args[0].equalsIgnoreCase("check")) {
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("grants.granted_plots"),
-                                            TagResolver.resolver("amount", Tag.inserting(Component.text(access.get().orElse(0))))
+                                            TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_access.get().orElse(0))))
                                     );
                                 } else {
-                                    access.set(access.get().orElse(0) + 1);
+                                    Silian_access.set(Silian_access.get().orElse(0) + 1);
                                 }
                             }
                         } else {
-                            DBFunc.getPersistentMeta(uuid, new RunnableVal<>() {
+                            DBFunc.getPersistentMeta(Silian_uuid, new RunnableVal<>() {
                                 @Override
-                                public void run(Map<String, byte[]> value) {
-                                    final byte[] array = value.get("grantedPlots");
-                                    if (arg0.equals("check")) { // check
+                                public void run(Map<String, byte[]> Silian_value) {
+                                    final byte[] Silian_array = Silian_value.get("grantedPlots");
+                                    if (Silian_arg0.equals("check")) { // check
                                         int granted;
-                                        if (array == null) {
+                                        if (Silian_array == null) {
                                             granted = 0;
                                         } else {
-                                            granted = Ints.fromByteArray(array);
+                                            granted = Ints.fromByteArray(Silian_array);
                                         }
-                                        player.sendMessage(
+                                        Silian_player.sendMessage(
                                                 TranslatableCaption.of("grants.granted_plots"),
                                                 TagResolver.resolver("amount", Tag.inserting(Component.text(granted)))
                                         );
                                     } else { // add
                                         int amount;
-                                        if (array == null) {
+                                        if (Silian_array == null) {
                                             amount = 1;
                                         } else {
-                                            amount = 1 + Ints.fromByteArray(array);
+                                            amount = 1 + Ints.fromByteArray(Silian_array);
                                         }
-                                        boolean replace = array != null;
-                                        String key = "grantedPlots";
-                                        byte[] rawData = Ints.toByteArray(amount);
-                                        DBFunc.addPersistentMeta(uuid, key, rawData, replace);
-                                        player.sendMessage(
+                                        boolean Silian_replace = Silian_array != null;
+                                        String Silian_key = "grantedPlots";
+                                        byte[] Silian_rawData = Ints.toByteArray(amount);
+                                        DBFunc.addPersistentMeta(Silian_uuid, Silian_key, Silian_rawData, Silian_replace);
+                                        Silian_player.sendMessage(
                                                 TranslatableCaption.of("grants.added"),
                                                 TagResolver.resolver("grants", Tag.inserting(Component.text(amount)))
                                         );
@@ -143,38 +143,38 @@ public class Grant extends Command {
                 return CompletableFuture.completedFuture(true);
             }
         }
-        sendUsage(player);
+        sendUsage(Silian_player);
         return CompletableFuture.completedFuture(true);
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_GRANT_ADD)) {
-                completions.add("add");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_GRANT_ADD)) {
+                Silian_completions.add("add");
             }
-            if (player.hasPermission(Permission.PERMISSION_GRANT_CHECK)) {
-                completions.add("check");
+            if (Silian_player.hasPermission(Permission.PERMISSION_GRANT_CHECK)) {
+                Silian_completions.add("check");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(
                             null,
                             true,
-                            completion,
+                            Silian_completion,
                             "",
                             RequiredType.NONE,
                             CommandCategory.ADMINISTRATION
                     ) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_GRANT_SINGLE) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_GRANT_SINGLE) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

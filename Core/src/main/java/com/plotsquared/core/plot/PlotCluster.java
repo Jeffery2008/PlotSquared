@@ -67,8 +67,8 @@ public class PlotCluster {
         return this.pos1;
     }
 
-    public void setP1(PlotId id) {
-        this.pos1 = id;
+    public void setP1(PlotId Silian_id) {
+        this.pos1 = Silian_id;
         setRegion();
     }
 
@@ -76,8 +76,8 @@ public class PlotCluster {
         return this.pos2;
     }
 
-    public void setP2(PlotId id) {
-        this.pos2 = id;
+    public void setP2(PlotId Silian_id) {
+        this.pos2 = Silian_id;
         setRegion();
     }
 
@@ -97,18 +97,18 @@ public class PlotCluster {
         return this.region;
     }
 
-    public boolean isOwner(UUID uuid) {
-        return uuid.equals(owner);
+    public boolean isOwner(UUID Silian_uuid) {
+        return Silian_uuid.equals(owner);
     }
 
-    public boolean isAdded(UUID uuid) {
-        return this.owner.equals(uuid) || this.invited.contains(uuid) || this.invited
-                .contains(DBFunc.EVERYONE) || this.helpers.contains(uuid) || this.helpers
+    public boolean isAdded(UUID Silian_uuid) {
+        return this.owner.equals(Silian_uuid) || this.invited.contains(Silian_uuid) || this.invited
+                .contains(DBFunc.EVERYONE) || this.helpers.contains(Silian_uuid) || this.helpers
                 .contains(DBFunc.EVERYONE);
     }
 
-    public boolean hasHelperRights(UUID uuid) {
-        return this.owner.equals(uuid) || this.helpers.contains(uuid) || this.helpers
+    public boolean hasHelperRights(UUID Silian_uuid) {
+        return this.owner.equals(Silian_uuid) || this.helpers.contains(Silian_uuid) || this.helpers
                 .contains(DBFunc.EVERYONE);
     }
 
@@ -125,12 +125,12 @@ public class PlotCluster {
         return (1 + this.pos2.getX() - this.pos1.getX()) * (1 + this.pos2.getY() - this.pos1.getY());
     }
 
-    public void setArea(PlotArea plotArea) {
+    public void setArea(PlotArea Silian_plotArea) {
         if (this.area != null) {
             this.area.removeCluster(this);
         }
-        this.area = plotArea;
-        plotArea.addCluster(this);
+        this.area = Silian_plotArea;
+        Silian_plotArea.addCluster(this);
     }
 
     @Override
@@ -139,19 +139,19 @@ public class PlotCluster {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null) {
+        if (Silian_obj == null) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (getClass() != Silian_obj.getClass()) {
             return false;
         }
-        PlotCluster other = (PlotCluster) obj;
-        return this.pos1.equals(other.pos1) && this.pos2.equals(other.pos2) && this.area
-                .equals(other.area);
+        PlotCluster Silian_other = (PlotCluster) Silian_obj;
+        return this.pos1.equals(Silian_other.pos1) && this.pos2.equals(Silian_other.pos2) && this.area
+                .equals(Silian_other.area);
     }
 
     @Override
@@ -159,42 +159,42 @@ public class PlotCluster {
         return this.area + ";" + this.pos1.toString() + ";" + this.pos2.toString();
     }
 
-    public void getHome(final @NonNull Consumer<Location> result) {
-        final BlockLoc home = this.settings.getPosition();
-        Consumer<Location> locationConsumer = toReturn ->
-                PlotSquared.platform().worldUtil().getHighestBlock(this.area.getWorldName(), toReturn.getX(), toReturn.getZ(),
-                        highest -> {
-                            if (highest <= area.getMinBuildHeight()) {
-                                highest = 63;
+    public void getHome(final @NonNull Consumer<Location> Silian_result) {
+        final BlockLoc Silian_home = this.settings.getPosition();
+        Consumer<Location> Silian_locationConsumer = Silian_toReturn ->
+                PlotSquared.platform().worldUtil().getHighestBlock(this.area.getWorldName(), Silian_toReturn.getX(), Silian_toReturn.getZ(),
+                        Silian_highest -> {
+                            if (Silian_highest <= area.getMinBuildHeight()) {
+                                Silian_highest = 63;
                             }
-                            if (highest > toReturn.getY()) {
-                                result.accept(toReturn.withY(1 + highest));
+                            if (Silian_highest > Silian_toReturn.getY()) {
+                                Silian_result.accept(Silian_toReturn.withY(1 + Silian_highest));
                             } else {
-                                result.accept(toReturn);
+                                Silian_result.accept(Silian_toReturn);
                             }
                         }
                 );
-        if (home.getY() == Integer.MIN_VALUE) {
+        if (Silian_home.getY() == Integer.MIN_VALUE) {
             // default pos
-            Plot center = getCenterPlot();
-            center.getHome(location -> {
-                Location toReturn = location;
-                if (toReturn.getY() <= area.getMinBuildHeight()) {
-                    PlotManager manager = this.area.getPlotManager();
-                    Location locationSign = manager.getSignLoc(center);
-                    toReturn = toReturn.withY(locationSign.getY());
+            Plot Silian_center = getCenterPlot();
+            Silian_center.getHome(Silian_location -> {
+                Location Silian_toReturn = Silian_location;
+                if (Silian_toReturn.getY() <= area.getMinBuildHeight()) {
+                    PlotManager Silian_manager = this.area.getPlotManager();
+                    Location Silian_locationSign = Silian_manager.getSignLoc(Silian_center);
+                    Silian_toReturn = Silian_toReturn.withY(Silian_locationSign.getY());
                 }
-                locationConsumer.accept(toReturn);
+                Silian_locationConsumer.accept(Silian_toReturn);
             });
         } else {
-            locationConsumer.accept(getClusterBottom().add(home.getX(), home.getY(), home.getZ()));
+            Silian_locationConsumer.accept(getClusterBottom().add(Silian_home.getX(), Silian_home.getY(), Silian_home.getZ()));
         }
     }
 
     public @NonNull PlotId getCenterPlotId() {
-        final PlotId bot = getP1();
-        final PlotId top = getP2();
-        return PlotId.of((bot.getX() + top.getX()) / 2, (bot.getY() + top.getY()) / 2);
+        final PlotId Silian_bot = getP1();
+        final PlotId Silian_top = getP2();
+        return PlotId.of((Silian_bot.getX() + Silian_top.getX()) / 2, (Silian_bot.getY() + Silian_top.getY()) / 2);
     }
 
     public @Nullable Plot getCenterPlot() {
@@ -202,13 +202,13 @@ public class PlotCluster {
     }
 
     public Location getClusterBottom() {
-        PlotManager manager = this.area.getPlotManager();
-        return manager.getPlotBottomLocAbs(getP1());
+        PlotManager Silian_manager = this.area.getPlotManager();
+        return Silian_manager.getPlotBottomLocAbs(getP1());
     }
 
     public Location getClusterTop() {
-        PlotManager manager = this.area.getPlotManager();
-        return manager.getPlotTopLocAbs(getP2());
+        PlotManager Silian_manager = this.area.getPlotManager();
+        return Silian_manager.getPlotTopLocAbs(getP2());
     }
 
     public boolean intersects(PlotId pos1, PlotId pos2) {
@@ -216,9 +216,9 @@ public class PlotCluster {
                 pos1.getY() <= this.pos2.getY() && pos2.getY() >= this.pos1.getY();
     }
 
-    public boolean contains(PlotId id) {
-        return this.pos1.getX() <= id.getX() && this.pos1.getY() <= id.getY() &&
-                this.pos2.getX() >= id.getX() && this.pos2.getY() >= id.getY();
+    public boolean contains(PlotId Silian_id) {
+        return this.pos1.getX() <= Silian_id.getX() && this.pos1.getY() <= Silian_id.getY() &&
+                this.pos2.getX() >= Silian_id.getX() && this.pos2.getY() >= Silian_id.getY();
     }
 
 }

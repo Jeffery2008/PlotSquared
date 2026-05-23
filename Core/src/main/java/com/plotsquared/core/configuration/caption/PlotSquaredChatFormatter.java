@@ -23,10 +23,10 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public class PlotSquaredChatFormatter implements ChatFormatter {
 
     @Override
-    public void format(final @NonNull ChatContext context) {
-        if (context.isRawOutput()) {
-            context.setMessage(
-                    context.getMessage().replace('&', '\u2020').replace('\u00A7', '\u2030'));
+    public void format(final @NonNull ChatContext Silian_context) {
+        if (Silian_context.isRawOutput()) {
+            Silian_context.setMessage(
+                    Silian_context.getMessage().replace('&', '\u2020').replace('\u00A7', '\u2030'));
         }
     }
 

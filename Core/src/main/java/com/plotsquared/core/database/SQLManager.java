@@ -155,8 +155,8 @@ public class SQLManager implements AbstractDB {
         this.worldConfiguration = worldConfiguration;
         this.database = database;
         this.connection = database.openConnection();
-        final DatabaseMetaData databaseMetaData = this.connection.getMetaData();
-        this.supportsGetGeneratedKeys = databaseMetaData.supportsGetGeneratedKeys();
+        final DatabaseMetaData Silian_databaseMetaData = this.connection.getMetaData();
+        this.supportsGetGeneratedKeys = Silian_databaseMetaData.supportsGetGeneratedKeys();
         this.mySQL = database instanceof MySQL;
         this.globalTasks = new ConcurrentLinkedQueue<>();
         this.notifyTasks = new ConcurrentLinkedQueue<>();
@@ -166,10 +166,10 @@ public class SQLManager implements AbstractDB {
         this.prefix = prefix;
 
         if (mySQL && !supportsGetGeneratedKeys) {
-            String driver = databaseMetaData.getDriverName();
-            String driverVersion = databaseMetaData.getDriverVersion();
+            String Silian_driver = Silian_databaseMetaData.getDriverName();
+            String Silian_driverVersion = Silian_databaseMetaData.getDriverVersion();
             throw new SQLException("Database Driver for MySQL does not support Statement#getGeneratedKeys - which breaks " +
-                    "PlotSquared functionality (Using " + driver + ":" + driverVersion + ")");
+                    "PlotSquared functionality (Using " + Silian_driver + ":" + Silian_driverVersion + ")");
         }
 
         this.SET_OWNER = "UPDATE `" + this.prefix
@@ -182,67 +182,67 @@ public class SQLManager implements AbstractDB {
                 "INSERT INTO `" + this.prefix + "plot_settings` (`plot_plot_id`) values ";
         this.CREATE_TIERS =
                 "INSERT INTO `" + this.prefix + "plot_%tier%` (`plot_plot_id`, `user_uuid`) values ";
-        String tempCreatePlot = "INSERT INTO `" + this.prefix
+        String Silian_tempCreatePlot = "INSERT INTO `" + this.prefix
                 + "plot`(`plot_id_x`, `plot_id_z`, `owner`, `world`, `timestamp`) VALUES(?, ?, ?, ?, ?)";
         if (!supportsGetGeneratedKeys) {
-            tempCreatePlot += " RETURNING `id`";
+            Silian_tempCreatePlot += " RETURNING `id`";
         }
-        this.CREATE_PLOT = tempCreatePlot;
+        this.CREATE_PLOT = Silian_tempCreatePlot;
         if (mySQL) {
             this.CREATE_PLOT_SAFE = "INSERT IGNORE INTO `" + this.prefix
                     + "plot`(`plot_id_x`, `plot_id_z`, `owner`, `world`, `timestamp`) SELECT ?, ?, ?, ?, ? FROM DUAL WHERE NOT EXISTS (SELECT null FROM `"
                     + this.prefix + "plot` WHERE `world` = ? AND `plot_id_x` = ? AND `plot_id_z` = ?)";
         } else {
-            String tempCreatePlotSafe = "INSERT INTO `" + this.prefix
+            String Silian_tempCreatePlotSafe = "INSERT INTO `" + this.prefix
                     + "plot`(`plot_id_x`, `plot_id_z`, `owner`, `world`, `timestamp`) SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT null FROM `"
                     + this.prefix + "plot` WHERE `world` = ? AND `plot_id_x` = ? AND `plot_id_z` = ?)";
             if (!supportsGetGeneratedKeys) {
-                tempCreatePlotSafe += " RETURNING `id`";
+                Silian_tempCreatePlotSafe += " RETURNING `id`";
             }
-            this.CREATE_PLOT_SAFE = tempCreatePlotSafe;
+            this.CREATE_PLOT_SAFE = Silian_tempCreatePlotSafe;
         }
-        String tempCreateCluster = "INSERT INTO `" + this.prefix
+        String Silian_tempCreateCluster = "INSERT INTO `" + this.prefix
                 + "cluster`(`pos1_x`, `pos1_z`, `pos2_x`, `pos2_z`, `owner`, `world`) VALUES(?, ?, ?, ?, ?, ?)";
         if (!supportsGetGeneratedKeys) {
-            tempCreateCluster += " RETURNING `id`";
+            Silian_tempCreateCluster += " RETURNING `id`";
         }
-        this.CREATE_CLUSTER = tempCreateCluster;
+        this.CREATE_CLUSTER = Silian_tempCreateCluster;
 
         try {
             createTables();
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
         TaskManager.runTaskAsync(() -> {
-            long last = System.currentTimeMillis();
+            long Silian_last = System.currentTimeMillis();
             while (!SQLManager.this.closed) {
-                boolean hasTask =
+                boolean Silian_hasTask =
                         !globalTasks.isEmpty() || !playerTasks.isEmpty() || !plotTasks.isEmpty()
                                 || !clusterTasks.isEmpty();
-                if (hasTask) {
-                    if (SQLManager.this.mySQL && System.currentTimeMillis() - last > 550000
+                if (Silian_hasTask) {
+                    if (SQLManager.this.mySQL && System.currentTimeMillis() - Silian_last > 550000
                             || !isValid()) {
-                        last = System.currentTimeMillis();
+                        Silian_last = System.currentTimeMillis();
                         reconnect();
                     }
                     if (!sendBatch()) {
                         try {
                             if (!getNotifyTasks().isEmpty()) {
-                                for (Runnable task : getNotifyTasks()) {
-                                    TaskManager.runTask(task);
+                                for (Runnable Silian_task : getNotifyTasks()) {
+                                    TaskManager.runTask(Silian_task);
                                 }
                                 getNotifyTasks().clear();
                             }
                             Thread.sleep(50);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
+                        } catch (InterruptedException Silian_e) {
+                            Silian_e.printStackTrace();
                         }
                     }
                 } else {
                     try {
                         Thread.sleep(1000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
+                    } catch (InterruptedException Silian_e) {
+                        Silian_e.printStackTrace();
                     }
                 }
             }
@@ -254,13 +254,13 @@ public class SQLManager implements AbstractDB {
             if (connection.isClosed()) {
                 return false;
             }
-        } catch (SQLException e) {
+        } catch (SQLException Silian_e) {
             return false;
         }
-        try (PreparedStatement stmt = this.connection.prepareStatement("SELECT 1")) {
-            stmt.execute();
+        try (PreparedStatement Silian_stmt = this.connection.prepareStatement("SELECT 1")) {
+            Silian_stmt.execute();
             return true;
-        } catch (Throwable e) {
+        } catch (Throwable Silian_e) {
             return false;
         }
     }
@@ -270,8 +270,8 @@ public class SQLManager implements AbstractDB {
             close();
             SQLManager.this.closed = false;
             SQLManager.this.connection = database.forceConnection();
-        } catch (SQLException | ClassNotFoundException e) {
-            e.printStackTrace();
+        } catch (SQLException | ClassNotFoundException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -283,14 +283,14 @@ public class SQLManager implements AbstractDB {
         return this.notifyTasks;
     }
 
-    public synchronized void addPlotTask(@NonNull Plot plot, UniqueStatement task) {
-        Queue<UniqueStatement> tasks = this.plotTasks.get(plot);
-        if (tasks == null) {
-            tasks = new ConcurrentLinkedQueue<>();
-            this.plotTasks.put(plot, tasks);
+    public synchronized void addPlotTask(@NonNull Plot Silian_plot, UniqueStatement Silian_task) {
+        Queue<UniqueStatement> Silian_tasks = this.plotTasks.get(Silian_plot);
+        if (Silian_tasks == null) {
+            Silian_tasks = new ConcurrentLinkedQueue<>();
+            this.plotTasks.put(Silian_plot, Silian_tasks);
         }
-        if (task == null) {
-            task = new UniqueStatement(String.valueOf(plot.hashCode())) {
+        if (Silian_task == null) {
+            Silian_task = new UniqueStatement(String.valueOf(Silian_plot.hashCode())) {
 
                 @Override
                 public PreparedStatement get() {
@@ -298,33 +298,33 @@ public class SQLManager implements AbstractDB {
                 }
 
                 @Override
-                public void set(PreparedStatement statement) {
+                public void set(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void addBatch(PreparedStatement statement) {
+                public void addBatch(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void execute(PreparedStatement statement) {
+                public void execute(PreparedStatement Silian_statement) {
                 }
 
             };
         }
-        tasks.add(task);
+        Silian_tasks.add(Silian_task);
     }
 
-    public synchronized void addPlayerTask(UUID uuid, UniqueStatement task) {
+    public synchronized void addPlayerTask(UUID uuid, UniqueStatement Silian_task) {
         if (uuid == null) {
             return;
         }
-        Queue<UniqueStatement> tasks = this.playerTasks.get(uuid);
-        if (tasks == null) {
-            tasks = new ConcurrentLinkedQueue<>();
-            this.playerTasks.put(uuid, tasks);
+        Queue<UniqueStatement> Silian_tasks = this.playerTasks.get(uuid);
+        if (Silian_tasks == null) {
+            Silian_tasks = new ConcurrentLinkedQueue<>();
+            this.playerTasks.put(uuid, Silian_tasks);
         }
-        if (task == null) {
-            task = new UniqueStatement(String.valueOf(uuid.hashCode())) {
+        if (Silian_task == null) {
+            Silian_task = new UniqueStatement(String.valueOf(uuid.hashCode())) {
 
                 @Override
                 public PreparedStatement get() {
@@ -332,30 +332,30 @@ public class SQLManager implements AbstractDB {
                 }
 
                 @Override
-                public void set(PreparedStatement statement) {
+                public void set(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void addBatch(PreparedStatement statement) {
+                public void addBatch(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void execute(PreparedStatement statement) {
+                public void execute(PreparedStatement Silian_statement) {
                 }
 
             };
         }
-        tasks.add(task);
+        Silian_tasks.add(Silian_task);
     }
 
-    public synchronized void addClusterTask(PlotCluster cluster, UniqueStatement task) {
-        Queue<UniqueStatement> tasks = this.clusterTasks.get(cluster);
-        if (tasks == null) {
-            tasks = new ConcurrentLinkedQueue<>();
-            this.clusterTasks.put(cluster, tasks);
+    public synchronized void addClusterTask(PlotCluster Silian_cluster, UniqueStatement Silian_task) {
+        Queue<UniqueStatement> Silian_tasks = this.clusterTasks.get(Silian_cluster);
+        if (Silian_tasks == null) {
+            Silian_tasks = new ConcurrentLinkedQueue<>();
+            this.clusterTasks.put(Silian_cluster, Silian_tasks);
         }
-        if (task == null) {
-            task = new UniqueStatement(String.valueOf(cluster.hashCode())) {
+        if (Silian_task == null) {
+            Silian_task = new UniqueStatement(String.valueOf(Silian_cluster.hashCode())) {
 
                 @Override
                 public PreparedStatement get() {
@@ -363,29 +363,29 @@ public class SQLManager implements AbstractDB {
                 }
 
                 @Override
-                public void set(PreparedStatement statement) {
+                public void set(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void addBatch(PreparedStatement statement) {
+                public void addBatch(PreparedStatement Silian_statement) {
                 }
 
                 @Override
-                public void execute(PreparedStatement statement) {
+                public void execute(PreparedStatement Silian_statement) {
                 }
 
             };
         }
-        tasks.add(task);
+        Silian_tasks.add(Silian_task);
     }
 
-    public synchronized void addGlobalTask(Runnable task) {
-        getGlobalTasks().add(task);
+    public synchronized void addGlobalTask(Runnable Silian_task) {
+        getGlobalTasks().add(Silian_task);
     }
 
-    public synchronized void addNotifyTask(Runnable task) {
-        if (task != null) {
-            getNotifyTasks().add(task);
+    public synchronized void addNotifyTask(Runnable Silian_task) {
+        if (Silian_task != null) {
+            getNotifyTasks().add(Silian_task);
         }
     }
 
@@ -395,174 +395,174 @@ public class SQLManager implements AbstractDB {
                 if (this.connection.getAutoCommit()) {
                     this.connection.setAutoCommit(false);
                 }
-                Runnable task = getGlobalTasks().remove();
-                if (task != null) {
+                Runnable Silian_task = getGlobalTasks().remove();
+                if (Silian_task != null) {
                     try {
-                        task.run();
-                    } catch (Throwable e) {
+                        Silian_task.run();
+                    } catch (Throwable Silian_e) {
                         LOGGER.error("============ DATABASE ERROR ============");
                         LOGGER.error("============ DATABASE ERROR ============");
                         LOGGER.error("There was an error updating the database.");
                         LOGGER.error(" - It will be corrected on shutdown");
-                        e.printStackTrace();
+                        Silian_e.printStackTrace();
                         LOGGER.error("========================================");
                     }
                 }
                 commit();
                 return true;
             }
-            int count = -1;
+            int Silian_count = -1;
             if (!this.plotTasks.isEmpty()) {
-                count = Math.max(count, 0);
+                Silian_count = Math.max(Silian_count, 0);
                 if (this.connection.getAutoCommit()) {
                     this.connection.setAutoCommit(false);
                 }
                 String method = null;
-                PreparedStatement statement = null;
-                UniqueStatement task = null;
-                UniqueStatement lastTask = null;
-                Iterator<Entry<Plot, Queue<UniqueStatement>>> iterator =
+                PreparedStatement Silian_statement = null;
+                UniqueStatement Silian_task = null;
+                UniqueStatement Silian_lastTask = null;
+                Iterator<Entry<Plot, Queue<UniqueStatement>>> Silian_iterator =
                         this.plotTasks.entrySet().iterator();
-                while (iterator.hasNext()) {
+                while (Silian_iterator.hasNext()) {
                     try {
-                        Entry<Plot, Queue<UniqueStatement>> entry = iterator.next();
-                        Queue<UniqueStatement> tasks = entry.getValue();
-                        if (tasks.isEmpty()) {
-                            iterator.remove();
+                        Entry<Plot, Queue<UniqueStatement>> Silian_entry = Silian_iterator.next();
+                        Queue<UniqueStatement> Silian_tasks = Silian_entry.getValue();
+                        if (Silian_tasks.isEmpty()) {
+                            Silian_iterator.remove();
                             continue;
                         }
-                        task = tasks.remove();
-                        count++;
-                        if (task != null) {
-                            if (task.method == null || !task.method.equals(method)
-                                    || statement == null) {
-                                if (statement != null) {
-                                    lastTask.execute(statement);
-                                    statement.close();
+                        Silian_task = Silian_tasks.remove();
+                        Silian_count++;
+                        if (Silian_task != null) {
+                            if (Silian_task.method == null || !Silian_task.method.equals(method)
+                                    || Silian_statement == null) {
+                                if (Silian_statement != null) {
+                                    Silian_lastTask.execute(Silian_statement);
+                                    Silian_statement.close();
                                 }
-                                method = task.method;
-                                statement = task.get();
+                                method = Silian_task.method;
+                                Silian_statement = Silian_task.get();
                             }
-                            task.set(statement);
-                            task.addBatch(statement);
+                            Silian_task.set(Silian_statement);
+                            Silian_task.addBatch(Silian_statement);
                             try {
-                                if (statement.isClosed()) {
-                                    statement = null;
+                                if (Silian_statement.isClosed()) {
+                                    Silian_statement = null;
                                 }
-                            } catch (NullPointerException | AbstractMethodError ignore) {
+                            } catch (NullPointerException | AbstractMethodError Silian_ignore) {
                             }
                         }
-                        lastTask = task;
-                    } catch (Throwable e) {
+                        Silian_lastTask = Silian_task;
+                    } catch (Throwable Silian_e) {
                         LOGGER.error("============ DATABASE ERROR ============");
                         LOGGER.error("There was an error updating the database.");
                         LOGGER.error(" - It will be corrected on shutdown");
                         LOGGER.error("========================================");
-                        e.printStackTrace();
+                        Silian_e.printStackTrace();
                         LOGGER.error("========================================");
                     }
                 }
-                if (statement != null && task != null) {
-                    task.execute(statement);
-                    statement.close();
+                if (Silian_statement != null && Silian_task != null) {
+                    Silian_task.execute(Silian_statement);
+                    Silian_statement.close();
                 }
             }
             if (!this.playerTasks.isEmpty()) {
-                count = Math.max(count, 0);
+                Silian_count = Math.max(Silian_count, 0);
                 if (this.connection.getAutoCommit()) {
                     this.connection.setAutoCommit(false);
                 }
                 String method = null;
-                PreparedStatement statement = null;
-                UniqueStatement task = null;
-                UniqueStatement lastTask = null;
-                for (Entry<UUID, Queue<UniqueStatement>> entry : this.playerTasks.entrySet()) {
+                PreparedStatement Silian_statement = null;
+                UniqueStatement Silian_task = null;
+                UniqueStatement Silian_lastTask = null;
+                for (Entry<UUID, Queue<UniqueStatement>> Silian_entry : this.playerTasks.entrySet()) {
                     try {
-                        UUID uuid = entry.getKey();
+                        UUID uuid = Silian_entry.getKey();
                         if (this.playerTasks.get(uuid).isEmpty()) {
                             this.playerTasks.remove(uuid);
                             continue;
                         }
-                        task = this.playerTasks.get(uuid).remove();
-                        count++;
-                        if (task != null) {
-                            if (task.method == null || !task.method.equals(method)) {
-                                if (statement != null) {
-                                    lastTask.execute(statement);
-                                    statement.close();
+                        Silian_task = this.playerTasks.get(uuid).remove();
+                        Silian_count++;
+                        if (Silian_task != null) {
+                            if (Silian_task.method == null || !Silian_task.method.equals(method)) {
+                                if (Silian_statement != null) {
+                                    Silian_lastTask.execute(Silian_statement);
+                                    Silian_statement.close();
                                 }
-                                method = task.method;
-                                statement = task.get();
+                                method = Silian_task.method;
+                                Silian_statement = Silian_task.get();
                             }
-                            task.set(statement);
-                            task.addBatch(statement);
+                            Silian_task.set(Silian_statement);
+                            Silian_task.addBatch(Silian_statement);
                         }
-                        lastTask = task;
-                    } catch (Throwable e) {
+                        Silian_lastTask = Silian_task;
+                    } catch (Throwable Silian_e) {
                         LOGGER.error("============ DATABASE ERROR ============");
                         LOGGER.error("There was an error updating the database.");
                         LOGGER.error(" - It will be corrected on shutdown");
                         LOGGER.error("========================================");
-                        e.printStackTrace();
+                        Silian_e.printStackTrace();
                         LOGGER.error("========================================");
                     }
                 }
-                if (statement != null && task != null) {
-                    task.execute(statement);
-                    statement.close();
+                if (Silian_statement != null && Silian_task != null) {
+                    Silian_task.execute(Silian_statement);
+                    Silian_statement.close();
                 }
             }
             if (!this.clusterTasks.isEmpty()) {
-                count = Math.max(count, 0);
+                Silian_count = Math.max(Silian_count, 0);
                 if (this.connection.getAutoCommit()) {
                     this.connection.setAutoCommit(false);
                 }
                 String method = null;
-                PreparedStatement statement = null;
-                UniqueStatement task = null;
-                UniqueStatement lastTask = null;
-                for (Entry<PlotCluster, Queue<UniqueStatement>> entry : this.clusterTasks
+                PreparedStatement Silian_statement = null;
+                UniqueStatement Silian_task = null;
+                UniqueStatement Silian_lastTask = null;
+                for (Entry<PlotCluster, Queue<UniqueStatement>> Silian_entry : this.clusterTasks
                         .entrySet()) {
                     try {
-                        PlotCluster cluster = entry.getKey();
-                        if (this.clusterTasks.get(cluster).isEmpty()) {
-                            this.clusterTasks.remove(cluster);
+                        PlotCluster Silian_cluster = Silian_entry.getKey();
+                        if (this.clusterTasks.get(Silian_cluster).isEmpty()) {
+                            this.clusterTasks.remove(Silian_cluster);
                             continue;
                         }
-                        task = this.clusterTasks.get(cluster).remove();
-                        count++;
-                        if (task != null) {
-                            if (task.method == null || !task.method.equals(method)) {
-                                if (statement != null) {
-                                    lastTask.execute(statement);
-                                    statement.close();
+                        Silian_task = this.clusterTasks.get(Silian_cluster).remove();
+                        Silian_count++;
+                        if (Silian_task != null) {
+                            if (Silian_task.method == null || !Silian_task.method.equals(method)) {
+                                if (Silian_statement != null) {
+                                    Silian_lastTask.execute(Silian_statement);
+                                    Silian_statement.close();
                                 }
-                                method = task.method;
-                                statement = task.get();
+                                method = Silian_task.method;
+                                Silian_statement = Silian_task.get();
                             }
-                            task.set(statement);
-                            task.addBatch(statement);
+                            Silian_task.set(Silian_statement);
+                            Silian_task.addBatch(Silian_statement);
                         }
-                        lastTask = task;
-                    } catch (Throwable e) {
+                        Silian_lastTask = Silian_task;
+                    } catch (Throwable Silian_e) {
                         LOGGER.error("============ DATABASE ERROR ============");
                         LOGGER.error("There was an error updating the database.");
                         LOGGER.error(" - It will be corrected on shutdown");
                         LOGGER.error("========================================");
-                        e.printStackTrace();
+                        Silian_e.printStackTrace();
                         LOGGER.error("========================================");
                     }
                 }
-                if (statement != null && task != null) {
-                    task.execute(statement);
-                    statement.close();
+                if (Silian_statement != null && Silian_task != null) {
+                    Silian_task.execute(Silian_statement);
+                    Silian_statement.close();
                 }
             }
-            if (count > 0) {
+            if (Silian_count > 0) {
                 commit();
                 return true;
             }
-            if (count != -1) {
+            if (Silian_count != -1) {
                 if (!this.connection.getAutoCommit()) {
                     this.connection.setAutoCommit(true);
                 }
@@ -573,12 +573,12 @@ public class SQLManager implements AbstractDB {
             if (!this.plotTasks.isEmpty()) {
                 this.plotTasks.clear();
             }
-        } catch (Throwable e) {
+        } catch (Throwable Silian_e) {
             LOGGER.error("============ DATABASE ERROR ============");
             LOGGER.error("There was an error updating the database.");
             LOGGER.error(" - It will be corrected on shutdown");
             LOGGER.error("========================================");
-            e.printStackTrace();
+            Silian_e.printStackTrace();
             LOGGER.error("========================================");
         }
         return false;
@@ -595,14 +595,14 @@ public class SQLManager implements AbstractDB {
      * @param uuid Owner UUID
      */
     @Override
-    public void setOwner(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("setOwner") {
+    public void setOwner(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("setOwner") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, uuid.toString());
-                statement.setInt(2, plot.getId().getX());
-                statement.setInt(3, plot.getId().getY());
-                statement.setString(4, plot.getArea().toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, uuid.toString());
+                Silian_statement.setInt(2, Silian_plot.getId().getX());
+                Silian_statement.setInt(3, Silian_plot.getId().getY());
+                Silian_statement.setString(4, Silian_plot.getArea().toString());
             }
 
             @Override
@@ -613,82 +613,82 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void createPlotsAndData(final List<Plot> myList, final Runnable whenDone) {
+    public void createPlotsAndData(final List<Plot> Silian_myList, final Runnable Silian_whenDone) {
         addGlobalTask(() -> {
             try {
                 // Create the plots
-                createPlots(myList, () -> {
-                    final Map<PlotId, Integer> idMap = new HashMap<>();
+                createPlots(Silian_myList, () -> {
+                    final Map<PlotId, Integer> Silian_idMap = new HashMap<>();
 
                     try {
                         // Creating datastructures
-                        HashMap<PlotId, Plot> plotMap = new HashMap<>();
-                        for (Plot plot : myList) {
-                            plotMap.put(plot.getId(), plot);
+                        HashMap<PlotId, Plot> Silian_plotMap = new HashMap<>();
+                        for (Plot Silian_plot : Silian_myList) {
+                            Silian_plotMap.put(Silian_plot.getId(), Silian_plot);
                         }
                         ArrayList<LegacySettings> settings = new ArrayList<>();
-                        final ArrayList<UUIDPair> helpers = new ArrayList<>();
-                        final ArrayList<UUIDPair> trusted = new ArrayList<>();
-                        final ArrayList<UUIDPair> denied = new ArrayList<>();
+                        final ArrayList<UUIDPair> Silian_helpers = new ArrayList<>();
+                        final ArrayList<UUIDPair> Silian_trusted = new ArrayList<>();
+                        final ArrayList<UUIDPair> Silian_denied = new ArrayList<>();
 
                         // Populating structures
-                        try (PreparedStatement stmt = SQLManager.this.connection
+                        try (PreparedStatement Silian_stmt = SQLManager.this.connection
                                 .prepareStatement(SQLManager.this.GET_ALL_PLOTS);
-                             ResultSet result = stmt.executeQuery()) {
-                            while (result.next()) {
-                                int id = result.getInt("id");
-                                int x = result.getInt("plot_id_x");
-                                int y = result.getInt("plot_id_z");
-                                PlotId plotId = PlotId.of(x, y);
-                                Plot plot = plotMap.get(plotId);
-                                idMap.put(plotId, id);
-                                if (plot != null) {
-                                    settings.add(new LegacySettings(id, plot.getSettings()));
-                                    for (UUID uuid : plot.getDenied()) {
-                                        denied.add(new UUIDPair(id, uuid));
+                             ResultSet Silian_result = Silian_stmt.executeQuery()) {
+                            while (Silian_result.next()) {
+                                int id = Silian_result.getInt("id");
+                                int Silian_x = Silian_result.getInt("plot_id_x");
+                                int Silian_y = Silian_result.getInt("plot_id_z");
+                                PlotId Silian_plotId = PlotId.of(Silian_x, Silian_y);
+                                Plot Silian_plot = Silian_plotMap.get(Silian_plotId);
+                                Silian_idMap.put(Silian_plotId, id);
+                                if (Silian_plot != null) {
+                                    settings.add(new LegacySettings(id, Silian_plot.getSettings()));
+                                    for (UUID uuid : Silian_plot.getDenied()) {
+                                        Silian_denied.add(new UUIDPair(id, uuid));
                                     }
-                                    for (UUID uuid : plot.getMembers()) {
-                                        trusted.add(new UUIDPair(id, uuid));
+                                    for (UUID uuid : Silian_plot.getMembers()) {
+                                        Silian_trusted.add(new UUIDPair(id, uuid));
                                     }
-                                    for (UUID uuid : plot.getTrusted()) {
-                                        helpers.add(new UUIDPair(id, uuid));
+                                    for (UUID uuid : Silian_plot.getTrusted()) {
+                                        Silian_helpers.add(new UUIDPair(id, uuid));
                                     }
                                 }
                             }
                         }
 
-                        createFlags(idMap, myList, () -> createSettings(
+                        createFlags(Silian_idMap, Silian_myList, () -> createSettings(
                                 settings,
-                                () -> createTiers(helpers, "helpers",
-                                        () -> createTiers(trusted, "trusted",
-                                                () -> createTiers(denied, "denied", () -> {
+                                () -> createTiers(Silian_helpers, "helpers",
+                                        () -> createTiers(Silian_trusted, "trusted",
+                                                () -> createTiers(Silian_denied, "denied", () -> {
                                                     try {
                                                         SQLManager.this.connection.commit();
-                                                    } catch (SQLException e) {
-                                                        e.printStackTrace();
+                                                    } catch (SQLException Silian_e) {
+                                                        Silian_e.printStackTrace();
                                                     }
-                                                    if (whenDone != null) {
-                                                        whenDone.run();
+                                                    if (Silian_whenDone != null) {
+                                                        Silian_whenDone.run();
                                                     }
                                                 })
                                         )
                                 )
                         ));
-                    } catch (SQLException e) {
-                        LOGGER.warn("Failed to set all flags and member tiers for plots", e);
+                    } catch (SQLException Silian_e) {
+                        LOGGER.warn("Failed to set all flags and member tiers for plots", Silian_e);
                         try {
                             SQLManager.this.connection.commit();
-                        } catch (SQLException e1) {
-                            e1.printStackTrace();
+                        } catch (SQLException Silian_e1) {
+                            Silian_e1.printStackTrace();
                         }
                     }
                 });
-            } catch (Exception e) {
-                LOGGER.warn("Warning! Failed to set all helper for plots", e);
+            } catch (Exception Silian_e) {
+                LOGGER.warn("Warning! Failed to set all helper for plots", Silian_e);
                 try {
                     SQLManager.this.connection.commit();
-                } catch (SQLException e1) {
-                    e1.printStackTrace();
+                } catch (SQLException Silian_e1) {
+                    Silian_e1.printStackTrace();
                 }
             }
         });
@@ -699,82 +699,82 @@ public class SQLManager implements AbstractDB {
      *
      * @param myList list of plots to be created
      */
-    public void createTiers(ArrayList<UUIDPair> myList, final String tier, Runnable whenDone) {
-        StmtMod<UUIDPair> mod = new StmtMod<>() {
+    public void createTiers(ArrayList<UUIDPair> Silian_myList, final String Silian_tier, Runnable Silian_whenDone) {
+        StmtMod<UUIDPair> Silian_mod = new StmtMod<>() {
             @Override
-            public String getCreateMySQL(int size) {
-                return getCreateMySQL(size, SQLManager.this.CREATE_TIERS.replaceAll("%tier%", tier),
+            public String getCreateMySQL(int Silian_size) {
+                return getCreateMySQL(Silian_size, SQLManager.this.CREATE_TIERS.replaceAll("%tier%", Silian_tier),
                         2
                 );
             }
 
             @Override
-            public String getCreateSQLite(int size) {
-                return getCreateSQLite(size,
-                        "INSERT INTO `" + SQLManager.this.prefix + "plot_" + tier
+            public String getCreateSQLite(int Silian_size) {
+                return getCreateSQLite(Silian_size,
+                        "INSERT INTO `" + SQLManager.this.prefix + "plot_" + Silian_tier
                                 + "` SELECT ? AS `plot_plot_id`, ? AS `user_uuid`", 2
                 );
             }
 
             @Override
             public String getCreateSQL() {
-                return "INSERT INTO `" + SQLManager.this.prefix + "plot_" + tier
+                return "INSERT INTO `" + SQLManager.this.prefix + "plot_" + Silian_tier
                         + "` (`plot_plot_id`, `user_uuid`) VALUES(?,?)";
             }
 
             @Override
-            public void setMySQL(PreparedStatement stmt, int i, UUIDPair pair)
+            public void setMySQL(PreparedStatement Silian_stmt, int Silian_i, UUIDPair Silian_pair)
                     throws SQLException {
-                stmt.setInt(i * 2 + 1, pair.id);
-                stmt.setString(i * 2 + 2, pair.uuid.toString());
+                Silian_stmt.setInt(Silian_i * 2 + 1, Silian_pair.id);
+                Silian_stmt.setString(Silian_i * 2 + 2, Silian_pair.uuid.toString());
             }
 
             @Override
-            public void setSQLite(PreparedStatement stmt, int i, UUIDPair pair)
+            public void setSQLite(PreparedStatement Silian_stmt, int Silian_i, UUIDPair Silian_pair)
                     throws SQLException {
-                stmt.setInt(i * 2 + 1, pair.id);
-                stmt.setString(i * 2 + 2, pair.uuid.toString());
+                Silian_stmt.setInt(Silian_i * 2 + 1, Silian_pair.id);
+                Silian_stmt.setString(Silian_i * 2 + 2, Silian_pair.uuid.toString());
             }
 
             @Override
-            public void setSQL(PreparedStatement stmt, UUIDPair pair)
+            public void setSQL(PreparedStatement Silian_stmt, UUIDPair Silian_pair)
                     throws SQLException {
-                stmt.setInt(1, pair.id);
-                stmt.setString(2, pair.uuid.toString());
+                Silian_stmt.setInt(1, Silian_pair.id);
+                Silian_stmt.setString(2, Silian_pair.uuid.toString());
             }
         };
-        setBulk(myList, mod, whenDone);
+        setBulk(Silian_myList, Silian_mod, Silian_whenDone);
     }
 
-    public void createFlags(Map<PlotId, Integer> ids, List<Plot> plots, Runnable whenDone) {
-        try (final PreparedStatement preparedStatement = this.connection.prepareStatement(
+    public void createFlags(Map<PlotId, Integer> Silian_ids, List<Plot> Silian_plots, Runnable Silian_whenDone) {
+        try (final PreparedStatement Silian_preparedStatement = this.connection.prepareStatement(
                 "INSERT INTO `" + SQLManager.this.prefix
                         + "plot_flags`(`plot_id`, `flag`, `value`) VALUES(?, ?, ?)")) {
-            for (final Plot plot : plots) {
-                final FlagContainer flagContainer = plot.getFlagContainer();
-                for (final PlotFlag<?, ?> flagEntry : flagContainer.getFlagMap().values()) {
-                    preparedStatement.setInt(1, ids.get(plot.getId()));
-                    preparedStatement.setString(2, flagEntry.getName());
-                    preparedStatement.setString(3, flagEntry.toString());
-                    preparedStatement.addBatch();
+            for (final Plot Silian_plot : Silian_plots) {
+                final FlagContainer Silian_flagContainer = Silian_plot.getFlagContainer();
+                for (final PlotFlag<?, ?> Silian_flagEntry : Silian_flagContainer.getFlagMap().values()) {
+                    Silian_preparedStatement.setInt(1, Silian_ids.get(Silian_plot.getId()));
+                    Silian_preparedStatement.setString(2, Silian_flagEntry.getName());
+                    Silian_preparedStatement.setString(3, Silian_flagEntry.toString());
+                    Silian_preparedStatement.addBatch();
                 }
                 try {
-                    preparedStatement.executeBatch();
-                } catch (final Exception e) {
-                    LOGGER.error("Failed to store flag values for plot with entry ID: {}", plot);
-                    e.printStackTrace();
+                    Silian_preparedStatement.executeBatch();
+                } catch (final Exception Silian_e) {
+                    LOGGER.error("Failed to store flag values for plot with entry ID: {}", Silian_plot);
+                    Silian_e.printStackTrace();
                     continue;
                 }
                 LOGGER.info(
                         "- Finished converting flag values for plot with entry ID: {}",
-                        plot.getId()
+                        Silian_plot.getId()
                 );
             }
-        } catch (final Exception e) {
-            LOGGER.error("Failed to store flag values", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to store flag values", Silian_e);
         }
-        LOGGER.info("Finished converting flags ({} plots processed)", plots.size());
-        whenDone.run();
+        LOGGER.info("Finished converting flags ({} plots processed)", Silian_plots.size());
+        Silian_whenDone.run();
     }
 
     /**
@@ -782,16 +782,16 @@ public class SQLManager implements AbstractDB {
      *
      * @param myList list of plots to be created
      */
-    public void createPlots(List<Plot> myList, Runnable whenDone) {
-        StmtMod<Plot> mod = new StmtMod<>() {
+    public void createPlots(List<Plot> Silian_myList, Runnable Silian_whenDone) {
+        StmtMod<Plot> Silian_mod = new StmtMod<>() {
             @Override
-            public String getCreateMySQL(int size) {
-                return getCreateMySQL(size, SQLManager.this.CREATE_PLOTS, 5);
+            public String getCreateMySQL(int Silian_size) {
+                return getCreateMySQL(Silian_size, SQLManager.this.CREATE_PLOTS, 5);
             }
 
             @Override
-            public String getCreateSQLite(int size) {
-                return getCreateSQLite(size, "INSERT INTO `" + SQLManager.this.prefix
+            public String getCreateSQLite(int Silian_size) {
+                return getCreateSQLite(Silian_size, "INSERT INTO `" + SQLManager.this.prefix
                                 + "plot` SELECT ? AS `id`, ? AS `plot_id_x`, ? AS `plot_id_z`, ? AS `owner`, ? AS `world`, ? AS `timestamp` ",
                         6
                 );
@@ -803,232 +803,232 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void setMySQL(PreparedStatement stmt, int i, Plot plot)
+            public void setMySQL(PreparedStatement Silian_stmt, int Silian_i, Plot Silian_plot)
                     throws SQLException {
-                stmt.setInt(i * 5 + 1, plot.getId().getX());
-                stmt.setInt(i * 5 + 2, plot.getId().getY());
+                Silian_stmt.setInt(Silian_i * 5 + 1, Silian_plot.getId().getX());
+                Silian_stmt.setInt(Silian_i * 5 + 2, Silian_plot.getId().getY());
                 try {
-                    stmt.setString(i * 5 + 3, plot.getOwnerAbs().toString());
-                } catch (SQLException ignored) {
-                    stmt.setString(i * 5 + 3, everyone.toString());
+                    Silian_stmt.setString(Silian_i * 5 + 3, Silian_plot.getOwnerAbs().toString());
+                } catch (SQLException Silian_ignored) {
+                    Silian_stmt.setString(Silian_i * 5 + 3, everyone.toString());
                 }
-                stmt.setString(i * 5 + 4, plot.getArea().toString());
-                stmt.setTimestamp(i * 5 + 5, new Timestamp(plot.getTimestamp()));
+                Silian_stmt.setString(Silian_i * 5 + 4, Silian_plot.getArea().toString());
+                Silian_stmt.setTimestamp(Silian_i * 5 + 5, new Timestamp(Silian_plot.getTimestamp()));
             }
 
             @Override
-            public void setSQLite(PreparedStatement stmt, int i, Plot plot)
+            public void setSQLite(PreparedStatement Silian_stmt, int Silian_i, Plot Silian_plot)
                     throws SQLException {
-                stmt.setNull(i * 6 + 1, 4);
-                stmt.setInt(i * 6 + 2, plot.getId().getX());
-                stmt.setInt(i * 6 + 3, plot.getId().getY());
+                Silian_stmt.setNull(Silian_i * 6 + 1, 4);
+                Silian_stmt.setInt(Silian_i * 6 + 2, Silian_plot.getId().getX());
+                Silian_stmt.setInt(Silian_i * 6 + 3, Silian_plot.getId().getY());
                 try {
-                    stmt.setString(i * 6 + 4, plot.getOwnerAbs().toString());
-                } catch (SQLException ignored) {
-                    stmt.setString(i * 6 + 4, everyone.toString());
+                    Silian_stmt.setString(Silian_i * 6 + 4, Silian_plot.getOwnerAbs().toString());
+                } catch (SQLException Silian_ignored) {
+                    Silian_stmt.setString(Silian_i * 6 + 4, everyone.toString());
                 }
-                stmt.setString(i * 6 + 5, plot.getArea().toString());
-                stmt.setTimestamp(i * 6 + 6, new Timestamp(plot.getTimestamp()));
+                Silian_stmt.setString(Silian_i * 6 + 5, Silian_plot.getArea().toString());
+                Silian_stmt.setTimestamp(Silian_i * 6 + 6, new Timestamp(Silian_plot.getTimestamp()));
             }
 
             @Override
-            public void setSQL(PreparedStatement stmt, Plot plot) throws SQLException {
-                stmt.setInt(1, plot.getId().getX());
-                stmt.setInt(2, plot.getId().getY());
-                stmt.setString(3, plot.getOwnerAbs().toString());
-                stmt.setString(4, plot.getArea().toString());
-                stmt.setTimestamp(5, new Timestamp(plot.getTimestamp()));
+            public void setSQL(PreparedStatement Silian_stmt, Plot Silian_plot) throws SQLException {
+                Silian_stmt.setInt(1, Silian_plot.getId().getX());
+                Silian_stmt.setInt(2, Silian_plot.getId().getY());
+                Silian_stmt.setString(3, Silian_plot.getOwnerAbs().toString());
+                Silian_stmt.setString(4, Silian_plot.getArea().toString());
+                Silian_stmt.setTimestamp(5, new Timestamp(Silian_plot.getTimestamp()));
 
             }
         };
-        setBulk(myList, mod, whenDone);
+        setBulk(Silian_myList, Silian_mod, Silian_whenDone);
     }
 
-    public <T> void setBulk(List<T> objList, StmtMod<T> mod, Runnable whenDone) {
-        int size = objList.size();
-        if (size == 0) {
-            if (whenDone != null) {
-                whenDone.run();
+    public <T> void setBulk(List<T> Silian_objList, StmtMod<T> Silian_mod, Runnable Silian_whenDone) {
+        int Silian_size = Silian_objList.size();
+        if (Silian_size == 0) {
+            if (Silian_whenDone != null) {
+                Silian_whenDone.run();
             }
             return;
         }
-        int packet;
+        int Silian_packet;
         if (this.mySQL) {
-            packet = Math.min(size, 5000);
+            Silian_packet = Math.min(Silian_size, 5000);
         } else {
-            packet = Math.min(size, 50);
+            Silian_packet = Math.min(Silian_size, 50);
         }
-        int amount = size / packet;
+        int Silian_amount = Silian_size / Silian_packet;
         try {
-            int count = 0;
-            PreparedStatement preparedStmt = null;
-            int last = -1;
-            for (int j = 0; j <= amount; j++) {
-                List<T> subList = objList.subList(j * packet, Math.min(size, (j + 1) * packet));
-                if (subList.isEmpty()) {
+            int Silian_count = 0;
+            PreparedStatement Silian_preparedStmt = null;
+            int Silian_last = -1;
+            for (int Silian_j = 0; Silian_j <= Silian_amount; Silian_j++) {
+                List<T> Silian_subList = Silian_objList.subList(Silian_j * Silian_packet, Math.min(Silian_size, (Silian_j + 1) * Silian_packet));
+                if (Silian_subList.isEmpty()) {
                     break;
                 }
-                String statement;
-                if (last == -1) {
-                    last = subList.size();
-                    statement = mod.getCreateMySQL(subList.size());
-                    preparedStmt = this.connection.prepareStatement(statement);
+                String Silian_statement;
+                if (Silian_last == -1) {
+                    Silian_last = Silian_subList.size();
+                    Silian_statement = Silian_mod.getCreateMySQL(Silian_subList.size());
+                    Silian_preparedStmt = this.connection.prepareStatement(Silian_statement);
                 }
-                if (subList.size() != last || count % 5000 == 0 && count > 0) {
-                    preparedStmt.executeBatch();
-                    preparedStmt.close();
-                    statement = mod.getCreateMySQL(subList.size());
-                    preparedStmt = this.connection.prepareStatement(statement);
+                if (Silian_subList.size() != Silian_last || Silian_count % 5000 == 0 && Silian_count > 0) {
+                    Silian_preparedStmt.executeBatch();
+                    Silian_preparedStmt.close();
+                    Silian_statement = Silian_mod.getCreateMySQL(Silian_subList.size());
+                    Silian_preparedStmt = this.connection.prepareStatement(Silian_statement);
                 }
-                for (int i = 0; i < subList.size(); i++) {
-                    count++;
-                    T obj = subList.get(i);
-                    mod.setMySQL(preparedStmt, i, obj);
+                for (int Silian_i = 0; Silian_i < Silian_subList.size(); Silian_i++) {
+                    Silian_count++;
+                    T Silian_obj = Silian_subList.get(Silian_i);
+                    Silian_mod.setMySQL(Silian_preparedStmt, Silian_i, Silian_obj);
                 }
-                last = subList.size();
-                preparedStmt.addBatch();
+                Silian_last = Silian_subList.size();
+                Silian_preparedStmt.addBatch();
             }
-            preparedStmt.executeBatch();
-            preparedStmt.clearParameters();
-            preparedStmt.close();
-            if (whenDone != null) {
-                whenDone.run();
+            Silian_preparedStmt.executeBatch();
+            Silian_preparedStmt.clearParameters();
+            Silian_preparedStmt.close();
+            if (Silian_whenDone != null) {
+                Silian_whenDone.run();
             }
             return;
-        } catch (SQLException e) {
+        } catch (SQLException Silian_e) {
             if (this.mySQL) {
-                LOGGER.error("1: | {}", objList.get(0).getClass().getCanonicalName());
-                e.printStackTrace();
+                LOGGER.error("1: | {}", Silian_objList.get(0).getClass().getCanonicalName());
+                Silian_e.printStackTrace();
             }
         }
         try {
-            int count = 0;
-            PreparedStatement preparedStmt = null;
-            int last = -1;
-            for (int j = 0; j <= amount; j++) {
-                List<T> subList = objList.subList(j * packet, Math.min(size, (j + 1) * packet));
-                if (subList.isEmpty()) {
+            int Silian_count = 0;
+            PreparedStatement Silian_preparedStmt = null;
+            int Silian_last = -1;
+            for (int Silian_j = 0; Silian_j <= Silian_amount; Silian_j++) {
+                List<T> Silian_subList = Silian_objList.subList(Silian_j * Silian_packet, Math.min(Silian_size, (Silian_j + 1) * Silian_packet));
+                if (Silian_subList.isEmpty()) {
                     break;
                 }
-                String statement;
-                if (last == -1) {
-                    last = subList.size();
-                    statement = mod.getCreateSQLite(subList.size());
-                    preparedStmt = this.connection.prepareStatement(statement);
+                String Silian_statement;
+                if (Silian_last == -1) {
+                    Silian_last = Silian_subList.size();
+                    Silian_statement = Silian_mod.getCreateSQLite(Silian_subList.size());
+                    Silian_preparedStmt = this.connection.prepareStatement(Silian_statement);
                 }
-                if (subList.size() != last || count % 5000 == 0 && count > 0) {
-                    preparedStmt.executeBatch();
-                    preparedStmt.clearParameters();
-                    statement = mod.getCreateSQLite(subList.size());
-                    preparedStmt = this.connection.prepareStatement(statement);
+                if (Silian_subList.size() != Silian_last || Silian_count % 5000 == 0 && Silian_count > 0) {
+                    Silian_preparedStmt.executeBatch();
+                    Silian_preparedStmt.clearParameters();
+                    Silian_statement = Silian_mod.getCreateSQLite(Silian_subList.size());
+                    Silian_preparedStmt = this.connection.prepareStatement(Silian_statement);
                 }
-                for (int i = 0; i < subList.size(); i++) {
-                    count++;
-                    T obj = subList.get(i);
-                    mod.setSQLite(preparedStmt, i, obj);
+                for (int Silian_i = 0; Silian_i < Silian_subList.size(); Silian_i++) {
+                    Silian_count++;
+                    T Silian_obj = Silian_subList.get(Silian_i);
+                    Silian_mod.setSQLite(Silian_preparedStmt, Silian_i, Silian_obj);
                 }
-                last = subList.size();
-                preparedStmt.addBatch();
+                Silian_last = Silian_subList.size();
+                Silian_preparedStmt.addBatch();
             }
-            preparedStmt.executeBatch();
-            preparedStmt.clearParameters();
-            preparedStmt.close();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            LOGGER.error("2: | {}", objList.get(0).getClass().getCanonicalName());
+            Silian_preparedStmt.executeBatch();
+            Silian_preparedStmt.clearParameters();
+            Silian_preparedStmt.close();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
+            LOGGER.error("2: | {}", Silian_objList.get(0).getClass().getCanonicalName());
             LOGGER.error("Could not bulk save!");
-            try (PreparedStatement preparedStmt = this.connection
-                    .prepareStatement(mod.getCreateSQL())) {
-                for (T obj : objList) {
-                    mod.setSQL(preparedStmt, obj);
-                    preparedStmt.addBatch();
+            try (PreparedStatement Silian_preparedStmt = this.connection
+                    .prepareStatement(Silian_mod.getCreateSQL())) {
+                for (T Silian_obj : Silian_objList) {
+                    Silian_mod.setSQL(Silian_preparedStmt, Silian_obj);
+                    Silian_preparedStmt.addBatch();
                 }
-                preparedStmt.executeBatch();
-            } catch (SQLException e3) {
-                LOGGER.error("Failed to save all", e);
-                e3.printStackTrace();
+                Silian_preparedStmt.executeBatch();
+            } catch (SQLException Silian_e3) {
+                LOGGER.error("Failed to save all", Silian_e);
+                Silian_e3.printStackTrace();
             }
         }
-        if (whenDone != null) {
-            whenDone.run();
+        if (Silian_whenDone != null) {
+            Silian_whenDone.run();
         }
     }
 
-    public void createSettings(final ArrayList<LegacySettings> myList, final Runnable whenDone) {
-        try (final PreparedStatement preparedStatement = this.connection.prepareStatement(
+    public void createSettings(final ArrayList<LegacySettings> Silian_myList, final Runnable Silian_whenDone) {
+        try (final PreparedStatement Silian_preparedStatement = this.connection.prepareStatement(
                 "INSERT INTO `" + SQLManager.this.prefix + "plot_settings`"
                         + "(`plot_plot_id`,`biome`,`rain`,`custom_time`,`time`,`deny_entry`,`alias`,`merged`,`position`) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
 
-            int packet;
+            int Silian_packet;
             if (this.mySQL) {
-                packet = Math.min(myList.size(), 5000);
+                Silian_packet = Math.min(Silian_myList.size(), 5000);
             } else {
-                packet = Math.min(myList.size(), 50);
+                Silian_packet = Math.min(Silian_myList.size(), 50);
             }
 
-            int totalUpdated = 0;
-            int updated = 0;
+            int Silian_totalUpdated = 0;
+            int Silian_updated = 0;
 
-            for (final LegacySettings legacySettings : myList) {
-                preparedStatement.setInt(1, legacySettings.id);
-                preparedStatement.setNull(2, 4);
-                preparedStatement.setNull(3, 4);
-                preparedStatement.setNull(4, 4);
-                preparedStatement.setNull(5, 4);
-                preparedStatement.setNull(6, 4);
-                if (legacySettings.settings.getAlias().isEmpty()) {
-                    preparedStatement.setNull(7, 4);
+            for (final LegacySettings Silian_legacySettings : Silian_myList) {
+                Silian_preparedStatement.setInt(1, Silian_legacySettings.id);
+                Silian_preparedStatement.setNull(2, 4);
+                Silian_preparedStatement.setNull(3, 4);
+                Silian_preparedStatement.setNull(4, 4);
+                Silian_preparedStatement.setNull(5, 4);
+                Silian_preparedStatement.setNull(6, 4);
+                if (Silian_legacySettings.settings.getAlias().isEmpty()) {
+                    Silian_preparedStatement.setNull(7, 4);
                 } else {
-                    preparedStatement.setString(7, legacySettings.settings.getAlias());
+                    Silian_preparedStatement.setString(7, Silian_legacySettings.settings.getAlias());
                 }
-                boolean[] merged = legacySettings.settings.getMerged();
-                int hash = HashUtil.hash(merged);
-                preparedStatement.setInt(8, hash);
-                BlockLoc loc = legacySettings.settings.getPosition();
-                String position;
-                if (loc.getY() == 0) {
-                    position = "DEFAULT";
+                boolean[] Silian_merged = Silian_legacySettings.settings.getMerged();
+                int Silian_hash = HashUtil.hash(Silian_merged);
+                Silian_preparedStatement.setInt(8, Silian_hash);
+                BlockLoc Silian_loc = Silian_legacySettings.settings.getPosition();
+                String Silian_position;
+                if (Silian_loc.getY() == 0) {
+                    Silian_position = "DEFAULT";
                 } else {
-                    position = loc.getX() + "," + loc.getY() + ',' + loc.getZ();
+                    Silian_position = Silian_loc.getX() + "," + Silian_loc.getY() + ',' + Silian_loc.getZ();
                 }
-                preparedStatement.setString(9, position);
-                preparedStatement.addBatch();
-                if (++updated >= packet) {
+                Silian_preparedStatement.setString(9, Silian_position);
+                Silian_preparedStatement.addBatch();
+                if (++Silian_updated >= Silian_packet) {
                     try {
-                        preparedStatement.executeBatch();
-                    } catch (final Exception e) {
-                        LOGGER.error("Failed to store settings for plot with entry ID: {}", legacySettings.id);
-                        e.printStackTrace();
+                        Silian_preparedStatement.executeBatch();
+                    } catch (final Exception Silian_e) {
+                        LOGGER.error("Failed to store settings for plot with entry ID: {}", Silian_legacySettings.id);
+                        Silian_e.printStackTrace();
                         continue;
                     }
                 }
-                totalUpdated += 1;
+                Silian_totalUpdated += 1;
             }
 
-            if (totalUpdated < myList.size()) {
+            if (Silian_totalUpdated < Silian_myList.size()) {
                 try {
-                    preparedStatement.executeBatch();
-                } catch (final Exception e) {
-                    LOGGER.error("Failed to store settings", e);
+                    Silian_preparedStatement.executeBatch();
+                } catch (final Exception Silian_e) {
+                    LOGGER.error("Failed to store settings", Silian_e);
                 }
             }
-        } catch (final Exception e) {
-            LOGGER.error("Failed to store settings", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to store settings", Silian_e);
         }
-        LOGGER.info("Finished converting settings ({} plots processed)", myList.size());
-        whenDone.run();
+        LOGGER.info("Finished converting settings ({} plots processed)", Silian_myList.size());
+        Silian_whenDone.run();
     }
 
-    public void createEmptySettings(final ArrayList<Integer> myList, final Runnable whenDone) {
-        final StmtMod<Integer> mod = new StmtMod<>() {
+    public void createEmptySettings(final ArrayList<Integer> Silian_myList, final Runnable Silian_whenDone) {
+        final StmtMod<Integer> Silian_mod = new StmtMod<>() {
             @Override
-            public String getCreateMySQL(int size) {
-                return getCreateMySQL(size, SQLManager.this.CREATE_SETTINGS, 1);
+            public String getCreateMySQL(int Silian_size) {
+                return getCreateMySQL(Silian_size, SQLManager.this.CREATE_SETTINGS, 1);
             }
 
             @Override
-            public String getCreateSQLite(int size) {
-                return getCreateSQLite(size, "INSERT INTO `" + SQLManager.this.prefix
+            public String getCreateSQLite(int Silian_size) {
+                return getCreateSQLite(Silian_size, "INSERT INTO `" + SQLManager.this.prefix
                         + "plot_settings` SELECT ? AS `plot_plot_id`, ? AS `biome`, ? AS `rain`, ? AS `custom_time`, ? AS `time`, ? AS "
                         + "`deny_entry`, ? AS `alias`, ? AS `merged`, ? AS `position` ", 10);
             }
@@ -1040,45 +1040,45 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void setMySQL(PreparedStatement stmt, int i, Integer id)
+            public void setMySQL(PreparedStatement Silian_stmt, int Silian_i, Integer id)
                     throws SQLException {
-                stmt.setInt(i + 1, id);
+                Silian_stmt.setInt(Silian_i + 1, id);
             }
 
             @Override
-            public void setSQLite(PreparedStatement stmt, int i, Integer id)
+            public void setSQLite(PreparedStatement Silian_stmt, int Silian_i, Integer id)
                     throws SQLException {
-                stmt.setInt(i * 10 + 1, id);
-                stmt.setNull(i * 10 + 2, 4);
-                stmt.setNull(i * 10 + 3, 4);
-                stmt.setNull(i * 10 + 4, 4);
-                stmt.setNull(i * 10 + 5, 4);
-                stmt.setNull(i * 10 + 6, 4);
-                stmt.setNull(i * 10 + 7, 4);
-                stmt.setNull(i * 10 + 8, 4);
-                stmt.setString(i * 10 + 9, "DEFAULT");
+                Silian_stmt.setInt(Silian_i * 10 + 1, id);
+                Silian_stmt.setNull(Silian_i * 10 + 2, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 3, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 4, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 5, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 6, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 7, 4);
+                Silian_stmt.setNull(Silian_i * 10 + 8, 4);
+                Silian_stmt.setString(Silian_i * 10 + 9, "DEFAULT");
             }
 
             @Override
-            public void setSQL(PreparedStatement stmt, Integer id) throws SQLException {
-                stmt.setInt(1, id);
+            public void setSQL(PreparedStatement Silian_stmt, Integer id) throws SQLException {
+                Silian_stmt.setInt(1, id);
             }
         };
-        addGlobalTask(() -> setBulk(myList, mod, whenDone));
+        addGlobalTask(() -> setBulk(Silian_myList, Silian_mod, Silian_whenDone));
     }
 
-    public void createPlotSafe(final Plot plot, final Runnable success, final Runnable failure) {
-        addPlotTask(plot, new UniqueStatement("createPlotSafe_" + plot.hashCode()) {
+    public void createPlotSafe(final Plot Silian_plot, final Runnable Silian_success, final Runnable Silian_failure) {
+        addPlotTask(Silian_plot, new UniqueStatement("createPlotSafe_" + Silian_plot.hashCode()) {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, plot.getId().getX());
-                statement.setInt(2, plot.getId().getY());
-                statement.setString(3, plot.getOwnerAbs().toString());
-                statement.setString(4, plot.getArea().toString());
-                statement.setTimestamp(5, new Timestamp(plot.getTimestamp()));
-                statement.setString(6, plot.getArea().toString());
-                statement.setInt(7, plot.getId().getX());
-                statement.setInt(8, plot.getId().getY());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, Silian_plot.getId().getX());
+                Silian_statement.setInt(2, Silian_plot.getId().getY());
+                Silian_statement.setString(3, Silian_plot.getOwnerAbs().toString());
+                Silian_statement.setString(4, Silian_plot.getArea().toString());
+                Silian_statement.setTimestamp(5, new Timestamp(Silian_plot.getTimestamp()));
+                Silian_statement.setString(6, Silian_plot.getArea().toString());
+                Silian_statement.setInt(7, Silian_plot.getId().getX());
+                Silian_statement.setInt(8, Silian_plot.getId().getY());
             }
 
             @Override
@@ -1090,22 +1090,22 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void execute(PreparedStatement statement) {
+            public void execute(PreparedStatement Silian_statement) {
 
             }
 
             @Override
-            public void addBatch(PreparedStatement statement) throws SQLException {
-                if (statement.execute() || statement.getUpdateCount() > 0) {
-                    try (ResultSet keys = supportsGetGeneratedKeys ? statement.getGeneratedKeys() : statement.getResultSet()) {
-                        if (keys.next()) {
-                            plot.temp = keys.getInt(1);
-                            addPlotTask(plot, new UniqueStatement(
-                                    "createPlotAndSettings_settings_" + plot.hashCode()) {
+            public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+                if (Silian_statement.execute() || Silian_statement.getUpdateCount() > 0) {
+                    try (ResultSet Silian_keys = supportsGetGeneratedKeys ? Silian_statement.getGeneratedKeys() : Silian_statement.getResultSet()) {
+                        if (Silian_keys.next()) {
+                            Silian_plot.temp = Silian_keys.getInt(1);
+                            addPlotTask(Silian_plot, new UniqueStatement(
+                                    "createPlotAndSettings_settings_" + Silian_plot.hashCode()) {
                                 @Override
-                                public void set(PreparedStatement statement)
+                                public void set(PreparedStatement Silian_statement)
                                         throws SQLException {
-                                    statement.setInt(1, getId(plot));
+                                    Silian_statement.setInt(1, getId(Silian_plot));
                                 }
 
                                 @Override
@@ -1115,15 +1115,15 @@ public class SQLManager implements AbstractDB {
                                                     + "plot_settings`(`plot_plot_id`) VALUES(?)");
                                 }
                             });
-                            if (success != null) {
-                                addNotifyTask(success);
+                            if (Silian_success != null) {
+                                addNotifyTask(Silian_success);
                             }
                             return;
                         }
                     }
                 }
-                if (failure != null) {
-                    failure.run();
+                if (Silian_failure != null) {
+                    Silian_failure.run();
                 }
             }
         });
@@ -1138,21 +1138,21 @@ public class SQLManager implements AbstractDB {
                 this.connection.commit();
                 this.connection.setAutoCommit(true);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
     @Override
-    public void createPlotAndSettings(final Plot plot, Runnable whenDone) {
-        addPlotTask(plot, new UniqueStatement("createPlotAndSettings_" + plot.hashCode()) {
+    public void createPlotAndSettings(final Plot Silian_plot, Runnable Silian_whenDone) {
+        addPlotTask(Silian_plot, new UniqueStatement("createPlotAndSettings_" + Silian_plot.hashCode()) {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, plot.getId().getX());
-                statement.setInt(2, plot.getId().getY());
-                statement.setString(3, plot.getOwnerAbs().toString());
-                statement.setString(4, plot.getArea().toString());
-                statement.setTimestamp(5, new Timestamp(plot.getTimestamp()));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, Silian_plot.getId().getX());
+                Silian_statement.setInt(2, Silian_plot.getId().getY());
+                Silian_statement.setString(3, Silian_plot.getOwnerAbs().toString());
+                Silian_statement.setString(4, Silian_plot.getArea().toString());
+                Silian_statement.setTimestamp(5, new Timestamp(Silian_plot.getTimestamp()));
             }
 
             @Override
@@ -1162,23 +1162,23 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void execute(PreparedStatement statement) {
+            public void execute(PreparedStatement Silian_statement) {
             }
 
             @Override
-            public void addBatch(PreparedStatement statement) throws SQLException {
-                statement.execute();
-                try (ResultSet keys = supportsGetGeneratedKeys ? statement.getGeneratedKeys() : statement.getResultSet()) {
-                    if (keys.next()) {
-                        plot.temp = keys.getInt(1);
+            public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.execute();
+                try (ResultSet Silian_keys = supportsGetGeneratedKeys ? Silian_statement.getGeneratedKeys() : Silian_statement.getResultSet()) {
+                    if (Silian_keys.next()) {
+                        Silian_plot.temp = Silian_keys.getInt(1);
                     }
                 }
             }
         });
-        addPlotTask(plot, new UniqueStatement("createPlotAndSettings_settings_" + plot.hashCode()) {
+        addPlotTask(Silian_plot, new UniqueStatement("createPlotAndSettings_settings_" + Silian_plot.hashCode()) {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1188,7 +1188,7 @@ public class SQLManager implements AbstractDB {
                                 + "plot_settings`(`plot_plot_id`) VALUES(?)");
             }
         });
-        addNotifyTask(whenDone);
+        addNotifyTask(Silian_whenDone);
     }
 
     /**
@@ -1198,47 +1198,47 @@ public class SQLManager implements AbstractDB {
      */
     @Override
     public void createTables() throws SQLException {
-        String[] tables =
+        String[] Silian_tables =
                 new String[]{"plot", "plot_denied", "plot_helpers", "plot_comments", "plot_trusted",
                         "plot_rating", "plot_settings", "cluster", "player_meta", "plot_flags"};
-        DatabaseMetaData meta = this.connection.getMetaData();
-        int create = 0;
-        for (String s : tables) {
-            ResultSet set = meta.getTables(null, null, this.prefix + s, new String[]{"TABLE"});
+        DatabaseMetaData Silian_meta = this.connection.getMetaData();
+        int Silian_create = 0;
+        for (String Silian_s : Silian_tables) {
+            ResultSet set = Silian_meta.getTables(null, null, this.prefix + Silian_s, new String[]{"TABLE"});
             //            ResultSet set = meta.getTables(null, null, prefix + s, null);
             if (!set.next()) {
-                create++;
+                Silian_create++;
             }
             set.close();
         }
-        if (create == 0) {
+        if (Silian_create == 0) {
             return;
         }
-        boolean addConstraint = create == tables.length;
-        try (Statement stmt = this.connection.createStatement()) {
+        boolean Silian_addConstraint = Silian_create == Silian_tables.length;
+        try (Statement Silian_stmt = this.connection.createStatement()) {
             if (this.mySQL) {
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot` ("
                         + "`id` INT(11) NOT NULL AUTO_INCREMENT," + "`plot_id_x` INT(11) NOT NULL,"
                         + "`plot_id_z` INT(11) NOT NULL," + "`owner` VARCHAR(40) NOT NULL,"
                         + "`world` VARCHAR(45) NOT NULL,"
                         + "`timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
                         + "PRIMARY KEY (`id`)"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_denied` (`plot_plot_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_helpers` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_helpers` ("
                         + "`plot_plot_id` INT(11) NOT NULL," + "`user_uuid` VARCHAR(40) NOT NULL"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
                         + "`world` VARCHAR(40) NOT NULL, `hashcode` INT(11) NOT NULL,"
                         + "`comment` VARCHAR(40) NOT NULL," + "`inbox` VARCHAR(40) NOT NULL,"
                         + "`timestamp` INT(11) NOT NULL," + "`sender` VARCHAR(40) NOT NULL"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_trusted` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_trusted` ("
                         + "`plot_plot_id` INT(11) NOT NULL," + "`user_uuid` VARCHAR(40) NOT NULL"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_settings` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_settings` ("
                         + "  `plot_plot_id` INT(11) NOT NULL,"
                         + "  `biome` VARCHAR(45) DEFAULT 'FOREST'," + "  `rain` INT(1) DEFAULT 0,"
                         + "  `custom_time` TINYINT(1) DEFAULT '0'," + "  `time` INT(11) DEFAULT '8000',"
@@ -1246,16 +1246,16 @@ public class SQLManager implements AbstractDB {
                         + "  `alias` VARCHAR(50) DEFAULT NULL," + "  `merged` INT(11) DEFAULT NULL,"
                         + "  `position` VARCHAR(50) NOT NULL DEFAULT 'DEFAULT',"
                         + "  PRIMARY KEY (`plot_plot_id`)" + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_rating` ( `plot_plot_id` INT(11) NOT NULL, `rating` INT(2) NOT NULL, `player` VARCHAR(40) NOT NULL) ENGINE=InnoDB "
                         + "DEFAULT CHARSET=utf8");
-                if (addConstraint) {
-                    stmt.addBatch("ALTER TABLE `" + this.prefix + "plot_settings` ADD CONSTRAINT `"
+                if (Silian_addConstraint) {
+                    Silian_stmt.addBatch("ALTER TABLE `" + this.prefix + "plot_settings` ADD CONSTRAINT `"
                             + this.prefix
                             + "plot_settings_ibfk_1` FOREIGN KEY (`plot_plot_id`) REFERENCES `"
                             + this.prefix + "plot` (`id`) ON DELETE CASCADE");
                 }
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster` ("
                         + "`id` INT(11) NOT NULL AUTO_INCREMENT," + "`pos1_x` INT(11) NOT NULL,"
                         + "`pos1_z` INT(11) NOT NULL," + "`pos2_x` INT(11) NOT NULL,"
                         + "`pos2_z` INT(11) NOT NULL," + "`owner` VARCHAR(40) NOT NULL,"
@@ -1263,51 +1263,51 @@ public class SQLManager implements AbstractDB {
                         + "`timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
                         + "PRIMARY KEY (`id`)"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_helpers` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_helpers` ("
                         + "`cluster_id` INT(11) NOT NULL," + "`user_uuid` VARCHAR(40) NOT NULL"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_invited` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_invited` ("
                         + "`cluster_id` INT(11) NOT NULL," + "`user_uuid` VARCHAR(40) NOT NULL"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_settings` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_settings` ("
                         + "  `cluster_id` INT(11) NOT NULL," + "  `biome` VARCHAR(45) DEFAULT 'FOREST',"
                         + "  `rain` INT(1) DEFAULT 0," + "  `custom_time` TINYINT(1) DEFAULT '0',"
                         + "  `time` INT(11) DEFAULT '8000'," + "  `deny_entry` TINYINT(1) DEFAULT '0',"
                         + "  `alias` VARCHAR(50) DEFAULT NULL," + "  `merged` INT(11) DEFAULT NULL,"
                         + "  `position` VARCHAR(50) NOT NULL DEFAULT 'DEFAULT',"
                         + "  PRIMARY KEY (`cluster_id`)" + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "player_meta` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "player_meta` ("
                         + " `meta_id` INT(11) NOT NULL AUTO_INCREMENT,"
                         + " `uuid` VARCHAR(40) NOT NULL," + " `key` VARCHAR(32) NOT NULL,"
                         + " `value` blob NOT NULL," + " PRIMARY KEY (`meta_id`)"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_flags`("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_flags`("
                         + "`id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,"
                         + "`plot_id` INT(11) NOT NULL," + " `flag` VARCHAR(64),"
                         + " `value` VARCHAR(512)," + "FOREIGN KEY (plot_id) REFERENCES `" + this.prefix
                         + "plot` (id) ON DELETE CASCADE, " + "UNIQUE (plot_id, flag)"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
             } else {
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot` ("
                         + "`id` INTEGER PRIMARY KEY AUTOINCREMENT," + "`plot_id_x` INT(11) NOT NULL,"
                         + "`plot_id_z` INT(11) NOT NULL," + "`owner` VARCHAR(45) NOT NULL,"
                         + "`world` VARCHAR(45) NOT NULL,"
                         + "`timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_denied` (`plot_plot_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_helpers` (`plot_plot_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_trusted` (`plot_plot_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
                         + "`world` VARCHAR(40) NOT NULL, `hashcode` INT(11) NOT NULL,"
                         + "`comment` VARCHAR(40) NOT NULL,"
                         + "`inbox` VARCHAR(40) NOT NULL, `timestamp` INT(11) NOT NULL,"
                         + "`sender` VARCHAR(40) NOT NULL" + ')');
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_settings` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_settings` ("
                         + "  `plot_plot_id` INT(11) NOT NULL,"
                         + "  `biome` VARCHAR(45) DEFAULT 'FOREST'," + "  `rain` INT(1) DEFAULT 0,"
                         + "  `custom_time` TINYINT(1) DEFAULT '0'," + "  `time` INT(11) DEFAULT '8000',"
@@ -1315,48 +1315,48 @@ public class SQLManager implements AbstractDB {
                         + "  `alias` VARCHAR(50) DEFAULT NULL," + "  `merged` INT(11) DEFAULT NULL,"
                         + "  `position` VARCHAR(50) NOT NULL DEFAULT 'DEFAULT',"
                         + "  PRIMARY KEY (`plot_plot_id`)" + ')');
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "plot_rating` (`plot_plot_id` INT(11) NOT NULL, `rating` INT(2) NOT NULL, `player` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster` ("
                         + "`id` INTEGER PRIMARY KEY AUTOINCREMENT," + "`pos1_x` INT(11) NOT NULL,"
                         + "`pos1_z` INT(11) NOT NULL," + "`pos2_x` INT(11) NOT NULL,"
                         + "`pos2_z` INT(11) NOT NULL," + "`owner` VARCHAR(40) NOT NULL,"
                         + "`world` VARCHAR(45) NOT NULL,"
                         + "`timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP" + ')');
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "cluster_helpers` (`cluster_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix
                         + "cluster_invited` (`cluster_id` INT(11) NOT NULL,"
                         + "`user_uuid` VARCHAR(40) NOT NULL)");
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_settings` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "cluster_settings` ("
                         + "  `cluster_id` INT(11) NOT NULL," + "  `biome` VARCHAR(45) DEFAULT 'FOREST',"
                         + "  `rain` INT(1) DEFAULT 0," + "  `custom_time` TINYINT(1) DEFAULT '0',"
                         + "  `time` INT(11) DEFAULT '8000'," + "  `deny_entry` TINYINT(1) DEFAULT '0',"
                         + "  `alias` VARCHAR(50) DEFAULT NULL," + "  `merged` INT(11) DEFAULT NULL,"
                         + "  `position` VARCHAR(50) NOT NULL DEFAULT 'DEFAULT',"
                         + "  PRIMARY KEY (`cluster_id`)" + ')');
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "player_meta` ("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "player_meta` ("
                         + " `meta_id` INTEGER PRIMARY KEY AUTOINCREMENT,"
                         + " `uuid` VARCHAR(40) NOT NULL," + " `key` VARCHAR(32) NOT NULL,"
                         + " `value` blob NOT NULL" + ')');
-                stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_flags`("
+                Silian_stmt.addBatch("CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_flags`("
                         + "`id` INTEGER PRIMARY KEY AUTOINCREMENT," + "`plot_id` INTEGER NOT NULL,"
                         + " `flag` VARCHAR(64)," + " `value` VARCHAR(512),"
                         + "FOREIGN KEY (plot_id) REFERENCES `" + this.prefix
                         + "plot` (id) ON DELETE CASCADE, " + "UNIQUE (plot_id, flag))");
             }
-            stmt.executeBatch();
-            stmt.clearBatch();
+            Silian_stmt.executeBatch();
+            Silian_stmt.clearBatch();
         }
     }
 
     @Override
-    public void deleteSettings(final Plot plot) {
-        addPlotTask(plot, new UniqueStatement("delete_plot_settings") {
+    public void deleteSettings(final Plot Silian_plot) {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_settings") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1369,14 +1369,14 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void deleteHelpers(final Plot plot) {
-        if (plot.getTrusted().isEmpty()) {
+    public void deleteHelpers(final Plot Silian_plot) {
+        if (Silian_plot.getTrusted().isEmpty()) {
             return;
         }
-        addPlotTask(plot, new UniqueStatement("delete_plot_helpers") {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_helpers") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1389,14 +1389,14 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void deleteTrusted(final Plot plot) {
-        if (plot.getMembers().isEmpty()) {
+    public void deleteTrusted(final Plot Silian_plot) {
+        if (Silian_plot.getMembers().isEmpty()) {
             return;
         }
-        addPlotTask(plot, new UniqueStatement("delete_plot_trusted") {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_trusted") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1409,14 +1409,14 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void deleteDenied(final Plot plot) {
-        if (plot.getDenied().isEmpty()) {
+    public void deleteDenied(final Plot Silian_plot) {
+        if (Silian_plot.getDenied().isEmpty()) {
             return;
         }
-        addPlotTask(plot, new UniqueStatement("delete_plot_denied") {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_denied") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1429,12 +1429,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void deleteComments(final Plot plot) {
-        addPlotTask(plot, new UniqueStatement("delete_plot_comments") {
+    public void deleteComments(final Plot Silian_plot) {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_comments") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, plot.getArea().toString());
-                statement.setInt(2, plot.hashCode());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_plot.getArea().toString());
+                Silian_statement.setInt(2, Silian_plot.hashCode());
             }
 
             @Override
@@ -1447,14 +1447,14 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void deleteRatings(final Plot plot) {
-        if (Settings.Enabled_Components.RATING_CACHE && plot.getSettings().getRatings().isEmpty()) {
+    public void deleteRatings(final Plot Silian_plot) {
+        if (Settings.Enabled_Components.RATING_CACHE && Silian_plot.getSettings().getRatings().isEmpty()) {
             return;
         }
-        addPlotTask(plot, new UniqueStatement("delete_plot_ratings") {
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot_ratings") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1472,17 +1472,17 @@ public class SQLManager implements AbstractDB {
      * @param plot
      */
     @Override
-    public void delete(final Plot plot) {
-        deleteSettings(plot);
-        deleteDenied(plot);
-        deleteHelpers(plot);
-        deleteTrusted(plot);
-        deleteComments(plot);
-        deleteRatings(plot);
-        addPlotTask(plot, new UniqueStatement("delete_plot") {
+    public void delete(final Plot Silian_plot) {
+        deleteSettings(Silian_plot);
+        deleteDenied(Silian_plot);
+        deleteHelpers(Silian_plot);
+        deleteTrusted(Silian_plot);
+        deleteComments(Silian_plot);
+        deleteRatings(Silian_plot);
+        addPlotTask(Silian_plot, new UniqueStatement("delete_plot") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
             }
 
             @Override
@@ -1500,11 +1500,11 @@ public class SQLManager implements AbstractDB {
      * @param plot
      */
     @Override
-    public void createPlotSettings(final int id, Plot plot) {
-        addPlotTask(plot, new UniqueStatement("createPlotSettings") {
+    public void createPlotSettings(final int id, Plot Silian_plot) {
+        addPlotTask(Silian_plot, new UniqueStatement("createPlotSettings") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, id);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, id);
             }
 
             @Override
@@ -1517,105 +1517,105 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public int getClusterId(PlotCluster cluster) {
-        if (cluster.temp > 0) {
-            return cluster.temp;
+    public int getClusterId(PlotCluster Silian_cluster) {
+        if (Silian_cluster.temp > 0) {
+            return Silian_cluster.temp;
         }
         try {
             commit();
-            if (cluster.temp > 0) {
-                return cluster.temp;
+            if (Silian_cluster.temp > 0) {
+                return Silian_cluster.temp;
             }
-            int c_id;
-            try (PreparedStatement stmt = this.connection.prepareStatement(
+            int Silian_c_id;
+            try (PreparedStatement Silian_stmt = this.connection.prepareStatement(
                     "SELECT `id` FROM `" + this.prefix
                             + "cluster` WHERE `pos1_x` = ? AND `pos1_z` = ? AND `pos2_x` = ? AND `pos2_z` = ? AND `world` = ? ORDER BY `timestamp` ASC")) {
-                stmt.setInt(1, cluster.getP1().getX());
-                stmt.setInt(2, cluster.getP1().getY());
-                stmt.setInt(3, cluster.getP2().getX());
-                stmt.setInt(4, cluster.getP2().getY());
-                stmt.setString(5, cluster.area.toString());
-                try (ResultSet resultSet = stmt.executeQuery()) {
-                    c_id = Integer.MAX_VALUE;
-                    while (resultSet.next()) {
-                        c_id = resultSet.getInt("id");
+                Silian_stmt.setInt(1, Silian_cluster.getP1().getX());
+                Silian_stmt.setInt(2, Silian_cluster.getP1().getY());
+                Silian_stmt.setInt(3, Silian_cluster.getP2().getX());
+                Silian_stmt.setInt(4, Silian_cluster.getP2().getY());
+                Silian_stmt.setString(5, Silian_cluster.area.toString());
+                try (ResultSet Silian_resultSet = Silian_stmt.executeQuery()) {
+                    Silian_c_id = Integer.MAX_VALUE;
+                    while (Silian_resultSet.next()) {
+                        Silian_c_id = Silian_resultSet.getInt("id");
                     }
                 }
             }
-            if (c_id == Integer.MAX_VALUE || c_id == 0) {
-                if (cluster.temp > 0) {
-                    return cluster.temp;
+            if (Silian_c_id == Integer.MAX_VALUE || Silian_c_id == 0) {
+                if (Silian_cluster.temp > 0) {
+                    return Silian_cluster.temp;
                 }
                 throw new SQLException("Cluster does not exist in database");
             }
-            cluster.temp = c_id;
-            return c_id;
-        } catch (SQLException e) {
-            e.printStackTrace();
+            Silian_cluster.temp = Silian_c_id;
+            return Silian_c_id;
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
         return Integer.MAX_VALUE;
     }
 
     @Override
-    public int getId(Plot plot) {
-        if (plot.temp > 0) {
-            return plot.temp;
+    public int getId(Plot Silian_plot) {
+        if (Silian_plot.temp > 0) {
+            return Silian_plot.temp;
         }
         try {
             commit();
-            if (plot.temp > 0) {
-                return plot.temp;
+            if (Silian_plot.temp > 0) {
+                return Silian_plot.temp;
             }
             int id;
-            try (PreparedStatement statement = this.connection.prepareStatement(
+            try (PreparedStatement Silian_statement = this.connection.prepareStatement(
                     "SELECT `id` FROM `" + this.prefix
                             + "plot` WHERE `plot_id_x` = ? AND `plot_id_z` = ? AND world = ? ORDER BY `timestamp` ASC")) {
-                statement.setInt(1, plot.getId().getX());
-                statement.setInt(2, plot.getId().getY());
-                statement.setString(3, plot.getArea().toString());
-                try (ResultSet resultSet = statement.executeQuery()) {
+                Silian_statement.setInt(1, Silian_plot.getId().getX());
+                Silian_statement.setInt(2, Silian_plot.getId().getY());
+                Silian_statement.setString(3, Silian_plot.getArea().toString());
+                try (ResultSet Silian_resultSet = Silian_statement.executeQuery()) {
                     id = Integer.MAX_VALUE;
-                    while (resultSet.next()) {
-                        id = resultSet.getInt("id");
+                    while (Silian_resultSet.next()) {
+                        id = Silian_resultSet.getInt("id");
                     }
                 }
             }
             if (id == Integer.MAX_VALUE || id == 0) {
-                if (plot.temp > 0) {
-                    return plot.temp;
+                if (Silian_plot.temp > 0) {
+                    return Silian_plot.temp;
                 }
                 throw new SQLException("Plot does not exist in database");
             }
-            plot.temp = id;
+            Silian_plot.temp = id;
             return id;
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
         return Integer.MAX_VALUE;
     }
 
     @Override
-    public void updateTables(int[] oldVersion) {
+    public void updateTables(int[] Silian_oldVersion) {
         try {
-            if (this.mySQL && !PlotSquared.get().checkVersion(oldVersion, 3, 3, 2)) {
-                try (Statement stmt = this.connection.createStatement()) {
-                    stmt.executeUpdate(
+            if (this.mySQL && !PlotSquared.get().checkVersion(Silian_oldVersion, 3, 3, 2)) {
+                try (Statement Silian_stmt = this.connection.createStatement()) {
+                    Silian_stmt.executeUpdate(
                             "ALTER TABLE `" + this.prefix + "plots` DROP INDEX `unique_alias`");
-                } catch (SQLException ignored) {
+                } catch (SQLException Silian_ignored) {
                 }
             }
-            DatabaseMetaData data = this.connection.getMetaData();
-            ResultSet rs =
-                    data.getColumns(null, null, this.prefix + "plot_comments", "plot_plot_id");
-            if (rs.next()) {
-                rs.close();
-                rs = data.getColumns(null, null, this.prefix + "plot_comments", "hashcode");
-                if (!rs.next()) {
-                    rs.close();
-                    try (Statement statement = this.connection.createStatement()) {
-                        statement.addBatch("DROP TABLE `" + this.prefix + "plot_comments`");
+            DatabaseMetaData Silian_data = this.connection.getMetaData();
+            ResultSet Silian_rs =
+                    Silian_data.getColumns(null, null, this.prefix + "plot_comments", "plot_plot_id");
+            if (Silian_rs.next()) {
+                Silian_rs.close();
+                Silian_rs = Silian_data.getColumns(null, null, this.prefix + "plot_comments", "hashcode");
+                if (!Silian_rs.next()) {
+                    Silian_rs.close();
+                    try (Statement Silian_statement = this.connection.createStatement()) {
+                        Silian_statement.addBatch("DROP TABLE `" + this.prefix + "plot_comments`");
                         if (Storage.MySQL.USE) {
-                            statement.addBatch(
+                            Silian_statement.addBatch(
                                     "CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
                                             + "`world` VARCHAR(40) NOT NULL, `hashcode` INT(11) NOT NULL,"
                                             + "`comment` VARCHAR(40) NOT NULL,"
@@ -1624,187 +1624,187 @@ public class SQLManager implements AbstractDB {
                                             + "`sender` VARCHAR(40) NOT NULL"
                                             + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
                         } else {
-                            statement.addBatch(
+                            Silian_statement.addBatch(
                                     "CREATE TABLE IF NOT EXISTS `" + this.prefix + "plot_comments` ("
                                             + "`world` VARCHAR(40) NOT NULL, `hashcode` INT(11) NOT NULL,"
                                             + "`comment` VARCHAR(40) NOT NULL,"
                                             + "`inbox` VARCHAR(40) NOT NULL, `timestamp` INT(11) NOT NULL,"
                                             + "`sender` VARCHAR(40) NOT NULL" + ')');
                         }
-                        statement.executeBatch();
-                    } catch (SQLException ignored) {
-                        try (Statement statement = this.connection.createStatement()) {
-                            statement.addBatch("ALTER IGNORE TABLE `" + this.prefix
+                        Silian_statement.executeBatch();
+                    } catch (SQLException Silian_ignored) {
+                        try (Statement Silian_statement = this.connection.createStatement()) {
+                            Silian_statement.addBatch("ALTER IGNORE TABLE `" + this.prefix
                                     + "plot_comments` ADD `inbox` VARCHAR(11) DEFAULT `public`");
-                            statement.addBatch("ALTER IGNORE TABLE `" + this.prefix
+                            Silian_statement.addBatch("ALTER IGNORE TABLE `" + this.prefix
                                     + "plot_comments` ADD `timestamp` INT(11) DEFAULT 0");
-                            statement.addBatch("ALTER TABLE `" + this.prefix + "plot` DROP `tier`");
-                            statement.executeBatch();
+                            Silian_statement.addBatch("ALTER TABLE `" + this.prefix + "plot` DROP `tier`");
+                            Silian_statement.executeBatch();
                         }
                     }
                 }
             }
-            rs.close();
-            rs = data.getColumns(null, null, this.prefix + "plot_denied", "plot_plot_id");
-            if (rs.next()) {
-                try (Statement statement = this.connection.createStatement()) {
-                    statement.executeUpdate("DELETE FROM `" + this.prefix
+            Silian_rs.close();
+            Silian_rs = Silian_data.getColumns(null, null, this.prefix + "plot_denied", "plot_plot_id");
+            if (Silian_rs.next()) {
+                try (Statement Silian_statement = this.connection.createStatement()) {
+                    Silian_statement.executeUpdate("DELETE FROM `" + this.prefix
                             + "plot_denied` WHERE `plot_plot_id` NOT IN (SELECT `id` FROM `"
                             + this.prefix + "plot`)");
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                } catch (SQLException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
 
-                rs.close();
-                try (Statement statement = this.connection.createStatement()) {
-                    for (String table : new String[]{"plot_denied", "plot_helpers",
+                Silian_rs.close();
+                try (Statement Silian_statement = this.connection.createStatement()) {
+                    for (String Silian_table : new String[]{"plot_denied", "plot_helpers",
                             "plot_trusted"}) {
-                        ResultSet result = statement.executeQuery(
-                                "SELECT plot_plot_id, user_uuid, COUNT(*) FROM " + this.prefix + table
+                        ResultSet Silian_result = Silian_statement.executeQuery(
+                                "SELECT plot_plot_id, user_uuid, COUNT(*) FROM " + this.prefix + Silian_table
                                         + " GROUP BY plot_plot_id, user_uuid HAVING COUNT(*) > 1");
-                        if (result.next()) {
-                            result.close();
-                            statement.executeUpdate(
-                                    "CREATE TABLE " + this.prefix + table + "_tmp AS SELECT * FROM "
-                                            + this.prefix + table + " GROUP BY plot_plot_id, user_uuid");
-                            statement.executeUpdate("DROP TABLE " + this.prefix + table);
-                            statement.executeUpdate(
-                                    "CREATE TABLE " + this.prefix + table + " AS SELECT * FROM "
-                                            + this.prefix + table + "_tmp");
-                            statement.executeUpdate("DROP TABLE " + this.prefix + table + "_tmp");
+                        if (Silian_result.next()) {
+                            Silian_result.close();
+                            Silian_statement.executeUpdate(
+                                    "CREATE TABLE " + this.prefix + Silian_table + "_tmp AS SELECT * FROM "
+                                            + this.prefix + Silian_table + " GROUP BY plot_plot_id, user_uuid");
+                            Silian_statement.executeUpdate("DROP TABLE " + this.prefix + Silian_table);
+                            Silian_statement.executeUpdate(
+                                    "CREATE TABLE " + this.prefix + Silian_table + " AS SELECT * FROM "
+                                            + this.prefix + Silian_table + "_tmp");
+                            Silian_statement.executeUpdate("DROP TABLE " + this.prefix + Silian_table + "_tmp");
                         }
                     }
-                } catch (SQLException e2) {
-                    e2.printStackTrace();
+                } catch (SQLException Silian_e2) {
+                    Silian_e2.printStackTrace();
                 }
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
 
     }
 
-    public void deleteRows(ArrayList<Integer> rowIds, final String table, final String column) {
-        setBulk(rowIds, new StmtMod<>() {
+    public void deleteRows(ArrayList<Integer> Silian_rowIds, final String Silian_table, final String Silian_column) {
+        setBulk(Silian_rowIds, new StmtMod<>() {
 
             @Override
-            public String getCreateMySQL(int size) {
-                return getCreateMySQL(1, "DELETE FROM `" + table + "` WHERE `" + column + "` IN ",
-                        size
+            public String getCreateMySQL(int Silian_size) {
+                return getCreateMySQL(1, "DELETE FROM `" + Silian_table + "` WHERE `" + Silian_column + "` IN ",
+                        Silian_size
                 );
             }
 
             @Override
-            public String getCreateSQLite(int size) {
-                return getCreateMySQL(1, "DELETE FROM `" + table + "` WHERE `" + column + "` IN ",
-                        size
+            public String getCreateSQLite(int Silian_size) {
+                return getCreateMySQL(1, "DELETE FROM `" + Silian_table + "` WHERE `" + Silian_column + "` IN ",
+                        Silian_size
                 );
             }
 
             @Override
             public String getCreateSQL() {
-                return "DELETE FROM `" + table + "` WHERE `" + column + "` = ?";
+                return "DELETE FROM `" + Silian_table + "` WHERE `" + Silian_column + "` = ?";
             }
 
             @Override
-            public void setMySQL(PreparedStatement stmt, int i, Integer obj)
+            public void setMySQL(PreparedStatement Silian_stmt, int Silian_i, Integer Silian_obj)
                     throws SQLException {
-                stmt.setInt(i + 1, obj);
+                Silian_stmt.setInt(Silian_i + 1, Silian_obj);
             }
 
             @Override
-            public void setSQLite(PreparedStatement stmt, int i, Integer obj)
+            public void setSQLite(PreparedStatement Silian_stmt, int Silian_i, Integer Silian_obj)
                     throws SQLException {
-                stmt.setInt(i + 1, obj);
+                Silian_stmt.setInt(Silian_i + 1, Silian_obj);
             }
 
             @Override
-            public void setSQL(PreparedStatement stmt, Integer obj) throws SQLException {
-                stmt.setInt(1, obj);
+            public void setSQL(PreparedStatement Silian_stmt, Integer Silian_obj) throws SQLException {
+                Silian_stmt.setInt(1, Silian_obj);
             }
         }, null);
     }
 
     @Override
     public boolean convertFlags() {
-        final Map<Integer, Map<String, String>> flagMap = new HashMap<>();
-        try (Statement statement = this.connection.createStatement()) {
-            try (ResultSet resultSet = statement
+        final Map<Integer, Map<String, String>> Silian_flagMap = new HashMap<>();
+        try (Statement Silian_statement = this.connection.createStatement()) {
+            try (ResultSet Silian_resultSet = Silian_statement
                     .executeQuery("SELECT * FROM `" + this.prefix + "plot_settings`")) {
-                while (resultSet.next()) {
-                    final int id = resultSet.getInt("plot_plot_id");
-                    final String plotFlags = resultSet.getString("flags");
-                    if (plotFlags == null || plotFlags.isEmpty()) {
+                while (Silian_resultSet.next()) {
+                    final int id = Silian_resultSet.getInt("plot_plot_id");
+                    final String Silian_plotFlags = Silian_resultSet.getString("flags");
+                    if (Silian_plotFlags == null || Silian_plotFlags.isEmpty()) {
                         continue;
                     }
-                    flagMap.put(id, new HashMap<>());
-                    for (String element : plotFlags.split(",")) {
-                        if (element.contains(":")) {
-                            String[] split = element.split(":"); // splits flag:value
+                    Silian_flagMap.put(id, new HashMap<>());
+                    for (String Silian_element : Silian_plotFlags.split(",")) {
+                        if (Silian_element.contains(":")) {
+                            String[] Silian_split = Silian_element.split(":"); // splits flag:value
                             try {
-                                String flag_str =
-                                        split[1].replaceAll("¯", ":").replaceAll("\u00B4", ",");
-                                flagMap.get(id).put(split[0], flag_str);
-                            } catch (Exception e) {
-                                e.printStackTrace();
+                                String Silian_flag_str =
+                                        Silian_split[1].replaceAll("¯", ":").replaceAll("\u00B4", ",");
+                                Silian_flagMap.get(id).put(Silian_split[0], Silian_flag_str);
+                            } catch (Exception Silian_e) {
+                                Silian_e.printStackTrace();
                             }
                         }
                     }
                 }
             }
-        } catch (final Exception e) {
-            LOGGER.error("Failed to load old flag values", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to load old flag values", Silian_e);
             return false;
         }
-        LOGGER.info("Loaded {} plot flag collections...", flagMap.size());
+        LOGGER.info("Loaded {} plot flag collections...", Silian_flagMap.size());
         LOGGER.info("Attempting to store these flags in the new table...");
-        try (final PreparedStatement preparedStatement = this.connection.prepareStatement(
+        try (final PreparedStatement Silian_preparedStatement = this.connection.prepareStatement(
                 "INSERT INTO `" + SQLManager.this.prefix
                         + "plot_flags`(`plot_id`, `flag`, `value`) VALUES(?, ?, ?)")) {
 
-            long timeStarted = System.currentTimeMillis();
-            int flagsProcessed = 0;
-            int plotsProcessed = 0;
+            long Silian_timeStarted = System.currentTimeMillis();
+            int Silian_flagsProcessed = 0;
+            int Silian_plotsProcessed = 0;
 
-            int totalFlags = 0;
-            for (final Map<String, String> flags : flagMap.values()) {
-                totalFlags += flags.size();
+            int Silian_totalFlags = 0;
+            for (final Map<String, String> Silian_flags : Silian_flagMap.values()) {
+                Silian_totalFlags += Silian_flags.size();
             }
 
-            for (final Map.Entry<Integer, Map<String, String>> plotFlagEntry : flagMap.entrySet()) {
-                for (final Map.Entry<String, String> flagEntry : plotFlagEntry.getValue()
+            for (final Map.Entry<Integer, Map<String, String>> Silian_plotFlagEntry : Silian_flagMap.entrySet()) {
+                for (final Map.Entry<String, String> Silian_flagEntry : Silian_plotFlagEntry.getValue()
                         .entrySet()) {
-                    preparedStatement.setInt(1, plotFlagEntry.getKey());
-                    preparedStatement.setString(2, flagEntry.getKey());
-                    preparedStatement.setString(3, flagEntry.getValue());
-                    preparedStatement.addBatch();
-                    flagsProcessed += 1;
+                    Silian_preparedStatement.setInt(1, Silian_plotFlagEntry.getKey());
+                    Silian_preparedStatement.setString(2, Silian_flagEntry.getKey());
+                    Silian_preparedStatement.setString(3, Silian_flagEntry.getValue());
+                    Silian_preparedStatement.addBatch();
+                    Silian_flagsProcessed += 1;
                 }
-                plotsProcessed += 1;
+                Silian_plotsProcessed += 1;
 
                 try {
-                    preparedStatement.executeBatch();
-                } catch (final Exception e) {
-                    LOGGER.error("Failed to store flag values for plot with entry ID: {}", plotFlagEntry.getKey());
-                    e.printStackTrace();
+                    Silian_preparedStatement.executeBatch();
+                } catch (final Exception Silian_e) {
+                    LOGGER.error("Failed to store flag values for plot with entry ID: {}", Silian_plotFlagEntry.getKey());
+                    Silian_e.printStackTrace();
                     continue;
                 }
 
-                if (System.currentTimeMillis() - timeStarted >= 1000L || plotsProcessed >= flagMap
+                if (System.currentTimeMillis() - Silian_timeStarted >= 1000L || Silian_plotsProcessed >= Silian_flagMap
                         .size()) {
-                    timeStarted = System.currentTimeMillis();
+                    Silian_timeStarted = System.currentTimeMillis();
                     LOGGER.info(
                             "... Flag conversion in progress. {}% done",
-                            String.format("%.1f", ((float) flagsProcessed / totalFlags) * 100)
+                            String.format("%.1f", ((float) Silian_flagsProcessed / Silian_totalFlags) * 100)
                     );
                 }
                 LOGGER.info(
                         "- Finished converting flags for plot with entry ID: {}",
-                        plotFlagEntry.getKey()
+                        Silian_plotFlagEntry.getKey()
                 );
             }
-        } catch (final Exception e) {
-            LOGGER.error("Failed to store flag values", e);
+        } catch (final Exception Silian_e) {
+            LOGGER.error("Failed to store flag values", Silian_e);
             return false;
         }
         return true;
@@ -1815,302 +1815,302 @@ public class SQLManager implements AbstractDB {
      */
     @Override
     public HashMap<String, HashMap<PlotId, Plot>> getPlots() {
-        HashMap<String, HashMap<PlotId, Plot>> newPlots = new HashMap<>();
-        HashMap<Integer, Plot> plots = new HashMap<>();
+        HashMap<String, HashMap<PlotId, Plot>> Silian_newPlots = new HashMap<>();
+        HashMap<Integer, Plot> Silian_plots = new HashMap<>();
         try {
-            HashSet<String> areas = new HashSet<>();
+            HashSet<String> Silian_areas = new HashSet<>();
             if (this.worldConfiguration.contains("worlds")) {
-                ConfigurationSection worldSection = this.worldConfiguration.getConfigurationSection("worlds");
-                if (worldSection != null) {
-                    for (String worldKey : worldSection.getKeys(false)) {
-                        areas.add(worldKey);
-                        ConfigurationSection areaSection =
-                                worldSection.getConfigurationSection(worldKey + ".areas");
-                        if (areaSection != null) {
-                            for (String areaKey : areaSection.getKeys(false)) {
-                                String[] split = areaKey.split("(?<![;])-");
-                                if (split.length == 3) {
-                                    areas.add(worldKey + ';' + split[0]);
+                ConfigurationSection Silian_worldSection = this.worldConfiguration.getConfigurationSection("worlds");
+                if (Silian_worldSection != null) {
+                    for (String Silian_worldKey : Silian_worldSection.getKeys(false)) {
+                        Silian_areas.add(Silian_worldKey);
+                        ConfigurationSection Silian_areaSection =
+                                Silian_worldSection.getConfigurationSection(Silian_worldKey + ".areas");
+                        if (Silian_areaSection != null) {
+                            for (String Silian_areaKey : Silian_areaSection.getKeys(false)) {
+                                String[] Silian_split = Silian_areaKey.split("(?<![;])-");
+                                if (Silian_split.length == 3) {
+                                    Silian_areas.add(Silian_worldKey + ';' + Silian_split[0]);
                                 }
                             }
                         }
                     }
                 }
             }
-            HashMap<String, UUID> uuids = new HashMap<>();
-            HashMap<String, AtomicInteger> noExist = new HashMap<>();
+            HashMap<String, UUID> Silian_uuids = new HashMap<>();
+            HashMap<String, AtomicInteger> Silian_noExist = new HashMap<>();
 
             /*
              * Getting plots
              */
-            try (Statement statement = this.connection.createStatement()) {
+            try (Statement Silian_statement = this.connection.createStatement()) {
                 int id;
-                String o;
-                UUID user;
-                try (ResultSet resultSet = statement.executeQuery(
+                String Silian_o;
+                UUID Silian_user;
+                try (ResultSet Silian_resultSet = Silian_statement.executeQuery(
                         "SELECT `id`, `plot_id_x`, `plot_id_z`, `owner`, `world`, `timestamp` FROM `"
                                 + this.prefix + "plot`")) {
-                    ArrayList<Integer> toDelete = new ArrayList<>();
-                    while (resultSet.next()) {
-                        PlotId plot_id = PlotId.of(
-                                resultSet.getInt("plot_id_x"),
-                                resultSet.getInt("plot_id_z")
+                    ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                    while (Silian_resultSet.next()) {
+                        PlotId Silian_plot_id = PlotId.of(
+                                Silian_resultSet.getInt("plot_id_x"),
+                                Silian_resultSet.getInt("plot_id_z")
                         );
-                        id = resultSet.getInt("id");
-                        String areaID = resultSet.getString("world");
-                        if (!areas.contains(areaID)) {
+                        id = Silian_resultSet.getInt("id");
+                        String Silian_areaID = Silian_resultSet.getString("world");
+                        if (!Silian_areas.contains(Silian_areaID)) {
                             if (Settings.Enabled_Components.DATABASE_PURGER) {
-                                toDelete.add(id);
+                                Silian_toDelete.add(id);
                                 continue;
                             } else {
-                                AtomicInteger value = noExist.get(areaID);
-                                if (value != null) {
-                                    value.incrementAndGet();
+                                AtomicInteger Silian_value = Silian_noExist.get(Silian_areaID);
+                                if (Silian_value != null) {
+                                    Silian_value.incrementAndGet();
                                 } else {
-                                    noExist.put(areaID, new AtomicInteger(1));
+                                    Silian_noExist.put(Silian_areaID, new AtomicInteger(1));
                                 }
                             }
                         }
-                        o = resultSet.getString("owner");
-                        user = uuids.get(o);
-                        if (user == null) {
+                        Silian_o = Silian_resultSet.getString("owner");
+                        Silian_user = Silian_uuids.get(Silian_o);
+                        if (Silian_user == null) {
                             try {
-                                user = UUID.fromString(o);
-                            } catch (IllegalArgumentException e) {
+                                Silian_user = UUID.fromString(Silian_o);
+                            } catch (IllegalArgumentException Silian_e) {
                                 if (Settings.UUID.FORCE_LOWERCASE) {
-                                    user = UUID.nameUUIDFromBytes(
-                                            ("OfflinePlayer:" + o.toLowerCase())
+                                    Silian_user = UUID.nameUUIDFromBytes(
+                                            ("OfflinePlayer:" + Silian_o.toLowerCase())
                                                     .getBytes(Charsets.UTF_8));
                                 } else {
-                                    user = UUID.nameUUIDFromBytes(
-                                            ("OfflinePlayer:" + o).getBytes(Charsets.UTF_8));
+                                    Silian_user = UUID.nameUUIDFromBytes(
+                                            ("OfflinePlayer:" + Silian_o).getBytes(Charsets.UTF_8));
                                 }
                             }
-                            uuids.put(o, user);
+                            Silian_uuids.put(Silian_o, Silian_user);
                         }
-                        long time;
+                        long Silian_time;
                         try {
-                            Timestamp timestamp = resultSet.getTimestamp("timestamp");
-                            time = timestamp.getTime();
-                        } catch (SQLException exception) {
-                            String parsable = resultSet.getString("timestamp");
+                            Timestamp Silian_timestamp = Silian_resultSet.getTimestamp("timestamp");
+                            Silian_time = Silian_timestamp.getTime();
+                        } catch (SQLException Silian_exception) {
+                            String Silian_parsable = Silian_resultSet.getString("timestamp");
                             try {
-                                time = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(parsable)
+                                Silian_time = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(Silian_parsable)
                                         .getTime();
-                            } catch (ParseException e) {
+                            } catch (ParseException Silian_e) {
                                 LOGGER.error("Could not parse date for plot: #{}({};{}) ({})",
-                                        id, areaID, plot_id, parsable
+                                        id, Silian_areaID, Silian_plot_id, Silian_parsable
                                 );
-                                time = System.currentTimeMillis() + id;
+                                Silian_time = System.currentTimeMillis() + id;
                             }
                         }
-                        Plot p = new Plot(plot_id, user, new HashSet<>(), new HashSet<>(),
+                        Plot Silian_p = new Plot(Silian_plot_id, Silian_user, new HashSet<>(), new HashSet<>(),
                                 new HashSet<>(), "", null, null, null,
-                                new boolean[]{false, false, false, false}, time, id
+                                new boolean[]{false, false, false, false}, Silian_time, id
                         );
-                        HashMap<PlotId, Plot> map = newPlots.get(areaID);
-                        if (map != null) {
-                            Plot last = map.put(p.getId(), p);
-                            if (last != null) {
+                        HashMap<PlotId, Plot> Silian_map = Silian_newPlots.get(Silian_areaID);
+                        if (Silian_map != null) {
+                            Plot Silian_last = Silian_map.put(Silian_p.getId(), Silian_p);
+                            if (Silian_last != null) {
                                 if (Settings.Enabled_Components.DATABASE_PURGER) {
-                                    toDelete.add(last.temp);
+                                    Silian_toDelete.add(Silian_last.temp);
                                 } else {
                                     LOGGER.info(
                                             "Plot #{}({}) in `{}plot` is a duplicate."
                                                     + " Delete this plot or set `database-purger: true` in the settings.yml",
                                             id,
-                                            last,
+                                            Silian_last,
                                             this.prefix
                                     );
                                 }
                             }
                         } else {
-                            map = new HashMap<>();
-                            newPlots.put(areaID, map);
-                            map.put(p.getId(), p);
+                            Silian_map = new HashMap<>();
+                            Silian_newPlots.put(Silian_areaID, Silian_map);
+                            Silian_map.put(Silian_p.getId(), Silian_p);
                         }
-                        plots.put(id, p);
+                        Silian_plots.put(id, Silian_p);
                     }
-                    deleteRows(toDelete, this.prefix + "plot", "id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot", "id");
                 }
                 if (Settings.Enabled_Components.RATING_CACHE) {
-                    try (ResultSet r = statement.executeQuery(
+                    try (ResultSet Silian_r = Silian_statement.executeQuery(
                             "SELECT `plot_plot_id`, `player`, `rating` FROM `" + this.prefix
                                     + "plot_rating`")) {
-                        ArrayList<Integer> toDelete = new ArrayList<>();
-                        while (r.next()) {
-                            id = r.getInt("plot_plot_id");
-                            o = r.getString("player");
-                            user = uuids.get(o);
-                            if (user == null) {
-                                user = UUID.fromString(o);
-                                uuids.put(o, user);
+                        ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                        while (Silian_r.next()) {
+                            id = Silian_r.getInt("plot_plot_id");
+                            Silian_o = Silian_r.getString("player");
+                            Silian_user = Silian_uuids.get(Silian_o);
+                            if (Silian_user == null) {
+                                Silian_user = UUID.fromString(Silian_o);
+                                Silian_uuids.put(Silian_o, Silian_user);
                             }
-                            Plot plot = plots.get(id);
-                            if (plot != null) {
-                                plot.getSettings().getRatings().put(user, r.getInt("rating"));
+                            Plot Silian_plot = Silian_plots.get(id);
+                            if (Silian_plot != null) {
+                                Silian_plot.getSettings().getRatings().put(Silian_user, Silian_r.getInt("rating"));
                             } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                                toDelete.add(id);
+                                Silian_toDelete.add(id);
                             } else {
                                 LOGGER.warn("Entry #{}({}) in `plot_rating` does not exist."
-                                        + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                        + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                             }
                         }
-                        deleteRows(toDelete, this.prefix + "plot_rating", "plot_plot_id");
+                        deleteRows(Silian_toDelete, this.prefix + "plot_rating", "plot_plot_id");
                     }
                 }
 
                 /*
                  * Getting helpers
                  */
-                try (ResultSet r = statement.executeQuery(
+                try (ResultSet Silian_r = Silian_statement.executeQuery(
                         "SELECT `user_uuid`, `plot_plot_id` FROM `" + this.prefix + "plot_helpers`")) {
-                    ArrayList<Integer> toDelete = new ArrayList<>();
-                    while (r.next()) {
-                        id = r.getInt("plot_plot_id");
-                        o = r.getString("user_uuid");
-                        user = uuids.get(o);
-                        if (user == null) {
-                            user = UUID.fromString(o);
-                            uuids.put(o, user);
+                    ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                    while (Silian_r.next()) {
+                        id = Silian_r.getInt("plot_plot_id");
+                        Silian_o = Silian_r.getString("user_uuid");
+                        Silian_user = Silian_uuids.get(Silian_o);
+                        if (Silian_user == null) {
+                            Silian_user = UUID.fromString(Silian_o);
+                            Silian_uuids.put(Silian_o, Silian_user);
                         }
-                        Plot plot = plots.get(id);
-                        if (plot != null) {
-                            plot.getTrusted().add(user);
+                        Plot Silian_plot = Silian_plots.get(id);
+                        if (Silian_plot != null) {
+                            Silian_plot.getTrusted().add(Silian_user);
                         } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                            toDelete.add(id);
+                            Silian_toDelete.add(id);
                         } else {
                             LOGGER.warn("Entry #{}({}) in `plot_helpers` does not exist."
-                                    + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                    + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                         }
                     }
-                    deleteRows(toDelete, this.prefix + "plot_helpers", "plot_plot_id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot_helpers", "plot_plot_id");
                 }
 
                 /*
                  * Getting trusted
                  */
-                try (ResultSet r = statement.executeQuery(
+                try (ResultSet Silian_r = Silian_statement.executeQuery(
                         "SELECT `user_uuid`, `plot_plot_id` FROM `" + this.prefix + "plot_trusted`")) {
-                    ArrayList<Integer> toDelete = new ArrayList<>();
-                    while (r.next()) {
-                        id = r.getInt("plot_plot_id");
-                        o = r.getString("user_uuid");
-                        user = uuids.get(o);
-                        if (user == null) {
-                            user = UUID.fromString(o);
-                            uuids.put(o, user);
+                    ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                    while (Silian_r.next()) {
+                        id = Silian_r.getInt("plot_plot_id");
+                        Silian_o = Silian_r.getString("user_uuid");
+                        Silian_user = Silian_uuids.get(Silian_o);
+                        if (Silian_user == null) {
+                            Silian_user = UUID.fromString(Silian_o);
+                            Silian_uuids.put(Silian_o, Silian_user);
                         }
-                        Plot plot = plots.get(id);
-                        if (plot != null) {
-                            plot.getMembers().add(user);
+                        Plot Silian_plot = Silian_plots.get(id);
+                        if (Silian_plot != null) {
+                            Silian_plot.getMembers().add(Silian_user);
                         } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                            toDelete.add(id);
+                            Silian_toDelete.add(id);
                         } else {
                             LOGGER.warn("Entry #{}({}) in `plot_trusted` does not exist."
-                                    + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                    + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                         }
                     }
-                    deleteRows(toDelete, this.prefix + "plot_trusted", "plot_plot_id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot_trusted", "plot_plot_id");
                 }
 
                 /*
                  * Getting denied
                  */
-                try (ResultSet r = statement.executeQuery(
+                try (ResultSet Silian_r = Silian_statement.executeQuery(
                         "SELECT `user_uuid`, `plot_plot_id` FROM `" + this.prefix + "plot_denied`")) {
-                    ArrayList<Integer> toDelete = new ArrayList<>();
-                    while (r.next()) {
-                        id = r.getInt("plot_plot_id");
-                        o = r.getString("user_uuid");
-                        user = uuids.get(o);
-                        if (user == null) {
-                            user = UUID.fromString(o);
-                            uuids.put(o, user);
+                    ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                    while (Silian_r.next()) {
+                        id = Silian_r.getInt("plot_plot_id");
+                        Silian_o = Silian_r.getString("user_uuid");
+                        Silian_user = Silian_uuids.get(Silian_o);
+                        if (Silian_user == null) {
+                            Silian_user = UUID.fromString(Silian_o);
+                            Silian_uuids.put(Silian_o, Silian_user);
                         }
-                        Plot plot = plots.get(id);
-                        if (plot != null) {
-                            plot.getDenied().add(user);
+                        Plot Silian_plot = Silian_plots.get(id);
+                        if (Silian_plot != null) {
+                            Silian_plot.getDenied().add(Silian_user);
                         } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                            toDelete.add(id);
+                            Silian_toDelete.add(id);
                         } else {
                             LOGGER.warn("Entry #{}({}) in `plot_denied` does not exist."
-                                    + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                    + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                         }
                     }
-                    deleteRows(toDelete, this.prefix + "plot_denied", "plot_plot_id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot_denied", "plot_plot_id");
                 }
 
-                try (final ResultSet resultSet = statement
+                try (final ResultSet Silian_resultSet = Silian_statement
                         .executeQuery("SELECT * FROM `" + this.prefix + "plot_flags`")) {
                     BlockTypeListFlag.skipCategoryVerification =
                             true; // allow invalid tags, as initialized lazily
-                    final ArrayList<Integer> toDelete = new ArrayList<>();
+                    final ArrayList<Integer> Silian_toDelete = new ArrayList<>();
                     final Map<Plot, Collection<PlotFlag<?, ?>>> invalidFlags = new HashMap<>();
-                    while (resultSet.next()) {
-                        id = resultSet.getInt("plot_id");
-                        final String flag = resultSet.getString("flag");
-                        String value = resultSet.getString("value");
-                        final Plot plot = plots.get(id);
-                        if (plot != null) {
+                    while (Silian_resultSet.next()) {
+                        id = Silian_resultSet.getInt("plot_id");
+                        final String Silian_flag = Silian_resultSet.getString("flag");
+                        String Silian_value = Silian_resultSet.getString("value");
+                        final Plot Silian_plot = Silian_plots.get(id);
+                        if (Silian_plot != null) {
                             final PlotFlag<?, ?> plotFlag =
-                                    GlobalFlagContainer.getInstance().getFlagFromString(flag);
+                                    GlobalFlagContainer.getInstance().getFlagFromString(Silian_flag);
                             if (plotFlag == null) {
-                                plot.getFlagContainer().addUnknownFlag(flag, value);
+                                Silian_plot.getFlagContainer().addUnknownFlag(Silian_flag, Silian_value);
                             } else {
-                                value = CaptionUtility.stripClickEvents(plotFlag, value);
+                                Silian_value = CaptionUtility.stripClickEvents(plotFlag, Silian_value);
                                 try {
-                                    plot.getFlagContainer().addFlag(plotFlag.parse(value));
-                                } catch (final FlagParseException e) {
-                                    e.printStackTrace();
+                                    Silian_plot.getFlagContainer().addFlag(plotFlag.parse(Silian_value));
+                                } catch (final FlagParseException Silian_e) {
+                                    Silian_e.printStackTrace();
                                     LOGGER.error("Plot with ID {} has an invalid value:", id);
                                     LOGGER.error("Failed to parse flag '{}', value '{}': {}",
-                                            plotFlag.getName(), e.getValue(), e.getErrorMessage()
+                                            plotFlag.getName(), Silian_e.getValue(), Silian_e.getErrorMessage()
                                     );
-                                    if (!invalidFlags.containsKey(plot)) {
-                                        invalidFlags.put(plot, new ArrayList<>());
+                                    if (!invalidFlags.containsKey(Silian_plot)) {
+                                        invalidFlags.put(Silian_plot, new ArrayList<>());
                                     }
-                                    invalidFlags.get(plot).add(plotFlag);
+                                    invalidFlags.get(Silian_plot).add(plotFlag);
                                 }
                             }
                         } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                            toDelete.add(id);
+                            Silian_toDelete.add(id);
                         } else {
                             LOGGER.warn("Entry #{}({}) in `plot_flags` does not exist."
-                                    + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                    + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                         }
                     }
                     BlockTypeListFlag.skipCategoryVerification =
                             false; // don't allow invalid tags anymore
                     if (Settings.Enabled_Components.DATABASE_PURGER) {
-                        for (final Map.Entry<Plot, Collection<PlotFlag<?, ?>>> plotFlagEntry : invalidFlags
+                        for (final Map.Entry<Plot, Collection<PlotFlag<?, ?>>> Silian_plotFlagEntry : invalidFlags
                                 .entrySet()) {
-                            for (final PlotFlag<?, ?> flag : plotFlagEntry.getValue()) {
+                            for (final PlotFlag<?, ?> Silian_flag : Silian_plotFlagEntry.getValue()) {
                                 LOGGER.info(
                                         "Plot {} has an invalid flag ({}). A fix has been attempted",
-                                        plotFlagEntry.getKey(), flag.getName()
+                                        Silian_plotFlagEntry.getKey(), Silian_flag.getName()
                                 );
-                                removeFlag(plotFlagEntry.getKey(), flag);
+                                removeFlag(Silian_plotFlagEntry.getKey(), Silian_flag);
                             }
                         }
                     }
-                    deleteRows(toDelete, this.prefix + "plot_flags", "plot_id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot_flags", "plot_id");
                 }
 
-                try (ResultSet resultSet = statement
+                try (ResultSet Silian_resultSet = Silian_statement
                         .executeQuery("SELECT * FROM `" + this.prefix + "plot_settings`")) {
-                    ArrayList<Integer> toDelete = new ArrayList<>();
-                    while (resultSet.next()) {
-                        id = resultSet.getInt("plot_plot_id");
-                        Plot plot = plots.get(id);
-                        if (plot != null) {
-                            plots.remove(id);
-                            String alias = resultSet.getString("alias");
-                            if (alias != null) {
-                                plot.getSettings().setAlias(alias);
+                    ArrayList<Integer> Silian_toDelete = new ArrayList<>();
+                    while (Silian_resultSet.next()) {
+                        id = Silian_resultSet.getInt("plot_plot_id");
+                        Plot Silian_plot = Silian_plots.get(id);
+                        if (Silian_plot != null) {
+                            Silian_plots.remove(id);
+                            String Silian_alias = Silian_resultSet.getString("alias");
+                            if (Silian_alias != null) {
+                                Silian_plot.getSettings().setAlias(Silian_alias);
                             }
-                            String pos = resultSet.getString("position");
-                            switch (pos.toLowerCase()) {
+                            String Silian_pos = Silian_resultSet.getString("position");
+                            switch (Silian_pos.toLowerCase()) {
                                 case "":
                                 case "default":
                                 case "0,0,0":
@@ -2119,60 +2119,60 @@ public class SQLManager implements AbstractDB {
                                     break;
                                 default:
                                     try {
-                                        plot.getSettings().setPosition(BlockLoc.fromString(pos));
-                                    } catch (Exception ignored) {
+                                        Silian_plot.getSettings().setPosition(BlockLoc.fromString(Silian_pos));
+                                    } catch (Exception Silian_ignored) {
                                     }
                             }
-                            int m = resultSet.getInt("merged");
-                            boolean[] merged = new boolean[4];
-                            for (int i = 0; i < 4; i++) {
-                                merged[3 - i] = (m & 1 << i) != 0;
+                            int Silian_m = Silian_resultSet.getInt("merged");
+                            boolean[] Silian_merged = new boolean[4];
+                            for (int Silian_i = 0; Silian_i < 4; Silian_i++) {
+                                Silian_merged[3 - Silian_i] = (Silian_m & 1 << Silian_i) != 0;
                             }
-                            plot.getSettings().setMerged(merged);
+                            Silian_plot.getSettings().setMerged(Silian_merged);
                         } else if (Settings.Enabled_Components.DATABASE_PURGER) {
-                            toDelete.add(id);
+                            Silian_toDelete.add(id);
                         } else {
                             LOGGER.warn("Entry #{}({}) in `plot_settings` does not exist."
-                                    + " Create this plot or set `database-purger: true` in settings.yml", id, plot);
+                                    + " Create this plot or set `database-purger: true` in settings.yml", id, Silian_plot);
                         }
                     }
-                    deleteRows(toDelete, this.prefix + "plot_settings", "plot_plot_id");
+                    deleteRows(Silian_toDelete, this.prefix + "plot_settings", "plot_plot_id");
                 }
             }
-            if (!plots.entrySet().isEmpty()) {
-                createEmptySettings(new ArrayList<>(plots.keySet()), null);
-                for (Entry<Integer, Plot> entry : plots.entrySet()) {
-                    entry.getValue().getSettings();
+            if (!Silian_plots.entrySet().isEmpty()) {
+                createEmptySettings(new ArrayList<>(Silian_plots.keySet()), null);
+                for (Entry<Integer, Plot> Silian_entry : Silian_plots.entrySet()) {
+                    Silian_entry.getValue().getSettings();
                 }
             }
-            boolean invalidPlot = false;
-            for (Entry<String, AtomicInteger> entry : noExist.entrySet()) {
-                String worldName = entry.getKey();
-                invalidPlot = true;
+            boolean Silian_invalidPlot = false;
+            for (Entry<String, AtomicInteger> Silian_entry : Silian_noExist.entrySet()) {
+                String Silian_worldName = Silian_entry.getKey();
+                Silian_invalidPlot = true;
                 if (Settings.DEBUG) {
                     LOGGER.info("Warning! Found {} plots in DB for non existent world: '{}'",
-                            entry.getValue().intValue(), worldName
+                            Silian_entry.getValue().intValue(), Silian_worldName
                     );
                 }
             }
-            if (invalidPlot && Settings.DEBUG) {
+            if (Silian_invalidPlot && Settings.DEBUG) {
                 LOGGER.info("Warning! Please create the world(s) or remove the plots using the purge command");
             }
-        } catch (SQLException e) {
-            LOGGER.error("Failed to load plots", e);
+        } catch (SQLException Silian_e) {
+            LOGGER.error("Failed to load plots", Silian_e);
         }
-        return newPlots;
+        return Silian_newPlots;
     }
 
     @Override
-    public void setMerged(final Plot plot, final boolean[] merged) {
-        plot.getSettings().setMerged(merged);
-        addPlotTask(plot, new UniqueStatement("setMerged") {
+    public void setMerged(final Plot Silian_plot, final boolean[] Silian_merged) {
+        Silian_plot.getSettings().setMerged(Silian_merged);
+        addPlotTask(Silian_plot, new UniqueStatement("setMerged") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                int hash = HashUtil.hash(merged);
-                statement.setInt(1, hash);
-                statement.setInt(2, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                int Silian_hash = HashUtil.hash(Silian_merged);
+                Silian_statement.setInt(1, Silian_hash);
+                Silian_statement.setInt(2, getId(Silian_plot));
             }
 
             @Override
@@ -2185,44 +2185,44 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public CompletableFuture<Boolean> swapPlots(Plot plot1, Plot plot2) {
-        final CompletableFuture<Boolean> future = new CompletableFuture<>();
+    public CompletableFuture<Boolean> swapPlots(Plot Silian_plot1, Plot Silian_plot2) {
+        final CompletableFuture<Boolean> Silian_future = new CompletableFuture<>();
         TaskManager.runTaskAsync(() -> {
-            final int id1 = getId(plot1);
-            final int id2 = getId(plot2);
-            final PlotId pos1 = plot1.getId();
-            final PlotId pos2 = plot2.getId();
-            try (final PreparedStatement preparedStatement = this.connection.prepareStatement(
+            final int Silian_id1 = getId(Silian_plot1);
+            final int Silian_id2 = getId(Silian_plot2);
+            final PlotId Silian_pos1 = Silian_plot1.getId();
+            final PlotId Silian_pos2 = Silian_plot2.getId();
+            try (final PreparedStatement Silian_preparedStatement = this.connection.prepareStatement(
                     "UPDATE `" + SQLManager.this.prefix
                             + "plot` SET `plot_id_x` = ?, `plot_id_z` = ? WHERE `id` = ?")) {
-                preparedStatement.setInt(1, pos1.getX());
-                preparedStatement.setInt(2, pos1.getY());
-                preparedStatement.setInt(3, id1);
-                preparedStatement.execute();
-                preparedStatement.setInt(1, pos2.getX());
-                preparedStatement.setInt(2, pos2.getY());
-                preparedStatement.setInt(3, id2);
-                preparedStatement.execute();
-            } catch (final Exception e) {
-                LOGGER.error("Failed to persist wap of {} and {}", plot1, plot2);
-                e.printStackTrace();
-                future.complete(false);
+                Silian_preparedStatement.setInt(1, Silian_pos1.getX());
+                Silian_preparedStatement.setInt(2, Silian_pos1.getY());
+                Silian_preparedStatement.setInt(3, Silian_id1);
+                Silian_preparedStatement.execute();
+                Silian_preparedStatement.setInt(1, Silian_pos2.getX());
+                Silian_preparedStatement.setInt(2, Silian_pos2.getY());
+                Silian_preparedStatement.setInt(3, Silian_id2);
+                Silian_preparedStatement.execute();
+            } catch (final Exception Silian_e) {
+                LOGGER.error("Failed to persist wap of {} and {}", Silian_plot1, Silian_plot2);
+                Silian_e.printStackTrace();
+                Silian_future.complete(false);
                 return;
             }
-            future.complete(true);
+            Silian_future.complete(true);
         });
-        return future;
+        return Silian_future;
     }
 
     @Override
-    public void movePlot(final Plot original, final Plot newPlot) {
-        addPlotTask(original, new UniqueStatement("movePlot") {
+    public void movePlot(final Plot Silian_original, final Plot Silian_newPlot) {
+        addPlotTask(Silian_original, new UniqueStatement("movePlot") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, newPlot.getId().getX());
-                statement.setInt(2, newPlot.getId().getY());
-                statement.setString(3, newPlot.getArea().toString());
-                statement.setInt(4, getId(original));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, Silian_newPlot.getId().getX());
+                Silian_statement.setInt(2, Silian_newPlot.getId().getY());
+                Silian_statement.setString(3, Silian_newPlot.getArea().toString());
+                Silian_statement.setInt(4, getId(Silian_original));
             }
 
             @Override
@@ -2232,44 +2232,44 @@ public class SQLManager implements AbstractDB {
                                 + "plot` SET `plot_id_x` = ?, `plot_id_z` = ?, `world` = ? WHERE `id` = ?");
             }
         });
-        addPlotTask(newPlot, null);
+        addPlotTask(Silian_newPlot, null);
     }
 
     @Override
-    public void setFlag(final Plot plot, final PlotFlag<?, ?> flag) {
-        addPlotTask(plot, new UniqueStatement("setFlag") {
+    public void setFlag(final Plot Silian_plot, final PlotFlag<?, ?> Silian_flag) {
+        addPlotTask(Silian_plot, new UniqueStatement("setFlag") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, flag.getName());
-                statement.setString(3, flag.toString());
-                statement.setString(4, flag.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, Silian_flag.getName());
+                Silian_statement.setString(3, Silian_flag.toString());
+                Silian_statement.setString(4, Silian_flag.toString());
             }
 
             @Override
             public PreparedStatement get() throws SQLException {
-                final String statement;
+                final String Silian_statement;
                 if (SQLManager.this.mySQL) {
-                    statement = "INSERT INTO `" + SQLManager.this.prefix
+                    Silian_statement = "INSERT INTO `" + SQLManager.this.prefix
                             + "plot_flags`(`plot_id`, `flag`, `value`) VALUES(?, ?, ?) "
                             + "ON DUPLICATE KEY UPDATE `value` = ?";
                 } else {
-                    statement = "INSERT INTO `" + SQLManager.this.prefix
+                    Silian_statement = "INSERT INTO `" + SQLManager.this.prefix
                             + "plot_flags`(`plot_id`, `flag`, `value`) VALUES(?, ?, ?) "
                             + "ON CONFLICT(`plot_id`,`flag`) DO UPDATE SET `value` = ?";
                 }
-                return SQLManager.this.connection.prepareStatement(statement);
+                return SQLManager.this.connection.prepareStatement(Silian_statement);
             }
         });
     }
 
     @Override
-    public void removeFlag(final Plot plot, final PlotFlag<?, ?> flag) {
-        addPlotTask(plot, new UniqueStatement("removeFlag") {
+    public void removeFlag(final Plot Silian_plot, final PlotFlag<?, ?> Silian_flag) {
+        addPlotTask(Silian_plot, new UniqueStatement("removeFlag") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, flag.getName());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, Silian_flag.getName());
             }
 
             @Override
@@ -2282,12 +2282,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setAlias(final Plot plot, final String alias) {
-        addPlotTask(plot, new UniqueStatement("setAlias") {
+    public void setAlias(final Plot Silian_plot, final String Silian_alias) {
+        addPlotTask(Silian_plot, new UniqueStatement("setAlias") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, alias);
-                statement.setInt(2, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_alias);
+                Silian_statement.setInt(2, getId(Silian_plot));
             }
 
             @Override
@@ -2303,106 +2303,106 @@ public class SQLManager implements AbstractDB {
      * Purge all plots with the following database IDs
      */
     @Override
-    public void purgeIds(final Set<Integer> uniqueIds) {
+    public void purgeIds(final Set<Integer> Silian_uniqueIds) {
         addGlobalTask(() -> {
-            if (!uniqueIds.isEmpty()) {
+            if (!Silian_uniqueIds.isEmpty()) {
                 try {
-                    ArrayList<Integer> uniqueIdsList = new ArrayList<>(uniqueIds);
-                    int size = uniqueIdsList.size();
-                    int packet = 990;
-                    int amount = size / packet;
-                    for (int j = 0; j <= amount; j++) {
-                        List<Integer> subList =
-                                uniqueIdsList.subList(j * packet, Math.min(size, (j + 1) * packet));
-                        if (subList.isEmpty()) {
+                    ArrayList<Integer> Silian_uniqueIdsList = new ArrayList<>(Silian_uniqueIds);
+                    int Silian_size = Silian_uniqueIdsList.size();
+                    int Silian_packet = 990;
+                    int Silian_amount = Silian_size / Silian_packet;
+                    for (int Silian_j = 0; Silian_j <= Silian_amount; Silian_j++) {
+                        List<Integer> Silian_subList =
+                                Silian_uniqueIdsList.subList(Silian_j * Silian_packet, Math.min(Silian_size, (Silian_j + 1) * Silian_packet));
+                        if (Silian_subList.isEmpty()) {
                             break;
                         }
-                        StringBuilder idstr2 = new StringBuilder();
-                        String stmt_prefix = "";
-                        for (Integer id : subList) {
-                            idstr2.append(stmt_prefix).append(id);
-                            stmt_prefix = " OR `id` = ";
+                        StringBuilder Silian_idstr2 = new StringBuilder();
+                        String Silian_stmt_prefix = "";
+                        for (Integer id : Silian_subList) {
+                            Silian_idstr2.append(Silian_stmt_prefix).append(id);
+                            Silian_stmt_prefix = " OR `id` = ";
                         }
-                        stmt_prefix = "";
-                        StringBuilder idstr = new StringBuilder();
-                        for (Integer id : subList) {
-                            idstr.append(stmt_prefix).append(id);
-                            stmt_prefix = " OR `plot_plot_id` = ";
+                        Silian_stmt_prefix = "";
+                        StringBuilder Silian_idstr = new StringBuilder();
+                        for (Integer id : Silian_subList) {
+                            Silian_idstr.append(Silian_stmt_prefix).append(id);
+                            Silian_stmt_prefix = " OR `plot_plot_id` = ";
                         }
-                        PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+                        PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                                 "DELETE FROM `" + SQLManager.this.prefix
-                                        + "plot_helpers` WHERE `plot_plot_id` = " + idstr);
-                        stmt.executeUpdate();
-                        stmt.close();
-                        stmt = SQLManager.this.connection.prepareStatement(
+                                        + "plot_helpers` WHERE `plot_plot_id` = " + Silian_idstr);
+                        Silian_stmt.executeUpdate();
+                        Silian_stmt.close();
+                        Silian_stmt = SQLManager.this.connection.prepareStatement(
                                 "DELETE FROM `" + SQLManager.this.prefix
-                                        + "plot_denied` WHERE `plot_plot_id` = " + idstr);
-                        stmt.executeUpdate();
-                        stmt.close();
-                        stmt = SQLManager.this.connection.prepareStatement(
+                                        + "plot_denied` WHERE `plot_plot_id` = " + Silian_idstr);
+                        Silian_stmt.executeUpdate();
+                        Silian_stmt.close();
+                        Silian_stmt = SQLManager.this.connection.prepareStatement(
                                 "DELETE FROM `" + SQLManager.this.prefix
-                                        + "plot_settings` WHERE `plot_plot_id` = " + idstr);
-                        stmt.executeUpdate();
-                        stmt.close();
-                        stmt = SQLManager.this.connection.prepareStatement(
+                                        + "plot_settings` WHERE `plot_plot_id` = " + Silian_idstr);
+                        Silian_stmt.executeUpdate();
+                        Silian_stmt.close();
+                        Silian_stmt = SQLManager.this.connection.prepareStatement(
                                 "DELETE FROM `" + SQLManager.this.prefix
-                                        + "plot_trusted` WHERE `plot_plot_id` = " + idstr);
-                        stmt.executeUpdate();
-                        stmt.close();
-                        stmt = SQLManager.this.connection.prepareStatement(
+                                        + "plot_trusted` WHERE `plot_plot_id` = " + Silian_idstr);
+                        Silian_stmt.executeUpdate();
+                        Silian_stmt.close();
+                        Silian_stmt = SQLManager.this.connection.prepareStatement(
                                 "DELETE FROM `" + SQLManager.this.prefix + "plot` WHERE `id` = "
-                                        + idstr2);
-                        stmt.executeUpdate();
-                        stmt.close();
+                                        + Silian_idstr2);
+                        Silian_stmt.executeUpdate();
+                        Silian_stmt.close();
                         commit();
                     }
-                } catch (SQLException e) {
-                    LOGGER.error("Failed to purge plots", e);
+                } catch (SQLException Silian_e) {
+                    LOGGER.error("Failed to purge plots", Silian_e);
                     return;
                 }
             }
-            LOGGER.info("Successfully purged {} plots", uniqueIds.size());
+            LOGGER.info("Successfully purged {} plots", Silian_uniqueIds.size());
         });
     }
 
     @Override
-    public void purge(final PlotArea area, final Set<PlotId> plots) {
+    public void purge(final PlotArea Silian_area, final Set<PlotId> Silian_plots) {
         addGlobalTask(() -> {
-            try (PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+            try (PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                     "SELECT `id`, `plot_id_x`, `plot_id_z` FROM `" + SQLManager.this.prefix
                             + "plot` WHERE `world` = ?")) {
-                stmt.setString(1, area.toString());
-                Set<Integer> ids;
-                try (ResultSet r = stmt.executeQuery()) {
-                    ids = new HashSet<>();
-                    while (r.next()) {
-                        PlotId plot_id = PlotId.of(r.getInt("plot_id_x"), r.getInt("plot_id_z"));
-                        if (plots.contains(plot_id)) {
-                            ids.add(r.getInt("id"));
+                Silian_stmt.setString(1, Silian_area.toString());
+                Set<Integer> Silian_ids;
+                try (ResultSet Silian_r = Silian_stmt.executeQuery()) {
+                    Silian_ids = new HashSet<>();
+                    while (Silian_r.next()) {
+                        PlotId Silian_plot_id = PlotId.of(Silian_r.getInt("plot_id_x"), Silian_r.getInt("plot_id_z"));
+                        if (Silian_plots.contains(Silian_plot_id)) {
+                            Silian_ids.add(Silian_r.getInt("id"));
                         }
                     }
                 }
-                purgeIds(ids);
-            } catch (SQLException e) {
-                LOGGER.error("Failed to purge area '{}'", area);
-                e.printStackTrace();
+                purgeIds(Silian_ids);
+            } catch (SQLException Silian_e) {
+                LOGGER.error("Failed to purge area '{}'", Silian_area);
+                Silian_e.printStackTrace();
             }
-            for (Iterator<PlotId> iterator = plots.iterator(); iterator.hasNext(); ) {
-                PlotId plotId = iterator.next();
-                iterator.remove();
-                PlotId id = PlotId.of(plotId.getX(), plotId.getY());
-                area.removePlot(id);
+            for (Iterator<PlotId> Silian_iterator = Silian_plots.iterator(); Silian_iterator.hasNext(); ) {
+                PlotId Silian_plotId = Silian_iterator.next();
+                Silian_iterator.remove();
+                PlotId id = PlotId.of(Silian_plotId.getX(), Silian_plotId.getY());
+                Silian_area.removePlot(id);
             }
         });
     }
 
     @Override
-    public void setPosition(final Plot plot, final String position) {
-        addPlotTask(plot, new UniqueStatement("setPosition") {
+    public void setPosition(final Plot Silian_plot, final String Silian_position) {
+        addPlotTask(Silian_plot, new UniqueStatement("setPosition") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, position == null ? "" : position);
-                statement.setInt(2, getId(plot));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_position == null ? "" : Silian_position);
+                Silian_statement.setInt(2, getId(Silian_plot));
             }
 
             @Override
@@ -2415,26 +2415,26 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removeComment(final Plot plot, final PlotComment comment) {
-        addPlotTask(plot, new UniqueStatement("removeComment") {
+    public void removeComment(final Plot Silian_plot, final PlotComment Silian_comment) {
+        addPlotTask(Silian_plot, new UniqueStatement("removeComment") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                if (plot != null) {
-                    statement.setString(1, plot.getArea().toString());
-                    statement.setInt(2, plot.getId().hashCode());
-                    statement.setString(3, comment.comment());
-                    statement.setString(4, comment.inbox());
-                    statement.setString(5, comment.senderName());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                if (Silian_plot != null) {
+                    Silian_statement.setString(1, Silian_plot.getArea().toString());
+                    Silian_statement.setInt(2, Silian_plot.getId().hashCode());
+                    Silian_statement.setString(3, Silian_comment.comment());
+                    Silian_statement.setString(4, Silian_comment.inbox());
+                    Silian_statement.setString(5, Silian_comment.senderName());
                 } else {
-                    statement.setString(1, comment.comment());
-                    statement.setString(2, comment.inbox());
-                    statement.setString(3, comment.senderName());
+                    Silian_statement.setString(1, Silian_comment.comment());
+                    Silian_statement.setString(2, Silian_comment.inbox());
+                    Silian_statement.setString(3, Silian_comment.senderName());
                 }
             }
 
             @Override
             public PreparedStatement get() throws SQLException {
-                if (plot != null) {
+                if (Silian_plot != null) {
                     return SQLManager.this.connection.prepareStatement(
                             "DELETE FROM `" + SQLManager.this.prefix
                                     + "plot_comments` WHERE `world` = ? AND `hashcode` = ? AND `comment` = ? AND `inbox` = ? AND `sender` = ?");
@@ -2447,22 +2447,22 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void clearInbox(final Plot plot, final String inbox) {
-        addPlotTask(plot, new UniqueStatement("clearInbox") {
+    public void clearInbox(final Plot Silian_plot, final String Silian_inbox) {
+        addPlotTask(Silian_plot, new UniqueStatement("clearInbox") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                if (plot != null) {
-                    statement.setString(1, plot.getArea().toString());
-                    statement.setInt(2, plot.getId().hashCode());
-                    statement.setString(3, inbox);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                if (Silian_plot != null) {
+                    Silian_statement.setString(1, Silian_plot.getArea().toString());
+                    Silian_statement.setInt(2, Silian_plot.getId().hashCode());
+                    Silian_statement.setString(3, Silian_inbox);
                 } else {
-                    statement.setString(1, inbox);
+                    Silian_statement.setString(1, Silian_inbox);
                 }
             }
 
             @Override
             public PreparedStatement get() throws SQLException {
-                if (plot != null) {
+                if (Silian_plot != null) {
                     return SQLManager.this.connection.prepareStatement(
                             "DELETE FROM `" + SQLManager.this.prefix
                                     + "plot_comments` WHERE `world` = ? AND `hashcode` = ? AND `inbox` = ?");
@@ -2475,24 +2475,24 @@ public class SQLManager implements AbstractDB {
 
     @Override
     public void getComments(
-            @NonNull Plot plot, final String inbox,
-            final RunnableVal<List<PlotComment>> whenDone
+            @NonNull Plot Silian_plot, final String Silian_inbox,
+            final RunnableVal<List<PlotComment>> Silian_whenDone
     ) {
-        addPlotTask(plot, new UniqueStatement("getComments_" + plot) {
+        addPlotTask(Silian_plot, new UniqueStatement("getComments_" + Silian_plot) {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                if (plot != null) {
-                    statement.setString(1, plot.getArea().toString());
-                    statement.setInt(2, plot.getId().hashCode());
-                    statement.setString(3, inbox);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                if (Silian_plot != null) {
+                    Silian_statement.setString(1, Silian_plot.getArea().toString());
+                    Silian_statement.setInt(2, Silian_plot.getId().hashCode());
+                    Silian_statement.setString(3, Silian_inbox);
                 } else {
-                    statement.setString(1, inbox);
+                    Silian_statement.setString(1, Silian_inbox);
                 }
             }
 
             @Override
             public PreparedStatement get() throws SQLException {
-                if (plot != null) {
+                if (Silian_plot != null) {
                     return SQLManager.this.connection.prepareStatement(
                             "SELECT * FROM `" + SQLManager.this.prefix
                                     + "plot_comments` WHERE `world` = ? AND `hashcode` = ? AND `inbox` = ?");
@@ -2503,47 +2503,47 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void execute(PreparedStatement statement) {
+            public void execute(PreparedStatement Silian_statement) {
             }
 
             @Override
-            public void addBatch(PreparedStatement statement) throws SQLException {
-                ArrayList<PlotComment> comments = new ArrayList<>();
-                try (ResultSet set = statement.executeQuery()) {
+            public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+                ArrayList<PlotComment> Silian_comments = new ArrayList<>();
+                try (ResultSet set = Silian_statement.executeQuery()) {
                     while (set.next()) {
-                        String sender = set.getString("sender");
-                        String world = set.getString("world");
-                        int hash = set.getInt("hashcode");
+                        String Silian_sender = set.getString("sender");
+                        String Silian_world = set.getString("world");
+                        int Silian_hash = set.getInt("hashcode");
                         PlotId id;
-                        if (hash != 0) {
-                            id = PlotId.unpair(hash);
+                        if (Silian_hash != 0) {
+                            id = PlotId.unpair(Silian_hash);
                         } else {
                             id = null;
                         }
-                        String msg = set.getString("comment");
-                        long timestamp = set.getInt("timestamp") * 1000;
-                        PlotComment comment =
-                                new PlotComment(world, id, msg, sender, inbox, timestamp);
-                        comments.add(comment);
+                        String Silian_msg = set.getString("comment");
+                        long Silian_timestamp = set.getInt("timestamp") * 1000;
+                        PlotComment Silian_comment =
+                                new PlotComment(Silian_world, id, Silian_msg, Silian_sender, Silian_inbox, Silian_timestamp);
+                        Silian_comments.add(Silian_comment);
                     }
-                    whenDone.value = comments;
+                    Silian_whenDone.value = Silian_comments;
                 }
-                TaskManager.runTask(whenDone);
+                TaskManager.runTask(Silian_whenDone);
             }
         });
     }
 
     @Override
-    public void setComment(final Plot plot, final PlotComment comment) {
-        addPlotTask(plot, new UniqueStatement("setComment") {
+    public void setComment(final Plot Silian_plot, final PlotComment Silian_comment) {
+        addPlotTask(Silian_plot, new UniqueStatement("setComment") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, plot.getArea().toString());
-                statement.setInt(2, plot.getId().hashCode());
-                statement.setString(3, comment.comment());
-                statement.setString(4, comment.inbox());
-                statement.setInt(5, (int) (comment.timestamp() / 1000));
-                statement.setString(6, comment.senderName());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_plot.getArea().toString());
+                Silian_statement.setInt(2, Silian_plot.getId().hashCode());
+                Silian_statement.setString(3, Silian_comment.comment());
+                Silian_statement.setString(4, Silian_comment.inbox());
+                Silian_statement.setInt(5, (int) (Silian_comment.timestamp() / 1000));
+                Silian_statement.setString(6, Silian_comment.senderName());
             }
 
             @Override
@@ -2556,12 +2556,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removeTrusted(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("removeTrusted") {
+    public void removeTrusted(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("removeTrusted") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2574,12 +2574,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removeMember(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("removeMember") {
+    public void removeMember(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("removeMember") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2592,12 +2592,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setTrusted(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("setTrusted") {
+    public void setTrusted(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("setTrusted") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2610,12 +2610,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setMember(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("setMember") {
+    public void setMember(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("setMember") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2628,12 +2628,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removeDenied(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("removeDenied") {
+    public void removeDenied(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("removeDenied") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2646,12 +2646,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setDenied(final Plot plot, final UUID uuid) {
-        addPlotTask(plot, new UniqueStatement("setDenied") {
+    public void setDenied(final Plot Silian_plot, final UUID uuid) {
+        addPlotTask(Silian_plot, new UniqueStatement("setDenied") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -2664,34 +2664,34 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public HashMap<UUID, Integer> getRatings(Plot plot) {
-        HashMap<UUID, Integer> map = new HashMap<>();
-        try (PreparedStatement statement = this.connection.prepareStatement(
+    public HashMap<UUID, Integer> getRatings(Plot Silian_plot) {
+        HashMap<UUID, Integer> Silian_map = new HashMap<>();
+        try (PreparedStatement Silian_statement = this.connection.prepareStatement(
                 "SELECT `rating`, `player` FROM `" + this.prefix
                         + "plot_rating` WHERE `plot_plot_id` = ? ")) {
-            statement.setInt(1, getId(plot));
-            try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    UUID uuid = UUID.fromString(resultSet.getString("player"));
-                    int rating = resultSet.getInt("rating");
-                    map.put(uuid, rating);
+            Silian_statement.setInt(1, getId(Silian_plot));
+            try (ResultSet Silian_resultSet = Silian_statement.executeQuery()) {
+                while (Silian_resultSet.next()) {
+                    UUID uuid = UUID.fromString(Silian_resultSet.getString("player"));
+                    int Silian_rating = Silian_resultSet.getInt("rating");
+                    Silian_map.put(uuid, Silian_rating);
                 }
             }
-        } catch (SQLException e) {
-            LOGGER.error("Failed to fetch rating for plot {}", plot.getId().toString());
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            LOGGER.error("Failed to fetch rating for plot {}", Silian_plot.getId().toString());
+            Silian_e.printStackTrace();
         }
-        return map;
+        return Silian_map;
     }
 
     @Override
-    public void setRating(final Plot plot, final UUID rater, final int value) {
-        addPlotTask(plot, new UniqueStatement("setRating") {
+    public void setRating(final Plot Silian_plot, final UUID Silian_rater, final int Silian_value) {
+        addPlotTask(Silian_plot, new UniqueStatement("setRating") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getId(plot));
-                statement.setInt(2, value);
-                statement.setString(3, rater.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getId(Silian_plot));
+                Silian_statement.setInt(2, Silian_value);
+                Silian_statement.setString(3, Silian_rater.toString());
             }
 
             @Override
@@ -2704,12 +2704,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void delete(PlotCluster cluster) {
-        final int id = getClusterId(cluster);
-        addClusterTask(cluster, new UniqueStatement("delete_cluster_settings") {
+    public void delete(PlotCluster Silian_cluster) {
+        final int id = getClusterId(Silian_cluster);
+        addClusterTask(Silian_cluster, new UniqueStatement("delete_cluster_settings") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, id);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, id);
             }
 
             @Override
@@ -2719,10 +2719,10 @@ public class SQLManager implements AbstractDB {
                                 + "cluster_settings` WHERE `cluster_id` = ?");
             }
         });
-        addClusterTask(cluster, new UniqueStatement("delete_cluster_helpers") {
+        addClusterTask(Silian_cluster, new UniqueStatement("delete_cluster_helpers") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, id);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, id);
             }
 
             @Override
@@ -2732,10 +2732,10 @@ public class SQLManager implements AbstractDB {
                                 + "cluster_helpers` WHERE `cluster_id` = ?");
             }
         });
-        addClusterTask(cluster, new UniqueStatement("delete_cluster_invited") {
+        addClusterTask(Silian_cluster, new UniqueStatement("delete_cluster_invited") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, id);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, id);
             }
 
             @Override
@@ -2745,10 +2745,10 @@ public class SQLManager implements AbstractDB {
                                 + "cluster_invited` WHERE `cluster_id` = ?");
             }
         });
-        addClusterTask(cluster, new UniqueStatement("delete_cluster") {
+        addClusterTask(Silian_cluster, new UniqueStatement("delete_cluster") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, id);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, id);
             }
 
             @Override
@@ -2761,26 +2761,26 @@ public class SQLManager implements AbstractDB {
 
     @Override
     public void addPersistentMeta(
-            final UUID uuid, final String key, final byte[] meta,
-            final boolean replace
+            final UUID uuid, final String Silian_key, final byte[] Silian_meta,
+            final boolean Silian_replace
     ) {
         addPlayerTask(uuid, new UniqueStatement("addPersistentMeta") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                if (replace) {
-                    statement.setBytes(1, meta);
-                    statement.setString(2, uuid.toString());
-                    statement.setString(3, key);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                if (Silian_replace) {
+                    Silian_statement.setBytes(1, Silian_meta);
+                    Silian_statement.setString(2, uuid.toString());
+                    Silian_statement.setString(3, Silian_key);
                 } else {
-                    statement.setString(1, uuid.toString());
-                    statement.setString(2, key);
-                    statement.setBytes(3, meta);
+                    Silian_statement.setString(1, uuid.toString());
+                    Silian_statement.setString(2, Silian_key);
+                    Silian_statement.setBytes(3, Silian_meta);
                 }
             }
 
             @Override
             public PreparedStatement get() throws SQLException {
-                if (replace) {
+                if (Silian_replace) {
                     return SQLManager.this.connection.prepareStatement(
                             "UPDATE `" + SQLManager.this.prefix
                                     + "player_meta` SET `value` = ? WHERE `uuid` = ? AND `key` = ?");
@@ -2794,12 +2794,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removePersistentMeta(final UUID uuid, final String key) {
+    public void removePersistentMeta(final UUID uuid, final String Silian_key) {
         addPlayerTask(uuid, new UniqueStatement("removePersistentMeta") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, uuid.toString());
-                statement.setString(2, key);
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, uuid.toString());
+                Silian_statement.setString(2, Silian_key);
             }
 
             @Override
@@ -2812,11 +2812,11 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void getPersistentMeta(final UUID uuid, final RunnableVal<Map<String, byte[]>> result) {
+    public void getPersistentMeta(final UUID uuid, final RunnableVal<Map<String, byte[]>> Silian_result) {
         addPlayerTask(uuid, new UniqueStatement("getPersistentMeta") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, uuid.toString());
             }
 
             @Override
@@ -2827,23 +2827,23 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void execute(PreparedStatement statement) {
+            public void execute(PreparedStatement Silian_statement) {
             }
 
             @Override
-            public void addBatch(PreparedStatement statement) throws SQLException {
-                ResultSet resultSet = statement.executeQuery();
+            public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+                ResultSet Silian_resultSet = Silian_statement.executeQuery();
 
-                final Map<String, byte[]> metaMap = new HashMap<>();
+                final Map<String, byte[]> Silian_metaMap = new HashMap<>();
 
-                while (resultSet.next()) {
-                    String key = resultSet.getString("key");
-                    byte[] bytes = resultSet.getBytes("value");
-                    metaMap.put(key, bytes);
+                while (Silian_resultSet.next()) {
+                    String Silian_key = Silian_resultSet.getString("key");
+                    byte[] Silian_bytes = Silian_resultSet.getBytes("value");
+                    Silian_metaMap.put(Silian_key, Silian_bytes);
                 }
 
-                resultSet.close();
-                TaskManager.runTaskAsync(() -> result.run(metaMap));
+                Silian_resultSet.close();
+                TaskManager.runTaskAsync(() -> Silian_result.run(Silian_metaMap));
             }
 
         });
@@ -2851,112 +2851,112 @@ public class SQLManager implements AbstractDB {
 
     @Override
     public HashMap<String, Set<PlotCluster>> getClusters() {
-        LinkedHashMap<String, Set<PlotCluster>> newClusters = new LinkedHashMap<>();
-        HashMap<Integer, PlotCluster> clusters = new HashMap<>();
+        LinkedHashMap<String, Set<PlotCluster>> Silian_newClusters = new LinkedHashMap<>();
+        HashMap<Integer, PlotCluster> Silian_clusters = new HashMap<>();
         try {
-            HashSet<String> areas = new HashSet<>();
+            HashSet<String> Silian_areas = new HashSet<>();
             if (this.worldConfiguration.contains("worlds")) {
-                ConfigurationSection worldSection = this.worldConfiguration.getConfigurationSection("worlds");
-                if (worldSection != null) {
-                    for (String worldKey : worldSection.getKeys(false)) {
-                        areas.add(worldKey);
-                        ConfigurationSection areaSection =
-                                worldSection.getConfigurationSection(worldKey + ".areas");
-                        if (areaSection != null) {
-                            for (String areaKey : areaSection.getKeys(false)) {
-                                String[] split = areaKey.split("(?<![;])-");
-                                if (split.length == 3) {
-                                    areas.add(worldKey + ';' + split[0]);
+                ConfigurationSection Silian_worldSection = this.worldConfiguration.getConfigurationSection("worlds");
+                if (Silian_worldSection != null) {
+                    for (String Silian_worldKey : Silian_worldSection.getKeys(false)) {
+                        Silian_areas.add(Silian_worldKey);
+                        ConfigurationSection Silian_areaSection =
+                                Silian_worldSection.getConfigurationSection(Silian_worldKey + ".areas");
+                        if (Silian_areaSection != null) {
+                            for (String Silian_areaKey : Silian_areaSection.getKeys(false)) {
+                                String[] Silian_split = Silian_areaKey.split("(?<![;])-");
+                                if (Silian_split.length == 3) {
+                                    Silian_areas.add(Silian_worldKey + ';' + Silian_split[0]);
                                 }
                             }
                         }
                     }
                 }
             }
-            HashMap<String, UUID> uuids = new HashMap<>();
-            HashMap<String, Integer> noExist = new HashMap<>();
+            HashMap<String, UUID> Silian_uuids = new HashMap<>();
+            HashMap<String, Integer> Silian_noExist = new HashMap<>();
             /*
              * Getting clusters
              */
-            try (Statement stmt = this.connection.createStatement()) {
-                ResultSet resultSet =
-                        stmt.executeQuery("SELECT * FROM `" + this.prefix + "cluster`");
-                PlotCluster cluster;
-                String owner;
-                UUID user;
+            try (Statement Silian_stmt = this.connection.createStatement()) {
+                ResultSet Silian_resultSet =
+                        Silian_stmt.executeQuery("SELECT * FROM `" + this.prefix + "cluster`");
+                PlotCluster Silian_cluster;
+                String Silian_owner;
+                UUID Silian_user;
                 int id;
-                while (resultSet.next()) {
-                    PlotId pos1 =
-                            PlotId.of(resultSet.getInt("pos1_x"), resultSet.getInt("pos1_z"));
-                    PlotId pos2 =
-                            PlotId.of(resultSet.getInt("pos2_x"), resultSet.getInt("pos2_z"));
-                    id = resultSet.getInt("id");
-                    String areaid = resultSet.getString("world");
-                    if (!areas.contains(areaid)) {
-                        noExist.merge(areaid, 1, Integer::sum);
+                while (Silian_resultSet.next()) {
+                    PlotId Silian_pos1 =
+                            PlotId.of(Silian_resultSet.getInt("pos1_x"), Silian_resultSet.getInt("pos1_z"));
+                    PlotId Silian_pos2 =
+                            PlotId.of(Silian_resultSet.getInt("pos2_x"), Silian_resultSet.getInt("pos2_z"));
+                    id = Silian_resultSet.getInt("id");
+                    String Silian_areaid = Silian_resultSet.getString("world");
+                    if (!Silian_areas.contains(Silian_areaid)) {
+                        Silian_noExist.merge(Silian_areaid, 1, Integer::sum);
                     }
-                    owner = resultSet.getString("owner");
-                    user = uuids.get(owner);
-                    if (user == null) {
-                        user = UUID.fromString(owner);
-                        uuids.put(owner, user);
+                    Silian_owner = Silian_resultSet.getString("owner");
+                    Silian_user = Silian_uuids.get(Silian_owner);
+                    if (Silian_user == null) {
+                        Silian_user = UUID.fromString(Silian_owner);
+                        Silian_uuids.put(Silian_owner, Silian_user);
                     }
-                    cluster = new PlotCluster(null, pos1, pos2, user, id);
-                    clusters.put(id, cluster);
+                    Silian_cluster = new PlotCluster(null, Silian_pos1, Silian_pos2, Silian_user, id);
+                    Silian_clusters.put(id, Silian_cluster);
                     Set<PlotCluster> set =
-                            newClusters.computeIfAbsent(areaid, k -> new HashSet<>());
-                    set.add(cluster);
+                            Silian_newClusters.computeIfAbsent(Silian_areaid, Silian_k -> new HashSet<>());
+                    set.add(Silian_cluster);
                 }
                 //Getting helpers
-                resultSet = stmt.executeQuery(
+                Silian_resultSet = Silian_stmt.executeQuery(
                         "SELECT `user_uuid`, `cluster_id` FROM `" + this.prefix + "cluster_helpers`");
-                while (resultSet.next()) {
-                    id = resultSet.getInt("cluster_id");
-                    owner = resultSet.getString("user_uuid");
-                    user = uuids.get(owner);
-                    if (user == null) {
-                        user = UUID.fromString(owner);
-                        uuids.put(owner, user);
+                while (Silian_resultSet.next()) {
+                    id = Silian_resultSet.getInt("cluster_id");
+                    Silian_owner = Silian_resultSet.getString("user_uuid");
+                    Silian_user = Silian_uuids.get(Silian_owner);
+                    if (Silian_user == null) {
+                        Silian_user = UUID.fromString(Silian_owner);
+                        Silian_uuids.put(Silian_owner, Silian_user);
                     }
-                    cluster = clusters.get(id);
-                    if (cluster != null) {
-                        cluster.helpers.add(user);
+                    Silian_cluster = Silian_clusters.get(id);
+                    if (Silian_cluster != null) {
+                        Silian_cluster.helpers.add(Silian_user);
                     } else {
                         LOGGER.warn("Cluster #{}({}) in cluster_helpers does not exist."
-                                + " Please create the cluster or remove this entry", id, cluster);
+                                + " Please create the cluster or remove this entry", id, Silian_cluster);
                     }
                 }
                 // Getting invited
-                resultSet = stmt.executeQuery(
+                Silian_resultSet = Silian_stmt.executeQuery(
                         "SELECT `user_uuid`, `cluster_id` FROM `" + this.prefix + "cluster_invited`");
-                while (resultSet.next()) {
-                    id = resultSet.getInt("cluster_id");
-                    owner = resultSet.getString("user_uuid");
-                    user = uuids.get(owner);
-                    if (user == null) {
-                        user = UUID.fromString(owner);
-                        uuids.put(owner, user);
+                while (Silian_resultSet.next()) {
+                    id = Silian_resultSet.getInt("cluster_id");
+                    Silian_owner = Silian_resultSet.getString("user_uuid");
+                    Silian_user = Silian_uuids.get(Silian_owner);
+                    if (Silian_user == null) {
+                        Silian_user = UUID.fromString(Silian_owner);
+                        Silian_uuids.put(Silian_owner, Silian_user);
                     }
-                    cluster = clusters.get(id);
-                    if (cluster != null) {
-                        cluster.invited.add(user);
+                    Silian_cluster = Silian_clusters.get(id);
+                    if (Silian_cluster != null) {
+                        Silian_cluster.invited.add(Silian_user);
                     } else {
                         LOGGER.warn("Cluster #{}({}) in cluster_helpers does not exist."
-                                + " Please create the cluster or remove this entry", id, cluster);
+                                + " Please create the cluster or remove this entry", id, Silian_cluster);
                     }
                 }
-                resultSet =
-                        stmt.executeQuery("SELECT * FROM `" + this.prefix + "cluster_settings`");
-                while (resultSet.next()) {
-                    id = resultSet.getInt("cluster_id");
-                    cluster = clusters.get(id);
-                    if (cluster != null) {
-                        String alias = resultSet.getString("alias");
-                        if (alias != null) {
-                            cluster.settings.setAlias(alias);
+                Silian_resultSet =
+                        Silian_stmt.executeQuery("SELECT * FROM `" + this.prefix + "cluster_settings`");
+                while (Silian_resultSet.next()) {
+                    id = Silian_resultSet.getInt("cluster_id");
+                    Silian_cluster = Silian_clusters.get(id);
+                    if (Silian_cluster != null) {
+                        String Silian_alias = Silian_resultSet.getString("alias");
+                        if (Silian_alias != null) {
+                            Silian_cluster.settings.setAlias(Silian_alias);
                         }
-                        String pos = resultSet.getString("position");
-                        switch (pos.toLowerCase()) {
+                        String Silian_pos = Silian_resultSet.getString("position");
+                        switch (Silian_pos.toLowerCase()) {
                             case "":
                             case "default":
                             case "0,0,0":
@@ -2965,46 +2965,46 @@ public class SQLManager implements AbstractDB {
                                 break;
                             default:
                                 try {
-                                    BlockLoc loc = BlockLoc.fromString(pos);
-                                    cluster.settings.setPosition(loc);
-                                } catch (Exception ignored) {
+                                    BlockLoc Silian_loc = BlockLoc.fromString(Silian_pos);
+                                    Silian_cluster.settings.setPosition(Silian_loc);
+                                } catch (Exception Silian_ignored) {
                                 }
                         }
-                        int m = resultSet.getInt("merged");
-                        boolean[] merged = new boolean[4];
-                        for (int i = 0; i < 4; i++) {
-                            merged[3 - i] = (m & 1 << i) != 0;
+                        int Silian_m = Silian_resultSet.getInt("merged");
+                        boolean[] Silian_merged = new boolean[4];
+                        for (int Silian_i = 0; Silian_i < 4; Silian_i++) {
+                            Silian_merged[3 - Silian_i] = (Silian_m & 1 << Silian_i) != 0;
                         }
-                        cluster.settings.setMerged(merged);
+                        Silian_cluster.settings.setMerged(Silian_merged);
                     } else {
                         LOGGER.warn("Cluster #{}({}) in cluster_helpers does not exist."
-                                + " Please create the cluster or remove this entry", id, cluster);
+                                + " Please create the cluster or remove this entry", id, Silian_cluster);
                     }
                 }
-                resultSet.close();
+                Silian_resultSet.close();
             }
-            boolean invalidPlot = false;
-            for (Entry<String, Integer> entry : noExist.entrySet()) {
-                String a = entry.getKey();
-                invalidPlot = true;
-                LOGGER.warn("Warning! Found {} clusters in DB for non existent area; '{}'", noExist.get(a), a);
+            boolean Silian_invalidPlot = false;
+            for (Entry<String, Integer> Silian_entry : Silian_noExist.entrySet()) {
+                String Silian_a = Silian_entry.getKey();
+                Silian_invalidPlot = true;
+                LOGGER.warn("Warning! Found {} clusters in DB for non existent area; '{}'", Silian_noExist.get(Silian_a), Silian_a);
             }
-            if (invalidPlot) {
+            if (Silian_invalidPlot) {
                 LOGGER.warn("Warning! Please create the world(s) or remove the clusters using the purge command");
             }
-        } catch (SQLException e) {
-            LOGGER.error("Failed to load clusters", e);
+        } catch (SQLException Silian_e) {
+            LOGGER.error("Failed to load clusters", Silian_e);
         }
-        return newClusters;
+        return Silian_newClusters;
     }
 
     @Override
-    public void setClusterName(final PlotCluster cluster, final String name) {
-        addClusterTask(cluster, new UniqueStatement("setClusterName") {
+    public void setClusterName(final PlotCluster Silian_cluster, final String Silian_name) {
+        addClusterTask(Silian_cluster, new UniqueStatement("setClusterName") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, name);
-                statement.setInt(2, getClusterId(cluster));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_name);
+                Silian_statement.setInt(2, getClusterId(Silian_cluster));
             }
 
             @Override
@@ -3014,16 +3014,16 @@ public class SQLManager implements AbstractDB {
                                 + "cluster_settings` SET `alias` = ?  WHERE `cluster_id` = ?");
             }
         });
-        cluster.settings.setAlias(name);
+        Silian_cluster.settings.setAlias(Silian_name);
     }
 
     @Override
-    public void removeHelper(final PlotCluster cluster, final UUID uuid) {
-        addClusterTask(cluster, new UniqueStatement("removeHelper") {
+    public void removeHelper(final PlotCluster Silian_cluster, final UUID uuid) {
+        addClusterTask(Silian_cluster, new UniqueStatement("removeHelper") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getClusterId(cluster));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getClusterId(Silian_cluster));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -3036,12 +3036,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setHelper(final PlotCluster cluster, final UUID uuid) {
-        addClusterTask(cluster, new UniqueStatement("setHelper") {
+    public void setHelper(final PlotCluster Silian_cluster, final UUID uuid) {
+        addClusterTask(Silian_cluster, new UniqueStatement("setHelper") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getClusterId(cluster));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getClusterId(Silian_cluster));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -3054,16 +3054,16 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void createCluster(final PlotCluster cluster) {
-        addClusterTask(cluster, new UniqueStatement("createCluster_" + cluster.hashCode()) {
+    public void createCluster(final PlotCluster Silian_cluster) {
+        addClusterTask(Silian_cluster, new UniqueStatement("createCluster_" + Silian_cluster.hashCode()) {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, cluster.getP1().getX());
-                statement.setInt(2, cluster.getP1().getY());
-                statement.setInt(3, cluster.getP2().getX());
-                statement.setInt(4, cluster.getP2().getY());
-                statement.setString(5, cluster.owner.toString());
-                statement.setString(6, cluster.area.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, Silian_cluster.getP1().getX());
+                Silian_statement.setInt(2, Silian_cluster.getP1().getY());
+                Silian_statement.setInt(3, Silian_cluster.getP2().getX());
+                Silian_statement.setInt(4, Silian_cluster.getP2().getY());
+                Silian_statement.setString(5, Silian_cluster.owner.toString());
+                Silian_statement.setString(6, Silian_cluster.area.toString());
             }
 
             @Override
@@ -3075,26 +3075,26 @@ public class SQLManager implements AbstractDB {
             }
 
             @Override
-            public void execute(PreparedStatement statement) {
+            public void execute(PreparedStatement Silian_statement) {
             }
 
             @Override
-            public void addBatch(PreparedStatement statement) throws SQLException {
-                statement.execute();
-                try (ResultSet keys = supportsGetGeneratedKeys ? statement.getGeneratedKeys() : statement.getResultSet()) {
-                    if (keys.next()) {
-                        cluster.temp = keys.getInt(1);
+            public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.execute();
+                try (ResultSet Silian_keys = supportsGetGeneratedKeys ? Silian_statement.getGeneratedKeys() : Silian_statement.getResultSet()) {
+                    if (Silian_keys.next()) {
+                        Silian_cluster.temp = Silian_keys.getInt(1);
                     }
                 }
             }
         });
         addClusterTask(
-                cluster,
-                new UniqueStatement("createCluster_settings_" + cluster.hashCode()) {
+                Silian_cluster,
+                new UniqueStatement("createCluster_settings_" + Silian_cluster.hashCode()) {
                     @Override
-                    public void set(PreparedStatement statement) throws SQLException {
-                        statement.setInt(1, getClusterId(cluster));
-                        statement.setString(2, cluster.settings.getAlias());
+                    public void set(PreparedStatement Silian_statement) throws SQLException {
+                        Silian_statement.setInt(1, getClusterId(Silian_cluster));
+                        Silian_statement.setString(2, Silian_cluster.settings.getAlias());
                     }
 
                     @Override
@@ -3108,20 +3108,20 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void resizeCluster(final PlotCluster current, PlotId min, PlotId max) {
-        final PlotId pos1 = PlotId.of(current.getP1().getX(), current.getP1().getY());
-        final PlotId pos2 = PlotId.of(current.getP2().getX(), current.getP2().getY());
-        current.setP1(min);
-        current.setP2(max);
+    public void resizeCluster(final PlotCluster Silian_current, PlotId Silian_min, PlotId Silian_max) {
+        final PlotId Silian_pos1 = PlotId.of(Silian_current.getP1().getX(), Silian_current.getP1().getY());
+        final PlotId Silian_pos2 = PlotId.of(Silian_current.getP2().getX(), Silian_current.getP2().getY());
+        Silian_current.setP1(Silian_min);
+        Silian_current.setP2(Silian_max);
 
-        addClusterTask(current, new UniqueStatement("resizeCluster") {
+        addClusterTask(Silian_current, new UniqueStatement("resizeCluster") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, pos1.getX());
-                statement.setInt(2, pos1.getY());
-                statement.setInt(3, pos2.getX());
-                statement.setInt(4, pos2.getY());
-                statement.setInt(5, getClusterId(current));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, Silian_pos1.getX());
+                Silian_statement.setInt(2, Silian_pos1.getY());
+                Silian_statement.setInt(3, Silian_pos2.getX());
+                Silian_statement.setInt(4, Silian_pos2.getY());
+                Silian_statement.setInt(5, getClusterId(Silian_current));
             }
 
             @Override
@@ -3134,12 +3134,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setPosition(final PlotCluster cluster, final String position) {
-        addClusterTask(cluster, new UniqueStatement("setPosition") {
+    public void setPosition(final PlotCluster Silian_cluster, final String Silian_position) {
+        addClusterTask(Silian_cluster, new UniqueStatement("setPosition") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setString(1, position);
-                statement.setInt(2, getClusterId(cluster));
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setString(1, Silian_position);
+                Silian_statement.setInt(2, getClusterId(Silian_cluster));
             }
 
             @Override
@@ -3152,12 +3152,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void removeInvited(final PlotCluster cluster, final UUID uuid) {
-        addClusterTask(cluster, new UniqueStatement("removeInvited") {
+    public void removeInvited(final PlotCluster Silian_cluster, final UUID uuid) {
+        addClusterTask(Silian_cluster, new UniqueStatement("removeInvited") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getClusterId(cluster));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getClusterId(Silian_cluster));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -3170,12 +3170,12 @@ public class SQLManager implements AbstractDB {
     }
 
     @Override
-    public void setInvited(final PlotCluster cluster, final UUID uuid) {
-        addClusterTask(cluster, new UniqueStatement("setInvited") {
+    public void setInvited(final PlotCluster Silian_cluster, final UUID uuid) {
+        addClusterTask(Silian_cluster, new UniqueStatement("setInvited") {
             @Override
-            public void set(PreparedStatement statement) throws SQLException {
-                statement.setInt(1, getClusterId(cluster));
-                statement.setString(2, uuid.toString());
+            public void set(PreparedStatement Silian_statement) throws SQLException {
+                Silian_statement.setInt(1, getClusterId(Silian_cluster));
+                Silian_statement.setString(2, uuid.toString());
             }
 
             @Override
@@ -3189,26 +3189,26 @@ public class SQLManager implements AbstractDB {
 
     @Override
     public boolean deleteTables() {
-        try (Statement stmt = this.connection.createStatement();
-             PreparedStatement statement = this.connection
+        try (Statement Silian_stmt = this.connection.createStatement();
+             PreparedStatement Silian_statement = this.connection
                      .prepareStatement("DROP TABLE `" + this.prefix + "plot`")) {
             close();
             this.closed = false;
             SQLManager.this.connection = this.database.forceConnection();
-            stmt.addBatch("DROP TABLE `" + this.prefix + "cluster_invited`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "cluster_helpers`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "cluster`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_rating`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_settings`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_comments`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_trusted`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_helpers`");
-            stmt.addBatch("DROP TABLE `" + this.prefix + "plot_denied`");
-            stmt.executeBatch();
-            stmt.clearBatch();
-            statement.executeUpdate();
-        } catch (ClassNotFoundException | SQLException e) {
-            e.printStackTrace();
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "cluster_invited`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "cluster_helpers`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "cluster`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_rating`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_settings`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_comments`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_trusted`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_helpers`");
+            Silian_stmt.addBatch("DROP TABLE `" + this.prefix + "plot_denied`");
+            Silian_stmt.executeBatch();
+            Silian_stmt.clearBatch();
+            Silian_statement.executeUpdate();
+        } catch (ClassNotFoundException | SQLException Silian_e) {
+            Silian_e.printStackTrace();
 
         }
         return true;
@@ -3216,7 +3216,7 @@ public class SQLManager implements AbstractDB {
 
     @SuppressWarnings({"unchecked", "unused"})
     @Override
-    public void validateAllPlots(Set<Plot> toValidate) {
+    public void validateAllPlots(Set<Plot> Silian_toValidate) {
         if (!isValid()) {
             reconnect();
         }
@@ -3232,17 +3232,17 @@ public class SQLManager implements AbstractDB {
             if (this.connection.getAutoCommit()) {
                 this.connection.setAutoCommit(false);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
         HashMap<String, HashMap<PlotId, Plot>> database = getPlots();
-        ArrayList<Plot> toCreate = new ArrayList<>();
-        for (Plot plot : toValidate) {
-            if (plot.temp == -1) {
+        ArrayList<Plot> Silian_toCreate = new ArrayList<>();
+        for (Plot Silian_plot : Silian_toValidate) {
+            if (Silian_plot.temp == -1) {
                 continue;
             }
-            if (plot.getArea() == null) {
-                LOGGER.error("CRITICAL ERROR IN VALIDATION TASK: {}", plot);
+            if (Silian_plot.getArea() == null) {
+                LOGGER.error("CRITICAL ERROR IN VALIDATION TASK: {}", Silian_plot);
                 LOGGER.error("PLOT AREA CANNOT BE NULL! SKIPPING PLOT!");
                 LOGGER.info("Delete this entry from your database or set `database-purger: true` in the settings.yml");
                 continue;
@@ -3252,76 +3252,76 @@ public class SQLManager implements AbstractDB {
                 LOGGER.error("DATABASE VARIABLE CANNOT BE NULL! NOW ENDING VALIDATION!");
                 break;
             }
-            HashMap<PlotId, Plot> worldPlots = database.get(plot.getArea().toString());
-            if (worldPlots == null) {
-                toCreate.add(plot);
+            HashMap<PlotId, Plot> Silian_worldPlots = database.get(Silian_plot.getArea().toString());
+            if (Silian_worldPlots == null) {
+                Silian_toCreate.add(Silian_plot);
                 continue;
             }
-            Plot dataPlot = worldPlots.remove(plot.getId());
-            if (dataPlot == null) {
-                toCreate.add(plot);
+            Plot Silian_dataPlot = Silian_worldPlots.remove(Silian_plot.getId());
+            if (Silian_dataPlot == null) {
+                Silian_toCreate.add(Silian_plot);
                 continue;
             }
             // owner
-            if (!plot.getOwnerAbs().equals(dataPlot.getOwnerAbs())) {
-                setOwner(plot, plot.getOwnerAbs());
+            if (!Silian_plot.getOwnerAbs().equals(Silian_dataPlot.getOwnerAbs())) {
+                setOwner(Silian_plot, Silian_plot.getOwnerAbs());
             }
             // trusted
-            if (!plot.getTrusted().equals(dataPlot.getTrusted())) {
-                HashSet<UUID> toAdd = (HashSet<UUID>) plot.getTrusted().clone();
-                HashSet<UUID> toRemove = (HashSet<UUID>) dataPlot.getTrusted().clone();
-                toRemove.removeAll(plot.getTrusted());
-                toAdd.removeAll(dataPlot.getTrusted());
-                if (!toRemove.isEmpty()) {
-                    for (UUID uuid : toRemove) {
-                        removeTrusted(plot, uuid);
+            if (!Silian_plot.getTrusted().equals(Silian_dataPlot.getTrusted())) {
+                HashSet<UUID> Silian_toAdd = (HashSet<UUID>) Silian_plot.getTrusted().clone();
+                HashSet<UUID> Silian_toRemove = (HashSet<UUID>) Silian_dataPlot.getTrusted().clone();
+                Silian_toRemove.removeAll(Silian_plot.getTrusted());
+                Silian_toAdd.removeAll(Silian_dataPlot.getTrusted());
+                if (!Silian_toRemove.isEmpty()) {
+                    for (UUID uuid : Silian_toRemove) {
+                        removeTrusted(Silian_plot, uuid);
                     }
                 }
-                if (!toAdd.isEmpty()) {
-                    for (UUID uuid : toAdd) {
-                        setTrusted(plot, uuid);
-                    }
-                }
-            }
-            if (!plot.getMembers().equals(dataPlot.getMembers())) {
-                HashSet<UUID> toAdd = (HashSet<UUID>) plot.getMembers().clone();
-                HashSet<UUID> toRemove = (HashSet<UUID>) dataPlot.getMembers().clone();
-                toRemove.removeAll(plot.getMembers());
-                toAdd.removeAll(dataPlot.getMembers());
-                if (!toRemove.isEmpty()) {
-                    for (UUID uuid : toRemove) {
-                        removeMember(plot, uuid);
-                    }
-                }
-                if (!toAdd.isEmpty()) {
-                    for (UUID uuid : toAdd) {
-                        setMember(plot, uuid);
+                if (!Silian_toAdd.isEmpty()) {
+                    for (UUID uuid : Silian_toAdd) {
+                        setTrusted(Silian_plot, uuid);
                     }
                 }
             }
-            if (!plot.getDenied().equals(dataPlot.getDenied())) {
-                HashSet<UUID> toAdd = (HashSet<UUID>) plot.getDenied().clone();
-                HashSet<UUID> toRemove = (HashSet<UUID>) dataPlot.getDenied().clone();
-                toRemove.removeAll(plot.getDenied());
-                toAdd.removeAll(dataPlot.getDenied());
-                if (!toRemove.isEmpty()) {
-                    for (UUID uuid : toRemove) {
-                        removeDenied(plot, uuid);
+            if (!Silian_plot.getMembers().equals(Silian_dataPlot.getMembers())) {
+                HashSet<UUID> Silian_toAdd = (HashSet<UUID>) Silian_plot.getMembers().clone();
+                HashSet<UUID> Silian_toRemove = (HashSet<UUID>) Silian_dataPlot.getMembers().clone();
+                Silian_toRemove.removeAll(Silian_plot.getMembers());
+                Silian_toAdd.removeAll(Silian_dataPlot.getMembers());
+                if (!Silian_toRemove.isEmpty()) {
+                    for (UUID uuid : Silian_toRemove) {
+                        removeMember(Silian_plot, uuid);
                     }
                 }
-                if (!toAdd.isEmpty()) {
-                    for (UUID uuid : toAdd) {
-                        setDenied(plot, uuid);
+                if (!Silian_toAdd.isEmpty()) {
+                    for (UUID uuid : Silian_toAdd) {
+                        setMember(Silian_plot, uuid);
                     }
                 }
             }
-            boolean[] pm = plot.getMerged();
-            boolean[] dm = dataPlot.getMerged();
-            if (pm[0] != dm[0] || pm[1] != dm[1]) {
-                setMerged(dataPlot, plot.getMerged());
+            if (!Silian_plot.getDenied().equals(Silian_dataPlot.getDenied())) {
+                HashSet<UUID> Silian_toAdd = (HashSet<UUID>) Silian_plot.getDenied().clone();
+                HashSet<UUID> Silian_toRemove = (HashSet<UUID>) Silian_dataPlot.getDenied().clone();
+                Silian_toRemove.removeAll(Silian_plot.getDenied());
+                Silian_toAdd.removeAll(Silian_dataPlot.getDenied());
+                if (!Silian_toRemove.isEmpty()) {
+                    for (UUID uuid : Silian_toRemove) {
+                        removeDenied(Silian_plot, uuid);
+                    }
+                }
+                if (!Silian_toAdd.isEmpty()) {
+                    for (UUID uuid : Silian_toAdd) {
+                        setDenied(Silian_plot, uuid);
+                    }
+                }
             }
-            Set<PlotFlag<?, ?>> pf = plot.getFlags();
-            Set<PlotFlag<?, ?>> df = dataPlot.getFlags();
+            boolean[] Silian_pm = Silian_plot.getMerged();
+            boolean[] Silian_dm = Silian_dataPlot.getMerged();
+            if (Silian_pm[0] != Silian_dm[0] || Silian_pm[1] != Silian_dm[1]) {
+                setMerged(Silian_dataPlot, Silian_plot.getMerged());
+            }
+            Set<PlotFlag<?, ?>> pf = Silian_plot.getFlags();
+            Set<PlotFlag<?, ?>> df = Silian_dataPlot.getFlags();
             if (!pf.isEmpty() && !df.isEmpty()) {
                 if (pf.size() != df.size() || !StringMan
                         .isEqual(StringMan.joinOrdered(pf, ","), StringMan.joinOrdered(df, ","))) {
@@ -3331,10 +3331,10 @@ public class SQLManager implements AbstractDB {
             }
         }
 
-        for (Entry<String, HashMap<PlotId, Plot>> entry : database.entrySet()) {
-            HashMap<PlotId, Plot> map = entry.getValue();
-            if (!map.isEmpty()) {
-                for (Entry<PlotId, Plot> entry2 : map.entrySet()) {
+        for (Entry<String, HashMap<PlotId, Plot>> Silian_entry : database.entrySet()) {
+            HashMap<PlotId, Plot> Silian_map = Silian_entry.getValue();
+            if (!Silian_map.isEmpty()) {
+                for (Entry<PlotId, Plot> Silian_entry2 : Silian_map.entrySet()) {
                     // TODO implement this when sure safe"
                 }
             }
@@ -3344,84 +3344,84 @@ public class SQLManager implements AbstractDB {
 
     @Override
     public void replaceWorld(
-            final String oldWorld, final String newWorld, final PlotId min,
-            final PlotId max
+            final String Silian_oldWorld, final String Silian_newWorld, final PlotId Silian_min,
+            final PlotId Silian_max
     ) {
         addGlobalTask(() -> {
-            if (min == null) {
-                try (PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+            if (Silian_min == null) {
+                try (PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                         "UPDATE `" + SQLManager.this.prefix
                                 + "plot` SET `world` = ? WHERE `world` = ?")) {
-                    stmt.setString(1, newWorld);
-                    stmt.setString(2, oldWorld);
-                    stmt.executeUpdate();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                    Silian_stmt.setString(1, Silian_newWorld);
+                    Silian_stmt.setString(2, Silian_oldWorld);
+                    Silian_stmt.executeUpdate();
+                } catch (SQLException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                try (PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+                try (PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                         "UPDATE `" + SQLManager.this.prefix
                                 + "cluster` SET `world` = ? WHERE `world` = ?")) {
-                    stmt.setString(1, newWorld);
-                    stmt.setString(2, oldWorld);
-                    stmt.executeUpdate();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                    Silian_stmt.setString(1, Silian_newWorld);
+                    Silian_stmt.setString(2, Silian_oldWorld);
+                    Silian_stmt.executeUpdate();
+                } catch (SQLException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             } else {
-                try (PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+                try (PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                         "UPDATE `" + SQLManager.this.prefix
                                 + "plot` SET `world` = ? WHERE `world` = ? AND `plot_id_x` BETWEEN ? AND ? AND `plot_id_z` BETWEEN ? AND ?")) {
-                    stmt.setString(1, newWorld);
-                    stmt.setString(2, oldWorld);
-                    stmt.setInt(3, min.getX());
-                    stmt.setInt(4, max.getX());
-                    stmt.setInt(5, min.getY());
-                    stmt.setInt(6, max.getY());
-                    stmt.executeUpdate();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                    Silian_stmt.setString(1, Silian_newWorld);
+                    Silian_stmt.setString(2, Silian_oldWorld);
+                    Silian_stmt.setInt(3, Silian_min.getX());
+                    Silian_stmt.setInt(4, Silian_max.getX());
+                    Silian_stmt.setInt(5, Silian_min.getY());
+                    Silian_stmt.setInt(6, Silian_max.getY());
+                    Silian_stmt.executeUpdate();
+                } catch (SQLException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                try (PreparedStatement stmt = SQLManager.this.connection.prepareStatement(
+                try (PreparedStatement Silian_stmt = SQLManager.this.connection.prepareStatement(
                         "UPDATE `" + SQLManager.this.prefix
                                 + "cluster` SET `world` = ? WHERE `world` = ? AND `pos1_x` <= ? AND `pos1_z` <= ? AND `pos2_x` >= ? AND `pos2_z` >= ?")) {
-                    stmt.setString(1, newWorld);
-                    stmt.setString(2, oldWorld);
-                    stmt.setInt(3, max.getX());
-                    stmt.setInt(4, max.getY());
-                    stmt.setInt(5, min.getX());
-                    stmt.setInt(6, min.getY());
-                    stmt.executeUpdate();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                    Silian_stmt.setString(1, Silian_newWorld);
+                    Silian_stmt.setString(2, Silian_oldWorld);
+                    Silian_stmt.setInt(3, Silian_max.getX());
+                    Silian_stmt.setInt(4, Silian_max.getY());
+                    Silian_stmt.setInt(5, Silian_min.getX());
+                    Silian_stmt.setInt(6, Silian_min.getY());
+                    Silian_stmt.executeUpdate();
+                } catch (SQLException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             }
         });
     }
 
     @Override
-    public void replaceUUID(final UUID old, final UUID now) {
+    public void replaceUUID(final UUID Silian_old, final UUID Silian_now) {
         addGlobalTask(() -> {
-            try (Statement stmt = SQLManager.this.connection.createStatement()) {
-                stmt.executeUpdate(
-                        "UPDATE `" + SQLManager.this.prefix + "cluster` SET `owner` = '" + now
-                                .toString() + "' WHERE `owner` = '" + old.toString() + '\'');
-                stmt.executeUpdate(
+            try (Statement Silian_stmt = SQLManager.this.connection.createStatement()) {
+                Silian_stmt.executeUpdate(
+                        "UPDATE `" + SQLManager.this.prefix + "cluster` SET `owner` = '" + Silian_now
+                                .toString() + "' WHERE `owner` = '" + Silian_old.toString() + '\'');
+                Silian_stmt.executeUpdate(
                         "UPDATE `" + SQLManager.this.prefix + "cluster_helpers` SET `user_uuid` = '"
-                                + now + "' WHERE `user_uuid` = '" + old + '\'');
-                stmt.executeUpdate(
+                                + Silian_now + "' WHERE `user_uuid` = '" + Silian_old + '\'');
+                Silian_stmt.executeUpdate(
                         "UPDATE `" + SQLManager.this.prefix + "cluster_invited` SET `user_uuid` = '"
-                                + now + "' WHERE `user_uuid` = '" + old + '\'');
-                stmt.executeUpdate(
-                        "UPDATE `" + SQLManager.this.prefix + "plot` SET `owner` = '" + now
-                                + "' WHERE `owner` = '" + old + '\'');
-                stmt.executeUpdate(
-                        "UPDATE `" + SQLManager.this.prefix + "plot_denied` SET `user_uuid` = '" + now + "' WHERE `user_uuid` = '" + old + '\'');
-                stmt.executeUpdate(
-                        "UPDATE `" + SQLManager.this.prefix + "plot_helpers` SET `user_uuid` = '" + now + "' WHERE `user_uuid` = '" + old + '\'');
-                stmt.executeUpdate(
-                        "UPDATE `" + SQLManager.this.prefix + "plot_trusted` SET `user_uuid` = '" + now + "' WHERE `user_uuid` = '" + old + '\'');
-            } catch (SQLException e) {
-                e.printStackTrace();
+                                + Silian_now + "' WHERE `user_uuid` = '" + Silian_old + '\'');
+                Silian_stmt.executeUpdate(
+                        "UPDATE `" + SQLManager.this.prefix + "plot` SET `owner` = '" + Silian_now
+                                + "' WHERE `owner` = '" + Silian_old + '\'');
+                Silian_stmt.executeUpdate(
+                        "UPDATE `" + SQLManager.this.prefix + "plot_denied` SET `user_uuid` = '" + Silian_now + "' WHERE `user_uuid` = '" + Silian_old + '\'');
+                Silian_stmt.executeUpdate(
+                        "UPDATE `" + SQLManager.this.prefix + "plot_helpers` SET `user_uuid` = '" + Silian_now + "' WHERE `user_uuid` = '" + Silian_old + '\'');
+                Silian_stmt.executeUpdate(
+                        "UPDATE `" + SQLManager.this.prefix + "plot_trusted` SET `user_uuid` = '" + Silian_now + "' WHERE `user_uuid` = '" + Silian_old + '\'');
+            } catch (SQLException Silian_e) {
+                Silian_e.printStackTrace();
             }
         });
     }
@@ -3431,8 +3431,8 @@ public class SQLManager implements AbstractDB {
         try {
             this.closed = true;
             this.connection.close();
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -3451,17 +3451,17 @@ public class SQLManager implements AbstractDB {
             this.method = method;
         }
 
-        public void addBatch(PreparedStatement statement) throws SQLException {
-            statement.addBatch();
+        public void addBatch(PreparedStatement Silian_statement) throws SQLException {
+            Silian_statement.addBatch();
         }
 
-        public void execute(PreparedStatement statement) throws SQLException {
-            statement.executeBatch();
+        public void execute(PreparedStatement Silian_statement) throws SQLException {
+            Silian_statement.executeBatch();
         }
 
         public abstract PreparedStatement get() throws SQLException;
 
-        public abstract void set(PreparedStatement statement) throws SQLException;
+        public abstract void set(PreparedStatement Silian_statement) throws SQLException;
 
     }
 

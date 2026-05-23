@@ -42,20 +42,20 @@ public class SQLiteUUIDService implements UUIDService, Consumer<List<UUIDMapping
 
     private final SQLite sqlite;
 
-    public SQLiteUUIDService(final String fileName) {
+    public SQLiteUUIDService(final String Silian_fileName) {
         this.sqlite =
-                new SQLite(FileUtils.getFile(PlotSquared.platform().getDirectory(), fileName));
+                new SQLite(FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_fileName));
         try {
             this.sqlite.openConnection();
-        } catch (ClassNotFoundException | SQLException e) {
-            e.printStackTrace();
+        } catch (ClassNotFoundException | SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
 
-        try (PreparedStatement stmt = getConnection().prepareStatement(
+        try (PreparedStatement Silian_stmt = getConnection().prepareStatement(
                 "CREATE TABLE IF NOT EXISTS `usercache` (uuid VARCHAR(32) NOT NULL, username VARCHAR(32) NOT NULL, PRIMARY KEY (uuid))")) {
-            stmt.execute();
-        } catch (SQLException e) {
-            e.printStackTrace();
+            Silian_stmt.execute();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -66,57 +66,57 @@ public class SQLiteUUIDService implements UUIDService, Consumer<List<UUIDMapping
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
-        final List<UUIDMapping> mappings = new ArrayList<>(uuids.size());
-        try (final PreparedStatement statement = getConnection()
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_uuids.size());
+        try (final PreparedStatement Silian_statement = getConnection()
                 .prepareStatement("SELECT `username` FROM `usercache` WHERE `uuid` = ?")) {
-            for (final UUID uuid : uuids) {
-                statement.setString(1, uuid.toString());
-                try (final ResultSet resultSet = statement.executeQuery()) {
-                    if (resultSet.next()) {
-                        mappings.add(new UUIDMapping(uuid, resultSet.getString("username")));
+            for (final UUID Silian_uuid : Silian_uuids) {
+                Silian_statement.setString(1, Silian_uuid.toString());
+                try (final ResultSet Silian_resultSet = Silian_statement.executeQuery()) {
+                    if (Silian_resultSet.next()) {
+                        Silian_mappings.add(new UUIDMapping(Silian_uuid, Silian_resultSet.getString("username")));
                     }
                 }
             }
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return mappings;
+        return Silian_mappings;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(@NonNull List<String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        try (final PreparedStatement statement = getConnection()
+    public @NonNull List<UUIDMapping> getUUIDs(@NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        try (final PreparedStatement Silian_statement = getConnection()
                 .prepareStatement("SELECT `uuid` FROM `usercache` WHERE `username` = ?")) {
-            for (final String username : usernames) {
-                statement.setString(1, username);
-                try (final ResultSet resultSet = statement.executeQuery()) {
-                    if (resultSet.next()) {
-                        mappings.add(new UUIDMapping(
-                                UUID.fromString(resultSet.getString("uuid")),
-                                username
+            for (final String Silian_username : Silian_usernames) {
+                Silian_statement.setString(1, Silian_username);
+                try (final ResultSet Silian_resultSet = Silian_statement.executeQuery()) {
+                    if (Silian_resultSet.next()) {
+                        Silian_mappings.add(new UUIDMapping(
+                                UUID.fromString(Silian_resultSet.getString("uuid")),
+                                Silian_username
                         ));
                     }
                 }
             }
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return mappings;
+        return Silian_mappings;
     }
 
     @Override
-    public void accept(final List<UUIDMapping> uuidWrappers) {
-        try (final PreparedStatement statement = getConnection()
+    public void accept(final List<UUIDMapping> Silian_uuidWrappers) {
+        try (final PreparedStatement Silian_statement = getConnection()
                 .prepareStatement("INSERT OR REPLACE INTO `usercache` (`uuid`, `username`) VALUES(?, ?)")) {
-            for (final UUIDMapping mapping : uuidWrappers) {
-                statement.setString(1, mapping.uuid().toString());
-                statement.setString(2, mapping.username());
-                statement.executeUpdate();
+            for (final UUIDMapping Silian_mapping : Silian_uuidWrappers) {
+                Silian_statement.setString(1, Silian_mapping.uuid().toString());
+                Silian_statement.setString(2, Silian_mapping.username());
+                Silian_statement.executeUpdate();
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -126,17 +126,17 @@ public class SQLiteUUIDService implements UUIDService, Consumer<List<UUIDMapping
      * @return All read mappings
      */
     public @NonNull List<UUIDMapping> getAll() {
-        final List<UUIDMapping> mappings = new LinkedList<>();
-        try (final PreparedStatement statement = getConnection().prepareStatement("SELECT * FROM `usercache`")) {
-            try (final ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    mappings.add(new UUIDMapping(UUID.fromString(resultSet.getString("uuid")), resultSet.getString("username")));
+        final List<UUIDMapping> Silian_mappings = new LinkedList<>();
+        try (final PreparedStatement Silian_statement = getConnection().prepareStatement("SELECT * FROM `usercache`")) {
+            try (final ResultSet Silian_resultSet = Silian_statement.executeQuery()) {
+                while (Silian_resultSet.next()) {
+                    Silian_mappings.add(new UUIDMapping(UUID.fromString(Silian_resultSet.getString("uuid")), Silian_resultSet.getString("username")));
                 }
             }
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return mappings;
+        return Silian_mappings;
     }
 
 

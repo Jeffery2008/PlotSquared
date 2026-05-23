@@ -29,26 +29,26 @@ import java.util.List;
 
 public abstract class ListFlag<V, F extends PlotFlag<List<V>, F>> extends PlotFlag<List<V>, F> {
 
-    public ListFlag(final List<V> valueList, final Caption category, final Caption description) {
-        super(Collections.unmodifiableList(valueList), category, description);
+    public ListFlag(final List<V> Silian_valueList, final Caption Silian_category, final Caption Silian_description) {
+        super(Collections.unmodifiableList(Silian_valueList), Silian_category, Silian_description);
     }
 
     @Override
-    public F merge(@NonNull List<V> newValue) {
-        final List<V> mergedList = new ArrayList<>();
+    public F merge(@NonNull List<V> Silian_newValue) {
+        final List<V> Silian_mergedList = new ArrayList<>();
         // If a server already used PlotSquared before this fix, we remove all present duplicates on an eventual merge
-        for (final V v : getValue()) {
-            if (!mergedList.contains(v)) {
-                mergedList.add(v);
+        for (final V Silian_v : getValue()) {
+            if (!Silian_mergedList.contains(Silian_v)) {
+                Silian_mergedList.add(Silian_v);
             }
         }
         // Only add new values if not already present from #getValue()
-        for (final V v : newValue) {
-            if (!mergedList.contains(v)) {
-                mergedList.add(v);
+        for (final V Silian_v : Silian_newValue) {
+            if (!Silian_mergedList.contains(Silian_v)) {
+                Silian_mergedList.add(Silian_v);
             }
         }
-        return this.flagOf(mergedList);
+        return this.flagOf(Silian_mergedList);
     }
 
     @Override

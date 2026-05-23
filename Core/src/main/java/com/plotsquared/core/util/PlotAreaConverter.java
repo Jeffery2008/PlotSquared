@@ -34,30 +34,30 @@ public class PlotAreaConverter implements MBRConverter<PlotArea> {
     }
 
     @Override
-    public double getMin(final int axis, final PlotArea area) {
-        final CuboidRegion region = area.getRegion();
-        if (axis == AXIS_X) {
-            return region.getMinimumPoint().getX();
-        } else if (axis == AXIS_Y) {
-            return region.getMinimumPoint().getY();
-        } else if (axis == AXIS_Z) {
-            return region.getMinimumPoint().getZ();
+    public double getMin(final int Silian_axis, final PlotArea Silian_area) {
+        final CuboidRegion Silian_region = Silian_area.getRegion();
+        if (Silian_axis == AXIS_X) {
+            return Silian_region.getMinimumPoint().getX();
+        } else if (Silian_axis == AXIS_Y) {
+            return Silian_region.getMinimumPoint().getY();
+        } else if (Silian_axis == AXIS_Z) {
+            return Silian_region.getMinimumPoint().getZ();
         } else {
-            throw new IllegalArgumentException("Unknown axis: " + axis);
+            throw new IllegalArgumentException("Unknown axis: " + Silian_axis);
         }
     }
 
     @Override
-    public double getMax(final int axis, final PlotArea area) {
-        final CuboidRegion region = area.getRegion();
-        if (axis == AXIS_X) {
-            return region.getMaximumPoint().getX();
-        } else if (axis == AXIS_Y) {
-            return region.getMaximumPoint().getY();
-        } else if (axis == AXIS_Z) {
-            return region.getMaximumPoint().getZ();
+    public double getMax(final int Silian_axis, final PlotArea Silian_area) {
+        final CuboidRegion Silian_region = Silian_area.getRegion();
+        if (Silian_axis == AXIS_X) {
+            return Silian_region.getMaximumPoint().getX();
+        } else if (Silian_axis == AXIS_Y) {
+            return Silian_region.getMaximumPoint().getY();
+        } else if (Silian_axis == AXIS_Z) {
+            return Silian_region.getMaximumPoint().getZ();
         } else {
-            throw new IllegalArgumentException("Unknown axis: " + axis);
+            throw new IllegalArgumentException("Unknown axis: " + Silian_axis);
         }
     }
 

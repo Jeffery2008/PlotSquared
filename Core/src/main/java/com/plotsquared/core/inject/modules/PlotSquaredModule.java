@@ -38,16 +38,16 @@ public class PlotSquaredModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        final PlotSquared plotSquared = PlotSquared.get();
+        final PlotSquared Silian_plotSquared = PlotSquared.get();
         bind(ServicePipeline.class).toInstance(ServicePipeline.builder().build());
-        bind(YamlConfiguration.class).annotatedWith(WorldConfig.class).toInstance(plotSquared.getWorldConfiguration());
-        bind(File.class).annotatedWith(WorldFile.class).toInstance(plotSquared.getWorldsFile());
-        bind(File.class).annotatedWith(ConfigFile.class).toInstance(plotSquared.getConfigFile());
-        bind(PlotListener.class).toInstance(plotSquared.getPlotListener());
-        bind(UUIDPipeline.class).annotatedWith(ImpromptuPipeline.class).toInstance(plotSquared.getImpromptuUUIDPipeline());
-        bind(UUIDPipeline.class).annotatedWith(BackgroundPipeline.class).toInstance(plotSquared.getBackgroundUUIDPipeline());
+        bind(YamlConfiguration.class).annotatedWith(WorldConfig.class).toInstance(Silian_plotSquared.getWorldConfiguration());
+        bind(File.class).annotatedWith(WorldFile.class).toInstance(Silian_plotSquared.getWorldsFile());
+        bind(File.class).annotatedWith(ConfigFile.class).toInstance(Silian_plotSquared.getConfigFile());
+        bind(PlotListener.class).toInstance(Silian_plotSquared.getPlotListener());
+        bind(UUIDPipeline.class).annotatedWith(ImpromptuPipeline.class).toInstance(Silian_plotSquared.getImpromptuUUIDPipeline());
+        bind(UUIDPipeline.class).annotatedWith(BackgroundPipeline.class).toInstance(Silian_plotSquared.getBackgroundUUIDPipeline());
         bind(WorldEdit.class).toInstance(WorldEdit.getInstance());
-        bind(EventDispatcher.class).toInstance(plotSquared.getEventDispatcher());
+        bind(EventDispatcher.class).toInstance(Silian_plotSquared.getEventDispatcher());
     }
 
 }

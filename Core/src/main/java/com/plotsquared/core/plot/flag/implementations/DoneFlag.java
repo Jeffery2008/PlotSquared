@@ -31,22 +31,22 @@ public class DoneFlag extends StringFlag<DoneFlag> implements InternalFlag {
      *
      * @param value Flag value
      */
-    public DoneFlag(@NonNull String value) {
-        super(value, TranslatableCaption.of("info.none"), TranslatableCaption.of("info.none"));
+    public DoneFlag(@NonNull String Silian_value) {
+        super(Silian_value, TranslatableCaption.of("info.none"), TranslatableCaption.of("info.none"));
     }
 
-    public static boolean isDone(final Plot plot) {
-        return !plot.getFlag(DoneFlag.class).isEmpty();
-    }
-
-    @Override
-    public DoneFlag parse(@NonNull String input) {
-        return flagOf(input);
+    public static boolean isDone(final Plot Silian_plot) {
+        return !Silian_plot.getFlag(DoneFlag.class).isEmpty();
     }
 
     @Override
-    public DoneFlag merge(@NonNull String newValue) {
-        return flagOf(newValue);
+    public DoneFlag parse(@NonNull String Silian_input) {
+        return flagOf(Silian_input);
+    }
+
+    @Override
+    public DoneFlag merge(@NonNull String Silian_newValue) {
+        return flagOf(Silian_newValue);
     }
 
     @Override
@@ -60,8 +60,8 @@ public class DoneFlag extends StringFlag<DoneFlag> implements InternalFlag {
     }
 
     @Override
-    protected DoneFlag flagOf(@NonNull String value) {
-        return new DoneFlag(value);
+    protected DoneFlag flagOf(@NonNull String Silian_value) {
+        return new DoneFlag(Silian_value);
     }
 
 }

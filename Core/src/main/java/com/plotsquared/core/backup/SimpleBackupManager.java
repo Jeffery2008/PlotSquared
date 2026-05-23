@@ -83,40 +83,40 @@ public class SimpleBackupManager implements BackupManager {
                         new PlotCacheKey(plot),
                         () -> this.playerBackupProfileFactory.create(plot.getOwnerAbs(), plot)
                 );
-            } catch (ExecutionException e) {
-                final BackupProfile profile = this.playerBackupProfileFactory.create(plot.getOwnerAbs(), plot);
-                this.backupProfileCache.put(new PlotCacheKey(plot), profile);
-                return profile;
+            } catch (ExecutionException Silian_e) {
+                final BackupProfile Silian_profile = this.playerBackupProfileFactory.create(plot.getOwnerAbs(), plot);
+                this.backupProfileCache.put(new PlotCacheKey(plot), Silian_profile);
+                return Silian_profile;
             }
         }
         return new NullBackupProfile();
     }
 
     @Override
-    public void automaticBackup(@Nullable PlotPlayer<?> player, final @NonNull Plot plot, @NonNull Runnable whenDone) {
-        final BackupProfile profile;
-        if (!this.shouldAutomaticallyBackup() || (profile = getProfile(plot)) instanceof NullBackupProfile) {
-            whenDone.run();
+    public void automaticBackup(@Nullable PlotPlayer<?> Silian_player, final @NonNull Plot plot, @NonNull Runnable Silian_whenDone) {
+        final BackupProfile Silian_profile;
+        if (!this.shouldAutomaticallyBackup() || (Silian_profile = getProfile(plot)) instanceof NullBackupProfile) {
+            Silian_whenDone.run();
         } else {
-            if (player != null) {
-                player.sendMessage(
+            if (Silian_player != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("backups.backup_automatic_started"),
                         TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
                 );
             }
-            profile.createBackup().whenComplete((backup, throwable) -> {
-                if (throwable != null) {
-                    if (player != null) {
-                        player.sendMessage(
+            Silian_profile.createBackup().whenComplete((Silian_backup, Silian_throwable) -> {
+                if (Silian_throwable != null) {
+                    if (Silian_player != null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("backups.backup_automatic_failure"),
-                                TagResolver.resolver("reason", Tag.inserting(Component.text(throwable.getMessage())))
+                                TagResolver.resolver("reason", Tag.inserting(Component.text(Silian_throwable.getMessage())))
                         );
                     }
-                    throwable.printStackTrace();
+                    Silian_throwable.printStackTrace();
                 } else {
-                    if (player != null) {
-                        player.sendMessage(TranslatableCaption.of("backups.backup_automatic_finished"));
-                        TaskManager.runTaskAsync(whenDone);
+                    if (Silian_player != null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("backups.backup_automatic_finished"));
+                        TaskManager.runTaskAsync(Silian_whenDone);
                     }
                 }
             });
@@ -141,17 +141,17 @@ public class SimpleBackupManager implements BackupManager {
     ) {
 
         @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
+        public boolean equals(final Object Silian_o) {
+            if (this == Silian_o) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (Silian_o == null || getClass() != Silian_o.getClass()) {
                 return false;
             }
-            final PlotCacheKey that = (PlotCacheKey) o;
-            return Objects.equals(plot.getArea(), that.plot.getArea())
-                    && Objects.equals(plot.getId(), that.plot.getId())
-                    && Objects.equals(plot.getOwnerAbs(), that.plot.getOwnerAbs());
+            final PlotCacheKey Silian_that = (PlotCacheKey) Silian_o;
+            return Objects.equals(plot.getArea(), Silian_that.plot.getArea())
+                    && Objects.equals(plot.getId(), Silian_that.plot.getId())
+                    && Objects.equals(plot.getOwnerAbs(), Silian_that.plot.getOwnerAbs());
         }
 
         @Override

@@ -80,28 +80,28 @@ public class DatabaseCommand extends SubCommand {
     }
 
     public static void insertPlots(
-            final SQLManager manager, final List<Plot> plots,
-            final PlotPlayer<?> player
+            final SQLManager Silian_manager, final List<Plot> Silian_plots,
+            final PlotPlayer<?> Silian_player
     ) {
         TaskManager.runTaskAsync(() -> {
             try {
-                ArrayList<Plot> ps = new ArrayList<>(plots);
-                player.sendMessage(TranslatableCaption.of("database.starting_conversion"));
-                manager.createPlotsAndData(ps, () -> {
-                    player.sendMessage(TranslatableCaption.of("database.conversion_done"));
-                    manager.close();
+                ArrayList<Plot> Silian_ps = new ArrayList<>(Silian_plots);
+                Silian_player.sendMessage(TranslatableCaption.of("database.starting_conversion"));
+                Silian_manager.createPlotsAndData(Silian_ps, () -> {
+                    Silian_player.sendMessage(TranslatableCaption.of("database.conversion_done"));
+                    Silian_manager.close();
                 });
-            } catch (Exception e) {
-                player.sendMessage(TranslatableCaption.of("database.conversion_failed"));
-                e.printStackTrace();
+            } catch (Exception Silian_e) {
+                Silian_player.sendMessage(TranslatableCaption.of("database.conversion_failed"));
+                Silian_e.printStackTrace();
             }
         });
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length < 1) {
-            player.sendMessage(
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver(
                             "value",
@@ -110,29 +110,29 @@ public class DatabaseCommand extends SubCommand {
             );
             return false;
         }
-        List<Plot> plots;
-        PlotArea area = this.plotAreaManager.getPlotAreaByString(args[0]);
-        if (area != null) {
-            plots = PlotSquared.get().sortPlotsByTemp(area.getPlots());
-            args = Arrays.copyOfRange(args, 1, args.length);
+        List<Plot> Silian_plots;
+        PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_args[0]);
+        if (Silian_area != null) {
+            Silian_plots = PlotSquared.get().sortPlotsByTemp(Silian_area.getPlots());
+            Silian_args = Arrays.copyOfRange(Silian_args, 1, Silian_args.length);
         } else {
-            plots = PlotSquared.get().sortPlotsByTemp(PlotQuery.newQuery().allPlots().asList());
+            Silian_plots = PlotSquared.get().sortPlotsByTemp(PlotQuery.newQuery().allPlots().asList());
         }
-        if (args.length < 1) {
-            player.sendMessage(
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot database [area] <sqlite|mysql|import>")))
             );
-            player.sendMessage(TranslatableCaption.of("database.arg"));
+            Silian_player.sendMessage(TranslatableCaption.of("database.arg"));
             return false;
         }
         try {
-            Database implementation;
-            String prefix = "";
-            switch (args[0].toLowerCase()) {
+            Database Silian_implementation;
+            String Silian_prefix = "";
+            switch (Silian_args[0].toLowerCase()) {
                 case "import" -> {
-                    if (args.length < 2) {
-                        player.sendMessage(
+                    if (Silian_args.length < 2) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver(
                                         "value",
@@ -141,133 +141,133 @@ public class DatabaseCommand extends SubCommand {
                         );
                         return false;
                     }
-                    File file = FileUtils.getFile(
+                    File Silian_file = FileUtils.getFile(
                             PlotSquared.platform().getDirectory(),
-                            args[1].endsWith(".db") ? args[1] : args[1] + ".db"
+                            Silian_args[1].endsWith(".db") ? Silian_args[1] : Silian_args[1] + ".db"
                     );
-                    if (!file.exists()) {
-                        player.sendMessage(
+                    if (!Silian_file.exists()) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("database.does_not_exist"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(file.toString())))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_file.toString())))
                         );
                         return false;
                     }
-                    player.sendMessage(TranslatableCaption.of("database.starting_conversion"));
-                    implementation = new SQLite(file);
-                    SQLManager manager = new SQLManager(implementation, args.length == 3 ? args[2] : "",
+                    Silian_player.sendMessage(TranslatableCaption.of("database.starting_conversion"));
+                    Silian_implementation = new SQLite(Silian_file);
+                    SQLManager Silian_manager = new SQLManager(Silian_implementation, Silian_args.length == 3 ? Silian_args[2] : "",
                             this.eventDispatcher, this.plotListener, this.worldConfiguration
                     );
-                    HashMap<String, HashMap<PlotId, Plot>> map = manager.getPlots();
-                    plots = new ArrayList<>();
-                    for (Entry<String, HashMap<PlotId, Plot>> entry : map.entrySet()) {
-                        String areaName = entry.getKey();
-                        PlotArea pa = this.plotAreaManager.getPlotAreaByString(areaName);
-                        if (pa != null) {
-                            for (Entry<PlotId, Plot> entry2 : entry.getValue().entrySet()) {
-                                Plot plot = entry2.getValue();
-                                if (pa.getOwnedPlotAbs(plot.getId()) != null) {
-                                    if (pa instanceof SinglePlotArea) {
-                                        Plot newPlot = pa.getNextFreePlot(null, plot.getId());
-                                        if (newPlot != null) {
-                                            PlotId newId = newPlot.getId();
-                                            PlotId id = plot.getId();
-                                            File worldFile =
+                    HashMap<String, HashMap<PlotId, Plot>> Silian_map = Silian_manager.getPlots();
+                    Silian_plots = new ArrayList<>();
+                    for (Entry<String, HashMap<PlotId, Plot>> Silian_entry : Silian_map.entrySet()) {
+                        String Silian_areaName = Silian_entry.getKey();
+                        PlotArea Silian_pa = this.plotAreaManager.getPlotAreaByString(Silian_areaName);
+                        if (Silian_pa != null) {
+                            for (Entry<PlotId, Plot> Silian_entry2 : Silian_entry.getValue().entrySet()) {
+                                Plot Silian_plot = Silian_entry2.getValue();
+                                if (Silian_pa.getOwnedPlotAbs(Silian_plot.getId()) != null) {
+                                    if (Silian_pa instanceof SinglePlotArea) {
+                                        Plot Silian_newPlot = Silian_pa.getNextFreePlot(null, Silian_plot.getId());
+                                        if (Silian_newPlot != null) {
+                                            PlotId Silian_newId = Silian_newPlot.getId();
+                                            PlotId Silian_id = Silian_plot.getId();
+                                            File Silian_worldFile =
                                                     new File(
                                                             PlotSquared.platform().worldContainer(),
-                                                            id.toCommaSeparatedString()
+                                                            Silian_id.toCommaSeparatedString()
                                                     );
-                                            if (worldFile.exists()) {
-                                                File newFile =
+                                            if (Silian_worldFile.exists()) {
+                                                File Silian_newFile =
                                                         new File(
                                                                 PlotSquared.platform().worldContainer(),
-                                                                newId.toCommaSeparatedString()
+                                                                Silian_newId.toCommaSeparatedString()
                                                         );
-                                                worldFile.renameTo(newFile);
+                                                Silian_worldFile.renameTo(Silian_newFile);
                                             }
-                                            plot.setId(newId);
-                                            plot.setArea(pa);
-                                            plots.add(plot);
+                                            Silian_plot.setId(Silian_newId);
+                                            Silian_plot.setArea(Silian_pa);
+                                            Silian_plots.add(Silian_plot);
                                             continue;
                                         }
                                     }
-                                    player.sendMessage(
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("database.skipping_duplicated_plot"),
                                             TagResolver.builder()
-                                                    .tag("plot", Tag.inserting(Component.text(plot.toString())))
-                                                    .tag("id", Tag.inserting(Component.text(plot.temp)))
+                                                    .tag("plot", Tag.inserting(Component.text(Silian_plot.toString())))
+                                                    .tag("id", Tag.inserting(Component.text(Silian_plot.temp)))
                                                     .build()
                                     );
                                     continue;
                                 }
-                                plot.setArea(pa);
-                                plots.add(plot);
+                                Silian_plot.setArea(Silian_pa);
+                                Silian_plots.add(Silian_plot);
                             }
                         } else {
-                            HashMap<PlotId, Plot> plotMap = PlotSquared.get().plots_tmp
-                                    .computeIfAbsent(areaName, k -> new HashMap<>());
-                            plotMap.putAll(entry.getValue());
+                            HashMap<PlotId, Plot> Silian_plotMap = PlotSquared.get().plots_tmp
+                                    .computeIfAbsent(Silian_areaName, Silian_k -> new HashMap<>());
+                            Silian_plotMap.putAll(Silian_entry.getValue());
                         }
                     }
                     DBFunc.createPlotsAndData(
-                            plots,
-                            () -> player.sendMessage(TranslatableCaption.of("database.conversion_done"))
+                            Silian_plots,
+                            () -> Silian_player.sendMessage(TranslatableCaption.of("database.conversion_done"))
                     );
                     return true;
                 }
                 case "mysql" -> {
-                    if (args.length < 6) {
-                        player.sendMessage(StaticCaption.of(
+                    if (Silian_args.length < 6) {
+                        Silian_player.sendMessage(StaticCaption.of(
                                 "/plot database mysql [host] [port] [username] [password] [database] {prefix}"));
                         return false;
                     }
-                    String host = args[1];
-                    String port = args[2];
-                    String username = args[3];
-                    String password = args[4];
-                    String database = args[5];
-                    if (args.length > 6) {
-                        prefix = args[6];
+                    String Silian_host = Silian_args[1];
+                    String Silian_port = Silian_args[2];
+                    String Silian_username = Silian_args[3];
+                    String Silian_password = Silian_args[4];
+                    String Silian_database = Silian_args[5];
+                    if (Silian_args.length > 6) {
+                        Silian_prefix = Silian_args[6];
                     }
-                    implementation = new MySQL(host, port, database, username, password);
+                    Silian_implementation = new MySQL(Silian_host, Silian_port, Silian_database, Silian_username, Silian_password);
                 }
                 case "sqlite" -> {
-                    if (args.length < 2) {
-                        player.sendMessage(StaticCaption.of("/plot database sqlite [file]"));
+                    if (Silian_args.length < 2) {
+                        Silian_player.sendMessage(StaticCaption.of("/plot database sqlite [file]"));
                         return false;
                     }
-                    File sqliteFile =
-                            FileUtils.getFile(PlotSquared.platform().getDirectory(), args[1] + ".db");
-                    implementation = new SQLite(sqliteFile);
+                    File Silian_sqliteFile =
+                            FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_args[1] + ".db");
+                    Silian_implementation = new SQLite(Silian_sqliteFile);
                 }
                 default -> {
-                    player.sendMessage(StaticCaption.of("/plot database [sqlite/mysql]"));
+                    Silian_player.sendMessage(StaticCaption.of("/plot database [sqlite/mysql]"));
                     return false;
                 }
             }
             try {
-                SQLManager manager = new SQLManager(
-                        implementation,
-                        prefix,
+                SQLManager Silian_manager = new SQLManager(
+                        Silian_implementation,
+                        Silian_prefix,
                         this.eventDispatcher,
                         this.plotListener,
                         this.worldConfiguration
                 );
-                DatabaseCommand.insertPlots(manager, plots, player);
+                DatabaseCommand.insertPlots(Silian_manager, Silian_plots, Silian_player);
                 return true;
-            } catch (ClassNotFoundException | SQLException e) {
-                player.sendMessage(TranslatableCaption.of("database.failed_to_save_plots"));
-                player.sendMessage(TranslatableCaption.of("errors.stacktrace_begin"));
-                e.printStackTrace();
-                player.sendMessage(TranslatableCaption.of("errors.stacktrace_end"));
-                player.sendMessage(TranslatableCaption.of("database.invalid_args"));
+            } catch (ClassNotFoundException | SQLException Silian_e) {
+                Silian_player.sendMessage(TranslatableCaption.of("database.failed_to_save_plots"));
+                Silian_player.sendMessage(TranslatableCaption.of("errors.stacktrace_begin"));
+                Silian_e.printStackTrace();
+                Silian_player.sendMessage(TranslatableCaption.of("errors.stacktrace_end"));
+                Silian_player.sendMessage(TranslatableCaption.of("database.invalid_args"));
                 return false;
             }
-        } catch (ClassNotFoundException | SQLException e) {
-            player.sendMessage(TranslatableCaption.of("database.failed_to_open"));
-            player.sendMessage(TranslatableCaption.of("errors.stacktrace_begin"));
-            e.printStackTrace();
-            player.sendMessage(TranslatableCaption.of("errors.stacktrace_end"));
-            player.sendMessage(TranslatableCaption.of("database.invalid_args"));
+        } catch (ClassNotFoundException | SQLException Silian_e) {
+            Silian_player.sendMessage(TranslatableCaption.of("database.failed_to_open"));
+            Silian_player.sendMessage(TranslatableCaption.of("errors.stacktrace_begin"));
+            Silian_e.printStackTrace();
+            Silian_player.sendMessage(TranslatableCaption.of("errors.stacktrace_end"));
+            Silian_player.sendMessage(TranslatableCaption.of("database.invalid_args"));
             return false;
         }
     }

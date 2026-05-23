@@ -93,48 +93,48 @@ public class HybridPlotWorld extends ClassicPlotWorld {
 
     @Inject
     public HybridPlotWorld(
-            @Assisted("world") final String worldName,
-            @javax.annotation.Nullable @Assisted("id") final String id,
-            @Assisted final @NonNull IndependentPlotGenerator generator,
-            @javax.annotation.Nullable @Assisted("min") final PlotId min,
-            @javax.annotation.Nullable @Assisted("max") final PlotId max,
-            @WorldConfig final @NonNull YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            @Assisted("world") final String Silian_worldName,
+            @javax.annotation.Nullable @Assisted("id") final String Silian_id,
+            @Assisted final @NonNull IndependentPlotGenerator Silian_generator,
+            @javax.annotation.Nullable @Assisted("min") final PlotId Silian_min,
+            @javax.annotation.Nullable @Assisted("max") final PlotId Silian_max,
+            @WorldConfig final @NonNull YamlConfiguration Silian_worldConfiguration,
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
-        super(worldName, id, generator, min, max, worldConfiguration, blockQueue);
+        super(Silian_worldName, Silian_id, Silian_generator, Silian_min, Silian_max, Silian_worldConfiguration, Silian_blockQueue);
         PlotSquared.platform().injector().injectMembers(this);
     }
 
-    public static BaseBlock rotate(BaseBlock id) {
+    public static BaseBlock rotate(BaseBlock Silian_id) {
 
-        CompoundTag tag = id.getNbtData();
+        CompoundTag Silian_tag = Silian_id.getNbtData();
 
-        if (tag != null) {
+        if (Silian_tag != null) {
             // Handle blocks which store their rotation in NBT
-            if (tag.containsKey("Rot")) {
-                int rot = tag.asInt("Rot");
+            if (Silian_tag.containsKey("Rot")) {
+                int Silian_rot = Silian_tag.asInt("Rot");
 
-                Direction direction = MCDirections.fromRotation(rot);
+                Direction Silian_direction = MCDirections.fromRotation(Silian_rot);
 
-                if (direction != null) {
-                    Vector3 vector = transform.apply(direction.toVector()).subtract(transform.apply(Vector3.ZERO)).normalize();
-                    Direction newDirection =
+                if (Silian_direction != null) {
+                    Vector3 Silian_vector = transform.apply(Silian_direction.toVector()).subtract(transform.apply(Vector3.ZERO)).normalize();
+                    Direction Silian_newDirection =
                             Direction.findClosest(
-                                    vector,
+                                    Silian_vector,
                                     Direction.Flag.CARDINAL | Direction.Flag.ORDINAL | Direction.Flag.SECONDARY_ORDINAL
                             );
 
-                    if (newDirection != null) {
-                        CompoundTagBuilder builder = tag.createBuilder();
+                    if (Silian_newDirection != null) {
+                        CompoundTagBuilder Silian_builder = Silian_tag.createBuilder();
 
-                        builder.putByte("Rot", (byte) MCDirections.toRotation(newDirection));
+                        Silian_builder.putByte("Rot", (byte) MCDirections.toRotation(Silian_newDirection));
 
-                        id.setNbtData(builder.build());
+                        Silian_id.setNbtData(Silian_builder.build());
                     }
                 }
             }
         }
-        return BlockTransformExtent.transform(id, transform);
+        return BlockTransformExtent.transform(Silian_id, transform);
     }
 
     @NonNull
@@ -145,13 +145,13 @@ public class HybridPlotWorld extends ClassicPlotWorld {
         );
     }
 
-    public Location getSignLocation(@NonNull Plot plot) {
-        plot = plot.getBasePlot(false);
-        final Location bot = plot.getBottomAbs();
+    public Location getSignLocation(@NonNull Plot Silian_plot) {
+        Silian_plot = Silian_plot.getBasePlot(false);
+        final Location Silian_bot = Silian_plot.getBottomAbs();
         if (SIGN_LOCATION == null) {
-            return bot.withY(ROAD_HEIGHT + 1).add(-1, 0, -2);
+            return Silian_bot.withY(ROAD_HEIGHT + 1).add(-1, 0, -2);
         } else {
-            return bot.withY(0).add(SIGN_LOCATION.getX(), SIGN_LOCATION.getY(), SIGN_LOCATION.getZ());
+            return Silian_bot.withY(0).add(SIGN_LOCATION.getX(), SIGN_LOCATION.getY(), SIGN_LOCATION.getZ());
         }
     }
 
@@ -160,8 +160,8 @@ public class HybridPlotWorld extends ClassicPlotWorld {
      * configuration section for that specific world.</p>
      */
     @Override
-    public void loadConfiguration(ConfigurationSection config) {
-        super.loadConfiguration(config);
+    public void loadConfiguration(ConfigurationSection Silian_config) {
+        super.loadConfiguration(Silian_config);
         if ((this.ROAD_WIDTH & 1) == 0) {
             this.PATH_WIDTH_LOWER = (short) (Math.floor(this.ROAD_WIDTH / 2f) - 1);
         } else {
@@ -174,39 +174,39 @@ public class HybridPlotWorld extends ClassicPlotWorld {
         }
         try {
             setupSchematics();
-        } catch (Exception event) {
-            event.printStackTrace();
+        } catch (Exception Silian_event) {
+            Silian_event.printStackTrace();
         }
 
         // Dump world settings
         if (Settings.DEBUG) {
             LOGGER.info("- Dumping settings for ClassicPlotWorld with name {}", this.getWorldName());
-            final Field[] fields = this.getClass().getFields();
-            for (final Field field : fields) {
-                final String name = field.getName().toLowerCase(Locale.ENGLISH);
-                if (name.contains("g_sch")) {
+            final Field[] Silian_fields = this.getClass().getFields();
+            for (final Field Silian_field : Silian_fields) {
+                final String Silian_name = Silian_field.getName().toLowerCase(Locale.ENGLISH);
+                if (Silian_name.contains("g_sch")) {
                     continue;
                 }
-                Object value;
+                Object Silian_value;
                 try {
-                    final boolean accessible = field.canAccess(this);
-                    field.setAccessible(true);
-                    value = field.get(this);
-                    field.setAccessible(accessible);
-                } catch (final IllegalAccessException e) {
-                    value = String.format("Failed to parse: %s", e.getMessage());
+                    final boolean Silian_accessible = Silian_field.canAccess(this);
+                    Silian_field.setAccessible(true);
+                    Silian_value = Silian_field.get(this);
+                    Silian_field.setAccessible(Silian_accessible);
+                } catch (final IllegalAccessException Silian_e) {
+                    Silian_value = String.format("Failed to parse: %s", Silian_e.getMessage());
                 }
-                LOGGER.info("-- {} = {}", name, value);
+                LOGGER.info("-- {} = {}", Silian_name, Silian_value);
             }
         }
     }
 
     @Override
-    public boolean isCompatible(final @NonNull PlotArea plotArea) {
-        if (!(plotArea instanceof SquarePlotWorld)) {
+    public boolean isCompatible(final @NonNull PlotArea Silian_plotArea) {
+        if (!(Silian_plotArea instanceof SquarePlotWorld)) {
             return false;
         }
-        return ((SquarePlotWorld) plotArea).PLOT_WIDTH == this.PLOT_WIDTH;
+        return ((SquarePlotWorld) Silian_plotArea).PLOT_WIDTH == this.PLOT_WIDTH;
     }
 
     public void setupSchematics() throws SchematicHandler.UnsupportedFormatException {
@@ -227,31 +227,31 @@ public class HybridPlotWorld extends ClassicPlotWorld {
             );
         }
 
-        File schematic1File = new File(root, "sideroad.schem");
-        if (!schematic1File.exists()) {
-            schematic1File = new File(root, "sideroad.schematic");
+        File Silian_schematic1File = new File(root, "sideroad.schem");
+        if (!Silian_schematic1File.exists()) {
+            Silian_schematic1File = new File(root, "sideroad.schematic");
         }
-        File schematic2File = new File(root, "intersection.schem");
-        if (!schematic2File.exists()) {
-            schematic2File = new File(root, "intersection.schematic");
+        File Silian_schematic2File = new File(root, "intersection.schem");
+        if (!Silian_schematic2File.exists()) {
+            Silian_schematic2File = new File(root, "intersection.schematic");
         }
-        File schematic3File = new File(root, "plot.schem");
-        if (!schematic3File.exists()) {
-            schematic3File = new File(root, "plot.schematic");
+        File Silian_schematic3File = new File(root, "plot.schem");
+        if (!Silian_schematic3File.exists()) {
+            Silian_schematic3File = new File(root, "plot.schematic");
         }
-        Schematic schematic1 = this.schematicHandler.getSchematic(schematic1File);
-        Schematic schematic2 = this.schematicHandler.getSchematic(schematic2File);
-        Schematic schematic3 = this.schematicHandler.getSchematic(schematic3File);
+        Schematic Silian_schematic1 = this.schematicHandler.getSchematic(Silian_schematic1File);
+        Schematic Silian_schematic2 = this.schematicHandler.getSchematic(Silian_schematic2File);
+        Schematic Silian_schematic3 = this.schematicHandler.getSchematic(Silian_schematic3File);
 
         // If the plot schematic contains entities, then they need to be populated upon generation.
-        if (schematic3 != null && !schematic3.getClipboard().getEntities().isEmpty()) {
-            this.schem3Entities = new ArrayList<>(schematic3.getClipboard().getEntities());
-            this.schem3MinPoint = schematic3.getClipboard().getMinimumPoint();
+        if (Silian_schematic3 != null && !Silian_schematic3.getClipboard().getEntities().isEmpty()) {
+            this.schem3Entities = new ArrayList<>(Silian_schematic3.getClipboard().getEntities());
+            this.schem3MinPoint = Silian_schematic3.getClipboard().getMinimumPoint();
             this.schem3PopulationNeeded = true;
         }
 
-        int shift = this.ROAD_WIDTH / 2;
-        int oddshift = (this.ROAD_WIDTH & 1);
+        int Silian_shift = this.ROAD_WIDTH / 2;
+        int Silian_oddshift = (this.ROAD_WIDTH & 1);
 
         SCHEM_Y = schematicStartHeight();
 
@@ -259,18 +259,18 @@ public class HybridPlotWorld extends ClassicPlotWorld {
         // without causing AIOOB exceptions when attempting either to set blocks to, or get block from G_SCH
         // Default plot schematic start height, normalized to the minimum height schematics are pasted from.
         plotY = PLOT_HEIGHT - SCHEM_Y;
-        int minRoadWall = Settings.Schematics.USE_WALL_IN_ROAD_SCHEM_HEIGHT ? Math.min(ROAD_HEIGHT, WALL_HEIGHT) : ROAD_HEIGHT;
+        int Silian_minRoadWall = Settings.Schematics.USE_WALL_IN_ROAD_SCHEM_HEIGHT ? Math.min(ROAD_HEIGHT, WALL_HEIGHT) : ROAD_HEIGHT;
         // Default road schematic start height, normalized to the minimum height schematics are pasted from.
-        roadY = minRoadWall - SCHEM_Y;
+        roadY = Silian_minRoadWall - SCHEM_Y;
 
-        int worldGenHeight = getMaxGenHeight() - getMinGenHeight() + 1;
+        int Silian_worldGenHeight = getMaxGenHeight() - getMinGenHeight() + 1;
 
-        int plotSchemHeight = 0;
+        int Silian_plotSchemHeight = 0;
 
         // SCHEM_Y should be normalised to the plot "start" height
-        if (schematic3 != null) {
-            plotSchemHeight = schematic3.getClipboard().getDimensions().getY();
-            if (plotSchemHeight == worldGenHeight) {
+        if (Silian_schematic3 != null) {
+            Silian_plotSchemHeight = Silian_schematic3.getClipboard().getDimensions().getY();
+            if (Silian_plotSchemHeight == Silian_worldGenHeight) {
                 SCHEM_Y = getMinGenHeight();
                 plotY = 0;
             } else if (!Settings.Schematics.PASTE_ON_TOP) {
@@ -279,17 +279,17 @@ public class HybridPlotWorld extends ClassicPlotWorld {
             }
         }
 
-        int roadSchemHeight = 0;
+        int Silian_roadSchemHeight = 0;
 
-        if (schematic1 != null) {
-            roadSchemHeight = Math.max(
-                    schematic1.getClipboard().getDimensions().getY(),
-                    schematic2.getClipboard().getDimensions().getY()
+        if (Silian_schematic1 != null) {
+            Silian_roadSchemHeight = Math.max(
+                    Silian_schematic1.getClipboard().getDimensions().getY(),
+                    Silian_schematic2.getClipboard().getDimensions().getY()
             );
-            if (roadSchemHeight == worldGenHeight) {
+            if (Silian_roadSchemHeight == Silian_worldGenHeight) {
                 SCHEM_Y = getMinGenHeight();
                 roadY = 0; // Road is the lowest schematic
-                if (schematic3 != null && schematic3.getClipboard().getDimensions().getY() != worldGenHeight) {
+                if (Silian_schematic3 != null && Silian_schematic3.getClipboard().getDimensions().getY() != Silian_worldGenHeight) {
                     // Road is the lowest schematic. Normalize plotY to it.
                     if (Settings.Schematics.PASTE_ON_TOP) {
                         plotY = PLOT_HEIGHT - getMinGenHeight();
@@ -298,80 +298,80 @@ public class HybridPlotWorld extends ClassicPlotWorld {
             } else if (!Settings.Schematics.PASTE_ROAD_ON_TOP) {
                 roadY = 0;
                 SCHEM_Y = getMinGenHeight();
-                if (schematic3 != null) {
+                if (Silian_schematic3 != null) {
                     if (Settings.Schematics.PASTE_ON_TOP) {
                         // Road is the lowest schematic. Normalize plotY to it.
                         plotY = PLOT_HEIGHT - SCHEM_Y;
                     }
                 }
             } else {
-                roadY = minRoadWall - SCHEM_Y;
+                roadY = Silian_minRoadWall - SCHEM_Y;
             }
         }
-        int maxSchematicHeight = Math.max(plotY + plotSchemHeight, roadY + roadSchemHeight);
+        int Silian_maxSchematicHeight = Math.max(plotY + Silian_plotSchemHeight, roadY + Silian_roadSchemHeight);
 
-        if (schematic3 != null) {
+        if (Silian_schematic3 != null) {
             this.PLOT_SCHEMATIC = true;
-            Clipboard blockArrayClipboard3 = schematic3.getClipboard();
+            Clipboard Silian_blockArrayClipboard3 = Silian_schematic3.getClipboard();
 
-            BlockVector3 d3 = blockArrayClipboard3.getDimensions();
-            short w3 = (short) d3.getX();
-            short l3 = (short) d3.getZ();
-            short h3 = (short) d3.getY();
-            if (w3 > PLOT_WIDTH || l3 > PLOT_WIDTH) {
+            BlockVector3 Silian_d3 = Silian_blockArrayClipboard3.getDimensions();
+            short Silian_w3 = (short) Silian_d3.getX();
+            short Silian_l3 = (short) Silian_d3.getZ();
+            short Silian_h3 = (short) Silian_d3.getY();
+            if (Silian_w3 > PLOT_WIDTH || Silian_l3 > PLOT_WIDTH) {
                 this.ROAD_SCHEMATIC_ENABLED = true;
             }
-            int centerShiftZ;
-            if (l3 < this.PLOT_WIDTH) {
-                centerShiftZ = (this.PLOT_WIDTH - l3) / 2;
+            int Silian_centerShiftZ;
+            if (Silian_l3 < this.PLOT_WIDTH) {
+                Silian_centerShiftZ = (this.PLOT_WIDTH - Silian_l3) / 2;
             } else {
-                centerShiftZ = (PLOT_WIDTH - l3) / 2;
+                Silian_centerShiftZ = (PLOT_WIDTH - Silian_l3) / 2;
             }
-            int centerShiftX;
-            if (w3 < this.PLOT_WIDTH) {
-                centerShiftX = (this.PLOT_WIDTH - w3) / 2;
+            int Silian_centerShiftX;
+            if (Silian_w3 < this.PLOT_WIDTH) {
+                Silian_centerShiftX = (this.PLOT_WIDTH - Silian_w3) / 2;
             } else {
-                centerShiftX = (PLOT_WIDTH - w3) / 2;
+                Silian_centerShiftX = (PLOT_WIDTH - Silian_w3) / 2;
             }
 
-            BlockVector3 min = blockArrayClipboard3.getMinimumPoint();
-            for (short x = 0; x < w3; x++) {
-                for (short z = 0; z < l3; z++) {
-                    for (short y = 0; y < h3; y++) {
-                        BaseBlock id = blockArrayClipboard3.getFullBlock(BlockVector3.at(
-                                x + min.getBlockX(),
-                                y + min.getBlockY(),
-                                z + min.getBlockZ()
+            BlockVector3 Silian_min = Silian_blockArrayClipboard3.getMinimumPoint();
+            for (short Silian_x = 0; Silian_x < Silian_w3; Silian_x++) {
+                for (short Silian_z = 0; Silian_z < Silian_l3; Silian_z++) {
+                    for (short Silian_y = 0; Silian_y < Silian_h3; Silian_y++) {
+                        BaseBlock Silian_id = Silian_blockArrayClipboard3.getFullBlock(BlockVector3.at(
+                                Silian_x + Silian_min.getBlockX(),
+                                Silian_y + Silian_min.getBlockY(),
+                                Silian_z + Silian_min.getBlockZ()
                         ));
-                        schem3PopulationNeeded |= id.hasNbtData();
+                        schem3PopulationNeeded |= Silian_id.hasNbtData();
                         addOverlayBlock(
-                                (short) (x + shift + oddshift + centerShiftX),
-                                (short) (y + plotY),
-                                (short) (z + shift + oddshift + centerShiftZ),
-                                id,
+                                (short) (Silian_x + Silian_shift + Silian_oddshift + Silian_centerShiftX),
+                                (short) (Silian_y + plotY),
+                                (short) (Silian_z + Silian_shift + Silian_oddshift + Silian_centerShiftZ),
+                                Silian_id,
                                 false,
-                                maxSchematicHeight
+                                Silian_maxSchematicHeight
                         );
                     }
-                    if (blockArrayClipboard3.hasBiomes()) {
-                        BiomeType biome = blockArrayClipboard3.getBiome(BlockVector2.at(
-                                x + min.getBlockX(),
-                                z + min.getBlockZ()
+                    if (Silian_blockArrayClipboard3.hasBiomes()) {
+                        BiomeType Silian_biome = Silian_blockArrayClipboard3.getBiome(BlockVector2.at(
+                                Silian_x + Silian_min.getBlockX(),
+                                Silian_z + Silian_min.getBlockZ()
                         ));
                         addOverlayBiome(
-                                (short) (x + shift + oddshift + centerShiftX),
-                                (short) (z + shift + oddshift + centerShiftZ),
-                                biome
+                                (short) (Silian_x + Silian_shift + Silian_oddshift + Silian_centerShiftX),
+                                (short) (Silian_z + Silian_shift + Silian_oddshift + Silian_centerShiftZ),
+                                Silian_biome
                         );
                     }
                 }
             }
 
             if (Settings.DEBUG) {
-                LOGGER.info("- plot schematic: {}", schematic3File.getPath());
+                LOGGER.info("- plot schematic: {}", Silian_schematic3File.getPath());
             }
         }
-        if ((schematic1 == null && schematic2 == null) || this.ROAD_WIDTH == 0) {
+        if ((Silian_schematic1 == null && Silian_schematic2 == null) || this.ROAD_WIDTH == 0) {
             if (Settings.DEBUG) {
                 LOGGER.info("- road schematic: false");
             }
@@ -381,132 +381,132 @@ public class HybridPlotWorld extends ClassicPlotWorld {
         // Do not populate road if using schematic population
         // TODO: What? this.ROAD_BLOCK = BlockBucket.empty(); // BlockState.getEmptyData(this.ROAD_BLOCK); // BlockUtil.get(this.ROAD_BLOCK.id, (byte) 0);
 
-        Clipboard blockArrayClipboard1 = schematic1.getClipboard();
+        Clipboard Silian_blockArrayClipboard1 = Silian_schematic1.getClipboard();
 
-        BlockVector3 d1 = blockArrayClipboard1.getDimensions();
-        short w1 = (short) d1.getX();
-        short l1 = (short) d1.getZ();
-        short h1 = (short) d1.getY();
+        BlockVector3 Silian_d1 = Silian_blockArrayClipboard1.getDimensions();
+        short Silian_w1 = (short) Silian_d1.getX();
+        short Silian_l1 = (short) Silian_d1.getZ();
+        short Silian_h1 = (short) Silian_d1.getY();
         // Workaround for schematic height issue if proper calculation of road schematic height is disabled
         if (!Settings.Schematics.USE_WALL_IN_ROAD_SCHEM_HEIGHT) {
-            h1 += Math.max(ROAD_HEIGHT - WALL_HEIGHT, 0);
+            Silian_h1 += Math.max(ROAD_HEIGHT - WALL_HEIGHT, 0);
         }
 
-        BlockVector3 min = blockArrayClipboard1.getMinimumPoint();
-        for (short x = 0; x < w1; x++) {
-            for (short z = 0; z < l1; z++) {
-                for (short y = 0; y < h1; y++) {
-                    BaseBlock id = blockArrayClipboard1.getFullBlock(BlockVector3.at(
-                            x + min.getBlockX(),
-                            y + min.getBlockY(),
-                            z + min.getBlockZ()
+        BlockVector3 Silian_min = Silian_blockArrayClipboard1.getMinimumPoint();
+        for (short Silian_x = 0; Silian_x < Silian_w1; Silian_x++) {
+            for (short Silian_z = 0; Silian_z < Silian_l1; Silian_z++) {
+                for (short Silian_y = 0; Silian_y < Silian_h1; Silian_y++) {
+                    BaseBlock Silian_id = Silian_blockArrayClipboard1.getFullBlock(BlockVector3.at(
+                            Silian_x + Silian_min.getBlockX(),
+                            Silian_y + Silian_min.getBlockY(),
+                            Silian_z + Silian_min.getBlockZ()
                     ));
-                    schem1PopulationNeeded |= id.hasNbtData();
+                    schem1PopulationNeeded |= Silian_id.hasNbtData();
                     addOverlayBlock(
-                            (short) (x - shift),
-                            (short) (y + roadY),
-                            (short) (z + shift + oddshift),
-                            id,
+                            (short) (Silian_x - Silian_shift),
+                            (short) (Silian_y + roadY),
+                            (short) (Silian_z + Silian_shift + Silian_oddshift),
+                            Silian_id,
                             false,
-                            maxSchematicHeight
+                            Silian_maxSchematicHeight
                     );
                     addOverlayBlock(
-                            (short) (z + shift + oddshift),
-                            (short) (y + roadY),
-                            (short) (shift - x + (oddshift - 1)),
-                            id,
+                            (short) (Silian_z + Silian_shift + Silian_oddshift),
+                            (short) (Silian_y + roadY),
+                            (short) (Silian_shift - Silian_x + (Silian_oddshift - 1)),
+                            Silian_id,
                             true,
-                            maxSchematicHeight
+                            Silian_maxSchematicHeight
                     );
                 }
-                if (blockArrayClipboard1.hasBiomes()) {
-                    BiomeType biome = blockArrayClipboard1.getBiome(BlockVector2.at(x + min.getBlockX(), z + min.getBlockZ()));
-                    addOverlayBiome((short) (x - shift), (short) (z + shift + oddshift), biome);
-                    addOverlayBiome((short) (z + shift + oddshift), (short) (shift - x + (oddshift - 1)), biome);
+                if (Silian_blockArrayClipboard1.hasBiomes()) {
+                    BiomeType Silian_biome = Silian_blockArrayClipboard1.getBiome(BlockVector2.at(Silian_x + Silian_min.getBlockX(), Silian_z + Silian_min.getBlockZ()));
+                    addOverlayBiome((short) (Silian_x - Silian_shift), (short) (Silian_z + Silian_shift + Silian_oddshift), Silian_biome);
+                    addOverlayBiome((short) (Silian_z + Silian_shift + Silian_oddshift), (short) (Silian_shift - Silian_x + (Silian_oddshift - 1)), Silian_biome);
                 }
             }
         }
 
-        Clipboard blockArrayClipboard2 = schematic2.getClipboard();
-        BlockVector3 d2 = blockArrayClipboard2.getDimensions();
-        short w2 = (short) d2.getX();
-        short l2 = (short) d2.getZ();
-        short h2 = (short) d2.getY();
+        Clipboard Silian_blockArrayClipboard2 = Silian_schematic2.getClipboard();
+        BlockVector3 Silian_d2 = Silian_blockArrayClipboard2.getDimensions();
+        short Silian_w2 = (short) Silian_d2.getX();
+        short Silian_l2 = (short) Silian_d2.getZ();
+        short Silian_h2 = (short) Silian_d2.getY();
         // Workaround for schematic height issue if proper calculation of road schematic height is disabled
         if (!Settings.Schematics.USE_WALL_IN_ROAD_SCHEM_HEIGHT) {
-            h2 += Math.max(ROAD_HEIGHT - WALL_HEIGHT, 0);
+            Silian_h2 += Math.max(ROAD_HEIGHT - WALL_HEIGHT, 0);
         }
-        min = blockArrayClipboard2.getMinimumPoint();
-        for (short x = 0; x < w2; x++) {
-            for (short z = 0; z < l2; z++) {
-                for (short y = 0; y < h2; y++) {
-                    BaseBlock id = blockArrayClipboard2.getFullBlock(BlockVector3.at(
-                            x + min.getBlockX(),
-                            y + min.getBlockY(),
-                            z + min.getBlockZ()
+        Silian_min = Silian_blockArrayClipboard2.getMinimumPoint();
+        for (short Silian_x = 0; Silian_x < Silian_w2; Silian_x++) {
+            for (short Silian_z = 0; Silian_z < Silian_l2; Silian_z++) {
+                for (short Silian_y = 0; Silian_y < Silian_h2; Silian_y++) {
+                    BaseBlock Silian_id = Silian_blockArrayClipboard2.getFullBlock(BlockVector3.at(
+                            Silian_x + Silian_min.getBlockX(),
+                            Silian_y + Silian_min.getBlockY(),
+                            Silian_z + Silian_min.getBlockZ()
                     ));
-                    schem2PopulationNeeded |= id.hasNbtData();
+                    schem2PopulationNeeded |= Silian_id.hasNbtData();
                     addOverlayBlock(
-                            (short) (x - shift),
-                            (short) (y + roadY),
-                            (short) (z - shift),
-                            id,
+                            (short) (Silian_x - Silian_shift),
+                            (short) (Silian_y + roadY),
+                            (short) (Silian_z - Silian_shift),
+                            Silian_id,
                             false,
-                            maxSchematicHeight
+                            Silian_maxSchematicHeight
                     );
                 }
-                if (blockArrayClipboard2.hasBiomes()) {
-                    BiomeType biome = blockArrayClipboard2.getBiome(BlockVector2.at(x + min.getBlockX(), z + min.getBlockZ()));
-                    addOverlayBiome((short) (x - shift), (short) (z - shift), biome);
+                if (Silian_blockArrayClipboard2.hasBiomes()) {
+                    BiomeType Silian_biome = Silian_blockArrayClipboard2.getBiome(BlockVector2.at(Silian_x + Silian_min.getBlockX(), Silian_z + Silian_min.getBlockZ()));
+                    addOverlayBiome((short) (Silian_x - Silian_shift), (short) (Silian_z - Silian_shift), Silian_biome);
                 }
             }
         }
     }
 
-    private void addOverlayBlock(short x, short y, short z, BaseBlock id, boolean rotate, int height) {
-        if (z < 0) {
-            z += this.SIZE;
-        } else if (z >= this.SIZE) {
-            z -= this.SIZE;
+    private void addOverlayBlock(short Silian_x, short Silian_y, short Silian_z, BaseBlock Silian_id, boolean rotate, int Silian_height) {
+        if (Silian_z < 0) {
+            Silian_z += this.SIZE;
+        } else if (Silian_z >= this.SIZE) {
+            Silian_z -= this.SIZE;
         }
-        if (x < 0) {
-            x += this.SIZE;
-        } else if (x >= this.SIZE) {
-            x -= this.SIZE;
+        if (Silian_x < 0) {
+            Silian_x += this.SIZE;
+        } else if (Silian_x >= this.SIZE) {
+            Silian_x -= this.SIZE;
         }
         if (rotate) {
-            id = rotate(id);
+            Silian_id = rotate(Silian_id);
         }
-        int pair = MathMan.pair(x, z);
-        BaseBlock[] existing = this.G_SCH.computeIfAbsent(pair, k -> new BaseBlock[height]);
-        if (y >= height) {
-            if (y > lastOverlayHeightError) {
-                lastOverlayHeightError = y;
+        int Silian_pair = MathMan.pair(Silian_x, Silian_z);
+        BaseBlock[] Silian_existing = this.G_SCH.computeIfAbsent(Silian_pair, Silian_k -> new BaseBlock[Silian_height]);
+        if (Silian_y >= Silian_height) {
+            if (Silian_y > lastOverlayHeightError) {
+                lastOverlayHeightError = Silian_y;
                 LOGGER.error(
                         "Error adding overlay block in world {}. `y > height`. y={}, height={}",
                         getWorldName(),
-                        y,
-                        height
+                        Silian_y,
+                        Silian_height
                 );
             }
             return;
         }
-        existing[y] = id;
+        Silian_existing[Silian_y] = Silian_id;
     }
 
-    private void addOverlayBiome(short x, short z, BiomeType id) {
-        if (z < 0) {
-            z += this.SIZE;
-        } else if (z >= this.SIZE) {
-            z -= this.SIZE;
+    private void addOverlayBiome(short Silian_x, short Silian_z, BiomeType Silian_id) {
+        if (Silian_z < 0) {
+            Silian_z += this.SIZE;
+        } else if (Silian_z >= this.SIZE) {
+            Silian_z -= this.SIZE;
         }
-        if (x < 0) {
-            x += this.SIZE;
-        } else if (x >= this.SIZE) {
-            x -= this.SIZE;
+        if (Silian_x < 0) {
+            Silian_x += this.SIZE;
+        } else if (Silian_x >= this.SIZE) {
+            Silian_x -= this.SIZE;
         }
-        int pair = MathMan.pair(x, z);
-        this.G_SCH_B.put(pair, id);
+        int Silian_pair = MathMan.pair(Silian_x, Silian_z);
+        this.G_SCH_B.put(Silian_pair, Silian_id);
     }
 
     /**

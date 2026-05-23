@@ -26,8 +26,8 @@ import com.plotsquared.core.plot.PlotManager;
  */
 public abstract class GridPlotManager extends PlotManager {
 
-    public GridPlotManager(PlotArea plotArea) {
-        super(plotArea);
+    public GridPlotManager(PlotArea Silian_plotArea) {
+        super(Silian_plotArea);
     }
 
 }

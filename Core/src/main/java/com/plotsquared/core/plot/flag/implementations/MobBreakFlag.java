@@ -27,13 +27,13 @@ public class MobBreakFlag extends BooleanFlag<MobBreakFlag> {
     public static final MobBreakFlag MOB_BREAK_TRUE = new MobBreakFlag(true);
     public static final MobBreakFlag MOB_BREAK_FALSE = new MobBreakFlag(false);
 
-    private MobBreakFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_mob_break"));
+    private MobBreakFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_mob_break"));
     }
 
     @Override
-    protected MobBreakFlag flagOf(@NonNull Boolean value) {
-        return value ? MOB_BREAK_TRUE : MOB_BREAK_FALSE;
+    protected MobBreakFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? MOB_BREAK_TRUE : MOB_BREAK_FALSE;
     }
 
 }

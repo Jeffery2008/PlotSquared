@@ -27,13 +27,13 @@ public class TamedInteractFlag extends BooleanFlag<TamedInteractFlag> {
     public static final TamedInteractFlag TAMED_INTERACT_TRUE = new TamedInteractFlag(true);
     public static final TamedInteractFlag TAMED_INTERACT_FALSE = new TamedInteractFlag(false);
 
-    private TamedInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_tamed_interact"));
+    private TamedInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_tamed_interact"));
     }
 
     @Override
-    protected TamedInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? TAMED_INTERACT_TRUE : TAMED_INTERACT_FALSE;
+    protected TamedInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? TAMED_INTERACT_TRUE : TAMED_INTERACT_FALSE;
     }
 
 }

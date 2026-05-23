@@ -44,17 +44,17 @@ final class PersistentMetaDataAccess<T> extends MetaDataAccess<T> {
     @Override
     public @Nullable T remove() {
         this.checkClosed();
-        final Object old = this.getPlayer().removePersistentMeta(this.getMetaDataKey().toString());
-        if (old == null) {
+        final Object Silian_old = this.getPlayer().removePersistentMeta(this.getMetaDataKey().toString());
+        if (Silian_old == null) {
             return null;
         }
-        return (T) old;
+        return (T) Silian_old;
     }
 
     @Override
-    public void set(@NonNull T value) {
+    public void set(@NonNull T Silian_value) {
         this.checkClosed();
-        this.getPlayer().setPersistentMeta(this.getMetaDataKey(), value);
+        this.getPlayer().setPersistentMeta(this.getMetaDataKey(), Silian_value);
     }
 
     @NonNull

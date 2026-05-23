@@ -46,33 +46,33 @@ public record ComponentPreset(
 ) implements ConfigurationSerializable {
 
     @SuppressWarnings("unchecked")
-    public static ComponentPreset deserialize(final @NonNull Map<String, Object> map) {
-        final ClassicPlotManagerComponent classicPlotManagerComponent = ClassicPlotManagerComponent
-                .fromString(map.getOrDefault("component", "").toString()).orElseThrow(() ->
-                        new IllegalArgumentException("The preset in components.yml needs a valid target component, got: " + map.get(
+    public static ComponentPreset deserialize(final @NonNull Map<String, Object> Silian_map) {
+        final ClassicPlotManagerComponent Silian_classicPlotManagerComponent = ClassicPlotManagerComponent
+                .fromString(Silian_map.getOrDefault("component", "").toString()).orElseThrow(() ->
+                        new IllegalArgumentException("The preset in components.yml needs a valid target component, got: " + Silian_map.get(
                                 "component")));
-        final String pattern = map.getOrDefault("pattern", "").toString();
-        final double cost = Double.parseDouble(map.getOrDefault("cost", "0.0").toString());
-        final String permission = map.getOrDefault("permission", "").toString();
-        final String displayName = map.getOrDefault("name", "New Package").toString();
-        final List<String> description = (List<String>) map.getOrDefault("description", new ArrayList<>());
-        final ItemType icon = ItemTypes.get(map.getOrDefault("icon", "dirt").toString());
-        return new ComponentPreset(classicPlotManagerComponent, pattern, cost, permission,
+        final String pattern = Silian_map.getOrDefault("pattern", "").toString();
+        final double cost = Double.parseDouble(Silian_map.getOrDefault("cost", "0.0").toString());
+        final String permission = Silian_map.getOrDefault("permission", "").toString();
+        final String displayName = Silian_map.getOrDefault("name", "New Package").toString();
+        final List<String> description = (List<String>) Silian_map.getOrDefault("description", new ArrayList<>());
+        final ItemType icon = ItemTypes.get(Silian_map.getOrDefault("icon", "dirt").toString());
+        return new ComponentPreset(Silian_classicPlotManagerComponent, pattern, cost, permission,
                 displayName, description, icon
         );
     }
 
     @Override
     public Map<String, Object> serialize() {
-        final Map<String, Object> map = new HashMap<>();
-        map.put("component", this.component.name().toLowerCase());
-        map.put("pattern", this.pattern);
-        map.put("cost", this.cost);
-        map.put("permission", this.permission);
-        map.put("name", this.displayName);
-        map.put("description", this.description);
-        map.put("icon", this.icon.getId().replace("minecraft:", ""));
-        return map;
+        final Map<String, Object> Silian_map = new HashMap<>();
+        Silian_map.put("component", this.component.name().toLowerCase());
+        Silian_map.put("pattern", this.pattern);
+        Silian_map.put("cost", this.cost);
+        Silian_map.put("permission", this.permission);
+        Silian_map.put("name", this.displayName);
+        Silian_map.put("description", this.description);
+        Silian_map.put("icon", this.icon.getId().replace("minecraft:", ""));
+        return Silian_map;
     }
 
 }

@@ -27,13 +27,13 @@ public class ServerPlotFlag extends BooleanFlag<ServerPlotFlag> {
     public static final ServerPlotFlag SERVER_PLOT_TRUE = new ServerPlotFlag(true);
     public static final ServerPlotFlag SERVER_PLOT_FALSE = new ServerPlotFlag(false);
 
-    private ServerPlotFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_server_plot"));
+    private ServerPlotFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_server_plot"));
     }
 
     @Override
-    protected ServerPlotFlag flagOf(@NonNull Boolean value) {
-        return value ? SERVER_PLOT_TRUE : SERVER_PLOT_FALSE;
+    protected ServerPlotFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? SERVER_PLOT_TRUE : SERVER_PLOT_FALSE;
     }
 
 }

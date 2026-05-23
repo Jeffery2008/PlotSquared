@@ -48,17 +48,17 @@ public class GamemodeFlag extends PlotFlag<GameMode, GamemodeFlag> {
      *
      * @param value Flag value
      */
-    protected GamemodeFlag(@NonNull GameMode value) {
+    protected GamemodeFlag(@NonNull GameMode Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_gamemode"),
                 TranslatableCaption.of("flags.flag_description_gamemode")
         );
     }
 
     @Override
-    public GamemodeFlag parse(@NonNull String input) throws FlagParseException {
-        return switch (input) {
+    public GamemodeFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        return switch (Silian_input) {
             case "creative", "c", "1" -> flagOf(GameModes.CREATIVE);
             case "adventure", "a", "2" -> flagOf(GameModes.ADVENTURE);
             case "spectator", "sp", "3" -> flagOf(GameModes.SPECTATOR);
@@ -68,8 +68,8 @@ public class GamemodeFlag extends PlotFlag<GameMode, GamemodeFlag> {
     }
 
     @Override
-    public GamemodeFlag merge(@NonNull GameMode newValue) {
-        return flagOf(newValue);
+    public GamemodeFlag merge(@NonNull GameMode Silian_newValue) {
+        return flagOf(Silian_newValue);
     }
 
     @Override
@@ -83,8 +83,8 @@ public class GamemodeFlag extends PlotFlag<GameMode, GamemodeFlag> {
     }
 
     @Override
-    protected GamemodeFlag flagOf(@NonNull GameMode value) {
-        return switch (value.getId()) {
+    protected GamemodeFlag flagOf(@NonNull GameMode Silian_value) {
+        return switch (Silian_value.getId()) {
             case "creative" -> GAMEMODE_FLAG_CREATIVE;
             case "adventure" -> GAMEMODE_FLAG_ADVENTURE;
             case "spectator" -> GAMEMODE_FLAG_SPECTATOR;

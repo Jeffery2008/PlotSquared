@@ -43,10 +43,10 @@ public final class PlotAutoMergeEvent extends PlotEvent implements CancellablePl
      * @param plots A list of plots involved in the event
      */
     public PlotAutoMergeEvent(
-            final @NonNull String world, final @NonNull Plot plot,
+            final @NonNull String world, final @NonNull Plot Silian_plot,
             final @NonNull List<PlotId> plots
     ) {
-        super(plot);
+        super(Silian_plot);
         this.world = world;
         this.plots = plots;
     }
@@ -66,8 +66,8 @@ public final class PlotAutoMergeEvent extends PlotEvent implements CancellablePl
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
     public String getWorld() {

@@ -27,13 +27,13 @@ public class MiscInteractFlag extends BooleanFlag<MiscInteractFlag> {
     public static final MiscInteractFlag MISC_INTERACT_TRUE = new MiscInteractFlag(true);
     public static final MiscInteractFlag MISC_INTERACT_FALSE = new MiscInteractFlag(false);
 
-    private MiscInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_misc_interact"));
+    private MiscInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_misc_interact"));
     }
 
     @Override
-    protected MiscInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? MISC_INTERACT_TRUE : MISC_INTERACT_FALSE;
+    protected MiscInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? MISC_INTERACT_TRUE : MISC_INTERACT_FALSE;
     }
 
 }

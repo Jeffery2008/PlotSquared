@@ -27,13 +27,13 @@ public class InstabreakFlag extends BooleanFlag<InstabreakFlag> {
     public static final InstabreakFlag INSTABREAK_TRUE = new InstabreakFlag(true);
     public static final InstabreakFlag INSTABREAK_FALSE = new InstabreakFlag(false);
 
-    private InstabreakFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_instabreak"));
+    private InstabreakFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_instabreak"));
     }
 
     @Override
-    protected InstabreakFlag flagOf(@NonNull Boolean value) {
-        return value ? INSTABREAK_TRUE : INSTABREAK_FALSE;
+    protected InstabreakFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? INSTABREAK_TRUE : INSTABREAK_FALSE;
     }
 
 }

@@ -32,8 +32,8 @@ public class PlayerLeavePlotEvent extends PlotPlayerEvent {
      * @param player Player that left the plot
      * @param plot   Plot that was left
      */
-    public PlayerLeavePlotEvent(PlotPlayer<?> player, Plot plot) {
-        super(player, plot);
+    public PlayerLeavePlotEvent(PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        super(Silian_player, Silian_plot);
     }
 
 }

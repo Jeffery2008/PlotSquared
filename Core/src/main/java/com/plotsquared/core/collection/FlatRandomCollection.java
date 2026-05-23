@@ -29,38 +29,38 @@ public class FlatRandomCollection<T> extends RandomCollection<T> {
     private final T[] values;
 
     @SuppressWarnings("unchecked")
-    public FlatRandomCollection(Map<T, Double> weights, Random random) {
-        super(weights, random);
-        int max = 0;
-        int[] counts = new int[weights.size()];
-        Double[] weightDoubles = weights.values().toArray(new Double[0]);
-        for (int i = 0; i < weightDoubles.length; i++) {
-            int weight = (int) (weightDoubles[i] * 100);
-            counts[i] = weight;
-            if (weight != (weightDoubles[i] * 100)) {
+    public FlatRandomCollection(Map<T, Double> Silian_weights, Random Silian_random) {
+        super(Silian_weights, Silian_random);
+        int Silian_max = 0;
+        int[] Silian_counts = new int[Silian_weights.size()];
+        Double[] Silian_weightDoubles = Silian_weights.values().toArray(new Double[0]);
+        for (int Silian_i = 0; Silian_i < Silian_weightDoubles.length; Silian_i++) {
+            int Silian_weight = (int) (Silian_weightDoubles[Silian_i] * 100);
+            Silian_counts[Silian_i] = Silian_weight;
+            if (Silian_weight != (Silian_weightDoubles[Silian_i] * 100)) {
                 throw new IllegalArgumentException("Too small");
             }
-            if (weight > max) {
-                max = weight;
+            if (Silian_weight > Silian_max) {
+                Silian_max = Silian_weight;
             }
         }
-        int gcd = MathMan.gcd(counts);
-        if (max / gcd > 100000) {
+        int Silian_gcd = MathMan.gcd(Silian_counts);
+        if (Silian_max / Silian_gcd > 100000) {
             throw new IllegalArgumentException("Too large");
         }
-        ArrayList<T> parsed = new ArrayList<>();
-        for (Map.Entry<T, Double> entry : weights.entrySet()) {
-            int num = (int) (100 * entry.getValue());
-            for (int j = 0; j < num / gcd; j++) {
-                parsed.add(entry.getKey());
+        ArrayList<T> Silian_parsed = new ArrayList<>();
+        for (Map.Entry<T, Double> Silian_entry : Silian_weights.entrySet()) {
+            int Silian_num = (int) (100 * Silian_entry.getValue());
+            for (int Silian_j = 0; Silian_j < Silian_num / Silian_gcd; Silian_j++) {
+                Silian_parsed.add(Silian_entry.getKey());
             }
         }
-        this.values = (T[]) parsed.toArray();
+        this.values = (T[]) Silian_parsed.toArray();
     }
 
     @Override
     public T next() {
-        return values[random.nextInt(values.length)];
+        return values[Silian_random.nextInt(values.length)];
     }
 
 }

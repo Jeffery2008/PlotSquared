@@ -26,22 +26,22 @@ public class DescriptionFlag extends StringFlag<DescriptionFlag> {
 
     public static final DescriptionFlag DESCRIPTION_FLAG_EMPTY = new DescriptionFlag("");
 
-    protected DescriptionFlag(@NonNull String value) {
+    protected DescriptionFlag(@NonNull String Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_string"),
                 TranslatableCaption.of("flags.flag_description_description")
         );
     }
 
     @Override
-    public DescriptionFlag parse(@NonNull String input) {
-        return flagOf(input);
+    public DescriptionFlag parse(@NonNull String Silian_input) {
+        return flagOf(Silian_input);
     }
 
     @Override
-    public DescriptionFlag merge(@NonNull String newValue) {
-        return flagOf(this.getValue() + " " + newValue);
+    public DescriptionFlag merge(@NonNull String Silian_newValue) {
+        return flagOf(this.getValue() + " " + Silian_newValue);
     }
 
     @Override
@@ -55,8 +55,8 @@ public class DescriptionFlag extends StringFlag<DescriptionFlag> {
     }
 
     @Override
-    protected DescriptionFlag flagOf(@NonNull String value) {
-        return new DescriptionFlag(value);
+    protected DescriptionFlag flagOf(@NonNull String Silian_value) {
+        return new DescriptionFlag(Silian_value);
     }
 
 }

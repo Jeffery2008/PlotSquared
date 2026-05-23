@@ -60,72 +60,72 @@ public class Done extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if ((plot == null) || !plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if ((Silian_plot == null) || !Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        PlotDoneEvent event = this.eventDispatcher.callDone(plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        PlotDoneEvent Silian_event = this.eventDispatcher.callDone(Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Done")))
             );
             return true;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        if (!force && !plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DONE)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        if (!Silian_force && !Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DONE)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return false;
         }
-        if (DoneFlag.isDone(plot)) {
-            player.sendMessage(TranslatableCaption.of("done.done_already_done"));
+        if (DoneFlag.isDone(Silian_plot)) {
+            Silian_player.sendMessage(TranslatableCaption.of("done.done_already_done"));
             return false;
         }
-        if (plot.getRunning() > 0) {
-            player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+        if (Silian_plot.getRunning() > 0) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
             return false;
         }
-        plot.addRunning();
-        player.sendMessage(
+        Silian_plot.addRunning();
+        Silian_player.sendMessage(
                 TranslatableCaption.of("web.generating_link"),
-                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
         );
-        final Settings.Auto_Clear doneRequirements = Settings.AUTO_CLEAR.get("done");
-        if (PlotSquared.platform().expireManager() == null || doneRequirements == null) {
-            finish(plot, player, true);
-            plot.removeRunning();
+        final Settings.Auto_Clear Silian_doneRequirements = Settings.AUTO_CLEAR.get("done");
+        if (PlotSquared.platform().expireManager() == null || Silian_doneRequirements == null) {
+            finish(Silian_plot, Silian_player, true);
+            Silian_plot.removeRunning();
         } else {
-            this.hybridUtils.analyzePlot(plot, new RunnableVal<>() {
+            this.hybridUtils.analyzePlot(Silian_plot, new RunnableVal<>() {
                 @Override
-                public void run(PlotAnalysis value) {
-                    plot.removeRunning();
-                    boolean result =
-                            value.getComplexity(doneRequirements) >= doneRequirements.THRESHOLD;
-                    finish(plot, player, result);
+                public void run(PlotAnalysis Silian_value) {
+                    Silian_plot.removeRunning();
+                    boolean Silian_result =
+                            Silian_value.getComplexity(Silian_doneRequirements) >= Silian_doneRequirements.THRESHOLD;
+                    finish(Silian_plot, Silian_player, Silian_result);
                 }
             });
         }
         return true;
     }
 
-    private void finish(Plot plot, PlotPlayer<?> player, boolean success) {
-        if (!success) {
-            player.sendMessage(TranslatableCaption.of("done.done_insufficient_complexity"));
+    private void finish(Plot Silian_plot, PlotPlayer<?> Silian_player, boolean Silian_success) {
+        if (!Silian_success) {
+            Silian_player.sendMessage(TranslatableCaption.of("done.done_insufficient_complexity"));
             return;
         }
-        long flagValue = System.currentTimeMillis() / 1000;
-        PlotFlag<?, ?> plotFlag = plot.getFlagContainer().getFlag(DoneFlag.class)
-                .createFlagInstance(Long.toString(flagValue));
-        PlotFlagAddEvent event = eventDispatcher.callFlagAdd(plotFlag, plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(TranslatableCaption.of("events.event_denied"));
+        long Silian_flagValue = System.currentTimeMillis() / 1000;
+        PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().getFlag(DoneFlag.class)
+                .createFlagInstance(Long.toString(Silian_flagValue));
+        PlotFlagAddEvent Silian_event = eventDispatcher.callFlagAdd(plotFlag, Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(TranslatableCaption.of("events.event_denied"));
             return;
         }
-        plot.setFlag(plotFlag);
-        player.sendMessage(TranslatableCaption.of("done.done_success"));
+        Silian_plot.setFlag(plotFlag);
+        Silian_player.sendMessage(TranslatableCaption.of("done.done_success"));
     }
 
 }

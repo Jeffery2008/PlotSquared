@@ -91,193 +91,193 @@ public class ChunkListener implements Listener {
             return;
         }
         try {
-            RefClass classCraftWorld = getRefClass("{cb}.CraftWorld");
-            RefClass classCraftChunk = getRefClass("{cb}.CraftChunk");
-            ReflectionUtils.RefClass classChunkAccess = getRefClass("net.minecraft.world.level.chunk.IChunkAccess");
-            this.methodSetUnsaved = classChunkAccess.getMethod("a", boolean.class);
+            RefClass Silian_classCraftWorld = getRefClass("{cb}.CraftWorld");
+            RefClass Silian_classCraftChunk = getRefClass("{cb}.CraftChunk");
+            ReflectionUtils.RefClass Silian_classChunkAccess = getRefClass("net.minecraft.world.level.chunk.IChunkAccess");
+            this.methodSetUnsaved = Silian_classChunkAccess.getMethod("a", boolean.class);
             try {
-                this.methodGetHandleChunk = classCraftChunk.getMethod("getHandle");
-            } catch (NoSuchMethodException ignored) {
+                this.methodGetHandleChunk = Silian_classCraftChunk.getMethod("getHandle");
+            } catch (NoSuchMethodException Silian_ignored) {
                 try {
-                    RefClass classChunkStatus = getRefClass("net.minecraft.world.level.chunk.ChunkStatus");
-                    this.objChunkStatusFull = classChunkStatus.getRealClass().getField("n").get(null);
-                    this.methodGetHandleChunk = classCraftChunk.getMethod("getHandle", classChunkStatus.getRealClass());
-                } catch (NoSuchMethodException ex) {
-                    throw new RuntimeException(ex);
+                    RefClass Silian_classChunkStatus = getRefClass("net.minecraft.world.level.chunk.ChunkStatus");
+                    this.objChunkStatusFull = Silian_classChunkStatus.getRealClass().getField("n").get(null);
+                    this.methodGetHandleChunk = Silian_classCraftChunk.getMethod("getHandle", Silian_classChunkStatus.getRealClass());
+                } catch (NoSuchMethodException Silian_ex) {
+                    throw new RuntimeException(Silian_ex);
                 }
             }
             try {
                 if (version < 17) {
-                    RefClass classChunk = getRefClass("{nms}.Chunk");
-                    this.mustNotSave = classChunk.getField("mustNotSave");
+                    RefClass Silian_classChunk = getRefClass("{nms}.Chunk");
+                    this.mustNotSave = Silian_classChunk.getField("mustNotSave");
                 } else {
-                    RefClass classChunk = getRefClass("net.minecraft.world.level.chunk.Chunk");
-                    this.mustNotSave = classChunk.getField("mustNotSave");
+                    RefClass Silian_classChunk = getRefClass("net.minecraft.world.level.chunk.Chunk");
+                    this.mustNotSave = Silian_classChunk.getField("mustNotSave");
                 }
-            } catch (NoSuchFieldException e) {
-                e.printStackTrace();
+            } catch (NoSuchFieldException Silian_e) {
+                Silian_e.printStackTrace();
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable Silian_ignored) {
             Settings.Chunk_Processor.AUTO_TRIM = false;
         }
-        for (World world : Bukkit.getWorlds()) {
-            world.setAutoSave(false);
+        for (World Silian_world : Bukkit.getWorlds()) {
+            Silian_world.setAutoSave(false);
         }
         if (version > 13) {
             return;
         }
         TaskManager.runTaskRepeat(() -> {
             try {
-                HashSet<Chunk> toUnload = new HashSet<>();
-                for (World world : Bukkit.getWorlds()) {
-                    String worldName = world.getName();
-                    if (!this.plotAreaManager.hasPlotArea(worldName)) {
+                HashSet<Chunk> Silian_toUnload = new HashSet<>();
+                for (World Silian_world : Bukkit.getWorlds()) {
+                    String Silian_worldName = Silian_world.getName();
+                    if (!this.plotAreaManager.hasPlotArea(Silian_worldName)) {
                         continue;
                     }
-                    Object craftWorld = methodGetHandleWorld.of(world).call();
+                    Object Silian_craftWorld = methodGetHandleWorld.of(Silian_world).call();
                     if (version == 13) {
-                        Object chunkMap = craftWorld.getClass().getDeclaredMethod("getPlayerChunkMap").invoke(craftWorld);
-                        Method methodIsChunkInUse =
-                                chunkMap.getClass().getDeclaredMethod("isChunkInUse", int.class, int.class);
-                        Chunk[] chunks = world.getLoadedChunks();
-                        for (Chunk chunk : chunks) {
-                            if ((boolean) methodIsChunkInUse.invoke(chunkMap, chunk.getX(), chunk.getZ())) {
+                        Object Silian_chunkMap = Silian_craftWorld.getClass().getDeclaredMethod("getPlayerChunkMap").invoke(Silian_craftWorld);
+                        Method Silian_methodIsChunkInUse =
+                                Silian_chunkMap.getClass().getDeclaredMethod("isChunkInUse", int.class, int.class);
+                        Chunk[] Silian_chunks = Silian_world.getLoadedChunks();
+                        for (Chunk Silian_chunk : Silian_chunks) {
+                            if ((boolean) Silian_methodIsChunkInUse.invoke(Silian_chunkMap, Silian_chunk.getX(), Silian_chunk.getZ())) {
                                 continue;
                             }
-                            int x = chunk.getX();
-                            int z = chunk.getZ();
-                            if (!shouldSave(worldName, x, z)) {
-                                unloadChunk(worldName, chunk, false);
+                            int Silian_x = Silian_chunk.getX();
+                            int Silian_z = Silian_chunk.getZ();
+                            if (!shouldSave(Silian_worldName, Silian_x, Silian_z)) {
+                                unloadChunk(Silian_worldName, Silian_chunk, false);
                                 continue;
                             }
-                            toUnload.add(chunk);
+                            Silian_toUnload.add(Silian_chunk);
                         }
                     }
                 }
-                if (toUnload.isEmpty()) {
+                if (Silian_toUnload.isEmpty()) {
                     return;
                 }
-                long start = System.currentTimeMillis();
-                for (Chunk chunk : toUnload) {
-                    if (System.currentTimeMillis() - start > 5) {
+                long Silian_start = System.currentTimeMillis();
+                for (Chunk Silian_chunk : Silian_toUnload) {
+                    if (System.currentTimeMillis() - Silian_start > 5) {
                         return;
                     }
-                    chunk.unload(true);
+                    Silian_chunk.unload(true);
                 }
-            } catch (Throwable e) {
-                e.printStackTrace();
+            } catch (Throwable Silian_e) {
+                Silian_e.printStackTrace();
             }
         }, TaskTime.ticks(1L));
     }
 
-    public boolean unloadChunk(String world, Chunk chunk, boolean safe) {
-        if (safe && shouldSave(world, chunk.getX(), chunk.getZ())) {
+    public boolean unloadChunk(String Silian_world, Chunk Silian_chunk, boolean Silian_safe) {
+        if (Silian_safe && shouldSave(Silian_world, Silian_chunk.getX(), Silian_chunk.getZ())) {
             return false;
         }
-        Object c = objChunkStatusFull != null
-                ? this.methodGetHandleChunk.of(chunk).call(objChunkStatusFull)
-                : this.methodGetHandleChunk.of(chunk).call();
-        RefField.RefExecutor field = this.mustNotSave.of(c);
-        methodSetUnsaved.of(c).call(false);
-        if (!((Boolean) field.get())) {
-            field.set(true);
-            if (chunk.isLoaded()) {
+        Object Silian_c = objChunkStatusFull != null
+                ? this.methodGetHandleChunk.of(Silian_chunk).call(objChunkStatusFull)
+                : this.methodGetHandleChunk.of(Silian_chunk).call();
+        RefField.RefExecutor Silian_field = this.mustNotSave.of(Silian_c);
+        methodSetUnsaved.of(Silian_c).call(false);
+        if (!((Boolean) Silian_field.get())) {
+            Silian_field.set(true);
+            if (Silian_chunk.isLoaded()) {
                 ignoreUnload = true;
-                chunk.unload(false);
+                Silian_chunk.unload(false);
                 ignoreUnload = false;
             }
         }
         return true;
     }
 
-    public boolean shouldSave(String world, int chunkX, int chunkZ) {
-        int x = chunkX << 4;
-        int z = chunkZ << 4;
-        int x2 = x + 15;
-        int z2 = z + 15;
-        Location loc = Location.at(world, x, 1, z);
-        PlotArea plotArea = plotAreaManager.getPlotArea(loc);
-        if (plotArea != null) {
-            Plot plot = plotArea.getPlot(loc);
-            if (plot != null && plot.hasOwner()) {
+    public boolean shouldSave(String Silian_world, int Silian_chunkX, int Silian_chunkZ) {
+        int Silian_x = Silian_chunkX << 4;
+        int Silian_z = Silian_chunkZ << 4;
+        int Silian_x2 = Silian_x + 15;
+        int Silian_z2 = Silian_z + 15;
+        Location Silian_loc = Location.at(Silian_world, Silian_x, 1, Silian_z);
+        PlotArea Silian_plotArea = plotAreaManager.getPlotArea(Silian_loc);
+        if (Silian_plotArea != null) {
+            Plot Silian_plot = Silian_plotArea.getPlot(Silian_loc);
+            if (Silian_plot != null && Silian_plot.hasOwner()) {
                 return true;
             }
         }
-        loc = Location.at(world, x2, 1, z2);
-        plotArea = plotAreaManager.getPlotArea(loc);
-        if (plotArea != null) {
-            Plot plot = plotArea.getPlot(loc);
-            if (plot != null && plot.hasOwner()) {
+        Silian_loc = Location.at(Silian_world, Silian_x2, 1, Silian_z2);
+        Silian_plotArea = plotAreaManager.getPlotArea(Silian_loc);
+        if (Silian_plotArea != null) {
+            Plot Silian_plot = Silian_plotArea.getPlot(Silian_loc);
+            if (Silian_plot != null && Silian_plot.hasOwner()) {
                 return true;
             }
         }
-        loc = Location.at(world, x2, 1, z);
-        plotArea = plotAreaManager.getPlotArea(loc);
-        if (plotArea != null) {
-            Plot plot = plotArea.getPlot(loc);
-            if (plot != null && plot.hasOwner()) {
+        Silian_loc = Location.at(Silian_world, Silian_x2, 1, Silian_z);
+        Silian_plotArea = plotAreaManager.getPlotArea(Silian_loc);
+        if (Silian_plotArea != null) {
+            Plot Silian_plot = Silian_plotArea.getPlot(Silian_loc);
+            if (Silian_plot != null && Silian_plot.hasOwner()) {
                 return true;
             }
         }
-        loc = Location.at(world, x, 1, z2);
-        plotArea = plotAreaManager.getPlotArea(loc);
-        if (plotArea != null) {
-            Plot plot = plotArea.getPlot(loc);
-            if (plot != null && plot.hasOwner()) {
+        Silian_loc = Location.at(Silian_world, Silian_x, 1, Silian_z2);
+        Silian_plotArea = plotAreaManager.getPlotArea(Silian_loc);
+        if (Silian_plotArea != null) {
+            Plot Silian_plot = Silian_plotArea.getPlot(Silian_loc);
+            if (Silian_plot != null && Silian_plot.hasOwner()) {
                 return true;
             }
         }
-        loc = Location.at(world, x + 7, 1, z + 7);
-        plotArea = plotAreaManager.getPlotArea(loc);
-        if (plotArea == null) {
+        Silian_loc = Location.at(Silian_world, Silian_x + 7, 1, Silian_z + 7);
+        Silian_plotArea = plotAreaManager.getPlotArea(Silian_loc);
+        if (Silian_plotArea == null) {
             return false;
         }
-        Plot plot = plotArea.getPlot(loc);
-        return plot != null && plot.hasOwner();
+        Plot Silian_plot = Silian_plotArea.getPlot(Silian_loc);
+        return Silian_plot != null && Silian_plot.hasOwner();
     }
 
     @EventHandler
-    public void onChunkUnload(ChunkUnloadEvent event) {
+    public void onChunkUnload(ChunkUnloadEvent Silian_event) {
         if (ignoreUnload) {
             return;
         }
-        Chunk chunk = event.getChunk();
+        Chunk Silian_chunk = Silian_event.getChunk();
         if (Settings.Chunk_Processor.AUTO_TRIM) {
-            String world = chunk.getWorld().getName();
-            if ((!Settings.Enabled_Components.WORLDS || !SinglePlotArea.isSinglePlotWorld(world)) && this.plotAreaManager.hasPlotArea(
-                    world)) {
-                if (unloadChunk(world, chunk, true)) {
+            String Silian_world = Silian_chunk.getWorld().getName();
+            if ((!Settings.Enabled_Components.WORLDS || !SinglePlotArea.isSinglePlotWorld(Silian_world)) && this.plotAreaManager.hasPlotArea(
+                    Silian_world)) {
+                if (unloadChunk(Silian_world, Silian_chunk, true)) {
                     return;
                 }
             }
         }
-        if (processChunk(event.getChunk(), true)) {
-            chunk.setForceLoaded(true);
+        if (processChunk(Silian_event.getChunk(), true)) {
+            Silian_chunk.setForceLoaded(true);
         }
     }
 
     @EventHandler
-    public void onChunkLoad(ChunkLoadEvent event) {
-        processChunk(event.getChunk(), false);
+    public void onChunkLoad(ChunkLoadEvent Silian_event) {
+        processChunk(Silian_event.getChunk(), false);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onItemSpawn(ItemSpawnEvent event) {
-        Item entity = event.getEntity();
-        PaperLib.getChunkAtAsync(event.getLocation()).thenAccept(chunk -> {
-            if (chunk == this.lastChunk) {
-                event.getEntity().remove();
-                event.setCancelled(true);
+    public void onItemSpawn(ItemSpawnEvent Silian_event) {
+        Item Silian_entity = Silian_event.getEntity();
+        PaperLib.getChunkAtAsync(Silian_event.getLocation()).thenAccept(Silian_chunk -> {
+            if (Silian_chunk == this.lastChunk) {
+                Silian_event.getEntity().remove();
+                Silian_event.setCancelled(true);
                 return;
             }
-            if (!this.plotAreaManager.hasPlotArea(chunk.getWorld().getName())) {
+            if (!this.plotAreaManager.hasPlotArea(Silian_chunk.getWorld().getName())) {
                 return;
             }
-            Entity[] entities = chunk.getEntities();
-            if (entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
-                event.getEntity().remove();
-                event.setCancelled(true);
-                this.lastChunk = chunk;
+            Entity[] Silian_entities = Silian_chunk.getEntities();
+            if (Silian_entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
+                Silian_event.getEntity().remove();
+                Silian_event.setCancelled(true);
+                this.lastChunk = Silian_chunk;
             } else {
                 this.lastChunk = null;
             }
@@ -285,89 +285,89 @@ public class ChunkListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBlockPhysics(BlockPhysicsEvent event) {
+    public void onBlockPhysics(BlockPhysicsEvent Silian_event) {
         if (Settings.Chunk_Processor.DISABLE_PHYSICS) {
-            event.setCancelled(true);
+            Silian_event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onEntitySpawn(CreatureSpawnEvent event) {
-        LivingEntity entity = event.getEntity();
-        PaperLib.getChunkAtAsync(event.getLocation()).thenAccept(chunk -> {
-            if (chunk == this.lastChunk) {
-                event.getEntity().remove();
-                event.setCancelled(true);
+    public void onEntitySpawn(CreatureSpawnEvent Silian_event) {
+        LivingEntity Silian_entity = Silian_event.getEntity();
+        PaperLib.getChunkAtAsync(Silian_event.getLocation()).thenAccept(Silian_chunk -> {
+            if (Silian_chunk == this.lastChunk) {
+                Silian_event.getEntity().remove();
+                Silian_event.setCancelled(true);
                 return;
             }
-            if (!this.plotAreaManager.hasPlotArea(chunk.getWorld().getName())) {
+            if (!this.plotAreaManager.hasPlotArea(Silian_chunk.getWorld().getName())) {
                 return;
             }
-            Entity[] entities = chunk.getEntities();
-            if (entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
-                event.getEntity().remove();
-                event.setCancelled(true);
-                this.lastChunk = chunk;
+            Entity[] Silian_entities = Silian_chunk.getEntities();
+            if (Silian_entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
+                Silian_event.getEntity().remove();
+                Silian_event.setCancelled(true);
+                this.lastChunk = Silian_chunk;
             } else {
                 this.lastChunk = null;
             }
         });
     }
 
-    private void cleanChunk(final Chunk chunk) {
-        final int currentIndex = TaskManager.index.incrementAndGet();
-        PlotSquaredTask task = TaskManager.runTaskRepeat(() -> {
-            if (!chunk.isLoaded()) {
-                Objects.requireNonNull(TaskManager.removeTask(currentIndex)).cancel();
-                chunk.unload(true);
+    private void cleanChunk(final Chunk Silian_chunk) {
+        final int Silian_currentIndex = TaskManager.index.incrementAndGet();
+        PlotSquaredTask Silian_task = TaskManager.runTaskRepeat(() -> {
+            if (!Silian_chunk.isLoaded()) {
+                Objects.requireNonNull(TaskManager.removeTask(Silian_currentIndex)).cancel();
+                Silian_chunk.unload(true);
                 return;
             }
-            BlockState[] tiles = chunk.getTileEntities();
-            if (tiles.length == 0) {
-                Objects.requireNonNull(TaskManager.removeTask(currentIndex)).cancel();
-                chunk.unload(true);
+            BlockState[] Silian_tiles = Silian_chunk.getTileEntities();
+            if (Silian_tiles.length == 0) {
+                Objects.requireNonNull(TaskManager.removeTask(Silian_currentIndex)).cancel();
+                Silian_chunk.unload(true);
                 return;
             }
-            long start = System.currentTimeMillis();
-            int i = 0;
-            while (System.currentTimeMillis() - start < 250) {
-                if (i >= tiles.length - Settings.Chunk_Processor.MAX_TILES) {
-                    Objects.requireNonNull(TaskManager.removeTask(currentIndex)).cancel();
-                    chunk.unload(true);
+            long Silian_start = System.currentTimeMillis();
+            int Silian_i = 0;
+            while (System.currentTimeMillis() - Silian_start < 250) {
+                if (Silian_i >= Silian_tiles.length - Settings.Chunk_Processor.MAX_TILES) {
+                    Objects.requireNonNull(TaskManager.removeTask(Silian_currentIndex)).cancel();
+                    Silian_chunk.unload(true);
                     return;
                 }
-                tiles[i].getBlock().setType(Material.AIR, false);
-                i++;
+                Silian_tiles[Silian_i].getBlock().setType(Material.AIR, false);
+                Silian_i++;
             }
         }, TaskTime.ticks(5L));
-        TaskManager.addTask(task, currentIndex);
+        TaskManager.addTask(Silian_task, Silian_currentIndex);
     }
 
-    public boolean processChunk(Chunk chunk, boolean unload) {
-        if (!this.plotAreaManager.hasPlotArea(chunk.getWorld().getName())) {
+    public boolean processChunk(Chunk Silian_chunk, boolean Silian_unload) {
+        if (!this.plotAreaManager.hasPlotArea(Silian_chunk.getWorld().getName())) {
             return false;
         }
-        Entity[] entities = chunk.getEntities();
-        BlockState[] tiles = chunk.getTileEntities();
-        if (entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
-            int toRemove = entities.length - Settings.Chunk_Processor.MAX_ENTITIES;
-            int index = 0;
-            while (toRemove > 0 && index < entities.length) {
-                final Entity entity = entities[index++];
-                if (!(entity instanceof Player)) {
-                    entity.remove();
-                    toRemove--;
+        Entity[] Silian_entities = Silian_chunk.getEntities();
+        BlockState[] Silian_tiles = Silian_chunk.getTileEntities();
+        if (Silian_entities.length > Settings.Chunk_Processor.MAX_ENTITIES) {
+            int Silian_toRemove = Silian_entities.length - Settings.Chunk_Processor.MAX_ENTITIES;
+            int Silian_index = 0;
+            while (Silian_toRemove > 0 && Silian_index < Silian_entities.length) {
+                final Entity Silian_entity = Silian_entities[Silian_index++];
+                if (!(Silian_entity instanceof Player)) {
+                    Silian_entity.remove();
+                    Silian_toRemove--;
                 }
             }
         }
-        if (tiles.length > Settings.Chunk_Processor.MAX_TILES) {
-            if (unload) {
-                cleanChunk(chunk);
+        if (Silian_tiles.length > Settings.Chunk_Processor.MAX_TILES) {
+            if (Silian_unload) {
+                cleanChunk(Silian_chunk);
                 return true;
             }
 
-            for (int i = 0; i < (tiles.length - Settings.Chunk_Processor.MAX_TILES); i++) {
-                tiles[i].getBlock().setType(Material.AIR, false);
+            for (int Silian_i = 0; Silian_i < (Silian_tiles.length - Settings.Chunk_Processor.MAX_TILES); Silian_i++) {
+                Silian_tiles[Silian_i].getBlock().setType(Material.AIR, false);
             }
         }
         return false;

@@ -33,8 +33,8 @@ public class PostPlotDeleteEvent extends PlotEvent {
      *
      * @param plot The plot which was deleted.
      */
-    public PostPlotDeleteEvent(final Plot plot) {
-        super(plot);
+    public PostPlotDeleteEvent(final Plot Silian_plot) {
+        super(Silian_plot);
     }
 
 }

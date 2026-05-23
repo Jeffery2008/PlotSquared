@@ -94,251 +94,251 @@ public class PlotListener {
     public void startRunnable() {
         TaskManager.runTaskRepeat(() -> {
             if (!healRunnable.isEmpty()) {
-                for (Iterator<Map.Entry<UUID, Interval>> iterator =
-                     healRunnable.entrySet().iterator(); iterator.hasNext(); ) {
-                    Map.Entry<UUID, Interval> entry = iterator.next();
-                    Interval value = entry.getValue();
-                    ++value.count;
-                    if (value.count == value.interval) {
-                        value.count = 0;
-                        final PlotPlayer<?> player = PlotSquared.platform().playerManager().getPlayerIfExists(entry.getKey());
-                        if (player == null) {
-                            iterator.remove();
+                for (Iterator<Map.Entry<UUID, Interval>> Silian_iterator =
+                     healRunnable.entrySet().iterator(); Silian_iterator.hasNext(); ) {
+                    Map.Entry<UUID, Interval> Silian_entry = Silian_iterator.next();
+                    Interval Silian_value = Silian_entry.getValue();
+                    ++Silian_value.count;
+                    if (Silian_value.count == Silian_value.interval) {
+                        Silian_value.count = 0;
+                        final PlotPlayer<?> Silian_player = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_entry.getKey());
+                        if (Silian_player == null) {
+                            Silian_iterator.remove();
                             continue;
                         }
-                        double level = PlotSquared.platform().worldUtil().getHealth(player);
-                        if (level != value.max) {
-                            PlotSquared.platform().worldUtil().setHealth(player, Math.min(level + value.amount, value.max));
+                        double Silian_level = PlotSquared.platform().worldUtil().getHealth(Silian_player);
+                        if (Silian_level != Silian_value.max) {
+                            PlotSquared.platform().worldUtil().setHealth(Silian_player, Math.min(Silian_level + Silian_value.amount, Silian_value.max));
                         }
                     }
                 }
             }
             if (!feedRunnable.isEmpty()) {
-                for (Iterator<Map.Entry<UUID, Interval>> iterator =
-                     feedRunnable.entrySet().iterator(); iterator.hasNext(); ) {
-                    Map.Entry<UUID, Interval> entry = iterator.next();
-                    Interval value = entry.getValue();
-                    ++value.count;
-                    if (value.count == value.interval) {
-                        value.count = 0;
-                        final PlotPlayer<?> player = PlotSquared.platform().playerManager().getPlayerIfExists(entry.getKey());
-                        if (player == null) {
-                            iterator.remove();
+                for (Iterator<Map.Entry<UUID, Interval>> Silian_iterator =
+                     feedRunnable.entrySet().iterator(); Silian_iterator.hasNext(); ) {
+                    Map.Entry<UUID, Interval> Silian_entry = Silian_iterator.next();
+                    Interval Silian_value = Silian_entry.getValue();
+                    ++Silian_value.count;
+                    if (Silian_value.count == Silian_value.interval) {
+                        Silian_value.count = 0;
+                        final PlotPlayer<?> Silian_player = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_entry.getKey());
+                        if (Silian_player == null) {
+                            Silian_iterator.remove();
                             continue;
                         }
-                        int level = PlotSquared.platform().worldUtil().getFoodLevel(player);
-                        if (level != value.max) {
-                            PlotSquared.platform().worldUtil().setFoodLevel(player, Math.min(level + value.amount, value.max));
+                        int Silian_level = PlotSquared.platform().worldUtil().getFoodLevel(Silian_player);
+                        if (Silian_level != Silian_value.max) {
+                            PlotSquared.platform().worldUtil().setFoodLevel(Silian_player, Math.min(Silian_level + Silian_value.amount, Silian_value.max));
                         }
                     }
                 }
             }
 
             if (!playerEffects.isEmpty()) {
-                long currentTime = System.currentTimeMillis();
-                for (Iterator<Map.Entry<UUID, List<StatusEffect>>> iterator =
-                     playerEffects.entrySet().iterator(); iterator.hasNext(); ) {
-                    Map.Entry<UUID, List<StatusEffect>> entry = iterator.next();
-                    List<StatusEffect> effects = entry.getValue();
-                    effects.removeIf(effect -> currentTime > effect.expiresAt);
-                    if (effects.isEmpty()) {
-                        iterator.remove();
+                long Silian_currentTime = System.currentTimeMillis();
+                for (Iterator<Map.Entry<UUID, List<StatusEffect>>> Silian_iterator =
+                     playerEffects.entrySet().iterator(); Silian_iterator.hasNext(); ) {
+                    Map.Entry<UUID, List<StatusEffect>> Silian_entry = Silian_iterator.next();
+                    List<StatusEffect> Silian_effects = Silian_entry.getValue();
+                    Silian_effects.removeIf(Silian_effect -> Silian_currentTime > Silian_effect.expiresAt);
+                    if (Silian_effects.isEmpty()) {
+                        Silian_iterator.remove();
                     }
                 }
             }
         }, TaskTime.seconds(1L));
     }
 
-    public boolean plotEntry(final PlotPlayer<?> player, final Plot plot) {
-        if (plot.isDenied(player.getUUID()) && !player.hasPermission("plots.admin.entry.denied")) {
-            player.sendMessage(
+    public boolean plotEntry(final PlotPlayer<?> Silian_player, final Plot Silian_plot) {
+        if (Silian_plot.isDenied(Silian_player.getUUID()) && !Silian_player.hasPermission("plots.admin.entry.denied")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("deny.no_enter"),
-                    TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                    TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
             );
             return false;
         }
-        try (final MetaDataAccess<Plot> lastPlot = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            Plot last = lastPlot.get().orElse(null);
-            if ((last != null) && !last.getId().equals(plot.getId())) {
-                plotExit(player, last);
+        try (final MetaDataAccess<Plot> Silian_lastPlot = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+            Plot Silian_last = Silian_lastPlot.get().orElse(null);
+            if ((Silian_last != null) && !Silian_last.getId().equals(Silian_plot.getId())) {
+                plotExit(Silian_player, Silian_last);
             }
             if (PlotSquared.platform().expireManager() != null) {
-                PlotSquared.platform().expireManager().handleEntry(player, plot);
+                PlotSquared.platform().expireManager().handleEntry(Silian_player, Silian_plot);
             }
-            lastPlot.set(plot);
+            Silian_lastPlot.set(Silian_plot);
         }
-        this.eventDispatcher.callEntry(player, plot);
-        if (plot.hasOwner()) {
+        this.eventDispatcher.callEntry(Silian_player, Silian_plot);
+        if (Silian_plot.hasOwner()) {
             // This will inherit values from PlotArea
-            final TitlesFlag.TitlesFlagValue titlesFlag = plot.getFlag(TitlesFlag.class);
-            final boolean titles;
-            if (titlesFlag == TitlesFlag.TitlesFlagValue.NONE) {
-                titles = Settings.Titles.DISPLAY_TITLES;
+            final TitlesFlag.TitlesFlagValue Silian_titlesFlag = Silian_plot.getFlag(TitlesFlag.class);
+            final boolean Silian_titles;
+            if (Silian_titlesFlag == TitlesFlag.TitlesFlagValue.NONE) {
+                Silian_titles = Settings.Titles.DISPLAY_TITLES;
             } else {
-                titles = titlesFlag == TitlesFlag.TitlesFlagValue.TRUE;
+                Silian_titles = Silian_titlesFlag == TitlesFlag.TitlesFlagValue.TRUE;
             }
 
-            String greeting = plot.getFlag(GreetingFlag.class);
-            if (!greeting.isEmpty()) {
+            String Silian_greeting = Silian_plot.getFlag(GreetingFlag.class);
+            if (!Silian_greeting.isEmpty()) {
                 if (!Settings.Chat.NOTIFICATION_AS_ACTIONBAR) {
-                    plot.format(StaticCaption.of(greeting), player, false).thenAcceptAsync(player::sendMessage);
+                    Silian_plot.format(StaticCaption.of(Silian_greeting), Silian_player, false).thenAcceptAsync(Silian_player::sendMessage);
                 } else {
-                    plot.format(StaticCaption.of(greeting), player, false).thenAcceptAsync(player::sendActionBar);
+                    Silian_plot.format(StaticCaption.of(Silian_greeting), Silian_player, false).thenAcceptAsync(Silian_player::sendActionBar);
                 }
             }
 
-            if (plot.getFlag(NotifyEnterFlag.class)) {
-                if (!player.hasPermission("plots.flag.notify-enter.bypass")) {
-                    for (UUID uuid : plot.getOwners()) {
-                        final PlotPlayer<?> owner = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                        if (owner != null && !owner.getUUID().equals(player.getUUID()) && owner.canSee(player)) {
-                            Caption caption = TranslatableCaption.of("notification.notify_enter");
-                            notifyPlotOwner(player, plot, owner, caption);
+            if (Silian_plot.getFlag(NotifyEnterFlag.class)) {
+                if (!Silian_player.hasPermission("plots.flag.notify-enter.bypass")) {
+                    for (UUID Silian_uuid : Silian_plot.getOwners()) {
+                        final PlotPlayer<?> Silian_owner = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                        if (Silian_owner != null && !Silian_owner.getUUID().equals(Silian_player.getUUID()) && Silian_owner.canSee(Silian_player)) {
+                            Caption Silian_caption = TranslatableCaption.of("notification.notify_enter");
+                            notifyPlotOwner(Silian_player, Silian_plot, Silian_owner, Silian_caption);
                         }
                     }
                 }
             }
 
-            final FlyFlag.FlyStatus flyStatus = plot.getFlag(FlyFlag.class);
-            if (!player.hasPermission(Permission.PERMISSION_ADMIN_FLIGHT)) {
-                if (flyStatus != FlyFlag.FlyStatus.DEFAULT) {
-                    boolean flight = player.getFlight();
-                    GameMode gamemode = player.getGameMode();
-                    if (flight != (gamemode == GameModes.CREATIVE || gamemode == GameModes.SPECTATOR)) {
-                        try (final MetaDataAccess<Boolean> metaDataAccess = player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_FLIGHT)) {
-                            metaDataAccess.set(player.getFlight());
+            final FlyFlag.FlyStatus Silian_flyStatus = Silian_plot.getFlag(FlyFlag.class);
+            if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_FLIGHT)) {
+                if (Silian_flyStatus != FlyFlag.FlyStatus.DEFAULT) {
+                    boolean Silian_flight = Silian_player.getFlight();
+                    GameMode Silian_gamemode = Silian_player.getGameMode();
+                    if (Silian_flight != (Silian_gamemode == GameModes.CREATIVE || Silian_gamemode == GameModes.SPECTATOR)) {
+                        try (final MetaDataAccess<Boolean> Silian_metaDataAccess = Silian_player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_FLIGHT)) {
+                            Silian_metaDataAccess.set(Silian_player.getFlight());
                         }
                     }
-                    player.setFlight(flyStatus == FlyFlag.FlyStatus.ENABLED);
+                    Silian_player.setFlight(Silian_flyStatus == FlyFlag.FlyStatus.ENABLED);
                 }
             }
 
-            final GameMode gameMode = plot.getFlag(GamemodeFlag.class);
-            if (!gameMode.equals(GamemodeFlag.DEFAULT)) {
-                if (player.getGameMode() != gameMode) {
-                    if (!player.hasPermission("plots.gamemode.bypass")) {
-                        player.setGameMode(gameMode);
+            final GameMode Silian_gameMode = Silian_plot.getFlag(GamemodeFlag.class);
+            if (!Silian_gameMode.equals(GamemodeFlag.DEFAULT)) {
+                if (Silian_player.getGameMode() != Silian_gameMode) {
+                    if (!Silian_player.hasPermission("plots.gamemode.bypass")) {
+                        Silian_player.setGameMode(Silian_gameMode);
                     } else {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("gamemode.gamemode_was_bypassed"),
                                 TagResolver.builder()
-                                        .tag("gamemode", Tag.inserting(Component.text(gameMode.toString())))
-                                        .tag("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                        .tag("gamemode", Tag.inserting(Component.text(Silian_gameMode.toString())))
+                                        .tag("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                                         .build()
                         );
                     }
                 }
             }
 
-            final GameMode guestGameMode = plot.getFlag(GuestGamemodeFlag.class);
-            if (!guestGameMode.equals(GamemodeFlag.DEFAULT)) {
-                if (player.getGameMode() != guestGameMode && !plot.isAdded(player.getUUID())) {
-                    if (!player.hasPermission("plots.gamemode.bypass")) {
-                        player.setGameMode(guestGameMode);
+            final GameMode Silian_guestGameMode = Silian_plot.getFlag(GuestGamemodeFlag.class);
+            if (!Silian_guestGameMode.equals(GamemodeFlag.DEFAULT)) {
+                if (Silian_player.getGameMode() != Silian_guestGameMode && !Silian_plot.isAdded(Silian_player.getUUID())) {
+                    if (!Silian_player.hasPermission("plots.gamemode.bypass")) {
+                        Silian_player.setGameMode(Silian_guestGameMode);
                     } else {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("gamemode.gamemode_was_bypassed"),
                                 TagResolver.builder()
-                                        .tag("gamemode", Tag.inserting(Component.text(guestGameMode.toString())))
-                                        .tag("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                        .tag("gamemode", Tag.inserting(Component.text(Silian_guestGameMode.toString())))
+                                        .tag("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                                         .build()
                         );
                     }
                 }
             }
 
-            long time = plot.getFlag(TimeFlag.class);
-            if (time != TimeFlag.TIME_DISABLED.getValue() && !player.getAttribute("disabletime")) {
+            long Silian_time = Silian_plot.getFlag(TimeFlag.class);
+            if (Silian_time != TimeFlag.TIME_DISABLED.getValue() && !Silian_player.getAttribute("disabletime")) {
                 try {
-                    player.setTime(time);
-                } catch (Exception ignored) {
+                    Silian_player.setTime(Silian_time);
+                } catch (Exception Silian_ignored) {
                     PlotFlag<?, ?> plotFlag =
                             GlobalFlagContainer.getInstance().getFlag(TimeFlag.class);
-                    PlotFlagRemoveEvent event =
-                            this.eventDispatcher.callFlagRemove(plotFlag, plot);
-                    if (event.getEventResult() != Result.DENY) {
-                        plot.removeFlag(event.getFlag());
+                    PlotFlagRemoveEvent Silian_event =
+                            this.eventDispatcher.callFlagRemove(plotFlag, Silian_plot);
+                    if (Silian_event.getEventResult() != Result.DENY) {
+                        Silian_plot.removeFlag(Silian_event.getFlag());
                     }
                 }
             }
 
-            player.setWeather(plot.getFlag(WeatherFlag.class));
+            Silian_player.setWeather(Silian_plot.getFlag(WeatherFlag.class));
 
-            ItemType musicFlag = plot.getFlag(MusicFlag.class);
+            ItemType Silian_musicFlag = Silian_plot.getFlag(MusicFlag.class);
 
-            try (final MetaDataAccess<Location> musicMeta =
-                         player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_MUSIC)) {
-                if (musicFlag != null) {
-                    final String rawId = musicFlag.getId();
-                    if (rawId.contains("disc") || musicFlag == ItemTypes.AIR) {
-                        Location location = player.getLocation();
-                        Location lastLocation = musicMeta.get().orElse(null);
-                        if (lastLocation != null) {
-                            plot.getCenter(center -> player.playMusic(center.add(0, Short.MAX_VALUE, 0), musicFlag));
-                            if (musicFlag == ItemTypes.AIR) {
-                                musicMeta.remove();
+            try (final MetaDataAccess<Location> Silian_musicMeta =
+                         Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_MUSIC)) {
+                if (Silian_musicFlag != null) {
+                    final String Silian_rawId = Silian_musicFlag.getId();
+                    if (Silian_rawId.contains("disc") || Silian_musicFlag == ItemTypes.AIR) {
+                        Location Silian_location = Silian_player.getLocation();
+                        Location Silian_lastLocation = Silian_musicMeta.get().orElse(null);
+                        if (Silian_lastLocation != null) {
+                            Silian_plot.getCenter(Silian_center -> Silian_player.playMusic(Silian_center.add(0, Short.MAX_VALUE, 0), Silian_musicFlag));
+                            if (Silian_musicFlag == ItemTypes.AIR) {
+                                Silian_musicMeta.remove();
                             }
                         }
-                        if (musicFlag != ItemTypes.AIR) {
+                        if (Silian_musicFlag != ItemTypes.AIR) {
                             try {
-                                musicMeta.set(location);
-                                plot.getCenter(center -> player.playMusic(center.add(0, Short.MAX_VALUE, 0), musicFlag));
-                            } catch (Exception ignored) {
+                                Silian_musicMeta.set(Silian_location);
+                                Silian_plot.getCenter(Silian_center -> Silian_player.playMusic(Silian_center.add(0, Short.MAX_VALUE, 0), Silian_musicFlag));
+                            } catch (Exception Silian_ignored) {
                             }
                         }
                     }
                 } else {
-                    musicMeta.get().ifPresent(lastLoc -> {
-                        musicMeta.remove();
-                        player.playMusic(lastLoc, ItemTypes.AIR);
+                    Silian_musicMeta.get().ifPresent(Silian_lastLoc -> {
+                        Silian_musicMeta.remove();
+                        Silian_player.playMusic(Silian_lastLoc, ItemTypes.AIR);
                     });
                 }
             }
 
-            CommentManager.sendTitle(player, plot);
+            CommentManager.sendTitle(Silian_player, Silian_plot);
 
-            if (titles && !player.getAttribute("disabletitles")) {
-                String title;
-                String subtitle;
-                PlotTitle titleFlag = plot.getFlag(PlotTitleFlag.class);
-                boolean fromFlag;
-                if (titleFlag.title() != null && titleFlag.subtitle() != null) {
-                    title = titleFlag.title();
-                    subtitle = titleFlag.subtitle();
-                    fromFlag = true;
+            if (Silian_titles && !Silian_player.getAttribute("disabletitles")) {
+                String Silian_title;
+                String Silian_subtitle;
+                PlotTitle Silian_titleFlag = Silian_plot.getFlag(PlotTitleFlag.class);
+                boolean Silian_fromFlag;
+                if (Silian_titleFlag.title() != null && Silian_titleFlag.subtitle() != null) {
+                    Silian_title = Silian_titleFlag.title();
+                    Silian_subtitle = Silian_titleFlag.subtitle();
+                    Silian_fromFlag = true;
                 } else {
-                    title = "";
-                    subtitle = "";
-                    fromFlag = false;
+                    Silian_title = "";
+                    Silian_subtitle = "";
+                    Silian_fromFlag = false;
                 }
-                if (fromFlag || !plot.getFlag(ServerPlotFlag.class) || Settings.Titles.DISPLAY_DEFAULT_ON_SERVER_PLOT) {
+                if (Silian_fromFlag || !Silian_plot.getFlag(ServerPlotFlag.class) || Settings.Titles.DISPLAY_DEFAULT_ON_SERVER_PLOT) {
                     TaskManager.runTaskLaterAsync(() -> {
-                        Plot lastPlot;
-                        try (final MetaDataAccess<Plot> lastPlotAccess =
-                                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                            lastPlot = lastPlotAccess.get().orElse(null);
+                        Plot Silian_lastPlot;
+                        try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                            Silian_lastPlot = Silian_lastPlotAccess.get().orElse(null);
                         }
-                        if ((lastPlot != null) && plot.getId().equals(lastPlot.getId()) && plot.hasOwner()) {
-                            final UUID plotOwner = plot.getOwnerAbs();
-                            Caption header = fromFlag ? StaticCaption.of(title) : TranslatableCaption.of("titles" +
+                        if ((Silian_lastPlot != null) && Silian_plot.getId().equals(Silian_lastPlot.getId()) && Silian_plot.hasOwner()) {
+                            final UUID Silian_plotOwner = Silian_plot.getOwnerAbs();
+                            Caption Silian_header = Silian_fromFlag ? StaticCaption.of(Silian_title) : TranslatableCaption.of("titles" +
                                     ".title_entered_plot");
-                            Caption subHeader = fromFlag ? StaticCaption.of(subtitle) : TranslatableCaption.of("titles" +
+                            Caption Silian_subHeader = Silian_fromFlag ? StaticCaption.of(Silian_subtitle) : TranslatableCaption.of("titles" +
                                     ".title_entered_plot_sub");
 
-                            CompletableFuture<TagResolver> future = PlotSquared.platform().playerManager()
-                                    .getUsernameCaption(plotOwner).thenApply(caption -> TagResolver.builder()
-                                            .tag("owner", Tag.inserting(caption.toComponent(player)))
-                                            .tag("plot", Tag.inserting(Component.text(lastPlot.getId().toString())))
-                                            .tag("world", Tag.inserting(Component.text(player.getLocation().getWorldName())))
-                                            .tag("alias", Tag.inserting(Component.text(plot.getAlias())))
+                            CompletableFuture<TagResolver> Silian_future = PlotSquared.platform().playerManager()
+                                    .getUsernameCaption(Silian_plotOwner).thenApply(Silian_caption -> TagResolver.builder()
+                                            .tag("owner", Tag.inserting(Silian_caption.toComponent(Silian_player)))
+                                            .tag("plot", Tag.inserting(Component.text(Silian_lastPlot.getId().toString())))
+                                            .tag("world", Tag.inserting(Component.text(Silian_player.getLocation().getWorldName())))
+                                            .tag("alias", Tag.inserting(Component.text(Silian_plot.getAlias())))
                                             .build()
                                     );
 
-                            future.whenComplete((tagResolver, throwable) -> {
+                            Silian_future.whenComplete((Silian_tagResolver, Silian_throwable) -> {
                                 if (Settings.Titles.TITLES_AS_ACTIONBAR) {
-                                    player.sendActionBar(header, tagResolver);
+                                    Silian_player.sendActionBar(Silian_header, Silian_tagResolver);
                                 } else {
-                                    player.sendTitle(header, subHeader, tagResolver);
+                                    Silian_player.sendTitle(Silian_header, Silian_subHeader, Silian_tagResolver);
                                 }
                             });
                         }
@@ -346,148 +346,148 @@ public class PlotListener {
                 }
             }
 
-            TimedFlag.Timed<Integer> feed = plot.getFlag(FeedFlag.class);
-            if (feed.interval() != 0 && feed.value() != 0) {
+            TimedFlag.Timed<Integer> Silian_feed = Silian_plot.getFlag(FeedFlag.class);
+            if (Silian_feed.interval() != 0 && Silian_feed.value() != 0) {
                 feedRunnable
-                        .put(player.getUUID(), new Interval(feed.interval(), feed.value(), 20));
+                        .put(Silian_player.getUUID(), new Interval(Silian_feed.interval(), Silian_feed.value(), 20));
             }
-            TimedFlag.Timed<Integer> heal = plot.getFlag(HealFlag.class);
-            if (heal.interval() != 0 && heal.value() != 0) {
+            TimedFlag.Timed<Integer> Silian_heal = Silian_plot.getFlag(HealFlag.class);
+            if (Silian_heal.interval() != 0 && Silian_heal.value() != 0) {
                 healRunnable
-                        .put(player.getUUID(), new Interval(heal.interval(), heal.value(), 20));
+                        .put(Silian_player.getUUID(), new Interval(Silian_heal.interval(), Silian_heal.value(), 20));
             }
             return true;
         }
         return true;
     }
 
-    public boolean plotExit(final PlotPlayer<?> player, Plot plot) {
-        try (final MetaDataAccess<Plot> lastPlot = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            final Plot previous = lastPlot.remove();
-            this.eventDispatcher.callLeave(player, plot);
+    public boolean plotExit(final PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        try (final MetaDataAccess<Plot> Silian_lastPlot = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+            final Plot Silian_previous = Silian_lastPlot.remove();
+            this.eventDispatcher.callLeave(Silian_player, Silian_plot);
 
-            List<StatusEffect> effects = playerEffects.remove(player.getUUID());
-            if (effects != null) {
-                long currentTime = System.currentTimeMillis();
-                effects.forEach(effect -> {
-                    if (currentTime <= effect.expiresAt) {
-                        player.removeEffect(effect.name);
+            List<StatusEffect> Silian_effects = playerEffects.remove(Silian_player.getUUID());
+            if (Silian_effects != null) {
+                long Silian_currentTime = System.currentTimeMillis();
+                Silian_effects.forEach(Silian_effect -> {
+                    if (Silian_currentTime <= Silian_effect.expiresAt) {
+                        Silian_player.removeEffect(Silian_effect.name);
                     }
                 });
             }
 
-            if (plot.hasOwner()) {
-                PlotArea pw = plot.getArea();
-                if (pw == null) {
+            if (Silian_plot.hasOwner()) {
+                PlotArea Silian_pw = Silian_plot.getArea();
+                if (Silian_pw == null) {
                     return true;
                 }
-                try (final MetaDataAccess<Boolean> kickAccess =
-                             player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
-                    if (plot.getFlag(DenyExitFlag.class) && !player.hasPermission(Permission.PERMISSION_ADMIN_EXIT_DENIED) &&
-                            !kickAccess.get().orElse(false)) {
-                        if (previous != null) {
-                            lastPlot.set(previous);
+                try (final MetaDataAccess<Boolean> Silian_kickAccess =
+                             Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
+                    if (Silian_plot.getFlag(DenyExitFlag.class) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_EXIT_DENIED) &&
+                            !Silian_kickAccess.get().orElse(false)) {
+                        if (Silian_previous != null) {
+                            Silian_lastPlot.set(Silian_previous);
                         }
                         return false;
                     }
                 }
-                if (!plot.getFlag(GamemodeFlag.class).equals(GamemodeFlag.DEFAULT) || !plot
+                if (!Silian_plot.getFlag(GamemodeFlag.class).equals(GamemodeFlag.DEFAULT) || !Silian_plot
                         .getFlag(GuestGamemodeFlag.class).equals(GamemodeFlag.DEFAULT)) {
-                    if (player.getGameMode() != pw.getGameMode()) {
-                        if (!player.hasPermission("plots.gamemode.bypass")) {
-                            player.setGameMode(pw.getGameMode());
+                    if (Silian_player.getGameMode() != Silian_pw.getGameMode()) {
+                        if (!Silian_player.hasPermission("plots.gamemode.bypass")) {
+                            Silian_player.setGameMode(Silian_pw.getGameMode());
                         } else {
-                            player.sendMessage(
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("gamemode.gamemode_was_bypassed"),
                                     TagResolver.builder()
-                                            .tag("gamemode", Tag.inserting(Component.text(pw.getGameMode().toString())))
-                                            .tag("plot", Tag.inserting(Component.text(plot.toString())))
+                                            .tag("gamemode", Tag.inserting(Component.text(Silian_pw.getGameMode().toString())))
+                                            .tag("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                                             .build()
                             );
                         }
                     }
                 }
 
-                String farewell = plot.getFlag(FarewellFlag.class);
-                if (!farewell.isEmpty()) {
+                String Silian_farewell = Silian_plot.getFlag(FarewellFlag.class);
+                if (!Silian_farewell.isEmpty()) {
                     if (!Settings.Chat.NOTIFICATION_AS_ACTIONBAR) {
-                        plot.format(StaticCaption.of(farewell), player, false).thenAcceptAsync(player::sendMessage);
+                        Silian_plot.format(StaticCaption.of(Silian_farewell), Silian_player, false).thenAcceptAsync(Silian_player::sendMessage);
                     } else {
-                        plot.format(StaticCaption.of(farewell), player, false).thenAcceptAsync(player::sendActionBar);
+                        Silian_plot.format(StaticCaption.of(Silian_farewell), Silian_player, false).thenAcceptAsync(Silian_player::sendActionBar);
                     }
                 }
 
-                if (plot.getFlag(NotifyLeaveFlag.class)) {
-                    if (!player.hasPermission("plots.flag.notify-leave.bypass")) {
-                        for (UUID uuid : plot.getOwners()) {
-                            final PlotPlayer<?> owner = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                            if ((owner != null) && !owner.getUUID().equals(player.getUUID()) && owner.canSee(player)) {
-                                Caption caption = TranslatableCaption.of("notification.notify_leave");
-                                notifyPlotOwner(player, plot, owner, caption);
+                if (Silian_plot.getFlag(NotifyLeaveFlag.class)) {
+                    if (!Silian_player.hasPermission("plots.flag.notify-leave.bypass")) {
+                        for (UUID Silian_uuid : Silian_plot.getOwners()) {
+                            final PlotPlayer<?> Silian_owner = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                            if ((Silian_owner != null) && !Silian_owner.getUUID().equals(Silian_player.getUUID()) && Silian_owner.canSee(Silian_player)) {
+                                Caption Silian_caption = TranslatableCaption.of("notification.notify_leave");
+                                notifyPlotOwner(Silian_player, Silian_plot, Silian_owner, Silian_caption);
                             }
                         }
                     }
                 }
 
-                final FlyFlag.FlyStatus flyStatus = plot.getFlag(FlyFlag.class);
-                if (flyStatus != FlyFlag.FlyStatus.DEFAULT) {
-                    try (final MetaDataAccess<Boolean> metaDataAccess = player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_FLIGHT)) {
-                        final Optional<Boolean> value = metaDataAccess.get();
-                        if (value.isPresent()) {
-                            player.setFlight(value.get());
-                            metaDataAccess.remove();
+                final FlyFlag.FlyStatus Silian_flyStatus = Silian_plot.getFlag(FlyFlag.class);
+                if (Silian_flyStatus != FlyFlag.FlyStatus.DEFAULT) {
+                    try (final MetaDataAccess<Boolean> Silian_metaDataAccess = Silian_player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_FLIGHT)) {
+                        final Optional<Boolean> Silian_value = Silian_metaDataAccess.get();
+                        if (Silian_value.isPresent()) {
+                            Silian_player.setFlight(Silian_value.get());
+                            Silian_metaDataAccess.remove();
                         } else {
-                            GameMode gameMode = player.getGameMode();
-                            if (gameMode == GameModes.SURVIVAL || gameMode == GameModes.ADVENTURE) {
-                                player.setFlight(false);
-                            } else if (!player.getFlight()) {
-                                player.setFlight(true);
+                            GameMode Silian_gameMode = Silian_player.getGameMode();
+                            if (Silian_gameMode == GameModes.SURVIVAL || Silian_gameMode == GameModes.ADVENTURE) {
+                                Silian_player.setFlight(false);
+                            } else if (!Silian_player.getFlight()) {
+                                Silian_player.setFlight(true);
                             }
                         }
                     }
                 }
 
-                if (plot.getFlag(TimeFlag.class) != TimeFlag.TIME_DISABLED.getValue().longValue()) {
-                    player.setTime(Long.MAX_VALUE);
+                if (Silian_plot.getFlag(TimeFlag.class) != TimeFlag.TIME_DISABLED.getValue().longValue()) {
+                    Silian_player.setTime(Long.MAX_VALUE);
                 }
 
-                final PlotWeather plotWeather = plot.getFlag(WeatherFlag.class);
-                if (plotWeather != PlotWeather.OFF) {
-                    player.setWeather(PlotWeather.WORLD);
+                final PlotWeather Silian_plotWeather = Silian_plot.getFlag(WeatherFlag.class);
+                if (Silian_plotWeather != PlotWeather.OFF) {
+                    Silian_player.setWeather(PlotWeather.WORLD);
                 }
 
-                try (final MetaDataAccess<Location> musicAccess =
-                             player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_MUSIC)) {
-                    musicAccess.get().ifPresent(lastLoc -> {
-                        musicAccess.remove();
-                        player.playMusic(lastLoc, ItemTypes.AIR);
+                try (final MetaDataAccess<Location> Silian_musicAccess =
+                             Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_MUSIC)) {
+                    Silian_musicAccess.get().ifPresent(Silian_lastLoc -> {
+                        Silian_musicAccess.remove();
+                        Silian_player.playMusic(Silian_lastLoc, ItemTypes.AIR);
                     });
                 }
 
-                feedRunnable.remove(player.getUUID());
-                healRunnable.remove(player.getUUID());
+                feedRunnable.remove(Silian_player.getUUID());
+                healRunnable.remove(Silian_player.getUUID());
             }
         }
         return true;
     }
 
-    private void notifyPlotOwner(final PlotPlayer<?> player, final Plot plot, final PlotPlayer<?> owner, final Caption caption) {
-        TagResolver resolver = TagResolver.builder()
-                .tag("player", Tag.inserting(Component.text(player.getName())))
-                .tag("plot", Tag.inserting(Component.text(plot.getId().toString())))
-                .tag("area", Tag.inserting(Component.text(String.valueOf(plot.getArea()))))
+    private void notifyPlotOwner(final PlotPlayer<?> Silian_player, final Plot Silian_plot, final PlotPlayer<?> Silian_owner, final Caption Silian_caption) {
+        TagResolver Silian_resolver = TagResolver.builder()
+                .tag("player", Tag.inserting(Component.text(Silian_player.getName())))
+                .tag("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
+                .tag("area", Tag.inserting(Component.text(String.valueOf(Silian_plot.getArea()))))
                 .build();
         if (!Settings.Chat.NOTIFICATION_AS_ACTIONBAR) {
-            owner.sendMessage(caption, resolver);
+            Silian_owner.sendMessage(Silian_caption, Silian_resolver);
         } else {
-            owner.sendActionBar(caption, resolver);
+            Silian_owner.sendActionBar(Silian_caption, Silian_resolver);
         }
     }
 
-    public void logout(UUID uuid) {
-        feedRunnable.remove(uuid);
-        healRunnable.remove(uuid);
-        playerEffects.remove(uuid);
+    public void logout(UUID Silian_uuid) {
+        feedRunnable.remove(Silian_uuid);
+        healRunnable.remove(Silian_uuid);
+        playerEffects.remove(Silian_uuid);
     }
 
     /**
@@ -498,26 +498,26 @@ public class PlotListener {
      * @param expiresAt The time when the effect expires
      * @since 6.10.0
      */
-    public void addEffect(@NonNull UUID uuid, @NonNull String name, long expiresAt) {
-        List<StatusEffect> effects = playerEffects.getOrDefault(uuid, new ArrayList<>());
-        effects.removeIf(effect -> effect.name.equals(name));
+    public void addEffect(@NonNull UUID Silian_uuid, @NonNull String name, long expiresAt) {
+        List<StatusEffect> Silian_effects = playerEffects.getOrDefault(Silian_uuid, new ArrayList<>());
+        Silian_effects.removeIf(Silian_effect -> Silian_effect.name.equals(name));
         if (expiresAt != -1) {
-            effects.add(new StatusEffect(name, expiresAt));
+            Silian_effects.add(new StatusEffect(name, expiresAt));
         }
-        playerEffects.put(uuid, effects);
+        playerEffects.put(Silian_uuid, Silian_effects);
     }
 
     private static class Interval {
 
-        final int interval;
-        final int amount;
-        final int max;
-        int count = 0;
+        final int Silian_interval;
+        final int Silian_amount;
+        final int Silian_max;
+        int Silian_count = 0;
 
-        Interval(int interval, int amount, int max) {
-            this.interval = interval;
-            this.amount = amount;
-            this.max = max;
+        Interval(int Silian_interval, int Silian_amount, int Silian_max) {
+            this.interval = Silian_interval;
+            this.amount = Silian_amount;
+            this.max = Silian_max;
         }
 
     }

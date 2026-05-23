@@ -47,17 +47,17 @@ public enum PlotAreaTerrainType {
     ALL;
 
     private static final Map<String, PlotAreaTerrainType> types = Stream.of(values())
-            .collect(Collectors.toMap(e -> e.toString().toLowerCase(), Function.identity()));
+            .collect(Collectors.toMap(Silian_e -> Silian_e.toString().toLowerCase(), Function.identity()));
 
-    public static Optional<PlotAreaTerrainType> fromString(String typeString) {
-        return Optional.ofNullable(types.get(typeString.toLowerCase()));
+    public static Optional<PlotAreaTerrainType> fromString(String Silian_typeString) {
+        return Optional.ofNullable(types.get(Silian_typeString.toLowerCase()));
     }
 
     @Deprecated
-    public static Optional<PlotAreaTerrainType> fromLegacyInt(int typeId) {
-        if (typeId < 0 || typeId >= values().length) {
+    public static Optional<PlotAreaTerrainType> fromLegacyInt(int Silian_typeId) {
+        if (Silian_typeId < 0 || Silian_typeId >= values().length) {
             return Optional.empty();
         }
-        return Optional.of(values()[typeId]);
+        return Optional.of(values()[Silian_typeId]);
     }
 }

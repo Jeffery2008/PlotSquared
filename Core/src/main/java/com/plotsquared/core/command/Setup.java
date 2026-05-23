@@ -54,31 +54,31 @@ public class Setup extends SubCommand {
         this.setupUtils = setupUtils;
     }
 
-    public void displayGenerators(PlotPlayer<?> player) {
-        StringBuilder message = new StringBuilder();
-        message.append(TranslatableCaption.of("setup.choose_generator").getComponent(player));
-        for (Entry<String, GeneratorWrapper<?>> entry : SetupUtils.generators.entrySet()) {
-            if (entry.getKey().equals(PlotSquared.platform().pluginName())) {
-                message.append("\n<dark_gray> - </dark_gray><dark_green>").append(entry.getKey()).append(
+    public void displayGenerators(PlotPlayer<?> Silian_player) {
+        StringBuilder Silian_message = new StringBuilder();
+        Silian_message.append(TranslatableCaption.of("setup.choose_generator").getComponent(Silian_player));
+        for (Entry<String, GeneratorWrapper<?>> Silian_entry : SetupUtils.generators.entrySet()) {
+            if (Silian_entry.getKey().equals(PlotSquared.platform().pluginName())) {
+                Silian_message.append("\n<dark_gray> - </dark_gray><dark_green>").append(Silian_entry.getKey()).append(
                         " (Default Generator)</dark_green>");
-            } else if (entry.getValue().isFull()) {
-                message.append("\n<dark_gray> - </dark_gray><gray>").append(entry.getKey()).append(" (Plot Generator)</gray>");
+            } else if (Silian_entry.getValue().isFull()) {
+                Silian_message.append("\n<dark_gray> - </dark_gray><gray>").append(Silian_entry.getKey()).append(" (Plot Generator)</gray>");
             } else {
-                message.append("\n<dark_gray> - </dark_gray><gray>").append(entry.getKey()).append(" (Unknown structure)</gray>");
+                Silian_message.append("\n<dark_gray> - </dark_gray><gray>").append(Silian_entry.getKey()).append(" (Unknown structure)</gray>");
             }
         }
-        player.sendMessage(StaticCaption.of(message.toString()));
+        Silian_player.sendMessage(StaticCaption.of(Silian_message.toString()));
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        try (final MetaDataAccess<SetupProcess> metaDataAccess =
-                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_SETUP)) {
-            SetupProcess process = metaDataAccess.get().orElse(null);
-            if (process == null) {
-                if (args.length > 0) {
-                    player.sendMessage(TranslatableCaption.of("setup.setup_not_started"));
-                    player.sendMessage(
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        try (final MetaDataAccess<SetupProcess> Silian_metaDataAccess =
+                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_SETUP)) {
+            SetupProcess Silian_process = Silian_metaDataAccess.get().orElse(null);
+            if (Silian_process == null) {
+                if (Silian_args.length > 0) {
+                    Silian_player.sendMessage(TranslatableCaption.of("setup.setup_not_started"));
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -87,58 +87,58 @@ public class Setup extends SubCommand {
                     );
                     return true;
                 }
-                process = new SetupProcess();
-                metaDataAccess.set(process);
+                Silian_process = new SetupProcess();
+                Silian_metaDataAccess.set(Silian_process);
                 this.setupUtils.updateGenerators(false);
-                SetupStep step = process.getCurrentStep();
-                step.announce(player);
-                displayGenerators(player);
+                SetupStep Silian_step = Silian_process.getCurrentStep();
+                Silian_step.announce(Silian_player);
+                displayGenerators(Silian_player);
                 return true;
             }
-            if (args.length == 1) {
-                if ("back".equalsIgnoreCase(args[0])) {
-                    process.back();
-                    process.getCurrentStep().announce(player);
-                } else if ("cancel".equalsIgnoreCase(args[0])) {
-                    metaDataAccess.remove();
-                    player.sendMessage(TranslatableCaption.of("setup.setup_cancelled"));
+            if (Silian_args.length == 1) {
+                if ("back".equalsIgnoreCase(Silian_args[0])) {
+                    Silian_process.back();
+                    Silian_process.getCurrentStep().announce(Silian_player);
+                } else if ("cancel".equalsIgnoreCase(Silian_args[0])) {
+                    Silian_metaDataAccess.remove();
+                    Silian_player.sendMessage(TranslatableCaption.of("setup.setup_cancelled"));
                 } else {
-                    process.handleInput(player, args[0]);
-                    if (process.getCurrentStep() != null) {
-                        process.getCurrentStep().announce(player);
+                    Silian_process.handleInput(Silian_player, Silian_args[0]);
+                    if (Silian_process.getCurrentStep() != null) {
+                        Silian_process.getCurrentStep().announce(Silian_player);
                     }
                 }
             } else {
-                process.getCurrentStep().announce(player);
+                Silian_process.getCurrentStep().announce(Silian_player);
             }
             return true;
         }
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        SetupProcess process;
-        try (final MetaDataAccess<SetupProcess> metaDataAccess =
-                     player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_SETUP)) {
-            process = metaDataAccess.get().orElse(null);
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        SetupProcess Silian_process;
+        try (final MetaDataAccess<SetupProcess> Silian_metaDataAccess =
+                     Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_SETUP)) {
+            Silian_process = Silian_metaDataAccess.get().orElse(null);
         }
-        if (process == null) {
+        if (Silian_process == null) {
             return Collections.emptyList();
         }
         // player already provided too many arguments
-        if (args.length > 1 || (args.length == 1 && space)) {
+        if (Silian_args.length > 1 || (Silian_args.length == 1 && Silian_space)) {
             return Collections.emptyList();
         }
-        SetupStep setupStep = process.getCurrentStep();
-        List<Command> commands = new ArrayList<>(setupStep.createSuggestions(player, space ? "" : args[0]));
-        tryAddSubCommand("back", args[0], commands);
-        tryAddSubCommand("cancel", args[0], commands);
-        return commands;
+        SetupStep Silian_setupStep = Silian_process.getCurrentStep();
+        List<Command> Silian_commands = new ArrayList<>(Silian_setupStep.createSuggestions(Silian_player, Silian_space ? "" : Silian_args[0]));
+        tryAddSubCommand("back", Silian_args[0], Silian_commands);
+        tryAddSubCommand("cancel", Silian_args[0], Silian_commands);
+        return Silian_commands;
     }
 
-    private void tryAddSubCommand(String subCommand, String argument, List<Command> suggestions) {
-        if (!argument.isEmpty() && subCommand.startsWith(argument)) {
-            suggestions.add(new Command(null, false, subCommand, "", RequiredType.NONE, null) {
+    private void tryAddSubCommand(String Silian_subCommand, String Silian_argument, List<Command> Silian_suggestions) {
+        if (!Silian_argument.isEmpty() && Silian_subCommand.startsWith(Silian_argument)) {
+            Silian_suggestions.add(new Command(null, false, Silian_subCommand, "", RequiredType.NONE, null) {
             });
         }
     }

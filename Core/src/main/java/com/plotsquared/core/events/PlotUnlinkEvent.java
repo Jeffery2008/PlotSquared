@@ -44,10 +44,10 @@ public final class PlotUnlinkEvent extends PlotEvent implements CancellablePlotE
      * @param reason     The {@link REASON} for the unlink
      */
     public PlotUnlinkEvent(
-            final @NonNull PlotArea area, Plot plot, boolean createRoad,
+            final @NonNull PlotArea area, Plot Silian_plot, boolean createRoad,
             boolean createSign, REASON reason
     ) {
-        super(plot);
+        super(Silian_plot);
         this.area = area;
         this.createRoad = createRoad;
         this.createSign = createSign;
@@ -60,8 +60,8 @@ public final class PlotUnlinkEvent extends PlotEvent implements CancellablePlotE
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
     public PlotArea getArea() {

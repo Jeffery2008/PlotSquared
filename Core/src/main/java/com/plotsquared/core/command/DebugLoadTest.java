@@ -30,7 +30,7 @@ import com.plotsquared.core.player.PlotPlayer;
 public class DebugLoadTest extends SubCommand {
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
         PlotSquared.get().plots_tmp = DBFunc.getPlots();
         return true;
     }

@@ -27,13 +27,13 @@ public class TamedAttackFlag extends BooleanFlag<TamedAttackFlag> {
     public static final TamedAttackFlag TAMED_ATTACK_TRUE = new TamedAttackFlag(true);
     public static final TamedAttackFlag TAMED_ATTACK_FALSE = new TamedAttackFlag(false);
 
-    private TamedAttackFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_tamed_attack"));
+    private TamedAttackFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_tamed_attack"));
     }
 
     @Override
-    protected TamedAttackFlag flagOf(@NonNull Boolean value) {
-        return value ? TAMED_ATTACK_TRUE : TAMED_ATTACK_FALSE;
+    protected TamedAttackFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? TAMED_ATTACK_TRUE : TAMED_ATTACK_FALSE;
     }
 
 }

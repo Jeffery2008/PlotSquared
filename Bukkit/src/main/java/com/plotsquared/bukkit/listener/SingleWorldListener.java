@@ -42,50 +42,50 @@ public class SingleWorldListener implements Listener {
     private Object objChunkStatusFull = null;
 
     public SingleWorldListener() throws Exception {
-        ReflectionUtils.RefClass classCraftChunk = getRefClass("{cb}.CraftChunk");
-        ReflectionUtils.RefClass classChunkAccess = getRefClass("net.minecraft.world.level.chunk.IChunkAccess");
-        this.methodSetUnsaved = classChunkAccess.getMethod("a", boolean.class).getRealMethod();
+        ReflectionUtils.RefClass Silian_classCraftChunk = getRefClass("{cb}.CraftChunk");
+        ReflectionUtils.RefClass Silian_classChunkAccess = getRefClass("net.minecraft.world.level.chunk.IChunkAccess");
+        this.methodSetUnsaved = Silian_classChunkAccess.getMethod("a", boolean.class).getRealMethod();
         try {
-            this.methodGetHandleChunk = classCraftChunk.getMethod("getHandle").getRealMethod();
-        } catch (NoSuchMethodException ignored) {
+            this.methodGetHandleChunk = Silian_classCraftChunk.getMethod("getHandle").getRealMethod();
+        } catch (NoSuchMethodException Silian_ignored) {
             try {
-                ReflectionUtils.RefClass classChunkStatus = getRefClass("net.minecraft.world.level.chunk.ChunkStatus");
-                this.objChunkStatusFull = classChunkStatus.getRealClass().getField("n").get(null);
-                this.methodGetHandleChunk = classCraftChunk.getMethod("getHandle", classChunkStatus.getRealClass()).getRealMethod();
-            } catch (NoSuchMethodException ex) {
-                throw new RuntimeException(ex);
+                ReflectionUtils.RefClass Silian_classChunkStatus = getRefClass("net.minecraft.world.level.chunk.ChunkStatus");
+                this.objChunkStatusFull = Silian_classChunkStatus.getRealClass().getField("n").get(null);
+                this.methodGetHandleChunk = Silian_classCraftChunk.getMethod("getHandle", Silian_classChunkStatus.getRealClass()).getRealMethod();
+            } catch (NoSuchMethodException Silian_ex) {
+                throw new RuntimeException(Silian_ex);
             }
         }
     }
 
-    public void markChunkAsClean(Chunk chunk) {
+    public void markChunkAsClean(Chunk Silian_chunk) {
         try {
-            Object nmsChunk = objChunkStatusFull != null
-                    ? this.methodGetHandleChunk.invoke(chunk, objChunkStatusFull)
-                    : this.methodGetHandleChunk.invoke(chunk);
-            methodSetUnsaved.invoke(nmsChunk, false);
-        } catch (Throwable e) {
-            e.printStackTrace();
+            Object Silian_nmsChunk = objChunkStatusFull != null
+                    ? this.methodGetHandleChunk.invoke(Silian_chunk, objChunkStatusFull)
+                    : this.methodGetHandleChunk.invoke(Silian_chunk);
+            methodSetUnsaved.invoke(Silian_nmsChunk, false);
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
-    private void handle(ChunkEvent event) {
-        World world = event.getWorld();
-        String name = world.getName();
-        PlotAreaManager man = PlotSquared.get().getPlotAreaManager();
-        if (!(man instanceof SinglePlotAreaManager)) {
+    private void handle(ChunkEvent Silian_event) {
+        World Silian_world = Silian_event.getWorld();
+        String Silian_name = Silian_world.getName();
+        PlotAreaManager Silian_man = PlotSquared.get().getPlotAreaManager();
+        if (!(Silian_man instanceof SinglePlotAreaManager)) {
             return;
         }
-        if (!SinglePlotArea.isSinglePlotWorld(name)) {
+        if (!SinglePlotArea.isSinglePlotWorld(Silian_name)) {
             return;
         }
-        int x = event.getChunk().getX();
-        int z = event.getChunk().getZ();
-        if (x < 16 && x > -16 && z < 16 && z > -16) {
+        int Silian_x = Silian_event.getChunk().getX();
+        int Silian_z = Silian_event.getChunk().getZ();
+        if (Silian_x < 16 && Silian_x > -16 && Silian_z < 16 && Silian_z > -16) {
             // Allow spawn to generate
             return;
         }
-        markChunkAsClean(event.getChunk());
+        markChunkAsClean(Silian_event.getChunk());
     }
 
     //    @EventHandler
@@ -94,8 +94,8 @@ public class SingleWorldListener implements Listener {
     //    }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onChunkLoad(ChunkLoadEvent event) {
-        handle(event);
+    public void onChunkLoad(ChunkLoadEvent Silian_event) {
+        handle(Silian_event);
     }
 
 }

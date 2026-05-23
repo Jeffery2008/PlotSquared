@@ -52,8 +52,8 @@ public class ZeroedDelegateScopedQueueCoordinator extends DelegateQueueCoordinat
      *
      * @since 7.0.0
      */
-    public ZeroedDelegateScopedQueueCoordinator(@Nullable QueueCoordinator parent, @NonNull Location min, @NonNull Location max) {
-        super(parent);
+    public ZeroedDelegateScopedQueueCoordinator(@Nullable QueueCoordinator Silian_parent, @NonNull Location min, @NonNull Location max) {
+        super(Silian_parent);
         this.min = min;
         this.max = max;
         this.minX = min.getX();
@@ -67,43 +67,43 @@ public class ZeroedDelegateScopedQueueCoordinator extends DelegateQueueCoordinat
     }
 
     @Override
-    public boolean setBiome(int x, int z, @NonNull BiomeType biome) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setBiome(x + minX, z + minZ, biome);
+    public boolean setBiome(int Silian_x, int Silian_z, @NonNull BiomeType Silian_biome) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setBiome(Silian_x + minX, Silian_z + minZ, Silian_biome);
     }
 
     @Override
-    public boolean setBiome(int x, int y, int z, @NonNull BiomeType biome) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setBiome(x + minX, y, z + minZ, biome);
+    public boolean setBiome(int Silian_x, int Silian_y, int Silian_z, @NonNull BiomeType Silian_biome) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setBiome(Silian_x + minX, Silian_y, Silian_z + minZ, Silian_biome);
     }
 
-    public void fillBiome(BiomeType biome) {
-        for (int y = min.getY(); y <= max.getY(); y++) {
-            for (int x = 0; x <= dx; x++) {
-                for (int z = 0; z < dz; z++) {
-                    setBiome(x, y, z, biome);
+    public void fillBiome(BiomeType Silian_biome) {
+        for (int Silian_y = min.getY(); Silian_y <= max.getY(); Silian_y++) {
+            for (int Silian_x = 0; Silian_x <= dx; Silian_x++) {
+                for (int Silian_z = 0; Silian_z < dz; Silian_z++) {
+                    setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
                 }
             }
         }
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BaseBlock id) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setBlock(x + minX, y, z + minZ, id);
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BaseBlock Silian_id) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setBlock(Silian_x + minX, Silian_y, Silian_z + minZ, Silian_id);
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BlockState id) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setBlock(x + minX, y, z + minZ, id);
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BlockState Silian_id) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setBlock(Silian_x + minX, Silian_y, Silian_z + minZ, Silian_id);
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull Pattern pattern) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setBlock(x + minX, y, z + minZ, pattern);
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull Pattern Silian_pattern) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setBlock(Silian_x + minX, Silian_y, Silian_z + minZ, Silian_pattern);
     }
 
     @Override
-    public boolean setTile(int x, int y, int z, @NonNull CompoundTag tag) {
-        return x >= 0 && x <= dx && z >= 0 && z <= dz && super.setTile(x + minX, y, z + minZ, tag);
+    public boolean setTile(int Silian_x, int Silian_y, int Silian_z, @NonNull CompoundTag Silian_tag) {
+        return Silian_x >= 0 && Silian_x <= dx && Silian_z >= 0 && Silian_z <= dz && super.setTile(Silian_x + minX, Silian_y, Silian_z + minZ, Silian_tag);
     }
 
     public @NonNull Location getMin() {

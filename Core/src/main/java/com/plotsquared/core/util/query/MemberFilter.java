@@ -33,8 +33,8 @@ class MemberFilter implements PlotFilter {
     }
 
     @Override
-    public boolean accepts(final @NonNull Plot plot) {
-        return plot.isAdded(uuid);
+    public boolean accepts(final @NonNull Plot Silian_plot) {
+        return Silian_plot.isAdded(uuid);
     }
 
 }

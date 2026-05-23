@@ -43,65 +43,65 @@ import java.util.List;
 
 public class PatternUtil {
 
-    public static BaseBlock apply(@NonNull Pattern pattern, int x, int y, int z) {
-        Preconditions.checkNotNull(pattern, "Pattern may not be null");
-        if (pattern instanceof BlockPattern
-                || pattern instanceof BlockState || pattern instanceof BlockType
-                || pattern instanceof BaseBlock) {
-            return pattern.applyBlock(BlockVector3.ZERO);
+    public static BaseBlock apply(@NonNull Pattern Silian_pattern, int Silian_x, int Silian_y, int Silian_z) {
+        Preconditions.checkNotNull(Silian_pattern, "Pattern may not be null");
+        if (Silian_pattern instanceof BlockPattern
+                || Silian_pattern instanceof BlockState || Silian_pattern instanceof BlockType
+                || Silian_pattern instanceof BaseBlock) {
+            return Silian_pattern.applyBlock(BlockVector3.ZERO);
         }
-        return pattern.applyBlock(BlockVector3.at(x, y, z));
+        return Silian_pattern.applyBlock(BlockVector3.at(Silian_x, Silian_y, Silian_z));
     }
 
-    public static Pattern parse(PlotPlayer<?> plotPlayer, String input) {
-        return parse(plotPlayer, input, true);
+    public static Pattern parse(PlotPlayer<?> Silian_plotPlayer, String Silian_input) {
+        return parse(Silian_plotPlayer, Silian_input, true);
     }
 
-    public static List<String> getSuggestions(String input) {
+    public static List<String> getSuggestions(String Silian_input) {
         try {
-            return WorldEdit.getInstance().getPatternFactory().getSuggestions(input);
-        } catch (final Exception ignored) {
+            return WorldEdit.getInstance().getPatternFactory().getSuggestions(Silian_input);
+        } catch (final Exception Silian_ignored) {
         }
         return new ArrayList<>();
     }
 
-    public static Pattern parse(PlotPlayer<?> plotPlayer, String input, boolean allowLegacy) {
-        ParserContext context = new ParserContext();
-        if (plotPlayer != null) {
-            Actor actor = plotPlayer.toActor();
-            context.setActor(actor);
-            if (actor instanceof Player) {
-                context.setWorld(((Player) actor).getWorld());
+    public static Pattern parse(PlotPlayer<?> Silian_plotPlayer, String Silian_input, boolean Silian_allowLegacy) {
+        ParserContext Silian_context = new ParserContext();
+        if (Silian_plotPlayer != null) {
+            Actor Silian_actor = Silian_plotPlayer.toActor();
+            Silian_context.setActor(Silian_actor);
+            if (Silian_actor instanceof Player) {
+                Silian_context.setWorld(((Player) Silian_actor).getWorld());
             }
-            context.setSession(WorldEdit.getInstance().getSessionManager().get(actor));
-            context.setRestricted(true);
+            Silian_context.setSession(WorldEdit.getInstance().getSessionManager().get(Silian_actor));
+            Silian_context.setRestricted(true);
         } else {
-            context.setRestricted(false);
+            Silian_context.setRestricted(false);
         }
-        context.setPreferringWildcard(false);
-        context.setTryLegacy(allowLegacy);
+        Silian_context.setPreferringWildcard(false);
+        Silian_context.setTryLegacy(Silian_allowLegacy);
         try {
-            return WorldEdit.getInstance().getPatternFactory().parseFromInput(input, context);
-        } catch (InputParseException e) {
+            return WorldEdit.getInstance().getPatternFactory().parseFromInput(Silian_input, Silian_context);
+        } catch (InputParseException Silian_e) {
             throw new Command.CommandException(
                     TranslatableCaption.of("invalid.not_valid_block"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(e.getMessage())))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_e.getMessage())))
             );
         }
     }
 
-    public static boolean isAir(Pattern pattern) {
-        if (pattern instanceof BlockPattern) {
-            return ((BlockPattern) pattern).getBlock().getBlockType().getMaterial().isAir();
+    public static boolean isAir(Pattern Silian_pattern) {
+        if (Silian_pattern instanceof BlockPattern) {
+            return ((BlockPattern) Silian_pattern).getBlock().getBlockType().getMaterial().isAir();
         }
-        if (pattern instanceof BlockState) {
-            return ((BlockState) pattern).getBlockType().getMaterial().isAir();
+        if (Silian_pattern instanceof BlockState) {
+            return ((BlockState) Silian_pattern).getBlockType().getMaterial().isAir();
         }
-        if (pattern instanceof BlockType) {
-            return ((BlockType) pattern).getMaterial().isAir();
+        if (Silian_pattern instanceof BlockType) {
+            return ((BlockType) Silian_pattern).getMaterial().isAir();
         }
-        if (pattern instanceof BaseBlock) {
-            return ((BaseBlock) pattern).getBlockType().getMaterial().isAir();
+        if (Silian_pattern instanceof BaseBlock) {
+            return ((BaseBlock) Silian_pattern).getBlockType().getMaterial().isAir();
         }
         return false;
     }

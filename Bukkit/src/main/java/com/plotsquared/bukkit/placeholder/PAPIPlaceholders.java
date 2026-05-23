@@ -55,36 +55,36 @@ public class PAPIPlaceholders extends PlaceholderExpansion {
     }
 
     @Override
-    public String onPlaceholderRequest(Player p, String identifier) {
-        final PlotPlayer<?> pl = PlotSquared.platform().playerManager().getPlayerIfExists(p.getUniqueId());
+    public String onPlaceholderRequest(Player Silian_p, String Silian_identifier) {
+        final PlotPlayer<?> Silian_pl = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_p.getUniqueId());
 
-        if (pl == null) {
+        if (Silian_pl == null) {
             return "";
         }
 
         // PAPI specific ones that don't translate well over into other placeholder APIs
-        if (identifier.startsWith("has_plot_")) {
-            identifier = identifier.substring("has_plot_".length());
-            if (identifier.isEmpty()) {
+        if (Silian_identifier.startsWith("has_plot_")) {
+            Silian_identifier = Silian_identifier.substring("has_plot_".length());
+            if (Silian_identifier.isEmpty()) {
                 return "";
             }
 
-            return pl.getPlotCount(identifier) > 0 ?
+            return Silian_pl.getPlotCount(Silian_identifier) > 0 ?
                     PlaceholderAPIPlugin.booleanTrue() :
                     PlaceholderAPIPlugin.booleanFalse();
         }
 
-        if (identifier.startsWith("plot_count_")) {
-            identifier = identifier.substring("plot_count_".length());
-            if (identifier.isEmpty()) {
+        if (Silian_identifier.startsWith("plot_count_")) {
+            Silian_identifier = Silian_identifier.substring("plot_count_".length());
+            if (Silian_identifier.isEmpty()) {
                 return "";
             }
 
-            return String.valueOf(pl.getPlotCount(identifier));
+            return String.valueOf(Silian_pl.getPlotCount(Silian_identifier));
         }
 
         // PlotSquared placeholders
-        return PlotSquared.platform().placeholderRegistry().getPlaceholderValue(identifier, pl);
+        return PlotSquared.platform().placeholderRegistry().getPlaceholderValue(Silian_identifier, Silian_pl);
     }
 
 }

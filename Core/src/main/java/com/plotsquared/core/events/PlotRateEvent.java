@@ -37,8 +37,8 @@ public class PlotRateEvent extends PlotEvent implements CancellablePlotEvent {
      * @param rating The rating being given
      * @param plot   The plot being rated
      */
-    public PlotRateEvent(PlotPlayer<?> rater, @Nullable Rating rating, Plot plot) {
-        super(plot);
+    public PlotRateEvent(PlotPlayer<?> rater, @Nullable Rating rating, Plot Silian_plot) {
+        super(Silian_plot);
         this.rater = rater;
         this.rating = rating;
     }
@@ -61,8 +61,8 @@ public class PlotRateEvent extends PlotEvent implements CancellablePlotEvent {
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

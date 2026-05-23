@@ -26,13 +26,13 @@ public class MobCapFlag extends NonNegativeIntegerFlag<MobCapFlag> {
 
     public static final MobCapFlag MOB_CAP_UNLIMITED = new MobCapFlag(Integer.MAX_VALUE);
 
-    protected MobCapFlag(int value) {
-        super(value, TranslatableCaption.of("flags.flag_description_mob_cap"));
+    protected MobCapFlag(int Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_mob_cap"));
     }
 
     @Override
-    protected MobCapFlag flagOf(@NonNull Integer value) {
-        return new MobCapFlag(value);
+    protected MobCapFlag flagOf(@NonNull Integer Silian_value) {
+        return new MobCapFlag(Silian_value);
     }
 
 }

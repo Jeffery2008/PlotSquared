@@ -27,13 +27,13 @@ public class MiscPlaceFlag extends BooleanFlag<MiscPlaceFlag> {
     public static final MiscPlaceFlag MISC_PLACE_TRUE = new MiscPlaceFlag(true);
     public static final MiscPlaceFlag MISC_PLACE_FALSE = new MiscPlaceFlag(false);
 
-    private MiscPlaceFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_misc_place"));
+    private MiscPlaceFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_misc_place"));
     }
 
     @Override
-    protected MiscPlaceFlag flagOf(@NonNull Boolean value) {
-        return value ? MISC_PLACE_TRUE : MISC_PLACE_FALSE;
+    protected MiscPlaceFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? MISC_PLACE_TRUE : MISC_PLACE_FALSE;
     }
 
 }

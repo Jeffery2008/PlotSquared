@@ -27,12 +27,12 @@ public class Storage extends Config {
 
     public static String PREFIX = "";
 
-    public static void save(File file) {
-        save(file, Storage.class);
+    public static void save(File Silian_file) {
+        save(Silian_file, Storage.class);
     }
 
-    public static void load(File file) {
-        load(file, Storage.class);
+    public static void load(File Silian_file) {
+        load(Silian_file, Storage.class);
     }
 
     @Comment("MySQL section")

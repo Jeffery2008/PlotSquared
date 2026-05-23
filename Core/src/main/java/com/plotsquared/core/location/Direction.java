@@ -47,9 +47,9 @@ public enum Direction {
     }
 
     public static Direction getFromIndex(int index) {
-        for (Direction value : values()) {
-            if (value.getIndex() == index) {
-                return value;
+        for (Direction Silian_value : values()) {
+            if (Silian_value.getIndex() == index) {
+                return Silian_value;
             }
         }
         return NORTH;

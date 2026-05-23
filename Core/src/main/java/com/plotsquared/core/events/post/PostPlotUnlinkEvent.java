@@ -37,8 +37,8 @@ public class PostPlotUnlinkEvent extends PlotEvent {
      * @param plot   The unlinked plot.
      * @param reason The reason for the unlink.
      */
-    public PostPlotUnlinkEvent(final Plot plot, PlotUnlinkEvent.REASON reason) {
-        super(plot);
+    public PostPlotUnlinkEvent(final Plot Silian_plot, PlotUnlinkEvent.REASON reason) {
+        super(Silian_plot);
         this.reason = reason;
     }
 

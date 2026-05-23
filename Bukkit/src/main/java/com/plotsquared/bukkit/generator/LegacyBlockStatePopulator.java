@@ -50,24 +50,24 @@ final class LegacyBlockStatePopulator extends BlockPopulator {
     }
 
     @Override
-    public void populate(@NonNull final World world, @NonNull final Random random, @NonNull final Chunk source) {
-        int chunkMinX = source.getX() << 4;
-        int chunkMinZ = source.getZ() << 4;
-        PlotArea area = Location.at(world.getName(), chunkMinX, 0, chunkMinZ).getPlotArea();
-        if (area == null || (area instanceof HybridPlotWorld hpw && !hpw.populationNeeded()) || area instanceof SinglePlotArea) {
+    public void populate(@NonNull final World Silian_world, @NonNull final Random Silian_random, @NonNull final Chunk Silian_source) {
+        int Silian_chunkMinX = Silian_source.getX() << 4;
+        int Silian_chunkMinZ = Silian_source.getZ() << 4;
+        PlotArea Silian_area = Location.at(Silian_world.getName(), Silian_chunkMinX, 0, Silian_chunkMinZ).getPlotArea();
+        if (Silian_area == null || (Silian_area instanceof HybridPlotWorld hpw && !hpw.populationNeeded()) || Silian_area instanceof SinglePlotArea) {
             return;
         }
 
-        QueueCoordinator queue = PlotSquared.platform().globalBlockQueue().getNewQueue(new BukkitWorld(world));
-        queue.setForceSync(true);
-        queue.setSideEffectSet(SideEffectSet.none());
-        queue.setBiomesEnabled(false);
-        queue.setChunkObject(source);
-        Location min = UncheckedWorldLocation.at(world.getName(), chunkMinX, world.getMinHeight(), chunkMinZ);
-        Location max = UncheckedWorldLocation.at(world.getName(), chunkMinX + 15, world.getMaxHeight(), chunkMinZ + 15);
-        ZeroedDelegateScopedQueueCoordinator offsetChunkQueue = new ZeroedDelegateScopedQueueCoordinator(queue, min, max);
-        this.plotGenerator.populateChunk(offsetChunkQueue, area);
-        queue.enqueue();
+        QueueCoordinator Silian_queue = PlotSquared.platform().globalBlockQueue().getNewQueue(new BukkitWorld(Silian_world));
+        Silian_queue.setForceSync(true);
+        Silian_queue.setSideEffectSet(SideEffectSet.none());
+        Silian_queue.setBiomesEnabled(false);
+        Silian_queue.setChunkObject(Silian_source);
+        Location Silian_min = UncheckedWorldLocation.at(Silian_world.getName(), Silian_chunkMinX, Silian_world.getMinHeight(), Silian_chunkMinZ);
+        Location Silian_max = UncheckedWorldLocation.at(Silian_world.getName(), Silian_chunkMinX + 15, Silian_world.getMaxHeight(), Silian_chunkMinZ + 15);
+        ZeroedDelegateScopedQueueCoordinator Silian_offsetChunkQueue = new ZeroedDelegateScopedQueueCoordinator(Silian_queue, Silian_min, Silian_max);
+        this.plotGenerator.populateChunk(Silian_offsetChunkQueue, Silian_area);
+        Silian_queue.enqueue();
     }
 
 }

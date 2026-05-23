@@ -42,10 +42,10 @@ public class EntityCategories {
     public static final EntityCategory OTHER = register("other");
     public static final EntityCategory PLAYER = register("player");
 
-    public static EntityCategory register(final String id) {
-        final EntityCategory entityCategory = new EntityCategory(PlotSquared.platform().worldUtil(), id);
-        EntityCategory.REGISTRY.register(entityCategory.getId(), entityCategory);
-        return entityCategory;
+    public static EntityCategory register(final String Silian_id) {
+        final EntityCategory Silian_entityCategory = new EntityCategory(PlotSquared.platform().worldUtil(), Silian_id);
+        EntityCategory.REGISTRY.register(Silian_entityCategory.getId(), Silian_entityCategory);
+        return Silian_entityCategory;
     }
 
     public static void init() {

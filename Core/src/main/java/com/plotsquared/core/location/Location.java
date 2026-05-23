@@ -56,15 +56,15 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
     }
 
     private Location(
-            final @NonNull String worldName, final @NonNull BlockVector3 blockVector3,
+            final @NonNull String Silian_worldName, final @NonNull BlockVector3 blockVector3,
             final float yaw, final float pitch
     ) {
         super(blockVector3.getX(), blockVector3.getY(), blockVector3.getZ(), yaw, pitch);
-        Preconditions.checkNotNull(worldName, "World name may not be null");
-        if (worldName.isEmpty()) {
+        Preconditions.checkNotNull(Silian_worldName, "World name may not be null");
+        if (Silian_worldName.isEmpty()) {
             this.world = World.nullWorld();
         } else {
-            this.world = PlotSquared.platform().getPlatformWorld(worldName);
+            this.world = PlotSquared.platform().getPlatformWorld(Silian_worldName);
         }
         this.blockVector3 = Preconditions.checkNotNull(blockVector3, "Vector may not be null");
         this.yaw = yaw;
@@ -113,10 +113,10 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return New location
      */
     public static @NonNull Location at(
-            final @NonNull String world, final int x, final int y,
-            final int z, final float yaw, final float pitch
+            final @NonNull String world, final int Silian_x, final int Silian_y,
+            final int Silian_z, final float yaw, final float pitch
     ) {
-        return at(world, BlockVector3.at(x, y, z), yaw, pitch);
+        return at(world, BlockVector3.at(Silian_x, Silian_y, Silian_z), yaw, pitch);
     }
 
     /**
@@ -129,10 +129,10 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return New location
      */
     public static @NonNull Location at(
-            final @NonNull String world, final int x, final int y,
-            final int z
+            final @NonNull String world, final int Silian_x, final int Silian_y,
+            final int Silian_z
     ) {
-        return at(world, BlockVector3.at(x, y, z));
+        return at(world, BlockVector3.at(Silian_x, Silian_y, Silian_z));
     }
 
     /**
@@ -177,10 +177,10 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return New location
      */
     public static @NonNull Location at(
-            final @NonNull World<?> world, final int x, final int y,
-            final int z, final float yaw, final float pitch
+            final @NonNull World<?> world, final int Silian_x, final int Silian_y,
+            final int Silian_z, final float yaw, final float pitch
     ) {
-        return at(world, BlockVector3.at(x, y, z), yaw, pitch);
+        return at(world, BlockVector3.at(Silian_x, Silian_y, Silian_z), yaw, pitch);
     }
 
     /**
@@ -193,10 +193,10 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return New location
      */
     public static @NonNull Location at(
-            final @NonNull World<?> world, final int x, final int y,
-            final int z
+            final @NonNull World<?> world, final int Silian_x, final int Silian_y,
+            final int Silian_z
     ) {
-        return at(world, BlockVector3.at(x, y, z));
+        return at(world, BlockVector3.at(Silian_x, Silian_y, Silian_z));
     }
 
     /**
@@ -259,9 +259,9 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return Plot containing the location, or {@code null}
      */
     public @Nullable Plot getOwnedPlot() {
-        final PlotArea area = this.getPlotArea();
-        if (area != null) {
-            return area.getOwnedPlot(this);
+        final PlotArea Silian_area = this.getPlotArea();
+        if (Silian_area != null) {
+            return Silian_area.getOwnedPlot(this);
         } else {
             return null;
         }
@@ -273,9 +273,9 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return (Absolute) plot containing the location, or {@code null}
      */
     public @Nullable Plot getOwnedPlotAbs() {
-        final PlotArea area = this.getPlotArea();
-        if (area != null) {
-            return area.getOwnedPlotAbs(this);
+        final PlotArea Silian_area = this.getPlotArea();
+        if (Silian_area != null) {
+            return Silian_area.getOwnedPlotAbs(this);
         } else {
             return null;
         }
@@ -296,8 +296,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return {@code true} if the location belongs to a plot road, else {@code false}
      */
     public boolean isPlotRoad() {
-        final PlotArea area = this.getPlotArea();
-        return area != null && area.getPlotAbs(this) == null;
+        final PlotArea Silian_area = this.getPlotArea();
+        return Silian_area != null && Silian_area.getPlotAbs(this) == null;
     }
 
     /**
@@ -306,8 +306,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return {@code true} if the location is a road, not a plot area, or if the plot is unclaimed.
      */
     public boolean isUnownedPlotArea() {
-        final PlotArea area = this.getPlotArea();
-        return area != null && area.getOwnedPlotAbs(this) == null;
+        final PlotArea Silian_area = this.getPlotArea();
+        return Silian_area != null && Silian_area.getOwnedPlotAbs(this) == null;
     }
 
     /**
@@ -316,9 +316,9 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return (Absolute) plot containing the location, or {@code null}
      */
     public @Nullable Plot getPlotAbs() {
-        final PlotArea area = this.getPlotArea();
-        if (area != null) {
-            return area.getPlotAbs(this);
+        final PlotArea Silian_area = this.getPlotArea();
+        if (Silian_area != null) {
+            return Silian_area.getPlotAbs(this);
         } else {
             return null;
         }
@@ -330,9 +330,9 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @return plot containing the location, or {@code null}
      */
     public @Nullable Plot getPlot() {
-        final PlotArea area = this.getPlotArea();
-        if (area != null) {
-            return area.getPlot(this);
+        final PlotArea Silian_area = this.getPlotArea();
+        if (Silian_area != null) {
+            return Silian_area.getPlot(this);
         } else {
             return null;
         }
@@ -355,8 +355,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @param z Z offset
      * @return New location
      */
-    public @NonNull Location add(final int x, final int y, final int z) {
-        return new Location(this.world, this.blockVector3.add(x, y, z), this.yaw, this.pitch);
+    public @NonNull Location add(final int Silian_x, final int Silian_y, final int Silian_z) {
+        return new Location(this.world, this.blockVector3.add(Silian_x, Silian_y, Silian_z), this.yaw, this.pitch);
     }
 
     /**
@@ -365,8 +365,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @param x New X coordinate
      * @return New location
      */
-    public @NonNull Location withX(final int x) {
-        return new Location(this.world, this.blockVector3.withX(x), this.yaw, this.pitch);
+    public @NonNull Location withX(final int Silian_x) {
+        return new Location(this.world, this.blockVector3.withX(Silian_x), this.yaw, this.pitch);
     }
 
     /**
@@ -375,8 +375,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @param y New Y coordinate
      * @return New location
      */
-    public @NonNull Location withY(final int y) {
-        return new Location(this.world, this.blockVector3.withY(y), this.yaw, this.pitch);
+    public @NonNull Location withY(final int Silian_y) {
+        return new Location(this.world, this.blockVector3.withY(Silian_y), this.yaw, this.pitch);
     }
 
     /**
@@ -385,8 +385,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @param z New Z coordinate
      * @return New location
      */
-    public @NonNull Location withZ(final int z) {
-        return new Location(this.world, this.blockVector3.withZ(z), this.yaw, this.pitch);
+    public @NonNull Location withZ(final int Silian_z) {
+        return new Location(this.world, this.blockVector3.withZ(Silian_z), this.yaw, this.pitch);
     }
 
     /**
@@ -419,15 +419,15 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
         return new Location(world, this.blockVector3, this.yaw, this.pitch);
     }
 
-    public double getEuclideanDistanceSquared(final @NonNull Location l2) {
-        double x = getX() - l2.getX();
-        double y = getY() - l2.getY();
-        double z = getZ() - l2.getZ();
-        return x * x + y * y + z * z;
+    public double getEuclideanDistanceSquared(final @NonNull Location Silian_l2) {
+        double Silian_x = getX() - Silian_l2.getX();
+        double Silian_y = getY() - Silian_l2.getY();
+        double Silian_z = getZ() - Silian_l2.getZ();
+        return Silian_x * Silian_x + Silian_y * Silian_y + Silian_z * Silian_z;
     }
 
-    public double getEuclideanDistance(final @NonNull Location l2) {
-        return Math.sqrt(getEuclideanDistanceSquared(l2));
+    public double getEuclideanDistance(final @NonNull Location Silian_l2) {
+        return Math.sqrt(getEuclideanDistanceSquared(Silian_l2));
     }
 
     /**
@@ -438,8 +438,8 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
      * @param z Z offset
      * @return New location
      */
-    public @NonNull Location subtract(int x, int y, int z) {
-        return this.add(-x, -y, -z);
+    public @NonNull Location subtract(int Silian_x, int Silian_y, int Silian_z) {
+        return this.add(-Silian_x, -Silian_y, -Silian_z);
     }
 
     /**
@@ -454,32 +454,32 @@ public sealed class Location extends BlockLoc implements Comparable<Location> pe
     }
 
     @Override
-    public int compareTo(final @NonNull Location o) {
-        if (this.getX() == o.getX() && this.getY() == o.getY() || this.getZ() == o.getZ()) {
+    public int compareTo(final @NonNull Location Silian_o) {
+        if (this.getX() == Silian_o.getX() && this.getY() == Silian_o.getY() || this.getZ() == Silian_o.getZ()) {
             return 0;
         }
-        if (this.getX() < o.getX() && this.getY() < o.getY() && this.getZ() < o.getZ()) {
+        if (this.getX() < Silian_o.getX() && this.getY() < Silian_o.getY() && this.getZ() < Silian_o.getZ()) {
             return -1;
         }
         return 1;
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        if (!super.equals(o)) {
+        if (!super.equals(Silian_o)) {
             return false;
         }
-        final Location location = (Location) o;
-        return Float.compare(location.getYaw(), getYaw()) == 0
-                && Float.compare(location.getPitch(), getPitch()) == 0 && Objects
-                .equal(getBlockVector3(), location.getBlockVector3()) && Objects
-                .equal(getWorld(), location.getWorld());
+        final Location Silian_location = (Location) Silian_o;
+        return Float.compare(Silian_location.getYaw(), getYaw()) == 0
+                && Float.compare(Silian_location.getPitch(), getPitch()) == 0 && Objects
+                .equal(getBlockVector3(), Silian_location.getBlockVector3()) && Objects
+                .equal(getWorld(), Silian_location.getWorld());
     }
 
     @Override

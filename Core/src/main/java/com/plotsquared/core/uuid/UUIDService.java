@@ -75,7 +75,7 @@ public interface UUIDService {
      * @param object Username ({@link String}) or {@link UUID}
      * @return Mapping, if it could be found immediately
      */
-    default @Nullable UUIDMapping getImmediately(final @NonNull Object object) {
+    default @Nullable UUIDMapping getImmediately(final @NonNull Object Silian_object) {
         return null;
     }
 

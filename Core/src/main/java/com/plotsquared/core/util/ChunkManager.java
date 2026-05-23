@@ -39,50 +39,50 @@ public abstract class ChunkManager {
      * @since 7.0.0
      */
     public static void setChunkInPlotArea(
-            RunnableVal<ZeroedDelegateScopedQueueCoordinator> force,
-            RunnableVal<ZeroedDelegateScopedQueueCoordinator> add,
-            String world,
-            BlockVector2 loc
+            RunnableVal<ZeroedDelegateScopedQueueCoordinator> Silian_force,
+            RunnableVal<ZeroedDelegateScopedQueueCoordinator> Silian_add,
+            String Silian_world,
+            BlockVector2 Silian_loc
     ) {
-        World weWorld = PlotSquared.platform().worldUtil().getWeWorld(world);
-        QueueCoordinator queue = PlotSquared.platform().globalBlockQueue().getNewQueue(weWorld);
-        if (PlotSquared.get().getPlotAreaManager().isAugmented(world) && PlotSquared.get().isNonStandardGeneration(world, loc)) {
-            int blockX = loc.getX() << 4;
-            int blockZ = loc.getZ() << 4;
-            ZeroedDelegateScopedQueueCoordinator scoped =
+        World Silian_weWorld = PlotSquared.platform().worldUtil().getWeWorld(Silian_world);
+        QueueCoordinator Silian_queue = PlotSquared.platform().globalBlockQueue().getNewQueue(Silian_weWorld);
+        if (PlotSquared.get().getPlotAreaManager().isAugmented(Silian_world) && PlotSquared.get().isNonStandardGeneration(Silian_world, Silian_loc)) {
+            int Silian_blockX = Silian_loc.getX() << 4;
+            int Silian_blockZ = Silian_loc.getZ() << 4;
+            ZeroedDelegateScopedQueueCoordinator Silian_scoped =
                     new ZeroedDelegateScopedQueueCoordinator(
-                            queue,
-                            Location.at(world, blockX, weWorld.getMinY(), blockZ),
-                            Location.at(world, blockX + 15, weWorld.getMaxY(), blockZ + 15)
+                            Silian_queue,
+                            Location.at(Silian_world, Silian_blockX, Silian_weWorld.getMinY(), Silian_blockZ),
+                            Location.at(Silian_world, Silian_blockX + 15, Silian_weWorld.getMaxY(), Silian_blockZ + 15)
                     );
-            if (force != null) {
-                force.run(scoped);
+            if (Silian_force != null) {
+                Silian_force.run(Silian_scoped);
             } else {
-                scoped.regenChunk(loc.getX(), loc.getZ());
-                if (add != null) {
-                    add.run(scoped);
+                Silian_scoped.regenChunk(Silian_loc.getX(), Silian_loc.getZ());
+                if (Silian_add != null) {
+                    Silian_add.run(Silian_scoped);
                 }
             }
-            queue.enqueue();
+            Silian_queue.enqueue();
         } else {
-            if (force != null) {
-                forceChunks.put(loc, force);
+            if (Silian_force != null) {
+                forceChunks.put(Silian_loc, Silian_force);
             }
-            addChunks.put(loc, add);
-            queue.regenChunk(loc.getX(), loc.getZ());
-            forceChunks.remove(loc);
-            addChunks.remove(loc);
+            addChunks.put(Silian_loc, Silian_add);
+            Silian_queue.regenChunk(Silian_loc.getX(), Silian_loc.getZ());
+            forceChunks.remove(Silian_loc);
+            addChunks.remove(Silian_loc);
         }
     }
 
     /**
      * @since 7.0.0
      */
-    public static boolean preProcessChunk(BlockVector2 loc, ZeroedDelegateScopedQueueCoordinator queue) {
-        final RunnableVal<ZeroedDelegateScopedQueueCoordinator> forceChunk = forceChunks.get(loc);
-        if (forceChunk != null) {
-            forceChunk.run(queue);
-            forceChunks.remove(loc);
+    public static boolean preProcessChunk(BlockVector2 Silian_loc, ZeroedDelegateScopedQueueCoordinator Silian_queue) {
+        final RunnableVal<ZeroedDelegateScopedQueueCoordinator> Silian_forceChunk = forceChunks.get(Silian_loc);
+        if (Silian_forceChunk != null) {
+            Silian_forceChunk.run(Silian_queue);
+            forceChunks.remove(Silian_loc);
             return true;
         }
         return false;
@@ -91,17 +91,17 @@ public abstract class ChunkManager {
     /**
      * @since 7.0.0
      */
-    public static boolean postProcessChunk(BlockVector2 loc, ZeroedDelegateScopedQueueCoordinator queue) {
-        final RunnableVal<ZeroedDelegateScopedQueueCoordinator> addChunk = forceChunks.get(loc);
-        if (addChunk != null) {
-            addChunk.run(queue);
-            addChunks.remove(loc);
+    public static boolean postProcessChunk(BlockVector2 Silian_loc, ZeroedDelegateScopedQueueCoordinator Silian_queue) {
+        final RunnableVal<ZeroedDelegateScopedQueueCoordinator> Silian_addChunk = forceChunks.get(Silian_loc);
+        if (Silian_addChunk != null) {
+            Silian_addChunk.run(Silian_queue);
+            addChunks.remove(Silian_loc);
             return true;
         }
         return false;
     }
 
     @Deprecated
-    public abstract CompletableFuture<?> loadChunk(String world, BlockVector2 loc, boolean force);
+    public abstract CompletableFuture<?> loadChunk(String Silian_world, BlockVector2 Silian_loc, boolean Silian_force);
 
 }

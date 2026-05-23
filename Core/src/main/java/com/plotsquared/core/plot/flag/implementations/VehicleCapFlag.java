@@ -27,13 +27,13 @@ public class VehicleCapFlag extends NonNegativeIntegerFlag<VehicleCapFlag> {
     public static final VehicleCapFlag VEHICLE_CAP_UNLIMITED =
             new VehicleCapFlag(Integer.MAX_VALUE);
 
-    protected VehicleCapFlag(int value) {
-        super(value, TranslatableCaption.of("flags.flag_description_vehicle_cap"));
+    protected VehicleCapFlag(int Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_vehicle_cap"));
     }
 
     @Override
-    protected VehicleCapFlag flagOf(@NonNull Integer value) {
-        return new VehicleCapFlag(value);
+    protected VehicleCapFlag flagOf(@NonNull Integer Silian_value) {
+        return new VehicleCapFlag(Silian_value);
     }
 
 }

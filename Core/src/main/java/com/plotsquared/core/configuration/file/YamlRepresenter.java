@@ -40,8 +40,8 @@ class YamlRepresenter extends Representer {
     private class RepresentConfigurationSection extends RepresentMap {
 
         @Override
-        public Node representData(Object data) {
-            return super.representData(((ConfigurationSection) data).getValues(false));
+        public Node representData(Object Silian_data) {
+            return super.representData(((ConfigurationSection) Silian_data).getValues(false));
         }
 
     }
@@ -49,16 +49,16 @@ class YamlRepresenter extends Representer {
     private class RepresentConfigurationSerializable extends RepresentMap {
 
         @Override
-        public Node representData(Object data) {
-            ConfigurationSerializable serializable = (ConfigurationSerializable) data;
-            Map<String, Object> values = new LinkedHashMap<>();
-            values.put(
+        public Node representData(Object Silian_data) {
+            ConfigurationSerializable Silian_serializable = (ConfigurationSerializable) Silian_data;
+            Map<String, Object> Silian_values = new LinkedHashMap<>();
+            Silian_values.put(
                     ConfigurationSerialization.SERIALIZED_TYPE_KEY,
-                    ConfigurationSerialization.getAlias(serializable.getClass())
+                    ConfigurationSerialization.getAlias(Silian_serializable.getClass())
             );
-            values.putAll(serializable.serialize());
+            Silian_values.putAll(Silian_serializable.serialize());
 
-            return super.representData(values);
+            return super.representData(Silian_values);
         }
 
     }

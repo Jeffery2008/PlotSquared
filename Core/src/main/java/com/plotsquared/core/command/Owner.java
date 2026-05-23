@@ -62,163 +62,163 @@ public class Owner extends SetCommand {
     }
 
     @Override
-    public boolean set(final PlotPlayer<?> player, final Plot plot, String value) {
-        if (value == null || value.isEmpty()) {
-            player.sendMessage(
+    public boolean set(final PlotPlayer<?> Silian_player, final Plot Silian_plot, String Silian_value) {
+        if (Silian_value == null || Silian_value.isEmpty()) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot setowner <owner>")))
             );
             return false;
         }
-        @Nullable final UUID oldOwner = plot.getOwnerAbs();
-        Set<Plot> plots = plot.getConnectedPlots();
+        @Nullable final UUID oldOwner = Silian_plot.getOwnerAbs();
+        Set<Plot> Silian_plots = Silian_plot.getConnectedPlots();
 
-        final Consumer<UUID> uuidConsumer = uuid -> {
-            if (uuid == null && !value.equalsIgnoreCase("none") && !value.equalsIgnoreCase("null")
-                    && !value.equalsIgnoreCase("-")) {
-                player.sendMessage(
+        final Consumer<UUID> Silian_uuidConsumer = Silian_uuid -> {
+            if (Silian_uuid == null && !Silian_value.equalsIgnoreCase("none") && !Silian_value.equalsIgnoreCase("null")
+                    && !Silian_value.equalsIgnoreCase("-")) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.invalid_player"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(value)))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_value)))
                 );
                 return;
             }
-            PlotChangeOwnerEvent event = this.eventDispatcher.callOwnerChange(
-                    player,
-                    plot,
-                    plot.hasOwner() ? plot.getOwnerAbs() : null,
-                    uuid,
-                    plot.hasOwner()
+            PlotChangeOwnerEvent Silian_event = this.eventDispatcher.callOwnerChange(
+                    Silian_player,
+                    Silian_plot,
+                    Silian_plot.hasOwner() ? Silian_plot.getOwnerAbs() : null,
+                    Silian_uuid,
+                    Silian_plot.hasOwner()
             );
-            if (event.getEventResult() == Result.DENY) {
-                player.sendMessage(
+            if (Silian_event.getEventResult() == Result.DENY) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("events.event_denied"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("Owner change")))
                 );
                 return;
             }
-            uuid = event.getNewOwner();
-            boolean force = event.getEventResult() == Result.FORCE;
-            if (uuid == null) {
-                if (!force && !player.hasPermission(
+            Silian_uuid = Silian_event.getNewOwner();
+            boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+            if (Silian_uuid == null) {
+                if (!Silian_force && !Silian_player.hasPermission(
                         Permission.PERMISSION_ADMIN_COMMAND_SET_OWNER,
                         true
                 )) {
                     return;
                 }
-                PlotUnlinkEvent unlinkEvent = this.eventDispatcher.callUnlink(
-                        plot.getArea(),
-                        plot,
+                PlotUnlinkEvent Silian_unlinkEvent = this.eventDispatcher.callUnlink(
+                        Silian_plot.getArea(),
+                        Silian_plot,
                         false,
                         false,
                         PlotUnlinkEvent.REASON.NEW_OWNER
                 );
-                if (unlinkEvent.getEventResult() == Result.DENY) {
-                    player.sendMessage(
+                if (Silian_unlinkEvent.getEventResult() == Result.DENY) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("events.event_denied"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("Unlink on owner change")))
                     );
                     return;
                 }
-                if (plot.getPlotModificationManager().unlinkPlot(unlinkEvent.isCreateRoad(), unlinkEvent.isCreateRoad())) {
-                    eventDispatcher.callPostUnlink(plot, PlotUnlinkEvent.REASON.NEW_OWNER);
+                if (Silian_plot.getPlotModificationManager().unlinkPlot(Silian_unlinkEvent.isCreateRoad(), Silian_unlinkEvent.isCreateRoad())) {
+                    eventDispatcher.callPostUnlink(Silian_plot, PlotUnlinkEvent.REASON.NEW_OWNER);
                 }
-                Set<Plot> connected = plot.getConnectedPlots();
-                for (Plot current : connected) {
-                    current.unclaim();
-                    current.getPlotModificationManager().removeSign();
+                Set<Plot> Silian_connected = Silian_plot.getConnectedPlots();
+                for (Plot Silian_current : Silian_connected) {
+                    Silian_current.unclaim();
+                    Silian_current.getPlotModificationManager().removeSign();
                 }
-                eventDispatcher.callPostOwnerChange(player, plot, oldOwner);
-                player.sendMessage(TranslatableCaption.of("owner.set_owner"));
+                eventDispatcher.callPostOwnerChange(Silian_player, Silian_plot, oldOwner);
+                Silian_player.sendMessage(TranslatableCaption.of("owner.set_owner"));
                 return;
             }
-            final PlotPlayer<?> other = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-            if (plot.isOwner(uuid)) {
-                player.sendMessage(
+            final PlotPlayer<?> Silian_other = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+            if (Silian_plot.isOwner(Silian_uuid)) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("member.already_owner"),
-                        PlotSquared.platform().playerManager().getUsernameCaption(uuid)
-                                .thenApply(caption -> TagResolver.resolver(
+                        PlotSquared.platform().playerManager().getUsernameCaption(Silian_uuid)
+                                .thenApply(Silian_caption -> TagResolver.resolver(
                                 "player",
-                                Tag.inserting(caption.toComponent(player))
+                                Tag.inserting(Silian_caption.toComponent(Silian_player))
                         ))
                 );
                 return;
             }
-            if (!force && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_SET_OWNER)) {
-                if (other == null) {
-                    player.sendMessage(
+            if (!Silian_force && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_SET_OWNER)) {
+                if (Silian_other == null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("errors.invalid_player_offline"),
-                            PlotSquared.platform().playerManager().getUsernameCaption(uuid)
-                                    .thenApply(caption -> TagResolver.resolver(
+                            PlotSquared.platform().playerManager().getUsernameCaption(Silian_uuid)
+                                    .thenApply(Silian_caption -> TagResolver.resolver(
                                     "player",
-                                    Tag.inserting(caption.toComponent(player))
+                                    Tag.inserting(Silian_caption.toComponent(Silian_player))
                             ))
                     );
                     return;
                 }
-                int size = plots.size();
-                int currentPlots = (Settings.Limit.GLOBAL ?
-                        other.getPlotCount() :
-                        other.getPlotCount(plot.getWorldName())) + size;
-                try (final MetaDataAccess<Integer> metaDataAccess = player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_GRANTED_PLOTS)) {
-                    int grants;
-                    if (currentPlots >= other.getAllowedPlots()) {
-                        if (metaDataAccess.isPresent()) {
-                            grants = metaDataAccess.get().orElse(0);
-                            if (grants <= 0) {
-                                metaDataAccess.remove();
-                                player.sendMessage(TranslatableCaption.of("permission.cant_transfer_more_plots"));
+                int Silian_size = Silian_plots.size();
+                int Silian_currentPlots = (Settings.Limit.GLOBAL ?
+                        Silian_other.getPlotCount() :
+                        Silian_other.getPlotCount(Silian_plot.getWorldName())) + Silian_size;
+                try (final MetaDataAccess<Integer> Silian_metaDataAccess = Silian_player.accessPersistentMetaData(PlayerMetaDataKeys.PERSISTENT_GRANTED_PLOTS)) {
+                    int Silian_grants;
+                    if (Silian_currentPlots >= Silian_other.getAllowedPlots()) {
+                        if (Silian_metaDataAccess.isPresent()) {
+                            Silian_grants = Silian_metaDataAccess.get().orElse(0);
+                            if (Silian_grants <= 0) {
+                                Silian_metaDataAccess.remove();
+                                Silian_player.sendMessage(TranslatableCaption.of("permission.cant_transfer_more_plots"));
                                 return;
                             }
                         }
                     }
                 }
             }
-            final UUID finalUUID = uuid;
-            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(uuid, (finalName, throwable) -> {
-                final boolean removeDenied = plot.isDenied(finalUUID);
-                Runnable run = () -> {
-                    if (plot.setOwner(finalUUID, player)) {
-                        if (removeDenied) {
-                            plot.removeDenied(finalUUID);
+            final UUID Silian_finalUUID = Silian_uuid;
+            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(Silian_uuid, (Silian_finalName, Silian_throwable) -> {
+                final boolean Silian_removeDenied = Silian_plot.isDenied(Silian_finalUUID);
+                Runnable Silian_run = () -> {
+                    if (Silian_plot.setOwner(Silian_finalUUID, Silian_player)) {
+                        if (Silian_removeDenied) {
+                            Silian_plot.removeDenied(Silian_finalUUID);
                         }
-                        plot.getPlotModificationManager().setSign(finalName);
-                        player.sendMessage(TranslatableCaption.of("owner.set_owner"));
-                        eventDispatcher.callPostOwnerChange(player, plot, oldOwner);
-                        if (other != null) {
-                            other.sendMessage(
+                        Silian_plot.getPlotModificationManager().setSign(Silian_finalName);
+                        Silian_player.sendMessage(TranslatableCaption.of("owner.set_owner"));
+                        eventDispatcher.callPostOwnerChange(Silian_player, Silian_plot, oldOwner);
+                        if (Silian_other != null) {
+                            Silian_other.sendMessage(
                                     TranslatableCaption.of("owner.now_owner"),
                                     TagResolver.resolver(
                                             "plot",
-                                            Tag.inserting(Component.text(plot.getArea() + ";" + plot.getId()))
+                                            Tag.inserting(Component.text(Silian_plot.getArea() + ";" + Silian_plot.getId()))
                                     )
                             );
                         }
                     } else {
-                        player.sendMessage(TranslatableCaption.of("owner.set_owner_cancelled"));
+                        Silian_player.sendMessage(TranslatableCaption.of("owner.set_owner_cancelled"));
                     }
                 };
-                if (hasConfirmation(player)) {
-                    CmdConfirm.addPending(player, "/plot setowner " + value, run);
+                if (hasConfirmation(Silian_player)) {
+                    CmdConfirm.addPending(Silian_player, "/plot setowner " + Silian_value, Silian_run);
                 } else {
-                    TaskManager.runTask(run);
+                    TaskManager.runTask(Silian_run);
                 }
             });
         };
 
-        if (value.length() == 36) {
+        if (Silian_value.length() == 36) {
             try {
-                uuidConsumer.accept(UUID.fromString(value));
-            } catch (Exception ignored) {
+                Silian_uuidConsumer.accept(UUID.fromString(Silian_value));
+            } catch (Exception Silian_ignored) {
             }
         } else {
-            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(value, (uuid, throwable) -> uuidConsumer.accept(uuid));
+            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(Silian_value, (Silian_uuid, Silian_throwable) -> Silian_uuidConsumer.accept(Silian_uuid));
         }
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

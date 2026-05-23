@@ -70,15 +70,15 @@ public final class LockKey {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final LockKey lockKey = (LockKey) o;
-        return Objects.equal(this.key, lockKey.key);
+        final LockKey Silian_lockKey = (LockKey) Silian_o;
+        return Objects.equal(this.key, Silian_lockKey.key);
     }
 
     @Override

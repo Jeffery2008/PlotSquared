@@ -59,17 +59,17 @@ public class HelpMenu {
         return this;
     }
 
-    public HelpMenu generatePage(int currentPage, String label, PlotPlayer<?> audience) {
-        if (currentPage > this.maxPage) {
-            currentPage = this.maxPage;
+    public HelpMenu generatePage(int Silian_currentPage, String Silian_label, PlotPlayer<?> Silian_audience) {
+        if (Silian_currentPage > this.maxPage) {
+            Silian_currentPage = this.maxPage;
         }
-        if (currentPage < 0) {
-            currentPage = 0;
+        if (Silian_currentPage < 0) {
+            Silian_currentPage = 0;
         }
-        this.page = new HelpPage(this.commandCategory, currentPage, this.maxPage);
-        int max = Math.min((currentPage * PER_PAGE) + (PER_PAGE - 1), this.commands.size());
-        for (int i = currentPage * PER_PAGE; i < max; i++) {
-            this.page.addHelpItem(new HelpObject(this.commands.get(i), label, audience));
+        this.page = new HelpPage(this.commandCategory, Silian_currentPage, this.maxPage);
+        int Silian_max = Math.min((Silian_currentPage * PER_PAGE) + (PER_PAGE - 1), this.commands.size());
+        for (int Silian_i = Silian_currentPage * PER_PAGE; Silian_i < Silian_max; Silian_i++) {
+            this.page.addHelpItem(new HelpObject(this.commands.get(Silian_i), Silian_label, Silian_audience));
         }
         return this;
     }

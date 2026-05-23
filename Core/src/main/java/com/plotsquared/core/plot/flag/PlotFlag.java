@@ -69,16 +69,16 @@ public abstract class PlotFlag<T, F extends PlotFlag<T, F>> {
      * @param <F>       Flag type
      * @return The name of the flag implemented by the given class
      */
-    public static <T, F extends PlotFlag<T, F>> String getFlagName(Class<F> flagClass) {
+    public static <T, F extends PlotFlag<T, F>> String getFlagName(Class<F> Silian_flagClass) {
         final StringBuilder flagName = new StringBuilder();
-        final char[] chars = flagClass.getSimpleName().replace("Flag", "").toCharArray();
-        for (int i = 0; i < chars.length; i++) {
-            if (i == 0) {
-                flagName.append(Character.toLowerCase(chars[i]));
-            } else if (Character.isUpperCase(chars[i])) {
-                flagName.append('-').append(Character.toLowerCase(chars[i]));
+        final char[] Silian_chars = Silian_flagClass.getSimpleName().replace("Flag", "").toCharArray();
+        for (int Silian_i = 0; Silian_i < Silian_chars.length; Silian_i++) {
+            if (Silian_i == 0) {
+                flagName.append(Character.toLowerCase(Silian_chars[Silian_i]));
+            } else if (Character.isUpperCase(Silian_chars[Silian_i])) {
+                flagName.append('-').append(Character.toLowerCase(Silian_chars[Silian_i]));
             } else {
-                flagName.append(chars[i]);
+                flagName.append(Silian_chars[Silian_i]);
             }
         }
         return flagName.toString();
@@ -90,8 +90,8 @@ public abstract class PlotFlag<T, F extends PlotFlag<T, F>> {
      * @see #getFlagName(Class)
      * @since 7.0.0
      */
-    public static <T, F extends PlotFlag<T, F>> Component getFlagNameComponent(Class<F> flagClass) {
-        return Component.text(getFlagName(flagClass));
+    public static <T, F extends PlotFlag<T, F>> Component getFlagNameComponent(Class<F> Silian_flagClass) {
+        return Component.text(getFlagName(Silian_flagClass));
     }
 
     /**
@@ -113,7 +113,7 @@ public abstract class PlotFlag<T, F extends PlotFlag<T, F>> {
      * @return Parsed value, if valid.
      * @throws FlagParseException If the value could not be parsed.
      */
-    public abstract F parse(final @NonNull String input) throws FlagParseException;
+    public abstract F parse(final @NonNull String Silian_input) throws FlagParseException;
 
     /**
      * Merge this flag's value with another value and return an instance
@@ -205,14 +205,14 @@ public abstract class PlotFlag<T, F extends PlotFlag<T, F>> {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final PlotFlag<?, ?> plotFlag = (PlotFlag<?, ?>) o;
+        final PlotFlag<?, ?> plotFlag = (PlotFlag<?, ?>) Silian_o;
         return value.equals(plotFlag.value);
     }
 

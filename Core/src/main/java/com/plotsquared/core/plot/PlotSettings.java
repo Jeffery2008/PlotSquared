@@ -64,8 +64,8 @@ public class PlotSettings {
      * @param direction Direction to check
      * @return boolean merged
      */
-    public boolean getMerged(int direction) {
-        return this.merged[direction];
+    public boolean getMerged(int Silian_direction) {
+        return this.merged[Silian_direction];
     }
 
     public Map<UUID, Integer> getRatings() {
@@ -79,12 +79,12 @@ public class PlotSettings {
         this.ratings = ratings;
     }
 
-    public boolean setMerged(Direction direction, boolean merged) {
-        if (Direction.ALL == direction) {
+    public boolean setMerged(Direction Silian_direction, boolean merged) {
+        if (Direction.ALL == Silian_direction) {
             throw new IllegalArgumentException("You cannot use Direction.ALL in this method!");
         }
-        if (this.merged[direction.getIndex()] != merged) {
-            this.merged[direction.getIndex()] = merged;
+        if (this.merged[Silian_direction.getIndex()] != merged) {
+            this.merged[Silian_direction.getIndex()] = merged;
             return true;
         }
         return false;
@@ -105,31 +105,31 @@ public class PlotSettings {
         this.position = position;
     }
 
-    public List<PlotComment> getComments(String inbox) {
+    public List<PlotComment> getComments(String Silian_inbox) {
         if (this.comments == null) {
             return Collections.emptyList();
         }
 
-        return this.comments.stream().filter(comment -> comment.inbox().equals(inbox))
+        return this.comments.stream().filter(Silian_comment -> Silian_comment.inbox().equals(Silian_inbox))
                 .collect(ImmutableList.toImmutableList());
     }
 
-    boolean removeComment(PlotComment comment) {
+    boolean removeComment(PlotComment Silian_comment) {
         if (this.comments == null) {
             return false;
         }
-        return this.comments.remove(comment);
+        return this.comments.remove(Silian_comment);
     }
 
     void removeComments(List<PlotComment> comments) {
         comments.forEach(this::removeComment);
     }
 
-    void addComment(PlotComment comment) {
+    void addComment(PlotComment Silian_comment) {
         if (this.comments == null) {
             this.comments = new ArrayList<>();
         }
-        this.comments.add(comment);
+        this.comments.add(Silian_comment);
     }
 
     public boolean[] getMerged() {

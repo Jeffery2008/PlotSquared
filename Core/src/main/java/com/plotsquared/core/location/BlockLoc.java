@@ -46,28 +46,28 @@ public class BlockLoc {
         this.pitch = pitch;
     }
 
-    public static BlockLoc fromString(String string) {
-        if (string == null || "side".equalsIgnoreCase(string)) {
+    public static BlockLoc fromString(String Silian_string) {
+        if (Silian_string == null || "side".equalsIgnoreCase(Silian_string)) {
             return null;
-        } else if (StringMan.isEqualIgnoreCaseToAny(string, "center", "middle", "centre")) {
+        } else if (StringMan.isEqualIgnoreCaseToAny(Silian_string, "center", "middle", "centre")) {
             return MIDDLE;
         } else {
-            String[] parts = string.split(",");
+            String[] Silian_parts = Silian_string.split(",");
 
             float yaw;
             float pitch;
-            if (parts.length == 5) {
-                yaw = Float.parseFloat(parts[3]);
-                pitch = Float.parseFloat(parts[4]);
-            } else if (parts.length == 3) {
+            if (Silian_parts.length == 5) {
+                yaw = Float.parseFloat(Silian_parts[3]);
+                pitch = Float.parseFloat(Silian_parts[4]);
+            } else if (Silian_parts.length == 3) {
                 yaw = 0;
                 pitch = 0;
             } else {
                 return ZERO;
             }
-            int x = Integer.parseInt(parts[0]);
-            int y = Integer.parseInt(parts[1]);
-            int z = Integer.parseInt(parts[2]);
+            int x = Integer.parseInt(Silian_parts[0]);
+            int y = Integer.parseInt(Silian_parts[1]);
+            int z = Integer.parseInt(Silian_parts[2]);
 
             return new BlockLoc(x, y, z, yaw, pitch);
         }
@@ -75,28 +75,28 @@ public class BlockLoc {
 
     @Override
     public int hashCode() {
-        int prime = 31;
-        int result = 1;
-        result = prime * result + this.getX();
-        result = prime * result + this.getY();
-        result = prime * result + this.getZ();
-        return result;
+        int Silian_prime = 31;
+        int Silian_result = 1;
+        Silian_result = Silian_prime * Silian_result + this.getX();
+        Silian_result = Silian_prime * Silian_result + this.getY();
+        Silian_result = Silian_prime * Silian_result + this.getZ();
+        return Silian_result;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null) {
+        if (Silian_obj == null) {
             return this.getX() == 0 && this.getY() == 0 && this.getZ() == 0;
         }
-        if (getClass() != obj.getClass()) {
+        if (getClass() != Silian_obj.getClass()) {
             return false;
         }
-        BlockLoc other = (BlockLoc) obj;
-        return this.getX() == other.getX() && this.getY() == other.getY() && this.getZ() == other
-                .getZ() && this.getYaw() == other.getYaw() && this.getPitch() == other.getPitch();
+        BlockLoc Silian_other = (BlockLoc) Silian_obj;
+        return this.getX() == Silian_other.getX() && this.getY() == Silian_other.getY() && this.getZ() == Silian_other
+                .getZ() && this.getYaw() == Silian_other.getYaw() && this.getPitch() == Silian_other.getPitch();
     }
 
     @Override

@@ -70,200 +70,200 @@ public class Purge extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length == 0) {
-            sendUsage(player);
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length == 0) {
+            sendUsage(Silian_player);
             return false;
         }
 
-        String world = null;
-        PlotArea area = null;
-        PlotId id = null;
-        UUID owner = null;
-        UUID added = null;
-        boolean clear = false;
-        boolean unknown = false;
-        for (String arg : args) {
-            String[] split = arg.split(":");
-            if (split.length != 2) {
-                sendUsage(player);
+        String Silian_world = null;
+        PlotArea Silian_area = null;
+        PlotId Silian_id = null;
+        UUID Silian_owner = null;
+        UUID Silian_added = null;
+        boolean Silian_clear = false;
+        boolean Silian_unknown = false;
+        for (String Silian_arg : Silian_args) {
+            String[] Silian_split = Silian_arg.split(":");
+            if (Silian_split.length != 2) {
+                sendUsage(Silian_player);
                 return false;
             }
-            switch (split[0].toLowerCase()) {
-                case "world", "w" -> world = split[1];
+            switch (Silian_split[0].toLowerCase()) {
+                case "world", "w" -> Silian_world = Silian_split[1];
                 case "area", "a" -> {
-                    area = this.plotAreaManager.getPlotAreaByString(split[1]);
-                    if (area == null) {
-                        player.sendMessage(
+                    Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_split[1]);
+                    if (Silian_area == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.not_valid_plot_world"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(split[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_split[1])))
                         );
                         return false;
                     }
                 }
                 case "plotid", "id" -> {
                     try {
-                        id = PlotId.fromString(split[1]);
-                    } catch (IllegalArgumentException ignored) {
-                        player.sendMessage(
+                        Silian_id = PlotId.fromString(Silian_split[1]);
+                    } catch (IllegalArgumentException Silian_ignored) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("invalid.not_valid_plot_id"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(split[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_split[1])))
                         );
                         return false;
                     }
                 }
                 case "owner", "o" -> {
-                    UUIDMapping ownerMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(split[1]);
-                    if (ownerMapping == null) {
-                        player.sendMessage(
+                    UUIDMapping Silian_ownerMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(Silian_split[1]);
+                    if (Silian_ownerMapping == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(split[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_split[1])))
                         );
                         return false;
                     }
-                    owner = ownerMapping.uuid();
+                    Silian_owner = Silian_ownerMapping.uuid();
                 }
                 case "shared", "s" -> {
-                    UUIDMapping addedMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(split[1]);
-                    if (addedMapping == null) {
-                        player.sendMessage(
+                    UUIDMapping Silian_addedMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(Silian_split[1]);
+                    if (Silian_addedMapping == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(split[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_split[1])))
                         );
                         return false;
                     }
-                    added = addedMapping.uuid();
+                    Silian_added = Silian_addedMapping.uuid();
                 }
-                case "clear", "c", "delete", "d", "del" -> clear = Boolean.parseBoolean(split[1]);
-                case "unknown", "?", "u" -> unknown = Boolean.parseBoolean(split[1]);
+                case "clear", "c", "delete", "d", "del" -> Silian_clear = Boolean.parseBoolean(Silian_split[1]);
+                case "unknown", "?", "u" -> Silian_unknown = Boolean.parseBoolean(Silian_split[1]);
                 default -> {
-                    sendUsage(player);
+                    sendUsage(Silian_player);
                     return false;
                 }
             }
         }
-        final HashSet<Plot> toDelete = new HashSet<>();
-        for (Plot plot : PlotQuery.newQuery().whereBasePlot()) {
-            if (world != null && !plot.getWorldName().equalsIgnoreCase(world)) {
+        final HashSet<Plot> Silian_toDelete = new HashSet<>();
+        for (Plot Silian_plot : PlotQuery.newQuery().whereBasePlot()) {
+            if (Silian_world != null && !Silian_plot.getWorldName().equalsIgnoreCase(Silian_world)) {
                 continue;
             }
-            if (area != null && !plot.getArea().equals(area)) {
+            if (Silian_area != null && !Silian_plot.getArea().equals(Silian_area)) {
                 continue;
             }
-            if (id != null && !plot.getId().equals(id)) {
+            if (Silian_id != null && !Silian_plot.getId().equals(Silian_id)) {
                 continue;
             }
-            if (owner != null && !plot.isOwner(owner)) {
+            if (Silian_owner != null && !Silian_plot.isOwner(Silian_owner)) {
                 continue;
             }
-            if (added != null && !plot.isAdded(added)) {
+            if (Silian_added != null && !Silian_plot.isAdded(Silian_added)) {
                 continue;
             }
-            if (unknown) {
-                UUIDMapping uuidMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(plot.getOwner());
-                if (uuidMapping != null) {
+            if (Silian_unknown) {
+                UUIDMapping Silian_uuidMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(Silian_plot.getOwner());
+                if (Silian_uuidMapping != null) {
                     continue;
                 }
             }
-            toDelete.addAll(plot.getConnectedPlots());
+            Silian_toDelete.addAll(Silian_plot.getConnectedPlots());
         }
         if (PlotSquared.get().plots_tmp != null) {
-            for (Entry<String, HashMap<PlotId, Plot>> entry : PlotSquared.get().plots_tmp
+            for (Entry<String, HashMap<PlotId, Plot>> Silian_entry : PlotSquared.get().plots_tmp
                     .entrySet()) {
-                String worldName = entry.getKey();
-                if (world != null && !world.equalsIgnoreCase(worldName)) {
+                String Silian_worldName = Silian_entry.getKey();
+                if (Silian_world != null && !Silian_world.equalsIgnoreCase(Silian_worldName)) {
                     continue;
                 }
-                for (Entry<PlotId, Plot> entry2 : entry.getValue().entrySet()) {
-                    Plot plot = entry2.getValue();
-                    if (area != null && !plot.getArea().equals(area)) {
+                for (Entry<PlotId, Plot> Silian_entry2 : Silian_entry.getValue().entrySet()) {
+                    Plot Silian_plot = Silian_entry2.getValue();
+                    if (Silian_area != null && !Silian_plot.getArea().equals(Silian_area)) {
                         continue;
                     }
-                    if (id != null && !plot.getId().equals(id)) {
+                    if (Silian_id != null && !Silian_plot.getId().equals(Silian_id)) {
                         continue;
                     }
-                    if (owner != null && !plot.isOwner(owner)) {
+                    if (Silian_owner != null && !Silian_plot.isOwner(Silian_owner)) {
                         continue;
                     }
-                    if (added != null && !plot.isAdded(added)) {
+                    if (Silian_added != null && !Silian_plot.isAdded(Silian_added)) {
                         continue;
                     }
-                    if (unknown) {
-                        UUIDMapping addedMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(plot.getOwner());
-                        if (addedMapping != null) {
+                    if (Silian_unknown) {
+                        UUIDMapping Silian_addedMapping = PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(Silian_plot.getOwner());
+                        if (Silian_addedMapping != null) {
                             continue;
                         }
                     }
-                    toDelete.add(plot);
+                    Silian_toDelete.add(Silian_plot);
                 }
             }
         }
-        if (toDelete.isEmpty()) {
-            player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+        if (Silian_toDelete.isEmpty()) {
+            Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
             return false;
         }
-        String cmd =
-                "/plot purge " + StringMan.join(args, " ") + " (" + toDelete.size() + " plots)";
-        boolean finalClear = clear;
+        String Silian_cmd =
+                "/plot purge " + StringMan.join(Silian_args, " ") + " (" + Silian_toDelete.size() + " plots)";
+        boolean Silian_finalClear = Silian_clear;
         Runnable run = () -> {
             LOGGER.info("Calculating plots to purge, please wait...");
-            HashSet<Integer> ids = new HashSet<>();
-            Iterator<Plot> iterator = toDelete.iterator();
-            AtomicBoolean cleared = new AtomicBoolean(true);
-            Runnable runasync = new Runnable() {
+            HashSet<Integer> Silian_ids = new HashSet<>();
+            Iterator<Plot> Silian_iterator = Silian_toDelete.iterator();
+            AtomicBoolean Silian_cleared = new AtomicBoolean(true);
+            Runnable Silian_runasync = new Runnable() {
                 @Override
                 public void run() {
-                    while (iterator.hasNext() && cleared.get()) {
-                        cleared.set(false);
-                        Plot plot = iterator.next();
-                        if (plot.temp != Integer.MAX_VALUE) {
+                    while (Silian_iterator.hasNext() && Silian_cleared.get()) {
+                        Silian_cleared.set(false);
+                        Plot Silian_plot = Silian_iterator.next();
+                        if (Silian_plot.temp != Integer.MAX_VALUE) {
                             try {
-                                ids.add(plot.temp);
-                                if (finalClear) {
-                                    plot.getPlotModificationManager().clear(false, true, player,
-                                            () -> LOGGER.info("Plot {} cleared by purge", plot.getId())
+                                Silian_ids.add(Silian_plot.temp);
+                                if (Silian_finalClear) {
+                                    Silian_plot.getPlotModificationManager().clear(false, true, Silian_player,
+                                            () -> LOGGER.info("Plot {} cleared by purge", Silian_plot.getId())
                                     );
                                 } else {
-                                    plot.getPlotModificationManager().removeSign();
+                                    Silian_plot.getPlotModificationManager().removeSign();
                                 }
-                                plot.getArea().removePlot(plot.getId());
-                                for (PlotPlayer<?> pp : plot.getPlayersInPlot()) {
-                                    Purge.this.plotListener.plotEntry(pp, plot);
+                                Silian_plot.getArea().removePlot(Silian_plot.getId());
+                                for (PlotPlayer<?> Silian_pp : Silian_plot.getPlayersInPlot()) {
+                                    Purge.this.plotListener.plotEntry(Silian_pp, Silian_plot);
                                 }
-                            } catch (NullPointerException e) {
+                            } catch (NullPointerException Silian_e) {
                                 LOGGER.error("NullPointer during purge detected. This is likely"
-                                        + " because you are deleting a world that has been removed", e);
+                                        + " because you are deleting a world that has been removed", Silian_e);
                             }
                         }
-                        cleared.set(true);
+                        Silian_cleared.set(true);
                     }
-                    if (iterator.hasNext()) {
+                    if (Silian_iterator.hasNext()) {
                         TaskManager.runTaskAsync(this);
                     } else {
                         TaskManager.runTask(() -> {
-                            DBFunc.purgeIds(ids);
-                            player.sendMessage(
+                            DBFunc.purgeIds(Silian_ids);
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("purge.purge_success"),
                                     TagResolver.resolver(
                                             "amount",
-                                            Tag.inserting(Component.text(ids.size() + "/" + toDelete.size()))
+                                            Tag.inserting(Component.text(Silian_ids.size() + "/" + Silian_toDelete.size()))
                                     )
                             );
                         });
                     }
                 }
             };
-            TaskManager.runTaskAsync(runasync);
+            TaskManager.runTaskAsync(Silian_runasync);
         };
-        if (hasConfirmation(player)) {
-            if (unknown) {
+        if (hasConfirmation(Silian_player)) {
+            if (Silian_unknown) {
                 if (Settings.UUID.BACKGROUND_CACHING_ENABLED) {
-                    player.sendMessage(TranslatableCaption.of("purge.confirm_purge_unknown_bg_enabled"));
+                    Silian_player.sendMessage(TranslatableCaption.of("purge.confirm_purge_unknown_bg_enabled"));
                 } else {
-                    player.sendMessage(TranslatableCaption.of("purge.confirm_purge_unknown_bg_disabled"));
+                    Silian_player.sendMessage(TranslatableCaption.of("purge.confirm_purge_unknown_bg_disabled"));
                 }
             }
-            CmdConfirm.addPending(player, cmd, run);
+            CmdConfirm.addPending(Silian_player, Silian_cmd, run);
         } else {
             run.run();
         }

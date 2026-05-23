@@ -45,9 +45,9 @@ public final class PlotFlagUtil {
      * @since 6.10.4
      */
     public static <T> boolean isAreaRoadFlagsAndFlagEquals(
-            PlotArea area, final Class<? extends PlotFlag<T, ?>> flagClass, T value
+            PlotArea Silian_area, final Class<? extends PlotFlag<T, ?>> Silian_flagClass, T Silian_value
     ) {
-        return area.isRoadFlags() && Objects.equals(area.getRoadFlag(flagClass), value);
+        return Silian_area.isRoadFlags() && Objects.equals(Silian_area.getRoadFlag(Silian_flagClass), Silian_value);
     }
 
 }

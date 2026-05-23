@@ -27,13 +27,13 @@ public class CoralDryFlag extends BooleanFlag<CoralDryFlag> {
     public static final CoralDryFlag CORAL_DRY_TRUE = new CoralDryFlag(true);
     public static final CoralDryFlag CORAL_DRY_FALSE = new CoralDryFlag(false);
 
-    private CoralDryFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_coral_dry"));
+    private CoralDryFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_coral_dry"));
     }
 
     @Override
-    protected CoralDryFlag flagOf(@NonNull Boolean value) {
-        return value ? CORAL_DRY_TRUE : CORAL_DRY_FALSE;
+    protected CoralDryFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? CORAL_DRY_TRUE : CORAL_DRY_FALSE;
     }
 
 }

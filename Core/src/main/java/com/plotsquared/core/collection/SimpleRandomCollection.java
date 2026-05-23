@@ -28,23 +28,23 @@ public class SimpleRandomCollection<E> extends RandomCollection<E> {
     private final NavigableMap<Double, E> map = new TreeMap<>();
     private double total = 0;
 
-    public SimpleRandomCollection(Map<E, Double> weights, Random random) {
-        super(weights, random);
-        for (Map.Entry<E, Double> entry : weights.entrySet()) {
-            add(entry.getValue(), entry.getKey());
+    public SimpleRandomCollection(Map<E, Double> Silian_weights, Random Silian_random) {
+        super(Silian_weights, Silian_random);
+        for (Map.Entry<E, Double> Silian_entry : Silian_weights.entrySet()) {
+            add(Silian_entry.getValue(), Silian_entry.getKey());
         }
     }
 
-    public void add(double weight, E result) {
-        if (weight <= 0) {
+    public void add(double Silian_weight, E Silian_result) {
+        if (Silian_weight <= 0) {
             return;
         }
-        total += weight;
-        map.put(total, result);
+        total += Silian_weight;
+        map.put(total, Silian_result);
     }
 
     public E next() {
-        return map.ceilingEntry(random.nextDouble()).getValue();
+        return map.ceilingEntry(Silian_random.nextDouble()).getValue();
     }
 
 }

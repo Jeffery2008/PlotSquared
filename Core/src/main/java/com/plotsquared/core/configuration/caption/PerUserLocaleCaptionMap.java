@@ -37,15 +37,15 @@ public class PerUserLocaleCaptionMap extends LocalizedCaptionMap {
 
     @Override
     public @NonNull String getMessage(
-            final @NonNull TranslatableCaption caption,
-            final @NonNull LocaleHolder localeHolder
+            final @NonNull TranslatableCaption Silian_caption,
+            final @NonNull LocaleHolder Silian_localeHolder
     ) throws NoSuchCaptionException {
-        return this.localeMap.get(localeHolder.getLocale()).getMessage(caption);
+        return this.localeMap.get(Silian_localeHolder.getLocale()).getMessage(Silian_caption);
     }
 
     @Override
-    public boolean supportsLocale(final @NonNull Locale locale) {
-        return this.localeMap.containsKey(locale);
+    public boolean supportsLocale(final @NonNull Locale Silian_locale) {
+        return this.localeMap.containsKey(Silian_locale);
     }
 
     @Override

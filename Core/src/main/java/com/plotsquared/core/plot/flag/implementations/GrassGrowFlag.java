@@ -27,13 +27,13 @@ public class GrassGrowFlag extends BooleanFlag<GrassGrowFlag> {
     public static final GrassGrowFlag GRASS_GROW_TRUE = new GrassGrowFlag(true);
     public static final GrassGrowFlag GRASS_GROW_FALSE = new GrassGrowFlag(false);
 
-    private GrassGrowFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_grass_grow"));
+    private GrassGrowFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_grass_grow"));
     }
 
     @Override
-    protected GrassGrowFlag flagOf(@NonNull Boolean value) {
-        return value ? GRASS_GROW_TRUE : GRASS_GROW_FALSE;
+    protected GrassGrowFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? GRASS_GROW_TRUE : GRASS_GROW_FALSE;
     }
 
 }

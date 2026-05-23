@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeoutException;
 
 @CommandDeclaration(command = "alias",
-        permission = "plots.alias",
+        Silian_permission = "plots.alias",
         usage = "/plot alias <set | remove> <alias>",
         aliases = {"setalias", "sa", "name", "rename", "setname", "seta", "nameplot"},
         category = CommandCategory.SETTINGS,
@@ -51,47 +51,47 @@ public class Alias extends SubCommand {
     };
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
 
-        if (args.length == 0) {
-            sendUsage(player);
+        if (Silian_args.length == 0) {
+            sendUsage(Silian_player);
             return false;
         }
 
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
 
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
             return false;
         }
 
-        boolean result = false;
+        boolean Silian_result = false;
 
-        boolean owner = plot.isOwner(player.getUUID());
-        boolean permission;
-        boolean admin;
-        switch (args[0].toLowerCase()) {
+        boolean Silian_owner = Silian_plot.isOwner(Silian_player.getUUID());
+        boolean Silian_permission;
+        boolean Silian_admin;
+        switch (Silian_args[0].toLowerCase()) {
             case "set" -> {
-                if (args.length != 2) {
-                    sendUsage(player);
+                if (Silian_args.length != 2) {
+                    sendUsage(Silian_player);
                     return false;
                 }
-                permission = isPermitted(player, Permission.PERMISSION_ALIAS_SET);
-                admin = isPermitted(player, Permission.PERMISSION_ADMIN_ALIAS_SET);
-                if (!admin && !owner) {
-                    player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+                Silian_permission = isPermitted(Silian_player, Permission.PERMISSION_ALIAS_SET);
+                Silian_admin = isPermitted(Silian_player, Permission.PERMISSION_ADMIN_ALIAS_SET);
+                if (!Silian_admin && !Silian_owner) {
+                    Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
                     return false;
                 }
-                if (permission) { // is either admin or owner
-                    setAlias(player, plot, args[1]);
+                if (Silian_permission) { // is either admin or owner
+                    setAlias(Silian_player, Silian_plot, Silian_args[1]);
                     return true;
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -101,16 +101,16 @@ public class Alias extends SubCommand {
                 }
             }
             case "remove" -> {
-                permission = isPermitted(player, Permission.PERMISSION_ALIAS_REMOVE);
-                admin = isPermitted(player, Permission.PERMISSION_ADMIN_ALIAS_REMOVE);
-                if (!admin && !owner) {
-                    player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+                Silian_permission = isPermitted(Silian_player, Permission.PERMISSION_ALIAS_REMOVE);
+                Silian_admin = isPermitted(Silian_player, Permission.PERMISSION_ADMIN_ALIAS_REMOVE);
+                if (!Silian_admin && !Silian_owner) {
+                    Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
                     return false;
                 }
-                if (permission) {
-                    result = removeAlias(player, plot);
+                if (Silian_permission) {
+                    Silian_result = removeAlias(Silian_player, Silian_plot);
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -120,91 +120,91 @@ public class Alias extends SubCommand {
                 }
             }
             default -> {
-                sendUsage(player);
-                result = false;
+                sendUsage(Silian_player);
+                Silian_result = false;
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        final List<Command> commands = new ArrayList<>(2);
-        if (args.length == 1) {
-            if ("set".startsWith(args[0])) {
-                commands.add(SET_COMMAND);
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        final List<Command> Silian_commands = new ArrayList<>(2);
+        if (Silian_args.length == 1) {
+            if ("set".startsWith(Silian_args[0])) {
+                Silian_commands.add(SET_COMMAND);
             }
-            if ("remove".startsWith(args[0])) {
-                commands.add(REMOVE_COMMAND);
+            if ("remove".startsWith(Silian_args[0])) {
+                Silian_commands.add(REMOVE_COMMAND);
             }
-            return commands;
+            return Silian_commands;
         }
         return Collections.emptySet();
     }
 
-    private void setAlias(PlotPlayer<?> player, Plot plot, String alias) {
-        if (alias.isEmpty()) {
-            sendUsage(player);
-        } else if (alias.length() >= 50) {
-            player.sendMessage(TranslatableCaption.of("alias.alias_too_long"));
-        } else if (MathMan.isInteger(alias)) {
-            player.sendMessage(TranslatableCaption.of("flag.not_valid_value")); // TODO this is obviously wrong
+    private void setAlias(PlotPlayer<?> Silian_player, Plot Silian_plot, String Silian_alias) {
+        if (Silian_alias.isEmpty()) {
+            sendUsage(Silian_player);
+        } else if (Silian_alias.length() >= 50) {
+            Silian_player.sendMessage(TranslatableCaption.of("alias.alias_too_long"));
+        } else if (MathMan.isInteger(Silian_alias)) {
+            Silian_player.sendMessage(TranslatableCaption.of("flag.not_valid_value")); // TODO this is obviously wrong
         } else {
-            if (PlotQuery.newQuery().inArea(plot.getArea())
-                    .withAlias(alias)
+            if (PlotQuery.newQuery().inArea(Silian_plot.getArea())
+                    .withAlias(Silian_alias)
                     .anyMatch()) {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("alias.alias_is_taken"),
-                        TagResolver.resolver("alias", Tag.inserting(Component.text(alias)))
+                        TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_alias)))
                 );
                 return;
             }
             if (Settings.UUID.OFFLINE) {
-                plot.setAlias(alias);
-                player.sendMessage(
+                Silian_plot.setAlias(Silian_alias);
+                Silian_player.sendMessage(
                         TranslatableCaption.of("alias.alias_set_to"),
-                        TagResolver.resolver("alias", Tag.inserting(Component.text(alias)))
+                        TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_alias)))
                 );
                 return;
             }
-            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(alias, ((uuid, throwable) -> {
-                if (throwable instanceof TimeoutException) {
-                    player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-                } else if (uuid != null) {
-                    player.sendMessage(
+            PlotSquared.get().getImpromptuUUIDPipeline().getSingle(Silian_alias, ((Silian_uuid, Silian_throwable) -> {
+                if (Silian_throwable instanceof TimeoutException) {
+                    Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+                } else if (Silian_uuid != null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("alias.alias_is_taken"),
-                            TagResolver.resolver("alias", Tag.inserting(Component.text(alias)))
+                            TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_alias)))
                     );
                 } else {
-                    plot.setAlias(alias);
-                    player.sendMessage(
+                    Silian_plot.setAlias(Silian_alias);
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("alias.alias_set_to"),
-                            TagResolver.resolver("alias", Tag.inserting(Component.text(alias)))
+                            TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_alias)))
                     );
                 }
             }));
         }
     }
 
-    private boolean removeAlias(PlotPlayer<?> player, Plot plot) {
-        String alias = plot.getAlias();
-        if (!plot.getAlias().isEmpty()) {
-            player.sendMessage(
+    private boolean removeAlias(PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        String Silian_alias = Silian_plot.getAlias();
+        if (!Silian_plot.getAlias().isEmpty()) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("alias.alias_removed"),
-                    TagResolver.resolver("alias", Tag.inserting(Component.text(alias)))
+                    TagResolver.resolver("alias", Tag.inserting(Component.text(Silian_alias)))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("alias.no_alias_set")
             );
         }
-        plot.setAlias(null);
+        Silian_plot.setAlias(null);
         return true;
     }
 
-    private boolean isPermitted(PlotPlayer<?> player, Permission permission) {
-        return player.hasPermission(permission);
+    private boolean isPermitted(PlotPlayer<?> Silian_player, Permission Silian_permission) {
+        return Silian_player.hasPermission(Silian_permission);
     }
 
 }

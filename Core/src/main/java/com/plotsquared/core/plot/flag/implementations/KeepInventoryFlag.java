@@ -27,13 +27,13 @@ public class KeepInventoryFlag extends BooleanFlag<KeepInventoryFlag> {
     public static final KeepInventoryFlag KEEP_INVENTORY_TRUE = new KeepInventoryFlag(true);
     public static final KeepInventoryFlag KEEP_INVENTORY_FALSE = new KeepInventoryFlag(false);
 
-    private KeepInventoryFlag(final boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_keep_inventory"));
+    private KeepInventoryFlag(final boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_keep_inventory"));
     }
 
     @Override
-    protected KeepInventoryFlag flagOf(final @NonNull Boolean value) {
-        return value ? KEEP_INVENTORY_TRUE : KEEP_INVENTORY_FALSE;
+    protected KeepInventoryFlag flagOf(final @NonNull Boolean Silian_value) {
+        return Silian_value ? KEEP_INVENTORY_TRUE : KEEP_INVENTORY_FALSE;
     }
 
 }

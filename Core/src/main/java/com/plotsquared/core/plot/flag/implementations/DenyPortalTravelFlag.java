@@ -27,13 +27,13 @@ public class DenyPortalTravelFlag extends BooleanFlag<DenyPortalTravelFlag> {
     public static final DenyPortalTravelFlag DENY_PORTAL_TRAVEL_TRUE = new DenyPortalTravelFlag(true);
     public static final DenyPortalTravelFlag DENY_PORTAL_TRAVEL_FALSE = new DenyPortalTravelFlag(false);
 
-    private DenyPortalTravelFlag(final boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_deny_portal_travel"));
+    private DenyPortalTravelFlag(final boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_deny_portal_travel"));
     }
 
     @Override
-    protected DenyPortalTravelFlag flagOf(final @NonNull Boolean value) {
-        return value ? DENY_PORTAL_TRAVEL_TRUE : DENY_PORTAL_TRAVEL_FALSE;
+    protected DenyPortalTravelFlag flagOf(final @NonNull Boolean Silian_value) {
+        return Silian_value ? DENY_PORTAL_TRAVEL_TRUE : DENY_PORTAL_TRAVEL_FALSE;
     }
 
 }

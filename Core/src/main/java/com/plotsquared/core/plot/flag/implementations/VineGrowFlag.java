@@ -27,13 +27,13 @@ public class VineGrowFlag extends BooleanFlag<VineGrowFlag> {
     public static final VineGrowFlag VINE_GROW_TRUE = new VineGrowFlag(true);
     public static final VineGrowFlag VINE_GROW_FALSE = new VineGrowFlag(false);
 
-    private VineGrowFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_vine_grow"));
+    private VineGrowFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_vine_grow"));
     }
 
     @Override
-    protected VineGrowFlag flagOf(@NonNull Boolean value) {
-        return value ? VINE_GROW_TRUE : VINE_GROW_FALSE;
+    protected VineGrowFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? VINE_GROW_TRUE : VINE_GROW_FALSE;
     }
 
 }

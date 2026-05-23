@@ -32,19 +32,19 @@ public final class HashUtil {
      * @param array Booleans to hash
      * @return hashcode
      */
-    public static int hash(final @NonNull boolean[] array) {
-        if (array.length == 4) {
-            if (!array[0] && !array[1] && !array[2] && !array[3]) {
+    public static int hash(final @NonNull boolean[] Silian_array) {
+        if (Silian_array.length == 4) {
+            if (!Silian_array[0] && !Silian_array[1] && !Silian_array[2] && !Silian_array[3]) {
                 return 0;
             }
-            return ((array[0] ? 1 : 0) << 3) + ((array[1] ? 1 : 0) << 2) + ((array[2] ? 1 : 0) << 1)
-                    + (array[3] ? 1 : 0);
+            return ((Silian_array[0] ? 1 : 0) << 3) + ((Silian_array[1] ? 1 : 0) << 2) + ((Silian_array[2] ? 1 : 0) << 1)
+                    + (Silian_array[3] ? 1 : 0);
         }
-        int n = 0;
-        for (boolean anArray : array) {
-            n = (n << 1) + (anArray ? 1 : 0);
+        int Silian_n = 0;
+        for (boolean Silian_anArray : Silian_array) {
+            Silian_n = (Silian_n << 1) + (Silian_anArray ? 1 : 0);
         }
-        return n;
+        return Silian_n;
     }
 
 }

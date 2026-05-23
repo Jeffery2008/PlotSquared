@@ -76,36 +76,36 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
     private boolean noGravity;
 
     @SuppressWarnings("deprecation") // Deprecation exists since 1.20, while we support 1.16 onwards
-    public ReplicatingEntityWrapper(Entity entity, short depth) {
-        super(entity);
+    public ReplicatingEntityWrapper(Entity Silian_entity, short depth) {
+        super(Silian_entity);
 
-        this.hash = entity.getEntityId();
+        this.hash = Silian_entity.getEntityId();
         this.depth = depth;
 
         if (depth == 0) {
             return;
         }
-        List<Entity> passengers = entity.getPassengers();
-        if (passengers.size() > 0) {
-            this.base.passenger = new ReplicatingEntityWrapper(passengers.get(0), depth);
+        List<Entity> Silian_passengers = Silian_entity.getPassengers();
+        if (Silian_passengers.size() > 0) {
+            this.base.passenger = new ReplicatingEntityWrapper(Silian_passengers.get(0), depth);
         }
-        this.base.fall = entity.getFallDistance();
-        this.base.fire = (short) entity.getFireTicks();
-        this.base.age = entity.getTicksLived();
-        Vector velocity = entity.getVelocity();
-        this.base.vX = velocity.getX();
-        this.base.vY = velocity.getY();
-        this.base.vZ = velocity.getZ();
+        this.base.fall = Silian_entity.getFallDistance();
+        this.base.fire = (short) Silian_entity.getFireTicks();
+        this.base.age = Silian_entity.getTicksLived();
+        Vector Silian_velocity = Silian_entity.getVelocity();
+        this.base.vX = Silian_velocity.getX();
+        this.base.vY = Silian_velocity.getY();
+        this.base.vZ = Silian_velocity.getZ();
         if (depth == 1) {
             return;
         }
-        if (!entity.hasGravity()) {
+        if (!Silian_entity.hasGravity()) {
             this.noGravity = true;
         }
-        switch (entity.getType().toString()) {
+        switch (Silian_entity.getType().toString()) {
             case "BOAT" -> {
-                Boat boat = (Boat) entity;
-                this.dataByte = getOrdinal(TreeSpecies.values(), boat.getWoodType());
+                Boat Silian_boat = (Boat) Silian_entity;
+                this.dataByte = getOrdinal(TreeSpecies.values(), Silian_boat.getWoodType());
                 return;
             }
             case "ARROW", "EGG", "ENDER_CRYSTAL", "ENDER_PEARL", "ENDER_SIGNAL", "EXPERIENCE_ORB", "FALLING_BLOCK", "FIREBALL",
@@ -118,44 +118,44 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
             }
             // MISC //
             case "DROPPED_ITEM" -> {
-                Item item = (Item) entity;
-                this.stack = item.getItemStack();
+                Item Silian_item = (Item) Silian_entity;
+                this.stack = Silian_item.getItemStack();
                 return;
             }
             case "ITEM_FRAME" -> {
                 this.x = Math.floor(this.getX());
                 this.y = Math.floor(this.getY());
                 this.z = Math.floor(this.getZ());
-                ItemFrame itemFrame = (ItemFrame) entity;
-                this.dataByte = getOrdinal(Rotation.values(), itemFrame.getRotation());
-                this.stack = itemFrame.getItem().clone();
+                ItemFrame Silian_itemFrame = (ItemFrame) Silian_entity;
+                this.dataByte = getOrdinal(Rotation.values(), Silian_itemFrame.getRotation());
+                this.stack = Silian_itemFrame.getItem().clone();
                 return;
             }
             case "PAINTING" -> {
                 this.x = Math.floor(this.getX());
                 this.y = Math.floor(this.getY());
                 this.z = Math.floor(this.getZ());
-                Painting painting = (Painting) entity;
-                Art art = painting.getArt();
-                this.dataByte = getOrdinal(BlockFace.values(), painting.getFacing());
-                int h = art.getBlockHeight();
-                if (h % 2 == 0) {
+                Painting Silian_painting = (Painting) Silian_entity;
+                Art Silian_art = Silian_painting.getArt();
+                this.dataByte = getOrdinal(BlockFace.values(), Silian_painting.getFacing());
+                int Silian_h = Silian_art.getBlockHeight();
+                if (Silian_h % 2 == 0) {
                     this.y -= 1;
                 }
-                this.dataString = art.name();
+                this.dataString = Silian_art.name();
                 return;
             }
             // END MISC //
             // INVENTORY HOLDER //
             case "MINECART_CHEST", "MINECART_HOPPER" -> {
-                storeInventory((InventoryHolder) entity);
+                storeInventory((InventoryHolder) Silian_entity);
                 return;
             }
             // START LIVING ENTITY //
             // START AGEABLE //
             // START TAMEABLE //
             case "HORSE", "DONKEY", "LLAMA", "MULE", "SKELETON_HORSE" -> {
-                AbstractHorse horse = (AbstractHorse) entity;
+                AbstractHorse horse = (AbstractHorse) Silian_entity;
                 this.horse = new HorseStats();
                 this.horse.jump = horse.getJumpStrength();
                 if (horse instanceof ChestedHorse horse1) {
@@ -173,69 +173,69 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
             }
             // END INVENTORY HOLDER //
             case "WOLF", "OCELOT" -> {
-                storeTameable((Tameable) entity);
-                storeBreedable((Breedable) entity);
-                storeLiving((LivingEntity) entity);
+                storeTameable((Tameable) Silian_entity);
+                storeBreedable((Breedable) Silian_entity);
+                storeLiving((LivingEntity) Silian_entity);
                 return;
             }
             // END TAMEABLE //
             //todo fix sheep
             case "SHEEP" -> {
-                Sheep sheep = (Sheep) entity;
-                if (sheep.isSheared()) {
+                Sheep Silian_sheep = (Sheep) Silian_entity;
+                if (Silian_sheep.isSheared()) {
                     this.dataByte = (byte) 1;
                 } else {
                     this.dataByte = (byte) 0;
                 }
-                this.dataByte2 = sheep.getColor().getDyeData();
-                storeBreedable(sheep);
-                storeLiving(sheep);
+                this.dataByte2 = Silian_sheep.getColor().getDyeData();
+                storeBreedable(Silian_sheep);
+                storeLiving(Silian_sheep);
                 return;
             }
             case "VILLAGER", "CHICKEN", "COW", "MUSHROOM_COW", "PIG", "TURTLE", "POLAR_BEAR" -> {
-                storeBreedable((Breedable) entity);
-                storeLiving((LivingEntity) entity);
+                storeBreedable((Breedable) Silian_entity);
+                storeLiving((LivingEntity) Silian_entity);
                 return;
             }
             case "RABBIT" -> {
-                this.dataByte = getOrdinal(Rabbit.Type.values(), ((Rabbit) entity).getRabbitType());
-                storeBreedable((Breedable) entity);
-                storeLiving((LivingEntity) entity);
+                this.dataByte = getOrdinal(Rabbit.Type.values(), ((Rabbit) Silian_entity).getRabbitType());
+                storeBreedable((Breedable) Silian_entity);
+                storeLiving((LivingEntity) Silian_entity);
                 return;
             }
             // END AGEABLE //
             case "ARMOR_STAND" -> {
-                ArmorStand stand = (ArmorStand) entity;
+                ArmorStand stand = (ArmorStand) Silian_entity;
                 this.inventory =
                         new ItemStack[]{stand.getItemInHand().clone(), stand.getHelmet().clone(),
                                 stand.getChestplate().clone(), stand.getLeggings().clone(),
                                 stand.getBoots().clone()};
                 storeLiving(stand);
                 this.stand = new ArmorStandStats();
-                EulerAngle head = stand.getHeadPose();
-                this.stand.head[0] = (float) head.getX();
-                this.stand.head[1] = (float) head.getY();
-                this.stand.head[2] = (float) head.getZ();
-                EulerAngle body = stand.getBodyPose();
-                this.stand.body[0] = (float) body.getX();
-                this.stand.body[1] = (float) body.getY();
-                this.stand.body[2] = (float) body.getZ();
-                EulerAngle leftLeg = stand.getLeftLegPose();
-                this.stand.leftLeg[0] = (float) leftLeg.getX();
-                this.stand.leftLeg[1] = (float) leftLeg.getY();
-                this.stand.leftLeg[2] = (float) leftLeg.getZ();
-                EulerAngle rightLeg = stand.getRightLegPose();
-                this.stand.rightLeg[0] = (float) rightLeg.getX();
-                this.stand.rightLeg[1] = (float) rightLeg.getY();
-                this.stand.rightLeg[2] = (float) rightLeg.getZ();
-                EulerAngle leftArm = stand.getLeftArmPose();
-                this.stand.leftArm[0] = (float) leftArm.getX();
-                this.stand.leftArm[1] = (float) leftArm.getY();
-                this.stand.leftArm[2] = (float) leftArm.getZ();
-                EulerAngle rightArm = stand.getRightArmPose();
-                this.stand.rightArm[0] = (float) rightArm.getX();
-                this.stand.rightArm[1] = (float) rightArm.getY();
-                this.stand.rightArm[2] = (float) rightArm.getZ();
+                EulerAngle Silian_head = stand.getHeadPose();
+                this.stand.head[0] = (float) Silian_head.getX();
+                this.stand.head[1] = (float) Silian_head.getY();
+                this.stand.head[2] = (float) Silian_head.getZ();
+                EulerAngle Silian_body = stand.getBodyPose();
+                this.stand.body[0] = (float) Silian_body.getX();
+                this.stand.body[1] = (float) Silian_body.getY();
+                this.stand.body[2] = (float) Silian_body.getZ();
+                EulerAngle Silian_leftLeg = stand.getLeftLegPose();
+                this.stand.leftLeg[0] = (float) Silian_leftLeg.getX();
+                this.stand.leftLeg[1] = (float) Silian_leftLeg.getY();
+                this.stand.leftLeg[2] = (float) Silian_leftLeg.getZ();
+                EulerAngle Silian_rightLeg = stand.getRightLegPose();
+                this.stand.rightLeg[0] = (float) Silian_rightLeg.getX();
+                this.stand.rightLeg[1] = (float) Silian_rightLeg.getY();
+                this.stand.rightLeg[2] = (float) Silian_rightLeg.getZ();
+                EulerAngle Silian_leftArm = stand.getLeftArmPose();
+                this.stand.leftArm[0] = (float) Silian_leftArm.getX();
+                this.stand.leftArm[1] = (float) Silian_leftArm.getY();
+                this.stand.leftArm[2] = (float) Silian_leftArm.getZ();
+                EulerAngle Silian_rightArm = stand.getRightArmPose();
+                this.stand.rightArm[0] = (float) Silian_rightArm.getX();
+                this.stand.rightArm[1] = (float) Silian_rightArm.getY();
+                this.stand.rightArm[2] = (float) Silian_rightArm.getZ();
                 if (stand.hasArms()) {
                     this.stand.arms = true;
                 }
@@ -254,7 +254,7 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
                 return;
             }
             case "BAT" -> {
-                if (((Bat) entity).isAwake()) {
+                if (((Bat) Silian_entity).isAwake()) {
                     this.dataByte = (byte) 1;
                 } else {
                     this.dataByte = (byte) 0;
@@ -262,31 +262,31 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
                 return;
             }
             case "ENDER_DRAGON" -> {
-                EnderDragon entity1 = (EnderDragon) entity;
-                this.dataByte = (byte) entity1.getPhase().ordinal();
+                EnderDragon Silian_entity1 = (EnderDragon) Silian_entity;
+                this.dataByte = (byte) Silian_entity1.getPhase().ordinal();
                 return;
             }
             case "SKELETON", "WITHER_SKELETON", "GUARDIAN", "ELDER_GUARDIAN", "GHAST", "MAGMA_CUBE", "SQUID", "PIG_ZOMBIE", "HOGLIN",
                     "ZOMBIFIED_PIGLIN", "PIGLIN", "PIGLIN_BRUTE", "ZOMBIE", "WITHER", "WITCH", "SPIDER", "CAVE_SPIDER", "SILVERFISH",
                     "GIANT", "ENDERMAN", "CREEPER", "BLAZE", "SHULKER", "SNOWMAN" -> {
-                storeLiving((LivingEntity) entity);
+                storeLiving((LivingEntity) Silian_entity);
                 return;
             }
             case "IRON_GOLEM" -> {
-                if (((IronGolem) entity).isPlayerCreated()) {
+                if (((IronGolem) Silian_entity).isPlayerCreated()) {
                     this.dataByte = (byte) 1;
                 } else {
                     this.dataByte = (byte) 0;
                 }
-                storeLiving((LivingEntity) entity);
+                storeLiving((LivingEntity) Silian_entity);
             }
             // END LIVING //
         }
     }
 
     @Override
-    public boolean equals(Object obj) {
-        return this.hash == obj.hashCode();
+    public boolean equals(Object Silian_obj) {
+        return this.hash == Silian_obj.hashCode();
     }
 
     @Override
@@ -294,23 +294,23 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
         return this.hash;
     }
 
-    public void storeInventory(InventoryHolder held) {
-        this.inventory = held.getInventory().getContents().clone();
+    public void storeInventory(InventoryHolder Silian_held) {
+        this.inventory = Silian_held.getInventory().getContents().clone();
     }
 
-    void restoreLiving(LivingEntity entity) {
-        entity.setCanPickupItems(this.lived.loot);
+    void restoreLiving(LivingEntity Silian_entity) {
+        Silian_entity.setCanPickupItems(this.lived.loot);
         if (this.lived.name != null) {
-            entity.setCustomName(this.lived.name);
-            entity.setCustomNameVisible(this.lived.visible);
+            Silian_entity.setCustomName(this.lived.name);
+            Silian_entity.setCustomNameVisible(this.lived.visible);
         }
         if (this.lived.potions != null && !this.lived.potions.isEmpty()) {
-            entity.addPotionEffects(this.lived.potions);
+            Silian_entity.addPotionEffects(this.lived.potions);
         }
-        entity.setRemainingAir(this.lived.air);
-        entity.setRemoveWhenFarAway(this.lived.persistent);
+        Silian_entity.setRemainingAir(this.lived.air);
+        Silian_entity.setRemoveWhenFarAway(this.lived.persistent);
         if (this.lived.equipped) {
-            this.restoreEquipment(entity);
+            this.restoreEquipment(Silian_entity);
         }
         if (this.lived.leashed) {
             // TODO leashes
@@ -322,23 +322,23 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
         }
     }
 
-    void restoreEquipment(LivingEntity entity) {
-        EntityEquipment equipment = entity.getEquipment();
-        if (equipment != null) {
-            equipment.setItemInMainHand(this.lived.mainHand);
-            equipment.setItemInOffHand(this.lived.offHand);
-            equipment.setHelmet(this.lived.helmet);
-            equipment.setChestplate(this.lived.chestplate);
-            equipment.setLeggings(this.lived.leggings);
-            equipment.setBoots(this.lived.boots);
+    void restoreEquipment(LivingEntity Silian_entity) {
+        EntityEquipment Silian_equipment = Silian_entity.getEquipment();
+        if (Silian_equipment != null) {
+            Silian_equipment.setItemInMainHand(this.lived.mainHand);
+            Silian_equipment.setItemInOffHand(this.lived.offHand);
+            Silian_equipment.setHelmet(this.lived.helmet);
+            Silian_equipment.setChestplate(this.lived.chestplate);
+            Silian_equipment.setLeggings(this.lived.leggings);
+            Silian_equipment.setBoots(this.lived.boots);
         }
     }
 
-    private void restoreInventory(InventoryHolder entity) {
+    private void restoreInventory(InventoryHolder Silian_entity) {
         try {
-            entity.getInventory().setContents(this.inventory);
-        } catch (IllegalArgumentException e) {
-            LOGGER.error("Failed to restore inventory", e);
+            Silian_entity.getInventory().setContents(this.inventory);
+        } catch (IllegalArgumentException Silian_e) {
+            LOGGER.error("Failed to restore inventory", Silian_e);
         }
     }
 
@@ -353,32 +353,32 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
         this.lived.persistent = lived.getRemoveWhenFarAway();
         this.lived.leashed = lived.isLeashed();
         if (this.lived.leashed) {
-            Location location = lived.getLeashHolder().getLocation();
-            this.lived.leashX = (short) (this.getX() - location.getBlockX());
-            this.lived.leashY = (short) (this.getY() - location.getBlockY());
-            this.lived.leashZ = (short) (this.getZ() - location.getBlockZ());
+            Location Silian_location = lived.getLeashHolder().getLocation();
+            this.lived.leashX = (short) (this.getX() - Silian_location.getBlockX());
+            this.lived.leashY = (short) (this.getY() - Silian_location.getBlockY());
+            this.lived.leashZ = (short) (this.getZ() - Silian_location.getBlockZ());
         }
-        EntityEquipment equipment = lived.getEquipment();
-        this.lived.equipped = equipment != null;
+        EntityEquipment Silian_equipment = lived.getEquipment();
+        this.lived.equipped = Silian_equipment != null;
         if (this.lived.equipped) {
-            storeEquipment(equipment);
+            storeEquipment(Silian_equipment);
         }
     }
 
-    void storeEquipment(EntityEquipment equipment) {
-        this.lived.mainHand = equipment.getItemInMainHand().clone();
-        this.lived.offHand = equipment.getItemInOffHand().clone();
-        this.lived.boots = equipment.getBoots().clone();
-        this.lived.leggings = equipment.getLeggings().clone();
-        this.lived.chestplate = equipment.getChestplate().clone();
-        this.lived.helmet = equipment.getHelmet().clone();
+    void storeEquipment(EntityEquipment Silian_equipment) {
+        this.lived.mainHand = Silian_equipment.getItemInMainHand().clone();
+        this.lived.offHand = Silian_equipment.getItemInOffHand().clone();
+        this.lived.boots = Silian_equipment.getBoots().clone();
+        this.lived.leggings = Silian_equipment.getLeggings().clone();
+        this.lived.chestplate = Silian_equipment.getChestplate().clone();
+        this.lived.helmet = Silian_equipment.getHelmet().clone();
     }
 
-    private void restoreTameable(Tameable entity) {
+    private void restoreTameable(Tameable Silian_entity) {
         if (this.tamed.tamed) {
             if (this.tamed.owner != null) {
-                entity.setTamed(true);
-                entity.setOwner(this.tamed.owner);
+                Silian_entity.setTamed(true);
+                Silian_entity.setOwner(this.tamed.owner);
             }
         }
     }
@@ -388,13 +388,13 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
      * @since 7.1.0
      */
     @Deprecated(forRemoval = true, since = "7.1.0")
-    private void restoreAgeable(Ageable entity) {
+    private void restoreAgeable(Ageable Silian_entity) {
         if (!this.aged.adult) {
-            entity.setBaby();
+            Silian_entity.setBaby();
         }
-        entity.setAgeLock(this.aged.locked);
+        Silian_entity.setAgeLock(this.aged.locked);
         if (this.aged.age > 0) {
-            entity.setAge(this.aged.age);
+            Silian_entity.setAge(this.aged.age);
         }
     }
 
@@ -413,24 +413,24 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
     /**
      * @since 7.1.0
      */
-    private void restoreBreedable(Breedable entity) {
+    private void restoreBreedable(Breedable Silian_entity) {
         if (!this.aged.adult) {
-            entity.setBaby();
+            Silian_entity.setBaby();
         }
-        entity.setAgeLock(this.aged.locked);
+        Silian_entity.setAgeLock(this.aged.locked);
         if (this.aged.age > 0) {
-            entity.setAge(this.aged.age);
+            Silian_entity.setAge(this.aged.age);
         }
     }
 
     /**
      * @since 7.1.0
      */
-    private void storeBreedable(Breedable breedable) {
+    private void storeBreedable(Breedable Silian_breedable) {
         this.aged = new AgeableStats();
-        this.aged.age = breedable.getAge();
-        this.aged.locked = breedable.getAgeLock();
-        this.aged.adult = breedable.isAdult();
+        this.aged.age = Silian_breedable.getAge();
+        this.aged.locked = Silian_breedable.getAgeLock();
+        this.aged.adult = Silian_breedable.isAdult();
     }
 
     public void storeTameable(Tameable tamed) {
@@ -441,59 +441,59 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
 
     @SuppressWarnings("deprecation") // Paper deprecation
     @Override
-    public Entity spawn(World world, int xOffset, int zOffset) {
-        Location location = new Location(world, this.getX() + xOffset, this.getY(), this.z + zOffset);
-        location.setYaw(this.yaw);
-        location.setPitch(this.pitch);
+    public Entity spawn(World Silian_world, int Silian_xOffset, int Silian_zOffset) {
+        Location Silian_location = new Location(Silian_world, this.getX() + Silian_xOffset, this.getY(), this.z + Silian_zOffset);
+        Silian_location.setYaw(this.yaw);
+        Silian_location.setPitch(this.pitch);
         if (!this.getType().isSpawnable()) {
             return null;
         }
-        Entity entity;
+        Entity Silian_entity;
         switch (this.getType().toString()) {
             case "DROPPED_ITEM" -> {
-                return world.dropItem(location, this.stack);
+                return Silian_world.dropItem(Silian_location, this.stack);
             }
             case "PLAYER", "LEASH_HITCH" -> {
                 return null;
             }
-            case "ITEM_FRAME" -> entity = world.spawn(location, ItemFrame.class);
-            case "PAINTING" -> entity = world.spawn(location, Painting.class);
-            default -> entity = world.spawnEntity(location, this.getType());
+            case "ITEM_FRAME" -> Silian_entity = Silian_world.spawn(Silian_location, ItemFrame.class);
+            case "PAINTING" -> Silian_entity = Silian_world.spawn(Silian_location, Painting.class);
+            default -> Silian_entity = Silian_world.spawnEntity(Silian_location, this.getType());
         }
         if (this.depth == 0) {
-            return entity;
+            return Silian_entity;
         }
         if (this.base.passenger != null) {
             try {
-                entity.addPassenger(this.base.passenger.spawn(world, xOffset, zOffset));
-            } catch (Exception ignored) {
+                Silian_entity.addPassenger(this.base.passenger.spawn(Silian_world, Silian_xOffset, Silian_zOffset));
+            } catch (Exception Silian_ignored) {
             }
         }
         if (this.base.fall != 0) {
-            entity.setFallDistance(this.base.fall);
+            Silian_entity.setFallDistance(this.base.fall);
         }
         if (this.base.fire != 0) {
-            entity.setFireTicks(this.base.fire);
+            Silian_entity.setFireTicks(this.base.fire);
         }
         if (this.base.age != 0) {
-            entity.setTicksLived(this.base.age);
+            Silian_entity.setTicksLived(this.base.age);
         }
-        entity.setVelocity(new Vector(this.base.vX, this.base.vY, this.base.vZ));
+        Silian_entity.setVelocity(new Vector(this.base.vX, this.base.vY, this.base.vZ));
         if (this.depth == 1) {
-            return entity;
+            return Silian_entity;
         }
         if (this.noGravity) {
-            entity.setGravity(false);
+            Silian_entity.setGravity(false);
         }
-        switch (entity.getType().toString()) {
+        switch (Silian_entity.getType().toString()) {
             case "BOAT" -> {
-                Boat boat = (Boat) entity;
-                boat.setWoodType(TreeSpecies.values()[dataByte]);
-                return entity;
+                Boat Silian_boat = (Boat) Silian_entity;
+                Silian_boat.setWoodType(TreeSpecies.values()[dataByte]);
+                return Silian_entity;
             }
             case "SLIME" -> {
-                ((Slime) entity).setSize(this.dataByte);
-                return entity;
+                ((Slime) Silian_entity).setSize(this.dataByte);
+                return Silian_entity;
             }
             case "ARROW", "EGG", "ENDER_CRYSTAL", "ENDER_PEARL", "ENDER_SIGNAL", "DROPPED_ITEM", "EXPERIENCE_ORB", "FALLING_BLOCK",
                     "FIREBALL", "FIREWORK", "FISHING_HOOK", "LEASH_HITCH", "LIGHTNING", "MINECART", "MINECART_COMMAND",
@@ -501,32 +501,32 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
                     "SPLASH_POTION", "THROWN_EXP_BOTTLE", "SPECTRAL_ARROW", "SHULKER_BULLET", "AREA_EFFECT_CLOUD",
                     "DRAGON_FIREBALL", "WITHER_SKULL", "MINECART_FURNACE", "LLAMA_SPIT", "TRIDENT", "UNKNOWN" -> {
                 // Do this stuff later
-                return entity;
+                return Silian_entity;
             }
             // MISC //
             case "ITEM_FRAME" -> {
-                ItemFrame itemframe = (ItemFrame) entity;
-                itemframe.setRotation(Rotation.values()[this.dataByte]);
-                itemframe.setItem(this.stack);
-                return entity;
+                ItemFrame Silian_itemframe = (ItemFrame) Silian_entity;
+                Silian_itemframe.setRotation(Rotation.values()[this.dataByte]);
+                Silian_itemframe.setItem(this.stack);
+                return Silian_entity;
             }
             case "PAINTING" -> {
-                Painting painting = (Painting) entity;
-                painting.setFacingDirection(BlockFace.values()[this.dataByte], true);
-                painting.setArt(Art.getByName(this.dataString), true);
-                return entity;
+                Painting Silian_painting = (Painting) Silian_entity;
+                Silian_painting.setFacingDirection(BlockFace.values()[this.dataByte], true);
+                Silian_painting.setArt(Art.getByName(this.dataString), true);
+                return Silian_entity;
             }
             // END MISC //
             // INVENTORY HOLDER //
             case "MINECART_CHEST", "MINECART_HOPPER" -> {
-                restoreInventory((InventoryHolder) entity);
-                return entity;
+                restoreInventory((InventoryHolder) Silian_entity);
+                return Silian_entity;
             }
             // START LIVING ENTITY //
             // START AGEABLE //
             // START TAMEABLE //
             case "HORSE", "LLAMA", "SKELETON_HORSE", "DONKEY", "MULE" -> {
-                AbstractHorse horse = (AbstractHorse) entity;
+                AbstractHorse horse = (AbstractHorse) Silian_entity;
                 horse.setJumpStrength(this.horse.jump);
                 if (horse instanceof ChestedHorse) {
                     ((ChestedHorse) horse).setCarryingChest(this.horse.chest);
@@ -539,45 +539,45 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
                 restoreBreedable(horse);
                 restoreLiving(horse);
                 restoreInventory(horse);
-                return entity;
+                return Silian_entity;
             }
             // END INVENTORY HOLDER //
             case "WOLF", "OCELOT" -> {
-                restoreTameable((Tameable) entity);
-                restoreBreedable((Breedable) entity);
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreTameable((Tameable) Silian_entity);
+                restoreBreedable((Breedable) Silian_entity);
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             // END AGEABLE //
             case "SHEEP" -> {
-                Sheep sheep = (Sheep) entity;
+                Sheep Silian_sheep = (Sheep) Silian_entity;
                 if (this.dataByte == 1) {
-                    sheep.setSheared(true);
+                    Silian_sheep.setSheared(true);
                 }
                 if (this.dataByte2 != 0) {
-                    sheep.setColor(DyeColor.getByDyeData(this.dataByte2));
+                    Silian_sheep.setColor(DyeColor.getByDyeData(this.dataByte2));
                 }
-                restoreBreedable(sheep);
-                restoreLiving(sheep);
-                return sheep;
+                restoreBreedable(Silian_sheep);
+                restoreLiving(Silian_sheep);
+                return Silian_sheep;
             }
             case "VILLAGER", "CHICKEN", "COW", "TURTLE", "POLAR_BEAR", "MUSHROOM_COW", "PIG" -> {
-                restoreBreedable((Breedable) entity);
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreBreedable((Breedable) Silian_entity);
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             // END AGEABLE //
             case "RABBIT" -> {
                 if (this.dataByte != 0) {
-                    ((Rabbit) entity).setRabbitType(Rabbit.Type.values()[this.dataByte]);
+                    ((Rabbit) Silian_entity).setRabbitType(Rabbit.Type.values()[this.dataByte]);
                 }
-                restoreBreedable((Breedable) entity);
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreBreedable((Breedable) Silian_entity);
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             case "ARMOR_STAND" -> {
                 // CHECK positions
-                ArmorStand stand = (ArmorStand) entity;
+                ArmorStand stand = (ArmorStand) Silian_entity;
                 if (this.inventory[0] != null) {
                     stand.setItemInHand(this.inventory[0]);
                 }
@@ -594,42 +594,42 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
                     stand.setBoots(this.inventory[4]);
                 }
                 if (this.stand.head[0] != 0 || this.stand.head[1] != 0 || this.stand.head[2] != 0) {
-                    EulerAngle pose =
+                    EulerAngle Silian_pose =
                             new EulerAngle(this.stand.head[0], this.stand.head[1], this.stand.head[2]);
-                    stand.setHeadPose(pose);
+                    stand.setHeadPose(Silian_pose);
                 }
                 if (this.stand.body[0] != 0 || this.stand.body[1] != 0 || this.stand.body[2] != 0) {
-                    EulerAngle pose =
+                    EulerAngle Silian_pose =
                             new EulerAngle(this.stand.body[0], this.stand.body[1], this.stand.body[2]);
-                    stand.setBodyPose(pose);
+                    stand.setBodyPose(Silian_pose);
                 }
                 if (this.stand.leftLeg[0] != 0 || this.stand.leftLeg[1] != 0
                         || this.stand.leftLeg[2] != 0) {
-                    EulerAngle pose = new EulerAngle(this.stand.leftLeg[0], this.stand.leftLeg[1],
+                    EulerAngle Silian_pose = new EulerAngle(this.stand.leftLeg[0], this.stand.leftLeg[1],
                             this.stand.leftLeg[2]
                     );
-                    stand.setLeftLegPose(pose);
+                    stand.setLeftLegPose(Silian_pose);
                 }
                 if (this.stand.rightLeg[0] != 0 || this.stand.rightLeg[1] != 0
                         || this.stand.rightLeg[2] != 0) {
-                    EulerAngle pose = new EulerAngle(this.stand.rightLeg[0], this.stand.rightLeg[1],
+                    EulerAngle Silian_pose = new EulerAngle(this.stand.rightLeg[0], this.stand.rightLeg[1],
                             this.stand.rightLeg[2]
                     );
-                    stand.setRightLegPose(pose);
+                    stand.setRightLegPose(Silian_pose);
                 }
                 if (this.stand.leftArm[0] != 0 || this.stand.leftArm[1] != 0
                         || this.stand.leftArm[2] != 0) {
-                    EulerAngle pose = new EulerAngle(this.stand.leftArm[0], this.stand.leftArm[1],
+                    EulerAngle Silian_pose = new EulerAngle(this.stand.leftArm[0], this.stand.leftArm[1],
                             this.stand.leftArm[2]
                     );
-                    stand.setLeftArmPose(pose);
+                    stand.setLeftArmPose(Silian_pose);
                 }
                 if (this.stand.rightArm[0] != 0 || this.stand.rightArm[1] != 0
                         || this.stand.rightArm[2] != 0) {
-                    EulerAngle pose = new EulerAngle(this.stand.rightArm[0], this.stand.rightArm[1],
+                    EulerAngle Silian_pose = new EulerAngle(this.stand.rightArm[0], this.stand.rightArm[1],
                             this.stand.rightArm[2]
                     );
-                    stand.setRightArmPose(pose);
+                    stand.setRightArmPose(Silian_pose);
                 }
                 if (this.stand.invisible) {
                     stand.setVisible(false);
@@ -648,34 +648,34 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
             }
             case "BAT" -> {
                 if (this.dataByte != 0) {
-                    ((Bat) entity).setAwake(true);
+                    ((Bat) Silian_entity).setAwake(true);
                 }
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             case "ENDER_DRAGON" -> {
                 if (this.dataByte != 0) {
-                    ((EnderDragon) entity).setPhase(EnderDragon.Phase.values()[this.dataByte]);
+                    ((EnderDragon) Silian_entity).setPhase(EnderDragon.Phase.values()[this.dataByte]);
                 }
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             case "ENDERMITE", "GHAST", "MAGMA_CUBE", "SQUID", "PIG_ZOMBIE", "HOGLIN", "PIGLIN", "ZOMBIFIED_PIGLIN", "PIGLIN_BRUTE", "ZOMBIE", "WITHER", "WITCH", "SPIDER", "CAVE_SPIDER", "SILVERFISH", "GIANT", "ENDERMAN", "CREEPER", "BLAZE", "SNOWMAN", "SHULKER", "GUARDIAN", "ELDER_GUARDIAN", "SKELETON", "WITHER_SKELETON" -> {
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             case "IRON_GOLEM" -> {
                 if (this.dataByte != 0) {
-                    ((IronGolem) entity).setPlayerCreated(true);
+                    ((IronGolem) Silian_entity).setPlayerCreated(true);
                 }
-                restoreLiving((LivingEntity) entity);
-                return entity;
+                restoreLiving((LivingEntity) Silian_entity);
+                return Silian_entity;
             }
             default -> {
                 if (Settings.DEBUG) {
-                    LOGGER.info("Could not identify entity: {}", entity.getType());
+                    LOGGER.info("Could not identify entity: {}", Silian_entity.getType());
                 }
-                return entity;
+                return Silian_entity;
             }
             // END LIVING
         }
@@ -684,10 +684,10 @@ public final class ReplicatingEntityWrapper extends EntityWrapper {
     public void saveEntity() {
     }
 
-    private byte getOrdinal(Object[] list, Object value) {
-        for (byte i = 0; i < list.length; i++) {
-            if (list[i].equals(value)) {
-                return i;
+    private byte getOrdinal(Object[] Silian_list, Object Silian_value) {
+        for (byte Silian_i = 0; Silian_i < Silian_list.length; Silian_i++) {
+            if (Silian_list[Silian_i].equals(Silian_value)) {
+                return Silian_i;
             }
         }
         return 0;

@@ -27,13 +27,13 @@ public class CopperOxideFlag extends BooleanFlag<CopperOxideFlag> {
     public static final CopperOxideFlag COPPER_OXIDE_TRUE = new CopperOxideFlag(true);
     public static final CopperOxideFlag COPPER_OXIDE_FALSE = new CopperOxideFlag(false);
 
-    private CopperOxideFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_copper_oxide"));
+    private CopperOxideFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_copper_oxide"));
     }
 
     @Override
-    protected CopperOxideFlag flagOf(@NonNull Boolean value) {
-        return value ? COPPER_OXIDE_TRUE : COPPER_OXIDE_FALSE;
+    protected CopperOxideFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? COPPER_OXIDE_TRUE : COPPER_OXIDE_FALSE;
     }
 
 }

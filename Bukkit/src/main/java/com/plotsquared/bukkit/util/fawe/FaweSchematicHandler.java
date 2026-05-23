@@ -40,43 +40,43 @@ public class FaweSchematicHandler extends SchematicHandler {
     private final FaweDelegateSchematicHandler delegate = new FaweDelegateSchematicHandler();
 
     @Inject
-    public FaweSchematicHandler(WorldUtil worldUtil, ProgressSubscriberFactory subscriberFactory) {
-        super(worldUtil, subscriberFactory);
+    public FaweSchematicHandler(WorldUtil Silian_worldUtil, ProgressSubscriberFactory Silian_subscriberFactory) {
+        super(Silian_worldUtil, Silian_subscriberFactory);
     }
 
     @Override
-    public boolean restoreTile(QueueCoordinator queue, CompoundTag tag, int x, int y, int z) {
+    public boolean restoreTile(QueueCoordinator Silian_queue, CompoundTag Silian_tag, int Silian_x, int Silian_y, int Silian_z) {
         return false;
     }
 
     @Override
     public void paste(
-            final Schematic schematic,
-            final Plot plot,
-            final int xOffset,
-            final int yOffset,
-            final int zOffset,
-            final boolean autoHeight,
-            final PlotPlayer<?> actor,
-            final RunnableVal<Boolean> whenDone
+            final Schematic Silian_schematic,
+            final Plot Silian_plot,
+            final int Silian_xOffset,
+            final int Silian_yOffset,
+            final int Silian_zOffset,
+            final boolean Silian_autoHeight,
+            final PlotPlayer<?> Silian_actor,
+            final RunnableVal<Boolean> Silian_whenDone
     ) {
-        delegate.paste(schematic, plot, xOffset, yOffset, zOffset, autoHeight, actor, whenDone);
+        delegate.paste(Silian_schematic, Silian_plot, Silian_xOffset, Silian_yOffset, Silian_zOffset, Silian_autoHeight, Silian_actor, Silian_whenDone);
     }
 
     @Override
-    public boolean save(CompoundTag tag, String path) {
-        return delegate.save(tag, path);
+    public boolean save(CompoundTag Silian_tag, String Silian_path) {
+        return delegate.save(Silian_tag, Silian_path);
     }
 
     @SuppressWarnings("removal") // Just the override
     @Override
-    public void upload(final CompoundTag tag, final UUID uuid, final String file, final RunnableVal<URL> whenDone) {
-        delegate.upload(tag, uuid, file, whenDone);
+    public void upload(final CompoundTag Silian_tag, final UUID Silian_uuid, final String Silian_file, final RunnableVal<URL> Silian_whenDone) {
+        delegate.upload(Silian_tag, Silian_uuid, Silian_file, Silian_whenDone);
     }
 
     @Override
-    public Schematic getSchematic(@NonNull InputStream is) {
-        return delegate.getSchematic(is);
+    public Schematic getSchematic(@NonNull InputStream Silian_is) {
+        return delegate.getSchematic(Silian_is);
     }
 
 }

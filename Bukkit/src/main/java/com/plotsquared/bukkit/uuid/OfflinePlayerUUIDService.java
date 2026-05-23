@@ -37,45 +37,45 @@ import java.util.UUID;
 public class OfflinePlayerUUIDService implements UUIDService {
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
         if (Settings.UUID.FORCE_LOWERCASE || Bukkit.getWorlds().isEmpty()) {
             return Collections.emptyList(); // This is useless now
         }
-        final List<UUIDMapping> wrappers = new ArrayList<>(uuids.size());
-        for (final UUID uuid : uuids) {
-            final OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
+        final List<UUIDMapping> Silian_wrappers = new ArrayList<>(Silian_uuids.size());
+        for (final UUID Silian_uuid : Silian_uuids) {
+            final OfflinePlayer Silian_offlinePlayer = Bukkit.getOfflinePlayer(Silian_uuid);
             try {
-                if (offlinePlayer.hasPlayedBefore()) {
-                    wrappers.add(new UUIDMapping(uuid, offlinePlayer.getName()));
+                if (Silian_offlinePlayer.hasPlayedBefore()) {
+                    Silian_wrappers.add(new UUIDMapping(Silian_uuid, Silian_offlinePlayer.getName()));
                 }
-            } catch (final Exception ignored) {
+            } catch (final Exception Silian_ignored) {
             } /* This can be safely ignored. If this happens, it is
                                                     probably because it's called before the worlds have
                                                     been loaded. This is bad, but does not break anything */
         }
-        return wrappers;
+        return Silian_wrappers;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> usernames) {
-        final List<UUIDMapping> wrappers = new ArrayList<>(usernames.size());
-        for (final String username : usernames) {
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_wrappers = new ArrayList<>(Silian_usernames.size());
+        for (final String Silian_username : Silian_usernames) {
             if (Settings.UUID.OFFLINE) {
                 if (Settings.UUID.FORCE_LOWERCASE) {
-                    wrappers.add(new UUIDMapping(UUID.nameUUIDFromBytes(("OfflinePlayer:" +
-                            username.toLowerCase()).getBytes(Charsets.UTF_8)), username));
+                    Silian_wrappers.add(new UUIDMapping(UUID.nameUUIDFromBytes(("OfflinePlayer:" +
+                            Silian_username.toLowerCase()).getBytes(Charsets.UTF_8)), Silian_username));
                 } else {
-                    wrappers.add(new UUIDMapping(UUID.nameUUIDFromBytes(("OfflinePlayer:" +
-                            username).getBytes(Charsets.UTF_8)), username));
+                    Silian_wrappers.add(new UUIDMapping(UUID.nameUUIDFromBytes(("OfflinePlayer:" +
+                            Silian_username).getBytes(Charsets.UTF_8)), Silian_username));
                 }
             } else {
-                final OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(username);
-                if (offlinePlayer.hasPlayedBefore()) {
-                    wrappers.add(new UUIDMapping(offlinePlayer.getUniqueId(), offlinePlayer.getName()));
+                final OfflinePlayer Silian_offlinePlayer = Bukkit.getOfflinePlayer(Silian_username);
+                if (Silian_offlinePlayer.hasPlayedBefore()) {
+                    Silian_wrappers.add(new UUIDMapping(Silian_offlinePlayer.getUniqueId(), Silian_offlinePlayer.getName()));
                 }
             }
         }
-        return wrappers;
+        return Silian_wrappers;
     }
 
 }

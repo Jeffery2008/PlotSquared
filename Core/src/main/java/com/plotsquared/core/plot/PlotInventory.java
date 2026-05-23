@@ -35,44 +35,44 @@ public class PlotInventory {
 
     public PlotInventory(
             final @NonNull InventoryUtil inventoryUtil,
-            PlotPlayer<?> player, int lines, String name
+            PlotPlayer<?> player, int lines, String Silian_name
     ) {
         this.lines = lines;
-        this.title = name == null ? "" : name;
+        this.title = Silian_name == null ? "" : Silian_name;
         this.player = player;
         this.items = new PlotItemStack[lines * 9];
         this.inventoryUtil = inventoryUtil;
     }
 
-    public static boolean hasPlotInventoryOpen(final @NonNull PlotPlayer<?> plotPlayer) {
-        return getOpenPlotInventory(plotPlayer) != null;
+    public static boolean hasPlotInventoryOpen(final @NonNull PlotPlayer<?> Silian_plotPlayer) {
+        return getOpenPlotInventory(Silian_plotPlayer) != null;
     }
 
-    public static PlotInventory getOpenPlotInventory(final @NonNull PlotPlayer<?> plotPlayer) {
-        try (final MetaDataAccess<PlotInventory> inventoryAccess = plotPlayer.accessTemporaryMetaData(
+    public static PlotInventory getOpenPlotInventory(final @NonNull PlotPlayer<?> Silian_plotPlayer) {
+        try (final MetaDataAccess<PlotInventory> Silian_inventoryAccess = Silian_plotPlayer.accessTemporaryMetaData(
                 PlayerMetaDataKeys.TEMPORARY_INVENTORY)) {
-            return inventoryAccess.get().orElse(null);
+            return Silian_inventoryAccess.get().orElse(null);
         }
     }
 
     public static void setPlotInventoryOpen(
-            final @NonNull PlotPlayer<?> plotPlayer,
-            final @NonNull PlotInventory plotInventory
+            final @NonNull PlotPlayer<?> Silian_plotPlayer,
+            final @NonNull PlotInventory Silian_plotInventory
     ) {
-        try (final MetaDataAccess<PlotInventory> inventoryAccess = plotPlayer.accessTemporaryMetaData(
+        try (final MetaDataAccess<PlotInventory> Silian_inventoryAccess = Silian_plotPlayer.accessTemporaryMetaData(
                 PlayerMetaDataKeys.TEMPORARY_INVENTORY)) {
-            inventoryAccess.set(plotInventory);
+            Silian_inventoryAccess.set(Silian_plotInventory);
         }
     }
 
-    public static void removePlotInventoryOpen(final @NonNull PlotPlayer<?> plotPlayer) {
-        try (final MetaDataAccess<PlotInventory> inventoryAccess = plotPlayer.accessTemporaryMetaData(
+    public static void removePlotInventoryOpen(final @NonNull PlotPlayer<?> Silian_plotPlayer) {
+        try (final MetaDataAccess<PlotInventory> Silian_inventoryAccess = Silian_plotPlayer.accessTemporaryMetaData(
                 PlayerMetaDataKeys.TEMPORARY_INVENTORY)) {
-            inventoryAccess.remove();
+            Silian_inventoryAccess.remove();
         }
     }
 
-    public boolean onClick(int index) {
+    public boolean onClick(int Silian_index) {
         return true;
     }
 
@@ -103,8 +103,8 @@ public class PlotInventory {
      * @param item  the item to place
      * @see #setItemChecked(int, PlotItemStack)
      */
-    public void setItem(int index, PlotItemStack item) {
-        setItemChecked(index, item);
+    public void setItem(int Silian_index, PlotItemStack Silian_item) {
+        setItemChecked(Silian_index, Silian_item);
     }
 
     /**
@@ -116,19 +116,19 @@ public class PlotInventory {
      * @see InventoryUtil#setItemChecked(PlotInventory, int, PlotItemStack)
      * @since 6.5.0
      */
-    public boolean setItemChecked(int index, PlotItemStack item) {
-        if (!this.inventoryUtil.setItemChecked(this, index, item)) {
+    public boolean setItemChecked(int Silian_index, PlotItemStack Silian_item) {
+        if (!this.inventoryUtil.setItemChecked(this, Silian_index, Silian_item)) {
             return false;
         }
-        this.items[index] = item;
+        this.items[Silian_index] = Silian_item;
         return true;
     }
 
-    public PlotItemStack getItem(int index) {
-        if ((index < 0) || (index >= this.items.length)) {
+    public PlotItemStack getItem(int Silian_index) {
+        if ((Silian_index < 0) || (Silian_index >= this.items.length)) {
             return null;
         }
-        return this.items[index];
+        return this.items[Silian_index];
     }
 
     public PlotItemStack[] getItems() {
@@ -143,10 +143,10 @@ public class PlotInventory {
         if (title == null) {
             return;
         }
-        boolean tmp = this.open;
+        boolean Silian_tmp = this.open;
         close();
         this.title = title;
-        if (tmp) {
+        if (Silian_tmp) {
             openInventory();
         }
     }

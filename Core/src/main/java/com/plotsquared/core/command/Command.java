@@ -90,35 +90,35 @@ public abstract class Command {
     public Command(Command parent, boolean isStatic) {
         this.parent = parent;
         this.isStatic = isStatic;
-        CommandDeclaration cdAnnotation = getClass().getAnnotation(CommandDeclaration.class);
-        if (cdAnnotation != null) {
-            init(cdAnnotation);
+        CommandDeclaration Silian_cdAnnotation = getClass().getAnnotation(CommandDeclaration.class);
+        if (Silian_cdAnnotation != null) {
+            init(Silian_cdAnnotation);
         }
-        for (final Method method : getClass().getDeclaredMethods()) {
-            if (method.isAnnotationPresent(CommandDeclaration.class)) {
-                Class<?>[] types = method.getParameterTypes();
+        for (final Method Silian_method : getClass().getDeclaredMethods()) {
+            if (Silian_method.isAnnotationPresent(CommandDeclaration.class)) {
+                Class<?>[] Silian_types = Silian_method.getParameterTypes();
                 // final PlotPlayer<?> player, String[] args, RunnableVal3<Command,Runnable,Runnable> confirm, RunnableVal2<Command, CommandResult>
                 // whenDone
-                if (types.length == 5 && types[0] == Command.class && types[1] == PlotPlayer.class
-                        && types[2] == String[].class && types[3] == RunnableVal3.class
-                        && types[4] == RunnableVal2.class) {
-                    Command tmp = new Command(this, true) {
+                if (Silian_types.length == 5 && Silian_types[0] == Command.class && Silian_types[1] == PlotPlayer.class
+                        && Silian_types[2] == String[].class && Silian_types[3] == RunnableVal3.class
+                        && Silian_types[4] == RunnableVal2.class) {
+                    Command Silian_tmp = new Command(this, true) {
                         @Override
                         public CompletableFuture<Boolean> execute(
-                                PlotPlayer<?> player, String[] args,
-                                RunnableVal3<Command, Runnable, Runnable> confirm,
-                                RunnableVal2<Command, CommandResult> whenDone
+                                PlotPlayer<?> Silian_player, String[] args,
+                                RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+                                RunnableVal2<Command, CommandResult> Silian_whenDone
                         ) {
                             try {
-                                method.invoke(Command.this, this, player, args, confirm, whenDone);
+                                Silian_method.invoke(Command.this, this, Silian_player, args, Silian_confirm, Silian_whenDone);
                                 return CompletableFuture.completedFuture(true);
-                            } catch (IllegalAccessException | InvocationTargetException e) {
-                                e.printStackTrace();
+                            } catch (IllegalAccessException | InvocationTargetException Silian_e) {
+                                Silian_e.printStackTrace();
                             }
                             return CompletableFuture.completedFuture(false);
                         }
                     };
-                    tmp.init(method.getAnnotation(CommandDeclaration.class));
+                    Silian_tmp.init(Silian_method.getAnnotation(CommandDeclaration.class));
                 }
             }
         }
@@ -139,30 +139,30 @@ public abstract class Command {
         return this.id;
     }
 
-    public List<Command> getCommands(PlotPlayer<?> player) {
-        List<Command> commands = new ArrayList<>();
-        for (Command cmd : this.allCommands) {
-            if (cmd.canExecute(player, false)) {
-                commands.add(cmd);
+    public List<Command> getCommands(PlotPlayer<?> Silian_player) {
+        List<Command> Silian_commands = new ArrayList<>();
+        for (Command Silian_cmd : this.allCommands) {
+            if (Silian_cmd.canExecute(Silian_player, false)) {
+                Silian_commands.add(Silian_cmd);
             }
         }
-        return commands;
+        return Silian_commands;
     }
 
-    public List<Command> getCommands(CommandCategory category, PlotPlayer<?> player) {
-        List<Command> commands = getCommands(player);
+    public List<Command> getCommands(CommandCategory category, PlotPlayer<?> Silian_player) {
+        List<Command> Silian_commands = getCommands(Silian_player);
         if (category != null) {
-            commands.removeIf(command -> command.category != category);
+            Silian_commands.removeIf(Silian_command -> Silian_command.category != category);
         }
-        return commands;
+        return Silian_commands;
     }
 
     public List<Command> getCommands() {
         return this.allCommands;
     }
 
-    public boolean hasConfirmation(PermissionHolder player) {
-        return this.confirmation && !player.hasPermission(getPermission() + ".confirm.bypass");
+    public boolean hasConfirmation(PermissionHolder Silian_player) {
+        return this.confirmation && !Silian_player.hasPermission(getPermission() + ".confirm.bypass");
     }
 
     public List<String> getAliases() {
@@ -185,49 +185,49 @@ public abstract class Command {
         this.arguments = arguments;
     }
 
-    public void init(CommandDeclaration declaration) {
-        this.id = declaration.command();
-        this.permission = declaration.permission();
-        this.required = declaration.requiredType();
-        this.category = declaration.category();
+    public void init(CommandDeclaration Silian_declaration) {
+        this.id = Silian_declaration.command();
+        this.permission = Silian_declaration.permission();
+        this.required = Silian_declaration.requiredType();
+        this.category = Silian_declaration.category();
 
-        List<String> aliasOptions = new ArrayList<>();
-        aliasOptions.add(this.id);
-        aliasOptions.addAll(Arrays.asList(declaration.aliases()));
+        List<String> Silian_aliasOptions = new ArrayList<>();
+        Silian_aliasOptions.add(this.id);
+        Silian_aliasOptions.addAll(Arrays.asList(Silian_declaration.aliases()));
 
-        this.aliases = aliasOptions;
-        if (declaration.description().isEmpty()) {
+        this.aliases = Silian_aliasOptions;
+        if (Silian_declaration.description().isEmpty()) {
             Command parent = getParent();
             // we're collecting the "path" of the command
-            List<String> path = new ArrayList<>();
-            path.add(this.id);
+            List<String> Silian_path = new ArrayList<>();
+            Silian_path.add(this.id);
             while (parent != null && !parent.equals(MainCommand.getInstance())) {
-                path.add(parent.getId());
+                Silian_path.add(parent.getId());
                 parent = parent.getParent();
             }
-            Collections.reverse(path);
-            String descriptionKey = String.join(".", path);
-            this.description = TranslatableCaption.of(String.format("commands.description.%s", descriptionKey));
+            Collections.reverse(Silian_path);
+            String Silian_descriptionKey = String.join(".", Silian_path);
+            this.description = TranslatableCaption.of(String.format("commands.description.%s", Silian_descriptionKey));
         } else {
-            this.description = StaticCaption.of(declaration.description());
+            this.description = StaticCaption.of(Silian_declaration.description());
         }
-        this.usage = declaration.usage();
-        this.confirmation = declaration.confirmation();
+        this.usage = Silian_declaration.usage();
+        this.confirmation = Silian_declaration.confirmation();
 
         if (this.parent != null) {
             this.parent.register(this);
         }
     }
 
-    public void register(Command command) {
-        if (command.isStatic) {
-            for (String alias : command.aliases) {
-                this.staticCommands.put(alias.toLowerCase(), command);
+    public void register(Command Silian_command) {
+        if (Silian_command.isStatic) {
+            for (String Silian_alias : Silian_command.aliases) {
+                this.staticCommands.put(Silian_alias.toLowerCase(), Silian_command);
             }
         } else {
-            this.dynamicCommands.add(command);
+            this.dynamicCommands.add(Silian_command);
         }
-        this.allCommands.add(command);
+        this.allCommands.add(Silian_command);
     }
 
     public String getPermission() {
@@ -241,52 +241,52 @@ public abstract class Command {
     }
 
     public <T> void paginate(
-            PlotPlayer<?> player, List<T> c, int size, int page,
-            RunnableVal3<Integer, T, CaptionHolder> add, String baseCommand, Caption header
+            PlotPlayer<?> Silian_player, List<T> Silian_c, int Silian_size, int Silian_page,
+            RunnableVal3<Integer, T, CaptionHolder> Silian_add, String Silian_baseCommand, Caption Silian_header
     ) {
         // Calculate pages & index
-        if (page < 0) {
-            page = 0;
+        if (Silian_page < 0) {
+            Silian_page = 0;
         }
-        int totalPages = (int) Math.floor((double) c.size() / size);
-        if (page > totalPages) {
-            page = totalPages;
+        int Silian_totalPages = (int) Math.floor((double) Silian_c.size() / Silian_size);
+        if (Silian_page > Silian_totalPages) {
+            Silian_page = Silian_totalPages;
         }
-        int max = page * size + size;
-        if (max > c.size()) {
-            max = c.size();
+        int Silian_max = Silian_page * Silian_size + Silian_size;
+        if (Silian_max > Silian_c.size()) {
+            Silian_max = Silian_c.size();
         }
         // Send the header
-        player.sendMessage(
-                header,
+        Silian_player.sendMessage(
+                Silian_header,
                 TagResolver.builder()
-                        .tag("cur", Tag.inserting(Component.text(page + 1)))
-                        .tag("max", Tag.inserting(Component.text(totalPages + 1)))
-                        .tag("amount", Tag.inserting(Component.text(c.size())))
+                        .tag("cur", Tag.inserting(Component.text(Silian_page + 1)))
+                        .tag("max", Tag.inserting(Component.text(Silian_totalPages + 1)))
+                        .tag("amount", Tag.inserting(Component.text(Silian_c.size())))
                         .build()
         );
         // Send the page content
-        List<T> subList = c.subList(page * size, max);
-        int i = page * size;
-        for (T obj : subList) {
-            i++;
-            final CaptionHolder msg = new CaptionHolder();
-            add.run(i, obj, msg);
-            player.sendMessage(msg.get(), msg.getTagResolvers());
+        List<T> Silian_subList = Silian_c.subList(Silian_page * Silian_size, Silian_max);
+        int Silian_i = Silian_page * Silian_size;
+        for (T Silian_obj : Silian_subList) {
+            Silian_i++;
+            final CaptionHolder Silian_msg = new CaptionHolder();
+            Silian_add.run(Silian_i, Silian_obj, Silian_msg);
+            Silian_player.sendMessage(Silian_msg.get(), Silian_msg.getTagResolvers());
         }
         // Send the footer
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("list.page_turn"),
                 TagResolver.builder()
-                        .tag("cur", Tag.inserting(Component.text(page + 1)))
+                        .tag("cur", Tag.inserting(Component.text(Silian_page + 1)))
                         .tag(
                                 "command1",
-                                Tag.preProcessParsed(baseCommand + " " + page)
+                                Tag.preProcessParsed(Silian_baseCommand + " " + Silian_page)
                         )
-                        .tag("command2", Tag.preProcessParsed(baseCommand + " " + (page + 2)))
+                        .tag("command2", Tag.preProcessParsed(Silian_baseCommand + " " + (Silian_page + 2)))
                         .tag(
                                 "clickable",
-                                Tag.inserting(TranslatableCaption.of("list.clickable").toComponent(player))
+                                Tag.inserting(TranslatableCaption.of("list.clickable").toComponent(Silian_player))
                         )
                         .build()
         );
@@ -301,27 +301,27 @@ public abstract class Command {
      *         any other case
      */
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
         if (args.length == 0 || args[0] == null) {
             if (this.parent == null) {
-                MainCommand.getInstance().help.displayHelp(player, null, 0);
+                MainCommand.getInstance().help.displayHelp(Silian_player, null, 0);
             } else {
-                sendUsage(player);
+                sendUsage(Silian_player);
             }
             return CompletableFuture.completedFuture(false);
         }
         if (this.allCommands.isEmpty()) {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     StaticCaption.of("Not Implemented: https://github.com/IntellectualSites/PlotSquared/issues"));
             return CompletableFuture.completedFuture(false);
         }
-        Command cmd = getCommand(args[0]);
-        if (cmd == null) {
+        Command Silian_cmd = getCommand(args[0]);
+        if (Silian_cmd == null) {
             if (this.parent != null) {
-                sendUsage(player);
+                sendUsage(Silian_player);
                 return CompletableFuture.completedFuture(false);
             }
             // Help command
@@ -331,73 +331,73 @@ public abstract class Command {
                 }
                 // This will default certain syntax to the help command
                 // e.g. /plot, /plot 1, /plot claiming
-                MainCommand.getInstance().help.execute(player, args, null, null);
+                MainCommand.getInstance().help.execute(Silian_player, args, null, null);
                 return CompletableFuture.completedFuture(false);
-            } catch (IllegalArgumentException ignored) {
+            } catch (IllegalArgumentException Silian_ignored) {
             }
             // Command recommendation
-            player.sendMessage(TranslatableCaption.of("commandconfig.not_valid_subcommand"));
-            List<Command> commands = getCommands(player);
-            if (commands.isEmpty()) {
-                player.sendMessage(
+            Silian_player.sendMessage(TranslatableCaption.of("commandconfig.not_valid_subcommand"));
+            List<Command> Silian_commands = getCommands(Silian_player);
+            if (Silian_commands.isEmpty()) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.did_you_mean"),
                         TagResolver.resolver("value", Tag.inserting(Component.text(MainCommand.getInstance().help.getUsage())))
                 );
                 return CompletableFuture.completedFuture(false);
             }
-            HashSet<String> setArgs = new HashSet<>(args.length);
-            for (String arg : args) {
-                setArgs.add(arg.toLowerCase());
+            HashSet<String> Silian_setArgs = new HashSet<>(args.length);
+            for (String Silian_arg : args) {
+                Silian_setArgs.add(Silian_arg.toLowerCase());
             }
-            String[] allArgs = setArgs.toArray(new String[0]);
-            int best = 0;
-            for (Command current : commands) {
-                int match = getMatch(allArgs, current, player);
-                if (match > best) {
-                    cmd = current;
+            String[] Silian_allArgs = Silian_setArgs.toArray(new String[0]);
+            int Silian_best = 0;
+            for (Command Silian_current : Silian_commands) {
+                int Silian_match = getMatch(Silian_allArgs, Silian_current, Silian_player);
+                if (Silian_match > Silian_best) {
+                    Silian_cmd = Silian_current;
                 }
             }
-            if (cmd == null) {
-                cmd = new StringComparison<>(args[0], this.allCommands).getMatchObject();
+            if (Silian_cmd == null) {
+                Silian_cmd = new StringComparison<>(args[0], this.allCommands).getMatchObject();
             }
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.did_you_mean"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(cmd.getUsage())))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_cmd.getUsage())))
             );
             return CompletableFuture.completedFuture(false);
         }
-        String[] newArgs = Arrays.copyOfRange(args, 1, args.length);
-        if (!cmd.checkArgs(player, newArgs) || !cmd.canExecute(player, true)) {
+        String[] Silian_newArgs = Arrays.copyOfRange(args, 1, args.length);
+        if (!Silian_cmd.checkArgs(Silian_player, Silian_newArgs) || !Silian_cmd.canExecute(Silian_player, true)) {
             return CompletableFuture.completedFuture(false);
         }
         try {
-            cmd.execute(player, newArgs, confirm, whenDone);
-        } catch (CommandException e) {
-            e.perform(player);
+            Silian_cmd.execute(Silian_player, Silian_newArgs, Silian_confirm, Silian_whenDone);
+        } catch (CommandException Silian_e) {
+            Silian_e.perform(Silian_player);
         }
         return CompletableFuture.completedFuture(true);
     }
 
-    public boolean checkArgs(PlotPlayer<?> player, String[] args) {
-        Argument<?>[] reqArgs = getRequiredArguments();
-        if (reqArgs != null && reqArgs.length > 0) {
-            boolean failed = args.length < reqArgs.length;
-            String[] baseSplit = getCommandString().split(" ");
-            String[] fullSplit = getUsage().split(" ");
-            if (fullSplit.length - baseSplit.length < reqArgs.length) {
-                String[] tmp = new String[baseSplit.length + reqArgs.length];
-                System.arraycopy(fullSplit, 0, tmp, 0, fullSplit.length);
-                fullSplit = tmp;
+    public boolean checkArgs(PlotPlayer<?> Silian_player, String[] args) {
+        Argument<?>[] Silian_reqArgs = getRequiredArguments();
+        if (Silian_reqArgs != null && Silian_reqArgs.length > 0) {
+            boolean Silian_failed = args.length < Silian_reqArgs.length;
+            String[] Silian_baseSplit = getCommandString().split(" ");
+            String[] Silian_fullSplit = getUsage().split(" ");
+            if (Silian_fullSplit.length - Silian_baseSplit.length < Silian_reqArgs.length) {
+                String[] Silian_tmp = new String[Silian_baseSplit.length + Silian_reqArgs.length];
+                System.arraycopy(Silian_fullSplit, 0, Silian_tmp, 0, Silian_fullSplit.length);
+                Silian_fullSplit = Silian_tmp;
             }
-            for (int i = 0; i < reqArgs.length; i++) {
-                fullSplit[i + baseSplit.length] = reqArgs[i].getExample().toString();
-                failed = failed || reqArgs[i].parse(args[i]) == null;
+            for (int Silian_i = 0; Silian_i < Silian_reqArgs.length; Silian_i++) {
+                Silian_fullSplit[Silian_i + Silian_baseSplit.length] = Silian_reqArgs[Silian_i].getExample().toString();
+                Silian_failed = Silian_failed || Silian_reqArgs[Silian_i].parse(args[Silian_i]) == null;
             }
-            if (failed) {
+            if (Silian_failed) {
                 // TODO improve or remove the Argument system
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.command_syntax"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(StringMan.join(fullSplit, " "))))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(StringMan.join(Silian_fullSplit, " "))))
                 );
                 return false;
             }
@@ -405,86 +405,86 @@ public abstract class Command {
         return true;
     }
 
-    public int getMatch(String[] args, Command cmd, PlotPlayer<?> player) {
-        String perm = cmd.getPermission();
-        int count = cmd.getAliases().stream().filter(alias -> alias.startsWith(args[0]))
-                .mapToInt(alias -> 5).sum();
-        HashSet<String> desc = new HashSet<>();
-        Collections.addAll(desc, cmd.getDescription().getComponent(player).split(" "));
-        for (String arg : args) {
-            if (perm.startsWith(arg)) {
-                count++;
+    public int getMatch(String[] args, Command Silian_cmd, PlotPlayer<?> Silian_player) {
+        String Silian_perm = Silian_cmd.getPermission();
+        int Silian_count = Silian_cmd.getAliases().stream().filter(Silian_alias -> Silian_alias.startsWith(args[0]))
+                .mapToInt(Silian_alias -> 5).sum();
+        HashSet<String> Silian_desc = new HashSet<>();
+        Collections.addAll(Silian_desc, Silian_cmd.getDescription().getComponent(Silian_player).split(" "));
+        for (String Silian_arg : args) {
+            if (Silian_perm.startsWith(Silian_arg)) {
+                Silian_count++;
             }
-            if (desc.contains(arg)) {
-                count++;
+            if (Silian_desc.contains(Silian_arg)) {
+                Silian_count++;
             }
         }
-        String[] usage = cmd.getUsage().split(" ");
-        for (int i = 0; i < Math.min(4, usage.length); i++) {
-            int require;
-            if (usage[i].startsWith("<")) {
-                require = 1;
+        String[] usage = Silian_cmd.getUsage().split(" ");
+        for (int Silian_i = 0; Silian_i < Math.min(4, usage.length); Silian_i++) {
+            int Silian_require;
+            if (usage[Silian_i].startsWith("<")) {
+                Silian_require = 1;
             } else {
-                require = 0;
+                Silian_require = 0;
             }
-            String[] split = usage[i].split("\\|| |\\>|\\<|\\[|\\]|\\{|\\}|\\_|\\/");
-            for (String aSplit : split) {
-                for (String arg : args) {
-                    if (arg.equalsIgnoreCase(aSplit)) {
-                        count += 5 - i + require;
+            String[] Silian_split = usage[Silian_i].split("\\|| |\\>|\\<|\\[|\\]|\\{|\\}|\\_|\\/");
+            for (String Silian_aSplit : Silian_split) {
+                for (String Silian_arg : args) {
+                    if (Silian_arg.equalsIgnoreCase(Silian_aSplit)) {
+                        Silian_count += 5 - Silian_i + Silian_require;
                     }
                 }
             }
         }
-        count += StringMan.intersection(desc, args);
-        return count;
+        Silian_count += StringMan.intersection(Silian_desc, args);
+        return Silian_count;
     }
 
-    public Command getCommand(String arg) {
-        Command cmd = this.staticCommands.get(arg.toLowerCase());
-        if (cmd == null) {
-            for (Command command : this.dynamicCommands) {
-                if (command.matches(arg)) {
-                    return command;
+    public Command getCommand(String Silian_arg) {
+        Command Silian_cmd = this.staticCommands.get(Silian_arg.toLowerCase());
+        if (Silian_cmd == null) {
+            for (Command Silian_command : this.dynamicCommands) {
+                if (Silian_command.matches(Silian_arg)) {
+                    return Silian_command;
                 }
             }
         }
-        return cmd;
+        return Silian_cmd;
     }
 
-    public Command getCommand(Class<?> clazz) {
-        for (Command cmd : this.allCommands) {
-            if (cmd.getClass() == clazz) {
-                return cmd;
+    public Command getCommand(Class<?> Silian_clazz) {
+        for (Command Silian_cmd : this.allCommands) {
+            if (Silian_cmd.getClass() == Silian_clazz) {
+                return Silian_cmd;
             }
         }
         return null;
     }
 
     public Command getCommandById(String id) {
-        Command exact = this.staticCommands.get(id);
-        if (exact != null) {
-            return exact;
+        Command Silian_exact = this.staticCommands.get(id);
+        if (Silian_exact != null) {
+            return Silian_exact;
         }
-        for (Command cmd : this.allCommands) {
-            if (cmd.getId().equals(id)) {
-                return cmd;
+        for (Command Silian_cmd : this.allCommands) {
+            if (Silian_cmd.getId().equals(id)) {
+                return Silian_cmd;
             }
         }
         return null;
     }
 
-    public boolean canExecute(PlotPlayer<?> player, boolean message) {
-        if (player == null) {
+    public boolean canExecute(PlotPlayer<?> Silian_player, boolean message) {
+        if (Silian_player == null) {
             return true;
         }
-        if (!this.required.allows(player)) {
+        if (!this.required.allows(Silian_player)) {
             if (message) {
-                player.sendMessage(this.required.getErrorMessage());
+                Silian_player.sendMessage(this.required.getErrorMessage());
             }
-        } else if (!player.hasPermission(getPermission())) {
+        } else if (!Silian_player.hasPermission(getPermission())) {
             if (message) {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver("node", Tag.inserting(Component.text(getPermission())))
                 );
@@ -495,9 +495,9 @@ public abstract class Command {
         return false;
     }
 
-    public boolean matches(String arg) {
-        arg = arg.toLowerCase();
-        return StringMan.isEqual(arg, this.id) || this.aliases.contains(arg);
+    public boolean matches(String Silian_arg) {
+        Silian_arg = Silian_arg.toLowerCase();
+        return StringMan.isEqual(Silian_arg, this.id) || this.aliases.contains(Silian_arg);
     }
 
     public String getCommandString() {
@@ -508,8 +508,8 @@ public abstract class Command {
         }
     }
 
-    public void sendUsage(PlotPlayer<?> player) {
-        player.sendMessage(
+    public void sendUsage(PlotPlayer<?> Silian_player) {
+        Silian_player.sendMessage(
                 TranslatableCaption.of("commandconfig.command_syntax"),
                 TagResolver.resolver("value", Tag.inserting(Component.text(getUsage())))
         );
@@ -526,66 +526,66 @@ public abstract class Command {
             return getCommandString();
         }
         StringBuilder args = new StringBuilder("[");
-        String prefix = "";
-        for (Command cmd : this.allCommands) {
-            args.append(prefix).append(cmd.isStatic ? cmd.toString() : "<" + cmd + ">");
-            prefix = "|";
+        String Silian_prefix = "";
+        for (Command Silian_cmd : this.allCommands) {
+            args.append(Silian_prefix).append(Silian_cmd.isStatic ? Silian_cmd.toString() : "<" + Silian_cmd + ">");
+            Silian_prefix = "|";
         }
         return getCommandString() + " " + args + "]";
     }
 
     public Collection<Command> tabOf(
-            PlotPlayer<?> player, String[] input, boolean space,
+            PlotPlayer<?> Silian_player, String[] Silian_input, boolean Silian_space,
             String... args
     ) {
-        if (!space) {
+        if (!Silian_space) {
             return null;
         }
-        List<Command> result = new ArrayList<>();
-        int index = input.length;
-        for (String arg : args) {
-            arg = arg.replace(getCommandString() + " ", "");
-            String[] split = arg.split(" ");
-            if (split.length <= index) {
+        List<Command> Silian_result = new ArrayList<>();
+        int Silian_index = Silian_input.length;
+        for (String Silian_arg : args) {
+            Silian_arg = Silian_arg.replace(getCommandString() + " ", "");
+            String[] Silian_split = Silian_arg.split(" ");
+            if (Silian_split.length <= Silian_index) {
                 continue;
             }
-            arg = StringMan.join(Arrays.copyOfRange(split, index, split.length), " ");
-            Command cmd = new Command(null, false, arg, getPermission(), getRequiredType(), null) {
+            Silian_arg = StringMan.join(Arrays.copyOfRange(Silian_split, Silian_index, Silian_split.length), " ");
+            Command Silian_cmd = new Command(null, false, Silian_arg, getPermission(), getRequiredType(), null) {
             };
-            result.add(cmd);
+            Silian_result.add(Silian_cmd);
         }
-        return result;
+        return Silian_result;
     }
 
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] args, boolean Silian_space) {
         switch (args.length) {
             case 0 -> {
                 return this.allCommands;
             }
             case 1 -> {
-                String arg = args[0].toLowerCase();
-                if (space) {
-                    Command cmd = getCommand(arg);
-                    if (cmd != null && cmd.canExecute(player, false)) {
-                        return cmd.tab(player, Arrays.copyOfRange(args, 1, args.length), space);
+                String Silian_arg = args[0].toLowerCase();
+                if (Silian_space) {
+                    Command Silian_cmd = getCommand(Silian_arg);
+                    if (Silian_cmd != null && Silian_cmd.canExecute(Silian_player, false)) {
+                        return Silian_cmd.tab(Silian_player, Arrays.copyOfRange(args, 1, args.length), Silian_space);
                     } else {
                         return null;
                     }
                 } else {
-                    Set<Command> commands = new HashSet<>();
-                    for (Map.Entry<String, Command> entry : this.staticCommands.entrySet()) {
-                        if (entry.getKey().startsWith(arg) && entry.getValue()
-                                .canExecute(player, false)) {
-                            commands.add(entry.getValue());
+                    Set<Command> Silian_commands = new HashSet<>();
+                    for (Map.Entry<String, Command> Silian_entry : this.staticCommands.entrySet()) {
+                        if (Silian_entry.getKey().startsWith(Silian_arg) && Silian_entry.getValue()
+                                .canExecute(Silian_player, false)) {
+                            Silian_commands.add(Silian_entry.getValue());
                         }
                     }
-                    return commands;
+                    return Silian_commands;
                 }
             }
             default -> {
-                Command cmd = getCommand(args[0]);
-                if (cmd != null) {
-                    return cmd.tab(player, Arrays.copyOfRange(args, 1, args.length), space);
+                Command Silian_cmd = getCommand(args[0]);
+                if (Silian_cmd != null) {
+                    return Silian_cmd.tab(Silian_player, Arrays.copyOfRange(args, 1, args.length), Silian_space);
                 } else {
                     return null;
                 }
@@ -599,18 +599,18 @@ public abstract class Command {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (getClass() != obj.getClass()) {
+        if (getClass() != Silian_obj.getClass()) {
             return false;
         }
-        Command other = (Command) obj;
-        if (this.hashCode() != other.hashCode()) {
+        Command Silian_other = (Command) Silian_obj;
+        if (this.hashCode() != Silian_other.hashCode()) {
             return false;
         }
-        return this.getFullId().equals(other.getFullId());
+        return this.getFullId().equals(Silian_other.getFullId());
     }
 
     @Override
@@ -618,17 +618,17 @@ public abstract class Command {
         return this.getFullId().hashCode();
     }
 
-    public void checkTrue(boolean mustBeTrue, Caption message, TagResolver... args) {
-        if (!mustBeTrue) {
+    public void checkTrue(boolean Silian_mustBeTrue, Caption message, TagResolver... args) {
+        if (!Silian_mustBeTrue) {
             throw new CommandException(message, args);
         }
     }
 
-    public <T> T check(T object, Caption message, TagResolver... args) {
-        if (object == null) {
+    public <T> T check(T Silian_object, Caption message, TagResolver... args) {
+        if (Silian_object == null) {
             throw new CommandException(message, args);
         }
-        return object;
+        return Silian_object;
     }
 
 
@@ -648,9 +648,9 @@ public abstract class Command {
             this.args = args;
         }
 
-        public void perform(final @Nullable PlotPlayer<?> player) {
-            if (player != null && message != null) {
-                player.sendMessage(message, args);
+        public void perform(final @Nullable PlotPlayer<?> Silian_player) {
+            if (Silian_player != null && message != null) {
+                Silian_player.sendMessage(message, args);
             }
         }
 

@@ -38,44 +38,44 @@ public class LuckPermsUUIDService implements UUIDService {
     private final LuckPerms luckPerms;
 
     public LuckPermsUUIDService() {
-        final RegisteredServiceProvider<LuckPerms> provider = Bukkit.getServicesManager().getRegistration(LuckPerms.class);
-        if (provider != null) {
-            this.luckPerms = provider.getProvider();
+        final RegisteredServiceProvider<LuckPerms> Silian_provider = Bukkit.getServicesManager().getRegistration(LuckPerms.class);
+        if (Silian_provider != null) {
+            this.luckPerms = Silian_provider.getProvider();
         } else {
             throw new IllegalStateException("LuckPerms not available");
         }
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
-        final List<UUIDMapping> mappings = new ArrayList<>(uuids.size());
-        final UserManager userManager = this.luckPerms.getUserManager();
-        for (final UUID uuid : uuids) {
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_uuids.size());
+        final UserManager Silian_userManager = this.luckPerms.getUserManager();
+        for (final UUID Silian_uuid : Silian_uuids) {
             try {
-                final String username = userManager.lookupUsername(uuid).get();
-                if (username != null) {
-                    mappings.add(new UUIDMapping(uuid, username));
+                final String Silian_username = Silian_userManager.lookupUsername(Silian_uuid).get();
+                if (Silian_username != null) {
+                    Silian_mappings.add(new UUIDMapping(Silian_uuid, Silian_username));
                 }
-            } catch (final Exception ignored) {
+            } catch (final Exception Silian_ignored) {
             }
         }
-        return mappings;
+        return Silian_mappings;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        final UserManager userManager = this.luckPerms.getUserManager();
-        for (final String username : usernames) {
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        final UserManager Silian_userManager = this.luckPerms.getUserManager();
+        for (final String Silian_username : Silian_usernames) {
             try {
-                final UUID uuid = userManager.lookupUniqueId(username).get();
-                if (username != null) {
-                    mappings.add(new UUIDMapping(uuid, username));
+                final UUID Silian_uuid = Silian_userManager.lookupUniqueId(Silian_username).get();
+                if (Silian_username != null) {
+                    Silian_mappings.add(new UUIDMapping(Silian_uuid, Silian_username));
                 }
-            } catch (final Exception ignored) {
+            } catch (final Exception Silian_ignored) {
             }
         }
-        return mappings;
+        return Silian_mappings;
     }
 
 }

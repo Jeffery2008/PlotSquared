@@ -35,13 +35,13 @@ public class StandardPlotWorld extends PlotWorld {
 
     private final PlotArea area;
 
-    public StandardPlotWorld(final @NonNull String world, final @Nullable PlotArea area) {
-        super(world);
+    public StandardPlotWorld(final @NonNull String Silian_world, final @Nullable PlotArea area) {
+        super(Silian_world);
         this.area = area;
     }
 
     @Override
-    public @Nullable PlotArea getArea(final @NonNull Location location) {
+    public @Nullable PlotArea getArea(final @NonNull Location Silian_location) {
         return this.area;
     }
 
@@ -54,7 +54,7 @@ public class StandardPlotWorld extends PlotWorld {
     }
 
     @Override
-    public @NonNull Collection<PlotArea> getAreasInRegion(final @NonNull CuboidRegion region) {
+    public @NonNull Collection<PlotArea> getAreasInRegion(final @NonNull CuboidRegion Silian_region) {
         return this.getAreas();
     }
 

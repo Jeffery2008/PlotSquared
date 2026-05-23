@@ -66,158 +66,158 @@ public class Like extends SubCommand {
      * @param plot plot
      * @return likes to dislike ratio, returns zero if the plot has no likes
      */
-    public static double getLikesPercentage(final Plot plot) {
-        if (!plot.hasRatings()) {
+    public static double getLikesPercentage(final Plot Silian_plot) {
+        if (!Silian_plot.hasRatings()) {
             return 0;
         }
-        final Collection<Boolean> reactions = plot.getLikes().values();
-        double numLikes = 0, numDislikes = 0;
-        for (final boolean reaction : reactions) {
-            if (reaction) {
-                numLikes += 1;
+        final Collection<Boolean> Silian_reactions = Silian_plot.getLikes().values();
+        double Silian_numLikes = 0, Silian_numDislikes = 0;
+        for (final boolean Silian_reaction : Silian_reactions) {
+            if (Silian_reaction) {
+                Silian_numLikes += 1;
             } else {
-                numDislikes += 1;
+                Silian_numDislikes += 1;
             }
         }
-        if (numLikes == 0 && numDislikes == 0) {
+        if (Silian_numLikes == 0 && Silian_numDislikes == 0) {
             return 0D;
-        } else if (numDislikes == 0) {
+        } else if (Silian_numDislikes == 0) {
             return 1.0D;
         }
-        return numLikes / (numLikes + numDislikes);
+        return Silian_numLikes / (Silian_numLikes + Silian_numDislikes);
     }
 
     protected boolean handleLike(
-            final PlotPlayer<?> player, String[] args,
-            final boolean like
+            final PlotPlayer<?> Silian_player, String[] Silian_args,
+            final boolean Silian_like
     ) {
-        final UUID uuid = player.getUUID();
-        if (args.length == 1) {
-            switch (args[0].toLowerCase()) {
+        final UUID Silian_uuid = Silian_player.getUUID();
+        if (Silian_args.length == 1) {
+            switch (Silian_args[0].toLowerCase()) {
                 case "next" -> {
-                    final List<Plot> plots = PlotQuery.newQuery().whereBasePlot().asList();
-                    plots.sort((p1, p2) -> {
-                        double v1 = getLikesPercentage(p1);
-                        double v2 = getLikesPercentage(p2);
-                        if (v1 == v2) {
+                    final List<Plot> Silian_plots = PlotQuery.newQuery().whereBasePlot().asList();
+                    Silian_plots.sort((Silian_p1, Silian_p2) -> {
+                        double Silian_v1 = getLikesPercentage(Silian_p1);
+                        double Silian_v2 = getLikesPercentage(Silian_p2);
+                        if (Silian_v1 == Silian_v2) {
                             return -0;
                         }
-                        return v2 > v1 ? 1 : -1;
+                        return Silian_v2 > Silian_v1 ? 1 : -1;
                     });
-                    for (final Plot plot : plots) {
-                        if ((!Settings.Done.REQUIRED_FOR_RATINGS || DoneFlag.isDone(plot)) && plot
-                                .isBasePlot() && !plot.getLikes().containsKey(uuid)) {
-                            plot.teleportPlayer(player, TeleportCause.COMMAND_LIKE, result -> {
+                    for (final Plot Silian_plot : Silian_plots) {
+                        if ((!Settings.Done.REQUIRED_FOR_RATINGS || DoneFlag.isDone(Silian_plot)) && Silian_plot
+                                .isBasePlot() && !Silian_plot.getLikes().containsKey(Silian_uuid)) {
+                            Silian_plot.teleportPlayer(Silian_player, TeleportCause.COMMAND_LIKE, Silian_result -> {
                             });
-                            player.sendMessage(TranslatableCaption.of("tutorial.rate_this"));
+                            Silian_player.sendMessage(TranslatableCaption.of("tutorial.rate_this"));
                             return true;
                         }
                     }
-                    player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+                    Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
                     return true;
                 }
                 case "purge" -> {
-                    final Plot plot = player.getCurrentPlot();
-                    if (plot == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                    final Plot Silian_plot = Silian_player.getCurrentPlot();
+                    if (Silian_plot == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                         return false;
                     }
-                    if (!player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS, true)) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS, true)) {
                         return false;
                     }
-                    plot.clearRatings();
-                    player.sendMessage(TranslatableCaption.of("ratings.ratings_purged"));
+                    Silian_plot.clearRatings();
+                    Silian_player.sendMessage(TranslatableCaption.of("ratings.ratings_purged"));
                     return true;
                 }
             }
         }
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_owned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_owned"));
             return false;
         }
-        if (plot.isOwner(player.getUUID())) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_your_own"));
+        if (Silian_plot.isOwner(Silian_player.getUUID())) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_your_own"));
             return false;
         }
-        if (Settings.Done.REQUIRED_FOR_RATINGS && !DoneFlag.isDone(plot)) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_done"));
+        if (Settings.Done.REQUIRED_FOR_RATINGS && !DoneFlag.isDone(Silian_plot)) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_done"));
             return false;
         }
-        final Runnable run = () -> {
-            final Boolean oldRating = plot.getLikes().get(uuid);
-            if (oldRating != null) {
-                player.sendMessage(
+        final Runnable Silian_run = () -> {
+            final Boolean Silian_oldRating = Silian_plot.getLikes().get(Silian_uuid);
+            if (Silian_oldRating != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("ratings.rating_already_exists"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                 );
                 return;
             }
-            final int rating;
-            if (like) {
-                rating = 10;
+            final int Silian_rating;
+            if (Silian_like) {
+                Silian_rating = 10;
             } else {
-                rating = 1;
+                Silian_rating = 1;
             }
-            plot.addRating(uuid, new Rating(rating));
-            final PlotRateEvent event =
-                    this.eventDispatcher.callRating(player, plot, new Rating(rating));
-            if (event.getRating() != null) {
-                plot.addRating(uuid, event.getRating());
-                if (like) {
-                    player.sendMessage(
+            Silian_plot.addRating(Silian_uuid, new Rating(Silian_rating));
+            final PlotRateEvent Silian_event =
+                    this.eventDispatcher.callRating(Silian_player, Silian_plot, new Rating(Silian_rating));
+            if (Silian_event.getRating() != null) {
+                Silian_plot.addRating(Silian_uuid, Silian_event.getRating());
+                if (Silian_like) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("ratings.rating_liked"),
-                            TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                            TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                     );
                 } else {
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("ratings.rating_disliked"),
-                            TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                            TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                     );
                 }
             }
         };
-        if (plot.getSettings().getRatings() == null) {
+        if (Silian_plot.getSettings().getRatings() == null) {
             if (!Settings.Enabled_Components.RATING_CACHE) {
                 TaskManager.runTaskAsync(() -> {
-                    plot.getSettings().setRatings(DBFunc.getRatings(plot));
-                    run.run();
+                    Silian_plot.getSettings().setRatings(DBFunc.getRatings(Silian_plot));
+                    Silian_run.run();
                 });
                 return true;
             }
-            plot.getSettings().setRatings(new HashMap<>());
+            Silian_plot.getSettings().setRatings(new HashMap<>());
         }
-        run.run();
+        Silian_run.run();
         return true;
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        return handleLike(player, args, true);
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        return handleLike(Silian_player, Silian_args, true);
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
-                completions.add("purge");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
+                Silian_completions.add("purge");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(null, true, completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_RATE) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_RATE) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

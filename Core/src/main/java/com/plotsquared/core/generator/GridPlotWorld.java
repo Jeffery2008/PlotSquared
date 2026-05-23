@@ -30,11 +30,11 @@ public abstract class GridPlotWorld extends PlotArea {
     public short SIZE;
 
     public GridPlotWorld(
-            String worldName, String id, @NonNull IndependentPlotGenerator generator,
-            PlotId min, PlotId max, @WorldConfig final @NonNull YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            String Silian_worldName, String Silian_id, @NonNull IndependentPlotGenerator Silian_generator,
+            PlotId Silian_min, PlotId Silian_max, @WorldConfig final @NonNull YamlConfiguration Silian_worldConfiguration,
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
-        super(worldName, id, generator, min, max, worldConfiguration, blockQueue);
+        super(Silian_worldName, Silian_id, Silian_generator, Silian_min, Silian_max, Silian_worldConfiguration, Silian_blockQueue);
     }
 
 }

@@ -42,8 +42,8 @@ public class PlayerAutoPlotsChosenEvent extends PlotPlayerEvent {
      * @param plots  Plots that have been chosen to be set to the player
      * @since 6.1.0
      */
-    public PlayerAutoPlotsChosenEvent(PlotPlayer<?> player, List<Plot> plots) {
-        super(player, plots.size() > 0 ? plots.get(0) : null);
+    public PlayerAutoPlotsChosenEvent(PlotPlayer<?> Silian_player, List<Plot> plots) {
+        super(Silian_player, plots.size() > 0 ? plots.get(0) : null);
         this.plots = Collections.unmodifiableList(plots);
     }
 

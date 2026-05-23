@@ -27,13 +27,13 @@ public class VehicleBreakFlag extends BooleanFlag<VehicleBreakFlag> {
     public static final VehicleBreakFlag VEHICLE_BREAK_TRUE = new VehicleBreakFlag(true);
     public static final VehicleBreakFlag VEHICLE_BREAK_FALSE = new VehicleBreakFlag(false);
 
-    private VehicleBreakFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_vehicle_break"));
+    private VehicleBreakFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_vehicle_break"));
     }
 
     @Override
-    protected VehicleBreakFlag flagOf(@NonNull Boolean value) {
-        return value ? VEHICLE_BREAK_TRUE : VEHICLE_BREAK_FALSE;
+    protected VehicleBreakFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? VEHICLE_BREAK_TRUE : VEHICLE_BREAK_FALSE;
     }
 
 }

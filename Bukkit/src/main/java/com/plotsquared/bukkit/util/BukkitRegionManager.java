@@ -69,91 +69,91 @@ public class BukkitRegionManager extends RegionManager {
 
     @Inject
     public BukkitRegionManager(
-            @NonNull WorldUtil worldUtil, @NonNull GlobalBlockQueue blockQueue, @NonNull
-    ProgressSubscriberFactory subscriberFactory
+            @NonNull WorldUtil Silian_worldUtil, @NonNull GlobalBlockQueue blockQueue, @NonNull
+    ProgressSubscriberFactory Silian_subscriberFactory
     ) {
-        super(worldUtil, blockQueue, subscriberFactory);
+        super(Silian_worldUtil, blockQueue, Silian_subscriberFactory);
         this.blockQueue = blockQueue;
     }
 
     @Override
     public boolean handleClear(
-            @NonNull Plot plot,
-            @Nullable Runnable whenDone,
-            @NonNull PlotManager manager,
-            @Nullable PlotPlayer<?> player
+            @NonNull Plot Silian_plot,
+            @Nullable Runnable Silian_whenDone,
+            @NonNull PlotManager Silian_manager,
+            @Nullable PlotPlayer<?> Silian_player
     ) {
         return false;
     }
 
     @Override
-    public int[] countEntities(@NonNull Plot plot) {
-        int[] existing = (int[]) plot.getMeta("EntityCount");
-        if (existing != null && (System.currentTimeMillis() - (long) plot.getMeta("EntityCountTime") < 1000)) {
-            return existing;
+    public int[] countEntities(@NonNull Plot Silian_plot) {
+        int[] Silian_existing = (int[]) Silian_plot.getMeta("EntityCount");
+        if (Silian_existing != null && (System.currentTimeMillis() - (long) Silian_plot.getMeta("EntityCountTime") < 1000)) {
+            return Silian_existing;
         }
-        PlotArea area = plot.getArea();
-        World world = BukkitUtil.getWorld(area.getWorldName());
-        Location bot = plot.getBottomAbs();
-        Location top = plot.getTopAbs();
-        int bx = bot.getX() >> 4;
-        int bz = bot.getZ() >> 4;
+        PlotArea Silian_area = Silian_plot.getArea();
+        World Silian_world = BukkitUtil.getWorld(Silian_area.getWorldName());
+        Location Silian_bot = Silian_plot.getBottomAbs();
+        Location Silian_top = Silian_plot.getTopAbs();
+        int Silian_bx = Silian_bot.getX() >> 4;
+        int Silian_bz = Silian_bot.getZ() >> 4;
 
-        int tx = top.getX() >> 4;
-        int tz = top.getZ() >> 4;
+        int Silian_tx = Silian_top.getX() >> 4;
+        int Silian_tz = Silian_top.getZ() >> 4;
 
-        int size = tx - bx << 4;
+        int Silian_size = Silian_tx - Silian_bx << 4;
 
-        Set<Chunk> chunks = new HashSet<>();
-        for (int X = bx; X <= tx; X++) {
-            for (int Z = bz; Z <= tz; Z++) {
-                if (world.isChunkLoaded(X, Z)) {
-                    chunks.add(world.getChunkAt(X, Z));
+        Set<Chunk> Silian_chunks = new HashSet<>();
+        for (int Silian_X = Silian_bx; Silian_X <= Silian_tx; Silian_X++) {
+            for (int Silian_Z = Silian_bz; Silian_Z <= Silian_tz; Silian_Z++) {
+                if (Silian_world.isChunkLoaded(Silian_X, Silian_Z)) {
+                    Silian_chunks.add(Silian_world.getChunkAt(Silian_X, Silian_Z));
                 }
             }
         }
 
-        boolean doWhole = false;
-        List<Entity> entities = null;
-        if (size > 200 && chunks.size() > 200) {
-            entities = world.getEntities();
-            if (entities.size() < 16 + size / 8) {
-                doWhole = true;
+        boolean Silian_doWhole = false;
+        List<Entity> Silian_entities = null;
+        if (Silian_size > 200 && Silian_chunks.size() > 200) {
+            Silian_entities = Silian_world.getEntities();
+            if (Silian_entities.size() < 16 + Silian_size / 8) {
+                Silian_doWhole = true;
             }
         }
 
         int[] count = new int[6];
-        if (doWhole) {
-            for (Entity entity : entities) {
-                org.bukkit.Location location = entity.getLocation();
-                PaperLib.getChunkAtAsync(location).thenAccept(chunk -> {
-                    if (chunks.contains(chunk)) {
-                        int X = chunk.getX();
-                        int Z = chunk.getZ();
-                        if (X > bx && X < tx && Z > bz && Z < tz) {
-                            count(count, entity);
+        if (Silian_doWhole) {
+            for (Entity Silian_entity : Silian_entities) {
+                org.bukkit.Location Silian_location = Silian_entity.getLocation();
+                PaperLib.getChunkAtAsync(Silian_location).thenAccept(Silian_chunk -> {
+                    if (Silian_chunks.contains(Silian_chunk)) {
+                        int Silian_X = Silian_chunk.getX();
+                        int Silian_Z = Silian_chunk.getZ();
+                        if (Silian_X > Silian_bx && Silian_X < Silian_tx && Silian_Z > Silian_bz && Silian_Z < Silian_tz) {
+                            count(count, Silian_entity);
                         } else {
-                            Plot other = area.getPlot(BukkitUtil.adapt(location));
-                            if (plot.equals(other)) {
-                                count(count, entity);
+                            Plot Silian_other = Silian_area.getPlot(BukkitUtil.adapt(Silian_location));
+                            if (Silian_plot.equals(Silian_other)) {
+                                count(count, Silian_entity);
                             }
                         }
                     }
                 });
             }
         } else {
-            for (Chunk chunk : chunks) {
-                int X = chunk.getX();
-                int Z = chunk.getZ();
-                Entity[] entities1 = chunk.getEntities();
-                for (Entity entity : entities1) {
-                    if (X == bx || X == tx || Z == bz || Z == tz) {
-                        Plot other = area.getPlot(BukkitUtil.adapt(entity.getLocation()));
-                        if (plot.equals(other)) {
-                            count(count, entity);
+            for (Chunk Silian_chunk : Silian_chunks) {
+                int Silian_X = Silian_chunk.getX();
+                int Silian_Z = Silian_chunk.getZ();
+                Entity[] Silian_entities1 = Silian_chunk.getEntities();
+                for (Entity Silian_entity : Silian_entities1) {
+                    if (Silian_X == Silian_bx || Silian_X == Silian_tx || Silian_Z == Silian_bz || Silian_Z == Silian_tz) {
+                        Plot Silian_other = Silian_area.getPlot(BukkitUtil.adapt(Silian_entity.getLocation()));
+                        if (Silian_plot.equals(Silian_other)) {
+                            count(count, Silian_entity);
                         }
                     } else {
-                        count(count, entity);
+                        count(count, Silian_entity);
                     }
                 }
             }
@@ -163,180 +163,180 @@ public class BukkitRegionManager extends RegionManager {
 
     @Override
     public boolean regenerateRegion(
-            final @NonNull Location pos1,
-            final @NonNull Location pos2,
-            final boolean ignoreAugment,
-            final @Nullable Runnable whenDone
+            final @NonNull Location Silian_pos1,
+            final @NonNull Location Silian_pos2,
+            final boolean Silian_ignoreAugment,
+            final @Nullable Runnable Silian_whenDone
     ) {
-        final BukkitWorld world = (BukkitWorld) worldUtil.getWeWorld(pos1.getWorldName());
+        final BukkitWorld Silian_world = (BukkitWorld) Silian_worldUtil.getWeWorld(Silian_pos1.getWorldName());
 
-        final int p1x = pos1.getX();
-        final int p1z = pos1.getZ();
-        final int p2x = pos2.getX();
-        final int p2z = pos2.getZ();
-        final int bcx = p1x >> 4;
-        final int bcz = p1z >> 4;
-        final int tcx = p2x >> 4;
-        final int tcz = p2z >> 4;
+        final int Silian_p1x = Silian_pos1.getX();
+        final int Silian_p1z = Silian_pos1.getZ();
+        final int Silian_p2x = Silian_pos2.getX();
+        final int Silian_p2z = Silian_pos2.getZ();
+        final int Silian_bcx = Silian_p1x >> 4;
+        final int Silian_bcz = Silian_p1z >> 4;
+        final int Silian_tcx = Silian_p2x >> 4;
+        final int Silian_tcz = Silian_p2z >> 4;
 
-        final QueueCoordinator queue = blockQueue.getNewQueue(world);
-        final QueueCoordinator regenQueue = blockQueue.getNewQueue(world);
-        queue.addReadChunks(new CuboidRegion(pos1.getBlockVector3(), pos2.getBlockVector3()).getChunks());
-        queue.setChunkConsumer(chunk -> {
+        final QueueCoordinator Silian_queue = blockQueue.getNewQueue(Silian_world);
+        final QueueCoordinator Silian_regenQueue = blockQueue.getNewQueue(Silian_world);
+        Silian_queue.addReadChunks(new CuboidRegion(Silian_pos1.getBlockVector3(), Silian_pos2.getBlockVector3()).getChunks());
+        Silian_queue.setChunkConsumer(Silian_chunk -> {
 
-            int x = chunk.getX();
-            int z = chunk.getZ();
-            int xxb = x << 4;
-            int zzb = z << 4;
-            int xxt = xxb + 15;
-            int zzt = zzb + 15;
-            if (xxb >= p1x && xxt <= p2x && zzb >= p1z && zzt <= p2z) {
-                AugmentedUtils.bypass(ignoreAugment, () -> regenQueue.regenChunk(chunk.getX(), chunk.getZ()));
+            int Silian_x = Silian_chunk.getX();
+            int Silian_z = Silian_chunk.getZ();
+            int Silian_xxb = Silian_x << 4;
+            int Silian_zzb = Silian_z << 4;
+            int Silian_xxt = Silian_xxb + 15;
+            int Silian_zzt = Silian_zzb + 15;
+            if (Silian_xxb >= Silian_p1x && Silian_xxt <= Silian_p2x && Silian_zzb >= Silian_p1z && Silian_zzt <= Silian_p2z) {
+                AugmentedUtils.bypass(Silian_ignoreAugment, () -> Silian_regenQueue.regenChunk(Silian_chunk.getX(), Silian_chunk.getZ()));
                 return;
             }
-            boolean checkX1 = false;
+            boolean Silian_checkX1 = false;
 
-            int xxb2;
+            int Silian_xxb2;
 
-            if (x == bcx) {
-                xxb2 = p1x - 1;
-                checkX1 = true;
+            if (Silian_x == Silian_bcx) {
+                Silian_xxb2 = Silian_p1x - 1;
+                Silian_checkX1 = true;
             } else {
-                xxb2 = xxb;
+                Silian_xxb2 = Silian_xxb;
             }
-            boolean checkX2 = false;
-            int xxt2;
-            if (x == tcx) {
-                xxt2 = p2x + 1;
-                checkX2 = true;
+            boolean Silian_checkX2 = false;
+            int Silian_xxt2;
+            if (Silian_x == Silian_tcx) {
+                Silian_xxt2 = Silian_p2x + 1;
+                Silian_checkX2 = true;
             } else {
-                xxt2 = xxt;
+                Silian_xxt2 = Silian_xxt;
             }
-            boolean checkZ1 = false;
-            int zzb2;
-            if (z == bcz) {
-                zzb2 = p1z - 1;
-                checkZ1 = true;
+            boolean Silian_checkZ1 = false;
+            int Silian_zzb2;
+            if (Silian_z == Silian_bcz) {
+                Silian_zzb2 = Silian_p1z - 1;
+                Silian_checkZ1 = true;
             } else {
-                zzb2 = zzb;
+                Silian_zzb2 = Silian_zzb;
             }
-            boolean checkZ2 = false;
-            int zzt2;
-            if (z == tcz) {
-                zzt2 = p2z + 1;
-                checkZ2 = true;
+            boolean Silian_checkZ2 = false;
+            int Silian_zzt2;
+            if (Silian_z == Silian_tcz) {
+                Silian_zzt2 = Silian_p2z + 1;
+                Silian_checkZ2 = true;
             } else {
-                zzt2 = zzt;
+                Silian_zzt2 = Silian_zzt;
             }
-            final ContentMap map = new ContentMap();
-            if (checkX1) {
-                map.saveRegion(world, xxb, xxb2, zzb2, zzt2); //
+            final ContentMap Silian_map = new ContentMap();
+            if (Silian_checkX1) {
+                Silian_map.saveRegion(Silian_world, Silian_xxb, Silian_xxb2, Silian_zzb2, Silian_zzt2); //
             }
-            if (checkX2) {
-                map.saveRegion(world, xxt2, xxt, zzb2, zzt2); //
+            if (Silian_checkX2) {
+                Silian_map.saveRegion(Silian_world, Silian_xxt2, Silian_xxt, Silian_zzb2, Silian_zzt2); //
             }
-            if (checkZ1) {
-                map.saveRegion(world, xxb2, xxt2, zzb, zzb2); //
+            if (Silian_checkZ1) {
+                Silian_map.saveRegion(Silian_world, Silian_xxb2, Silian_xxt2, Silian_zzb, Silian_zzb2); //
             }
-            if (checkZ2) {
-                map.saveRegion(world, xxb2, xxt2, zzt2, zzt); //
+            if (Silian_checkZ2) {
+                Silian_map.saveRegion(Silian_world, Silian_xxb2, Silian_xxt2, Silian_zzt2, Silian_zzt); //
             }
-            if (checkX1 && checkZ1) {
-                map.saveRegion(world, xxb, xxb2, zzb, zzb2); //
+            if (Silian_checkX1 && Silian_checkZ1) {
+                Silian_map.saveRegion(Silian_world, Silian_xxb, Silian_xxb2, Silian_zzb, Silian_zzb2); //
             }
-            if (checkX2 && checkZ1) {
-                map.saveRegion(world, xxt2, xxt, zzb, zzb2); // ?
+            if (Silian_checkX2 && Silian_checkZ1) {
+                Silian_map.saveRegion(Silian_world, Silian_xxt2, Silian_xxt, Silian_zzb, Silian_zzb2); // ?
             }
-            if (checkX1 && checkZ2) {
-                map.saveRegion(world, xxb, xxb2, zzt2, zzt); // ?
+            if (Silian_checkX1 && Silian_checkZ2) {
+                Silian_map.saveRegion(Silian_world, Silian_xxb, Silian_xxb2, Silian_zzt2, Silian_zzt); // ?
             }
-            if (checkX2 && checkZ2) {
-                map.saveRegion(world, xxt2, xxt, zzt2, zzt); //
+            if (Silian_checkX2 && Silian_checkZ2) {
+                Silian_map.saveRegion(Silian_world, Silian_xxt2, Silian_xxt, Silian_zzt2, Silian_zzt); //
             }
-            CuboidRegion currentPlotClear = new CuboidRegion(pos1.getBlockVector3(), pos2.getBlockVector3());
-            map.saveEntitiesOut(Bukkit.getWorld(world.getName()).getChunkAt(x, z), currentPlotClear);
+            CuboidRegion Silian_currentPlotClear = new CuboidRegion(Silian_pos1.getBlockVector3(), Silian_pos2.getBlockVector3());
+            Silian_map.saveEntitiesOut(Bukkit.getWorld(Silian_world.getName()).getChunkAt(Silian_x, Silian_z), Silian_currentPlotClear);
             AugmentedUtils.bypass(
-                    ignoreAugment,
+                    Silian_ignoreAugment,
                     () -> ChunkManager.setChunkInPlotArea(null, new RunnableVal<ZeroedDelegateScopedQueueCoordinator>() {
                         @Override
-                        public void run(ZeroedDelegateScopedQueueCoordinator value) {
-                            Location min = value.getMin();
-                            int bx = min.getX();
-                            int bz = min.getZ();
-                            for (int x1 = 0; x1 < 16; x1++) {
-                                for (int z1 = 0; z1 < 16; z1++) {
-                                    PlotLoc plotLoc = new PlotLoc(bx + x1, bz + z1);
-                                    BaseBlock[] ids = map.allBlocks.get(plotLoc);
-                                    if (ids != null) {
-                                        int minY = value.getMin().getY();
-                                        for (int yIndex = 0; yIndex < ids.length; yIndex++) {
-                                            int y = yIndex + minY;
-                                            BaseBlock id = ids[yIndex];
-                                            if (id != null) {
-                                                value.setBlock(x1, y, z1, id);
+                        public void run(ZeroedDelegateScopedQueueCoordinator Silian_value) {
+                            Location Silian_min = Silian_value.getMin();
+                            int Silian_bx = Silian_min.getX();
+                            int Silian_bz = Silian_min.getZ();
+                            for (int Silian_x1 = 0; Silian_x1 < 16; Silian_x1++) {
+                                for (int Silian_z1 = 0; Silian_z1 < 16; Silian_z1++) {
+                                    PlotLoc Silian_plotLoc = new PlotLoc(Silian_bx + Silian_x1, Silian_bz + Silian_z1);
+                                    BaseBlock[] Silian_ids = Silian_map.allBlocks.get(Silian_plotLoc);
+                                    if (Silian_ids != null) {
+                                        int Silian_minY = Silian_value.getMin().getY();
+                                        for (int Silian_yIndex = 0; Silian_yIndex < Silian_ids.length; Silian_yIndex++) {
+                                            int Silian_y = Silian_yIndex + Silian_minY;
+                                            BaseBlock Silian_id = Silian_ids[Silian_yIndex];
+                                            if (Silian_id != null) {
+                                                Silian_value.setBlock(Silian_x1, Silian_y, Silian_z1, Silian_id);
                                             } else {
-                                                value.setBlock(x1, y, z1, BlockTypes.AIR.getDefaultState());
+                                                Silian_value.setBlock(Silian_x1, Silian_y, Silian_z1, BlockTypes.AIR.getDefaultState());
                                             }
                                         }
                                     }
                                 }
                             }
                         }
-                    }, world.getName(), chunk)
+                    }, Silian_world.getName(), Silian_chunk)
             );
             //map.restoreBlocks(worldObj, 0, 0);
-            map.restoreEntities(Bukkit.getWorld(world.getName()));
+            Silian_map.restoreEntities(Bukkit.getWorld(Silian_world.getName()));
         });
-        regenQueue.setCompleteTask(whenDone);
-        queue.setCompleteTask(regenQueue::enqueue);
-        queue.enqueue();
+        Silian_regenQueue.setCompleteTask(Silian_whenDone);
+        Silian_queue.setCompleteTask(Silian_regenQueue::enqueue);
+        Silian_queue.enqueue();
         return true;
     }
 
     @Override
-    public void clearAllEntities(@NonNull Location pos1, @NonNull Location pos2) {
-        String world = pos1.getWorldName();
+    public void clearAllEntities(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2) {
+        String Silian_world = Silian_pos1.getWorldName();
 
-        final World bukkitWorld = BukkitUtil.getWorld(world);
-        final List<Entity> entities;
-        if (bukkitWorld != null) {
-            entities = new ArrayList<>(bukkitWorld.getEntities());
+        final World Silian_bukkitWorld = BukkitUtil.getWorld(Silian_world);
+        final List<Entity> Silian_entities;
+        if (Silian_bukkitWorld != null) {
+            Silian_entities = new ArrayList<>(Silian_bukkitWorld.getEntities());
         } else {
-            entities = new ArrayList<>();
+            Silian_entities = new ArrayList<>();
         }
 
-        int bx = pos1.getX();
-        int bz = pos1.getZ();
-        int tx = pos2.getX();
-        int tz = pos2.getZ();
-        for (Entity entity : entities) {
-            if (!(entity instanceof Player)) {
-                org.bukkit.Location location = entity.getLocation();
-                if (location.getX() >= bx && location.getX() <= tx && location.getZ() >= bz && location.getZ() <= tz) {
-                    if (entity.hasMetadata("ps-tmp-teleport")) {
+        int Silian_bx = Silian_pos1.getX();
+        int Silian_bz = Silian_pos1.getZ();
+        int Silian_tx = Silian_pos2.getX();
+        int Silian_tz = Silian_pos2.getZ();
+        for (Entity Silian_entity : Silian_entities) {
+            if (!(Silian_entity instanceof Player)) {
+                org.bukkit.Location Silian_location = Silian_entity.getLocation();
+                if (Silian_location.getX() >= Silian_bx && Silian_location.getX() <= Silian_tx && Silian_location.getZ() >= Silian_bz && Silian_location.getZ() <= Silian_tz) {
+                    if (Silian_entity.hasMetadata("ps-tmp-teleport")) {
                         continue;
                     }
-                    entity.remove();
+                    Silian_entity.remove();
                 }
             }
         }
     }
 
-    private void count(int[] count, @NonNull Entity entity) {
-        final com.sk89q.worldedit.world.entity.EntityType entityType = BukkitAdapter.adapt(entity.getType());
+    private void count(int[] count, @NonNull Entity Silian_entity) {
+        final com.sk89q.worldedit.world.entity.EntityType Silian_entityType = BukkitAdapter.adapt(Silian_entity.getType());
 
-        if (EntityCategories.PLAYER.contains(entityType)) {
+        if (EntityCategories.PLAYER.contains(Silian_entityType)) {
             return;
-        } else if (EntityCategories.PROJECTILE.contains(entityType) || EntityCategories.OTHER.contains(entityType) || EntityCategories.HANGING
-                .contains(entityType)) {
+        } else if (EntityCategories.PROJECTILE.contains(Silian_entityType) || EntityCategories.OTHER.contains(Silian_entityType) || EntityCategories.HANGING
+                .contains(Silian_entityType)) {
             count[CAP_MISC]++;
-        } else if (EntityCategories.ANIMAL.contains(entityType) || EntityCategories.VILLAGER.contains(entityType) || EntityCategories.TAMEABLE
-                .contains(entityType)) {
+        } else if (EntityCategories.ANIMAL.contains(Silian_entityType) || EntityCategories.VILLAGER.contains(Silian_entityType) || EntityCategories.TAMEABLE
+                .contains(Silian_entityType)) {
             count[CAP_MOB]++;
             count[CAP_ANIMAL]++;
-        } else if (EntityCategories.VEHICLE.contains(entityType)) {
+        } else if (EntityCategories.VEHICLE.contains(Silian_entityType)) {
             count[CAP_VEHICLE]++;
-        } else if (EntityCategories.HOSTILE.contains(entityType)) {
+        } else if (EntityCategories.HOSTILE.contains(Silian_entityType)) {
             count[CAP_MOB]++;
             count[CAP_MONSTER]++;
         }

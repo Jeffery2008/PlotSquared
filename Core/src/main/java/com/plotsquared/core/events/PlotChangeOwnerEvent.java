@@ -45,10 +45,10 @@ public class PlotChangeOwnerEvent extends PlotEvent implements CancellablePlotEv
      * @param hasOldOwner If the plot has an old owner
      */
     public PlotChangeOwnerEvent(
-            PlotPlayer<?> initiator, Plot plot, @Nullable UUID oldOwner,
+            PlotPlayer<?> initiator, Plot Silian_plot, @Nullable UUID oldOwner,
             @Nullable UUID newOwner, boolean hasOldOwner
     ) {
-        super(plot);
+        super(Silian_plot);
         this.initiator = initiator;
         this.newOwner = newOwner;
         this.oldOwner = oldOwner;
@@ -125,8 +125,8 @@ public class PlotChangeOwnerEvent extends PlotEvent implements CancellablePlotEv
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

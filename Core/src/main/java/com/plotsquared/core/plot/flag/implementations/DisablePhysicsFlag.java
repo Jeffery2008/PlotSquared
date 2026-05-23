@@ -27,13 +27,13 @@ public class DisablePhysicsFlag extends BooleanFlag<DisablePhysicsFlag> {
     public static final DisablePhysicsFlag DISABLE_PHYSICS_TRUE = new DisablePhysicsFlag(true);
     public static final DisablePhysicsFlag DISABLE_PHYSICS_FALSE = new DisablePhysicsFlag(false);
 
-    private DisablePhysicsFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_disable_physics"));
+    private DisablePhysicsFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_disable_physics"));
     }
 
     @Override
-    protected DisablePhysicsFlag flagOf(@NonNull Boolean value) {
-        return value ? DISABLE_PHYSICS_TRUE : DISABLE_PHYSICS_FALSE;
+    protected DisablePhysicsFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? DISABLE_PHYSICS_TRUE : DISABLE_PHYSICS_FALSE;
     }
 
 }

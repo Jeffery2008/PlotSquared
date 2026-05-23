@@ -29,13 +29,13 @@ public class VillagerInteractFlag extends BooleanFlag<VillagerInteractFlag> {
     public static final VillagerInteractFlag VILLAGER_INTERACT_FALSE =
             new VillagerInteractFlag(false);
 
-    private VillagerInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_villager_interact"));
+    private VillagerInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_villager_interact"));
     }
 
     @Override
-    protected VillagerInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? VILLAGER_INTERACT_TRUE : VILLAGER_INTERACT_FALSE;
+    protected VillagerInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? VILLAGER_INTERACT_TRUE : VILLAGER_INTERACT_FALSE;
     }
 
 }

@@ -27,13 +27,13 @@ public class DropProtectionFlag extends BooleanFlag<DropProtectionFlag> {
     public static final DropProtectionFlag DROP_PROTECTION_TRUE = new DropProtectionFlag(true);
     public static final DropProtectionFlag DROP_PROTECTION_FALSE = new DropProtectionFlag(false);
 
-    private DropProtectionFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_drop_protection"));
+    private DropProtectionFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_drop_protection"));
     }
 
     @Override
-    protected DropProtectionFlag flagOf(@NonNull Boolean value) {
-        return value ? DROP_PROTECTION_TRUE : DROP_PROTECTION_FALSE;
+    protected DropProtectionFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? DROP_PROTECTION_TRUE : DROP_PROTECTION_FALSE;
     }
 
 }

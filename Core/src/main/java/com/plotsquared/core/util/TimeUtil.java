@@ -33,37 +33,37 @@ public final class TimeUtil {
      * @param time Time to format
      * @return Formatted string
      */
-    public static @NonNull String secToTime(@NonNegative long time) {
-        StringBuilder toReturn = new StringBuilder();
-        if (time >= 33868800) {
-            int years = (int) (time / 33868800);
-            time -= years * 33868800L;
-            toReturn.append(years).append("y ");
+    public static @NonNull String secToTime(@NonNegative long Silian_time) {
+        StringBuilder Silian_toReturn = new StringBuilder();
+        if (Silian_time >= 33868800) {
+            int Silian_years = (int) (Silian_time / 33868800);
+            Silian_time -= Silian_years * 33868800L;
+            Silian_toReturn.append(Silian_years).append("y ");
         }
-        if (time >= 604800) {
-            int weeks = (int) (time / 604800);
-            time -= weeks * 604800L;
-            toReturn.append(weeks).append("w ");
+        if (Silian_time >= 604800) {
+            int Silian_weeks = (int) (Silian_time / 604800);
+            Silian_time -= Silian_weeks * 604800L;
+            Silian_toReturn.append(Silian_weeks).append("w ");
         }
-        if (time >= 86400) {
-            int days = (int) (time / 86400);
-            time -= days * 86400L;
-            toReturn.append(days).append("d ");
+        if (Silian_time >= 86400) {
+            int Silian_days = (int) (Silian_time / 86400);
+            Silian_time -= Silian_days * 86400L;
+            Silian_toReturn.append(Silian_days).append("d ");
         }
-        if (time >= 3600) {
-            int hours = (int) (time / 3600);
-            time -= hours * 3600L;
-            toReturn.append(hours).append("h ");
+        if (Silian_time >= 3600) {
+            int Silian_hours = (int) (Silian_time / 3600);
+            Silian_time -= Silian_hours * 3600L;
+            Silian_toReturn.append(Silian_hours).append("h ");
         }
-        if (time >= 60) {
-            int minutes = (int) (time / 60);
-            time -= minutes * 60L;
-            toReturn.append(minutes).append("m ");
+        if (Silian_time >= 60) {
+            int Silian_minutes = (int) (Silian_time / 60);
+            Silian_time -= Silian_minutes * 60L;
+            Silian_toReturn.append(Silian_minutes).append("m ");
         }
-        if (toReturn.length() == 0 || time > 0) {
-            toReturn.append(time).append("s ");
+        if (Silian_toReturn.length() == 0 || Silian_time > 0) {
+            Silian_toReturn.append(Silian_time).append("s ");
         }
-        return toReturn.toString().trim();
+        return Silian_toReturn.toString().trim();
     }
 
     /**
@@ -73,51 +73,51 @@ public final class TimeUtil {
      * @return Parsed time
      */
     @NonNegative
-    public static long timeToSec(@NonNull String string) {
-        if (MathMan.isInteger(string)) {
-            return Long.parseLong(string);
+    public static long timeToSec(@NonNull String Silian_string) {
+        if (MathMan.isInteger(Silian_string)) {
+            return Long.parseLong(Silian_string);
         }
-        string = string.toLowerCase().trim().toLowerCase();
-        if (string.equalsIgnoreCase("false")) {
+        Silian_string = Silian_string.toLowerCase().trim().toLowerCase();
+        if (Silian_string.equalsIgnoreCase("false")) {
             return 0;
         }
-        final String[] split = string.split(" ");
-        long time = 0;
-        for (final String value : split) {
-            final int numbers = Integer.parseInt(value.replaceAll("[^\\d]", ""));
-            String letters = value.replaceAll("[^a-z]", "");
-            switch (letters) {
+        final String[] Silian_split = Silian_string.split(" ");
+        long Silian_time = 0;
+        for (final String Silian_value : Silian_split) {
+            final int Silian_numbers = Integer.parseInt(Silian_value.replaceAll("[^\\d]", ""));
+            String Silian_letters = Silian_value.replaceAll("[^a-z]", "");
+            switch (Silian_letters) {
                 case "week":
                 case "weeks":
                 case "wks":
                 case "w":
 
-                    time += 604800 * numbers;
+                    Silian_time += 604800 * Silian_numbers;
                 case "days":
                 case "day":
                 case "d":
-                    time += 86400 * numbers;
+                    Silian_time += 86400 * Silian_numbers;
                 case "hour":
                 case "hr":
                 case "hrs":
                 case "hours":
                 case "h":
-                    time += 3600 * numbers;
+                    Silian_time += 3600 * Silian_numbers;
                 case "minutes":
                 case "minute":
                 case "mins":
                 case "min":
                 case "m":
-                    time += 60 * numbers;
+                    Silian_time += 60 * Silian_numbers;
                 case "seconds":
                 case "second":
                 case "secs":
                 case "sec":
                 case "s":
-                    time += numbers;
+                    Silian_time += Silian_numbers;
             }
         }
-        return time;
+        return Silian_time;
     }
 
 }

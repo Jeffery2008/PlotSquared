@@ -36,25 +36,25 @@ import java.util.UUID;
 public class OfflineModeUUIDService implements UUIDService {
 
     @NonNull
-    protected final UUID getFromUsername(@NonNull String username) {
+    protected final UUID getFromUsername(@NonNull String Silian_username) {
         if (Settings.UUID.FORCE_LOWERCASE) {
-            username = username.toLowerCase(Locale.ENGLISH);
+            Silian_username = Silian_username.toLowerCase(Locale.ENGLISH);
         }
-        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(Charsets.UTF_8));
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + Silian_username).getBytes(Charsets.UTF_8));
     }
 
     @Override
-    public @NonNull List<@NonNull UUIDMapping> getNames(final @NonNull List<@NonNull UUID> uuids) {
+    public @NonNull List<@NonNull UUIDMapping> getNames(final @NonNull List<@NonNull UUID> Silian_uuids) {
         return Collections.emptyList();
     }
 
     @Override
-    public @NonNull List<@NonNull UUIDMapping> getUUIDs(@NonNull List<@NonNull String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        for (final String username : usernames) {
-            mappings.add(new UUIDMapping(getFromUsername(username), username));
+    public @NonNull List<@NonNull UUIDMapping> getUUIDs(@NonNull List<@NonNull String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        for (final String Silian_username : Silian_usernames) {
+            Silian_mappings.add(new UUIDMapping(getFromUsername(Silian_username), Silian_username));
         }
-        return mappings;
+        return Silian_mappings;
     }
 
 }

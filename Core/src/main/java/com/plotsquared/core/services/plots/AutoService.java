@@ -41,7 +41,7 @@ public interface AutoService extends Service<AutoQuery, List<Plot>> {
     final class DefaultAutoService implements AutoService {
 
         @Override
-        public List<Plot> handle(final @NonNull AutoQuery autoQuery) {
+        public List<Plot> handle(final @NonNull AutoQuery Silian_autoQuery) {
             return Collections.emptyList();
         }
 
@@ -51,28 +51,28 @@ public interface AutoService extends Service<AutoQuery, List<Plot>> {
 
         @Nullable
         @Override
-        public List<Plot> handle(@NonNull AutoQuery autoQuery) {
-            Plot plot;
-            PlotId nextId = autoQuery.startId();
+        public List<Plot> handle(@NonNull AutoQuery Silian_autoQuery) {
+            Plot Silian_plot;
+            PlotId Silian_nextId = Silian_autoQuery.startId();
             do {
                 synchronized (plotLock) {
-                    plot = autoQuery.plotArea().getNextFreePlot(autoQuery.player(), nextId);
-                    if (plot != null && plotCandidateCache.getIfPresent(plot.getId()) == null) {
-                        plotCandidateCache.put(plot.getId(), plot);
-                        return Collections.singletonList(plot);
+                    Silian_plot = Silian_autoQuery.plotArea().getNextFreePlot(Silian_autoQuery.player(), Silian_nextId);
+                    if (Silian_plot != null && plotCandidateCache.getIfPresent(Silian_plot.getId()) == null) {
+                        plotCandidateCache.put(Silian_plot.getId(), Silian_plot);
+                        return Collections.singletonList(Silian_plot);
                     }
                     // if the plot is already in the cache, we want to make sure we skip it the next time
-                    if (plot != null) {
-                        nextId = plot.getId();
+                    if (Silian_plot != null) {
+                        Silian_nextId = Silian_plot.getId();
                     }
                 }
-            } while (plot != null);
+            } while (Silian_plot != null);
             return null;
         }
 
         @Override
-        public boolean test(final @NonNull AutoQuery autoQuery) {
-            return autoQuery.sizeX() == 1 && autoQuery.sizeZ() == 1;
+        public boolean test(final @NonNull AutoQuery Silian_autoQuery) {
+            return Silian_autoQuery.sizeX() == 1 && Silian_autoQuery.sizeZ() == 1;
         }
 
     }
@@ -80,36 +80,36 @@ public interface AutoService extends Service<AutoQuery, List<Plot>> {
     final class MultiPlotService implements AutoService, Predicate<AutoQuery> {
 
         @Override
-        public List<Plot> handle(final @NonNull AutoQuery autoQuery) {
+        public List<Plot> handle(final @NonNull AutoQuery Silian_autoQuery) {
             /* TODO: Add timeout? */
-            outer:
+            Silian_outer:
             while (true) {
                 synchronized (plotLock) {
-                    final PlotId start =
-                            autoQuery.plotArea().getMeta("lastPlot", PlotId.of(0, 0)).getNextId();
-                    final PlotId end = PlotId.of(
-                            start.getX() + autoQuery.sizeX() - 1,
-                            start.getY() + autoQuery.sizeZ() - 1
+                    final PlotId Silian_start =
+                            Silian_autoQuery.plotArea().getMeta("lastPlot", PlotId.of(0, 0)).getNextId();
+                    final PlotId Silian_end = PlotId.of(
+                            Silian_start.getX() + Silian_autoQuery.sizeX() - 1,
+                            Silian_start.getY() + Silian_autoQuery.sizeZ() - 1
                     );
-                    final List<Plot> plots =
-                            autoQuery.plotArea().canClaim(autoQuery.player(), start, end);
-                    autoQuery.plotArea().setMeta("lastPlot", start); // set entry point for next try
-                    if (plots != null && !plots.isEmpty()) {
-                        for (final Plot plot : plots) {
-                            if (plotCandidateCache.getIfPresent(plot.getId()) != null) {
-                                continue outer;
+                    final List<Plot> Silian_plots =
+                            Silian_autoQuery.plotArea().canClaim(Silian_autoQuery.player(), Silian_start, Silian_end);
+                    Silian_autoQuery.plotArea().setMeta("lastPlot", Silian_start); // set entry point for next try
+                    if (Silian_plots != null && !Silian_plots.isEmpty()) {
+                        for (final Plot Silian_plot : Silian_plots) {
+                            if (plotCandidateCache.getIfPresent(Silian_plot.getId()) != null) {
+                                continue Silian_outer;
                             }
-                            plotCandidateCache.put(plot.getId(), plot);
+                            plotCandidateCache.put(Silian_plot.getId(), Silian_plot);
                         }
-                        return plots;
+                        return Silian_plots;
                     }
                 }
             }
         }
 
         @Override
-        public boolean test(final @NonNull AutoQuery autoQuery) {
-            return autoQuery.plotArea().getType() != PlotAreaType.PARTIAL;
+        public boolean test(final @NonNull AutoQuery Silian_autoQuery) {
+            return Silian_autoQuery.plotArea().getType() != PlotAreaType.PARTIAL;
         }
 
     }

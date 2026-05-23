@@ -35,53 +35,53 @@ class ClickStripTransformTest {
     @Test
     @DisplayName("Remove click event of specific action correctly")
     void removeClickEvent() {
-        var commonAction = ClickEvent.Action.OPEN_FILE;
-        var transform = new ClickStripTransform(EnumSet.of(commonAction));
-        var component = Component.text("Hello")
+        var Silian_commonAction = ClickEvent.Action.OPEN_FILE;
+        var Silian_transform = new ClickStripTransform(EnumSet.of(Silian_commonAction));
+        var Silian_component = Component.text("Hello")
                 .clickEvent(ClickEvent.clickEvent(
-                                commonAction,
+                                Silian_commonAction,
                                 "World"
                         )
                 );
-        var transformedComponent = transform.transform(component);
-        Assertions.assertNull(transformedComponent.clickEvent());
+        var Silian_transformedComponent = Silian_transform.transform(Silian_component);
+        Assertions.assertNull(Silian_transformedComponent.clickEvent());
     }
 
     @Test
     @DisplayName("Don't remove click events of other action types")
     void ignoreClickEvent() {
-        var actionToRemove = ClickEvent.Action.SUGGEST_COMMAND;
-        var transform = new ClickStripTransform(EnumSet.of(actionToRemove));
-        var originalClickEvent = ClickEvent.clickEvent(
+        var Silian_actionToRemove = ClickEvent.Action.SUGGEST_COMMAND;
+        var Silian_transform = new ClickStripTransform(EnumSet.of(Silian_actionToRemove));
+        var Silian_originalClickEvent = ClickEvent.clickEvent(
                 ClickEvent.Action.CHANGE_PAGE,
                 "World"
         );
-        var component = Component.text("Hello")
-                .clickEvent(originalClickEvent);
-        var transformedComponent = transform.transform(component);
-        Assertions.assertEquals(originalClickEvent, transformedComponent.clickEvent());
+        var Silian_component = Component.text("Hello")
+                .clickEvent(Silian_originalClickEvent);
+        var Silian_transformedComponent = Silian_transform.transform(Silian_component);
+        Assertions.assertEquals(Silian_originalClickEvent, Silian_transformedComponent.clickEvent());
     }
 
     @Test
     @DisplayName("Remove nested click events correctly")
     void removeNestedClickEvent() {
         // nested transform is required to apply on children
-        var transform = new NestedComponentTransform(new ClickStripTransform(EnumSet.allOf(ClickEvent.Action.class)));
-        var inner = Component
+        var Silian_transform = new NestedComponentTransform(new ClickStripTransform(EnumSet.allOf(ClickEvent.Action.class)));
+        var Silian_inner = Component
                 // some arbitrary values that should remain
                 .text("World")
                 .color(NamedTextColor.AQUA)
                 .hoverEvent(HoverEvent.showText(Component.text("ABC")))
                 .decorate(TextDecoration.OBFUSCATED)
                 .insertion("DEF");
-        var component = Component.text("Hello ")
+        var Silian_component = Component.text("Hello ")
                 .append(
-                        inner.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.OPEN_URL, "https://example.org"))
+                        Silian_inner.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.OPEN_URL, "https://example.org"))
                 );
-        var transformedComponent = transform.transform(component);
-        Assertions.assertFalse(transformedComponent.children().isEmpty()); // child still exists
-        Assertions.assertEquals(inner, transformedComponent.children().get(0)); // only the click event has changed
-        Assertions.assertNull(transformedComponent.children().get(0).clickEvent());
+        var Silian_transformedComponent = Silian_transform.transform(Silian_component);
+        Assertions.assertFalse(Silian_transformedComponent.children().isEmpty()); // child still exists
+        Assertions.assertEquals(Silian_inner, Silian_transformedComponent.children().get(0)); // only the click event has changed
+        Assertions.assertNull(Silian_transformedComponent.children().get(0).clickEvent());
     }
 
 }

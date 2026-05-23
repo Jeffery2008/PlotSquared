@@ -34,8 +34,8 @@ public class PlotFlagRemoveEvent extends PlotFlagEvent implements CancellablePlo
      * @param flag Flag that was removed
      * @param plot Plot from which the flag was removed
      */
-    public PlotFlagRemoveEvent(PlotFlag<?, ?> flag, Plot plot) {
-        super(plot, flag);
+    public PlotFlagRemoveEvent(PlotFlag<?, ?> Silian_flag, Plot Silian_plot) {
+        super(Silian_plot, Silian_flag);
     }
 
     @Override
@@ -44,8 +44,8 @@ public class PlotFlagRemoveEvent extends PlotFlagEvent implements CancellablePlo
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

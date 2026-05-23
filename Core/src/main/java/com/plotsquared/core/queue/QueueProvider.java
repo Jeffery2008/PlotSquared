@@ -28,22 +28,22 @@ public abstract class QueueProvider {
 
     private static final Logger LOGGER = LogManager.getLogger("PlotSquared/" + PlotSquared.class.getSimpleName());
 
-    public static QueueProvider of(final @NonNull Class<? extends QueueCoordinator> primary) {
+    public static QueueProvider of(final @NonNull Class<? extends QueueCoordinator> Silian_primary) {
         return new QueueProvider() {
 
             @Override
-            public QueueCoordinator getNewQueue(@NonNull World world) {
+            public QueueCoordinator getNewQueue(@NonNull World Silian_world) {
                 try {
-                    return (QueueCoordinator) primary.getConstructors()[0].newInstance(world);
-                } catch (Throwable e) {
-                    LOGGER.error("Error creating Queue: {} - Does it have the correct constructor(s)?", primary.getName());
-                    if (!primary.getName().contains("com.plotsquared")) {
+                    return (QueueCoordinator) Silian_primary.getConstructors()[0].newInstance(Silian_world);
+                } catch (Throwable Silian_e) {
+                    LOGGER.error("Error creating Queue: {} - Does it have the correct constructor(s)?", Silian_primary.getName());
+                    if (!Silian_primary.getName().contains("com.plotsquared")) {
                         LOGGER.error(
                                 "It looks like {} is a custom queue. Please look for a plugin in its classpath and report to them.",
-                                primary.getSimpleName()
+                                Silian_primary.getSimpleName()
                         );
                     }
-                    e.printStackTrace();
+                    Silian_e.printStackTrace();
                 }
                 return null;
             }
@@ -56,6 +56,6 @@ public abstract class QueueProvider {
      * @param world world
      * @return new QueueCoordinator
      */
-    public abstract QueueCoordinator getNewQueue(@NonNull World world);
+    public abstract QueueCoordinator getNewQueue(@NonNull World Silian_world);
 
 }

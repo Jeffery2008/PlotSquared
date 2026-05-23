@@ -26,22 +26,22 @@ public class GreetingFlag extends StringFlag<GreetingFlag> {
 
     public static final GreetingFlag GREETING_FLAG_EMPTY = new GreetingFlag("");
 
-    protected GreetingFlag(@NonNull String value) {
+    protected GreetingFlag(@NonNull String Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_string"),
                 TranslatableCaption.of("flags.flag_description_greeting")
         );
     }
 
     @Override
-    public GreetingFlag parse(@NonNull String input) {
-        return flagOf(input);
+    public GreetingFlag parse(@NonNull String Silian_input) {
+        return flagOf(Silian_input);
     }
 
     @Override
-    public GreetingFlag merge(@NonNull String newValue) {
-        return flagOf(this.getValue() + " " + newValue);
+    public GreetingFlag merge(@NonNull String Silian_newValue) {
+        return flagOf(this.getValue() + " " + Silian_newValue);
     }
 
     @Override
@@ -55,8 +55,8 @@ public class GreetingFlag extends StringFlag<GreetingFlag> {
     }
 
     @Override
-    protected GreetingFlag flagOf(@NonNull String value) {
-        return new GreetingFlag(value);
+    protected GreetingFlag flagOf(@NonNull String Silian_value) {
+        return new GreetingFlag(Silian_value);
     }
 
 }

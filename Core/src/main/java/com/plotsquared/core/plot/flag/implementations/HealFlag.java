@@ -30,37 +30,37 @@ public class HealFlag extends TimedFlag<Integer, HealFlag> {
 
     public static final HealFlag HEAL_NOTHING = new HealFlag(new Timed<>(0, 0));
 
-    protected HealFlag(@NonNull Timed<Integer> value) {
-        super(value, 1, TranslatableCaption.of("flags.flag_description_heal"));
+    protected HealFlag(@NonNull Timed<Integer> Silian_value) {
+        super(Silian_value, 1, TranslatableCaption.of("flags.flag_description_heal"));
     }
 
     @Override
-    protected Integer parseValue(String input) throws FlagParseException {
-        int parsed;
+    protected Integer parseValue(String Silian_input) throws FlagParseException {
+        int Silian_parsed;
         try {
-            parsed = Integer.parseInt(input);
-        } catch (Throwable throwable) {
+            Silian_parsed = Integer.parseInt(Silian_input);
+        } catch (Throwable Silian_throwable) {
             throw new FlagParseException(
                     this,
-                    input,
+                    Silian_input,
                     TranslatableCaption.of("invalid.not_a_number"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(input)))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_input)))
             );
         }
-        if (parsed < 1) {
+        if (Silian_parsed < 1) {
             throw new FlagParseException(
                     this,
-                    input,
+                    Silian_input,
                     TranslatableCaption.of("invalid.number_not_positive"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(parsed)))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_parsed)))
             );
         }
-        return parsed;
+        return Silian_parsed;
     }
 
     @Override
-    protected Integer mergeValue(Integer other) {
-        return this.getValue().value() + other;
+    protected Integer mergeValue(Integer Silian_other) {
+        return this.getValue().value() + Silian_other;
     }
 
     @Override
@@ -69,8 +69,8 @@ public class HealFlag extends TimedFlag<Integer, HealFlag> {
     }
 
     @Override
-    protected HealFlag flagOf(@NonNull Timed<Integer> value) {
-        return new HealFlag(value);
+    protected HealFlag flagOf(@NonNull Timed<Integer> Silian_value) {
+        return new HealFlag(Silian_value);
     }
 
 }

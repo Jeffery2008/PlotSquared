@@ -72,57 +72,57 @@ public class BlockEventListener117 implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBlockReceiveGame(BlockReceiveGameEvent event) {
-        Block block = event.getBlock();
-        Location location = BukkitUtil.adapt(block.getLocation());
-        Entity entity = event.getEntity();
+    public void onBlockReceiveGame(BlockReceiveGameEvent Silian_event) {
+        Block Silian_block = Silian_event.getBlock();
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+        Entity Silian_entity = Silian_event.getEntity();
 
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
 
-        BukkitPlayer plotPlayer = null;
+        BukkitPlayer Silian_plotPlayer = null;
 
-        if (entity instanceof Player player) {
-            plotPlayer = BukkitUtil.adapt(player);
-            if (area.notifyIfOutsideBuildArea(plotPlayer, location.getY())) {
-                event.setCancelled(true);
+        if (Silian_entity instanceof Player player) {
+            Silian_plotPlayer = BukkitUtil.adapt(player);
+            if (Silian_area.notifyIfOutsideBuildArea(Silian_plotPlayer, Silian_location.getY())) {
+                Silian_event.setCancelled(true);
                 return;
             }
         }
 
-        Plot plot = location.getOwnedPlot();
-        if (plot == null && !PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(
-                area,
+        Plot Silian_plot = Silian_location.getOwnedPlot();
+        if (Silian_plot == null && !PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(
+                Silian_area,
                 MiscInteractFlag.class,
                 true
-        ) || plot != null && (!plot.getFlag(MiscInteractFlag.class) || !plot.getFlag(SculkSensorInteractFlag.class))) {
-            if (plotPlayer != null) {
-                if (plot != null) {
-                    if (!plot.isAdded(plotPlayer.getUUID())) {
-                        plot.debug(plotPlayer.getName() + " couldn't trigger sculk sensors because both " +
+        ) || Silian_plot != null && (!Silian_plot.getFlag(MiscInteractFlag.class) || !Silian_plot.getFlag(SculkSensorInteractFlag.class))) {
+            if (Silian_plotPlayer != null) {
+                if (Silian_plot != null) {
+                    if (!Silian_plot.isAdded(Silian_plotPlayer.getUUID())) {
+                        Silian_plot.debug(Silian_plotPlayer.getName() + " couldn't trigger sculk sensors because both " +
                                 "sculk-sensor-interact and misc-interact = false");
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                     }
                 }
                 return;
             }
-            if (entity instanceof Item item) {
-                UUID itemThrower = item.getThrower();
-                if (plot != null) {
-                    if (itemThrower == null && (itemThrower = item.getOwner()) == null) {
-                        plot.debug(
+            if (Silian_entity instanceof Item item) {
+                UUID Silian_itemThrower = item.getThrower();
+                if (Silian_plot != null) {
+                    if (Silian_itemThrower == null && (Silian_itemThrower = item.getOwner()) == null) {
+                        Silian_plot.debug(
                                 "A thrown item couldn't trigger sculk sensors because both sculk-sensor-interact and " +
                                         "misc-interact = false and the item's owner could not be resolved.");
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                         return;
                     }
-                    if (!plot.isAdded(itemThrower)) {
-                        if (!plot.isAdded(itemThrower)) {
-                            plot.debug("A thrown item couldn't trigger sculk sensors because both sculk-sensor-interact and " +
+                    if (!Silian_plot.isAdded(Silian_itemThrower)) {
+                        if (!Silian_plot.isAdded(Silian_itemThrower)) {
+                            Silian_plot.debug("A thrown item couldn't trigger sculk sensors because both sculk-sensor-interact and " +
                                     "misc-interact = false");
-                            event.setCancelled(true);
+                            Silian_event.setCancelled(true);
                         }
                     }
                 }
@@ -131,63 +131,63 @@ public class BlockEventListener117 implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBlockFertilize(BlockFertilizeEvent event) {
-        Block block = event.getBlock();
-        List<org.bukkit.block.BlockState> blocks = event.getBlocks();
-        Location location = BukkitUtil.adapt(blocks.get(0).getLocation());
+    public void onBlockFertilize(BlockFertilizeEvent Silian_event) {
+        Block Silian_block = Silian_event.getBlock();
+        List<org.bukkit.block.BlockState> Silian_blocks = Silian_event.getBlocks();
+        Location Silian_location = BukkitUtil.adapt(Silian_blocks.get(0).getLocation());
 
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
-            for (int i = blocks.size() - 1; i >= 0; i--) {
-                Location blockLocation = BukkitUtil.adapt(blocks.get(i).getLocation());
-                if (blockLocation.isPlotArea()) {
-                    blocks.remove(i);
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
+            for (int Silian_i = Silian_blocks.size() - 1; Silian_i >= 0; Silian_i--) {
+                Location Silian_blockLocation = BukkitUtil.adapt(Silian_blocks.get(Silian_i).getLocation());
+                if (Silian_blockLocation.isPlotArea()) {
+                    Silian_blocks.remove(Silian_i);
                 }
             }
         } else {
-            Plot origin = area.getOwnedPlot(location);
-            if (origin == null) {
-                event.setCancelled(true);
+            Plot Silian_origin = Silian_area.getOwnedPlot(Silian_location);
+            if (Silian_origin == null) {
+                Silian_event.setCancelled(true);
                 return;
             }
-            for (int i = blocks.size() - 1; i >= 0; i--) {
-                Location blockLocation = BukkitUtil.adapt(blocks.get(i).getLocation());
-                if (!area.contains(blockLocation.getX(), blockLocation.getZ())) {
-                    blocks.remove(i);
+            for (int Silian_i = Silian_blocks.size() - 1; Silian_i >= 0; Silian_i--) {
+                Location Silian_blockLocation = BukkitUtil.adapt(Silian_blocks.get(Silian_i).getLocation());
+                if (!Silian_area.contains(Silian_blockLocation.getX(), Silian_blockLocation.getZ())) {
+                    Silian_blocks.remove(Silian_i);
                     continue;
                 }
-                Plot plot = area.getOwnedPlot(blockLocation);
-                if (!Objects.equals(plot, origin)) {
-                    event.getBlocks().remove(i);
+                Plot Silian_plot = Silian_area.getOwnedPlot(Silian_blockLocation);
+                if (!Objects.equals(Silian_plot, Silian_origin)) {
+                    Silian_event.getBlocks().remove(Silian_i);
                     continue;
                 }
-                if (!area.buildRangeContainsY(location.getY())) {
-                    event.getBlocks().remove(i);
+                if (!Silian_area.buildRangeContainsY(Silian_location.getY())) {
+                    Silian_event.getBlocks().remove(Silian_i);
                 }
             }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBlockForm(BlockFormEvent event) {
-        Block block = event.getBlock();
-        Location location = BukkitUtil.adapt(block.getLocation());
-        if (location.isPlotRoad()) {
-            event.setCancelled(true);
+    public void onBlockForm(BlockFormEvent Silian_event) {
+        Block Silian_block = Silian_event.getBlock();
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+        if (Silian_location.isPlotRoad()) {
+            Silian_event.setCancelled(true);
             return;
         }
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = area.getOwnedPlot(location);
-        if (plot == null) {
+        Plot Silian_plot = Silian_area.getOwnedPlot(Silian_location);
+        if (Silian_plot == null) {
             return;
         }
-        if (COPPER_OXIDIZING.contains(event.getNewState().getType())) {
-            if (!plot.getFlag(CopperOxideFlag.class)) {
-                plot.debug("Copper could not oxide because copper-oxide = false");
-                event.setCancelled(true);
+        if (COPPER_OXIDIZING.contains(Silian_event.getNewState().getType())) {
+            if (!Silian_plot.getFlag(CopperOxideFlag.class)) {
+                Silian_plot.debug("Copper could not oxide because copper-oxide = false");
+                Silian_event.setCancelled(true);
             }
         }
     }

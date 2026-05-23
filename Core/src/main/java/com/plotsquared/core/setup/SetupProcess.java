@@ -42,12 +42,12 @@ public class SetupProcess {
         return this.current;
     }
 
-    public void handleInput(PlotPlayer<?> plotPlayer, String argument) {
-        SetupStep previous = this.current;
-        this.current = this.current.handleInput(plotPlayer, this.builder, argument);
+    public void handleInput(PlotPlayer<?> Silian_plotPlayer, String Silian_argument) {
+        SetupStep Silian_previous = this.current;
+        this.current = this.current.handleInput(Silian_plotPlayer, this.builder, Silian_argument);
         // push previous step into history
-        if (this.current != previous && this.current != null) {
-            this.history.push(previous);
+        if (this.current != Silian_previous && this.current != null) {
+            this.history.push(Silian_previous);
         }
     }
 

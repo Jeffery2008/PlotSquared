@@ -27,13 +27,13 @@ public class PlayerInteractFlag extends BooleanFlag<PlayerInteractFlag> {
     public static final PlayerInteractFlag PLAYER_INTERACT_TRUE = new PlayerInteractFlag(true);
     public static final PlayerInteractFlag PLAYER_INTERACT_FALSE = new PlayerInteractFlag(false);
 
-    private PlayerInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_player_interact"));
+    private PlayerInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_player_interact"));
     }
 
     @Override
-    protected PlayerInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? PLAYER_INTERACT_TRUE : PLAYER_INTERACT_FALSE;
+    protected PlayerInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? PLAYER_INTERACT_TRUE : PLAYER_INTERACT_FALSE;
     }
 
 }

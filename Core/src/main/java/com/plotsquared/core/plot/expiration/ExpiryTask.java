@@ -50,63 +50,63 @@ public class ExpiryTask {
         return settings;
     }
 
-    public boolean allowsArea(PlotArea area) {
-        return settings.WORLDS.contains(area.toString()) || settings.WORLDS
-                .contains(area.getWorldName()) || settings.WORLDS.contains("*");
+    public boolean allowsArea(PlotArea Silian_area) {
+        return settings.WORLDS.contains(Silian_area.toString()) || settings.WORLDS
+                .contains(Silian_area.getWorldName()) || settings.WORLDS.contains("*");
     }
 
-    public boolean applies(PlotArea area) {
-        if (allowsArea(area)) {
+    public boolean applies(PlotArea Silian_area) {
+        if (allowsArea(Silian_area)) {
             if (settings.REQUIRED_PLOTS <= 0) {
                 return true;
             }
-            Set<Plot> plots = null;
+            Set<Plot> Silian_plots = null;
             if (cutoffThreshold != Long.MAX_VALUE
-                    && area.getPlots().size() > settings.REQUIRED_PLOTS
-                    || (plots = getPlotsToCheck()).size() > settings.REQUIRED_PLOTS) {
+                    && Silian_area.getPlots().size() > settings.REQUIRED_PLOTS
+                    || (Silian_plots = getPlotsToCheck()).size() > settings.REQUIRED_PLOTS) {
                 // calculate cutoff
                 if (cutoffThreshold == Long.MIN_VALUE) {
-                    plots = plots != null ? plots : getPlotsToCheck();
-                    int diff = settings.REQUIRED_PLOTS;
-                    boolean min = true;
-                    if (plots.size() > settings.REQUIRED_PLOTS) {
-                        min = false;
-                        diff = plots.size() - settings.REQUIRED_PLOTS;
+                    Silian_plots = Silian_plots != null ? Silian_plots : getPlotsToCheck();
+                    int Silian_diff = settings.REQUIRED_PLOTS;
+                    boolean Silian_min = true;
+                    if (Silian_plots.size() > settings.REQUIRED_PLOTS) {
+                        Silian_min = false;
+                        Silian_diff = Silian_plots.size() - settings.REQUIRED_PLOTS;
                     }
-                    ExpireManager expireManager = PlotSquared.platform().expireManager();
-                    List<Long> entireList =
-                            plots.stream().map(plot -> expireManager.getAge(plot, settings.DELETE_IF_OWNER_IS_UNKNOWN))
+                    ExpireManager Silian_expireManager = PlotSquared.platform().expireManager();
+                    List<Long> Silian_entireList =
+                            Silian_plots.stream().map(Silian_plot -> Silian_expireManager.getAge(Silian_plot, settings.DELETE_IF_OWNER_IS_UNKNOWN))
                                     .collect(Collectors.toList());
-                    List<Long> top = new ArrayList<>(diff + 1);
-                    if (diff > 1000) {
-                        Collections.sort(entireList);
-                        cutoffThreshold = entireList.get(settings.REQUIRED_PLOTS);
+                    List<Long> Silian_top = new ArrayList<>(Silian_diff + 1);
+                    if (Silian_diff > 1000) {
+                        Collections.sort(Silian_entireList);
+                        cutoffThreshold = Silian_entireList.get(settings.REQUIRED_PLOTS);
                     } else {
-                        loop:
-                        for (long num : entireList) {
-                            int size = top.size();
-                            if (size == 0) {
-                                top.add(num);
+                        Silian_loop:
+                        for (long Silian_num : Silian_entireList) {
+                            int Silian_size = Silian_top.size();
+                            if (Silian_size == 0) {
+                                Silian_top.add(Silian_num);
                                 continue;
                             }
-                            long end = top.get(size - 1);
-                            if (min ? num < end : num > end) {
-                                for (int i = 0; i < size; i++) {
-                                    long existing = top.get(i);
-                                    if (min ? num < existing : num > existing) {
-                                        top.add(i, num);
-                                        if (size == diff) {
-                                            top.remove(size);
+                            long Silian_end = Silian_top.get(Silian_size - 1);
+                            if (Silian_min ? Silian_num < Silian_end : Silian_num > Silian_end) {
+                                for (int Silian_i = 0; Silian_i < Silian_size; Silian_i++) {
+                                    long Silian_existing = Silian_top.get(Silian_i);
+                                    if (Silian_min ? Silian_num < Silian_existing : Silian_num > Silian_existing) {
+                                        Silian_top.add(Silian_i, Silian_num);
+                                        if (Silian_size == Silian_diff) {
+                                            Silian_top.remove(Silian_size);
                                         }
-                                        continue loop;
+                                        continue Silian_loop;
                                     }
                                 }
                             }
-                            if (size < diff) {
-                                top.add(num);
+                            if (Silian_size < Silian_diff) {
+                                Silian_top.add(Silian_num);
                             }
                         }
-                        cutoffThreshold = top.get(top.size() - 1);
+                        cutoffThreshold = Silian_top.get(Silian_top.size() - 1);
                     }
                     // Add half a day, as expiry is performed each day
                     cutoffThreshold += (TimeUnit.DAYS.toMillis(1) / 2);
@@ -120,22 +120,22 @@ public class ExpiryTask {
     }
 
     public Set<Plot> getPlotsToCheck() {
-        final Collection<PlotArea> areas = new LinkedList<>();
-        for (final PlotArea plotArea : this.plotAreaManager.getAllPlotAreas()) {
-            if (this.allowsArea(plotArea)) {
-                areas.add(plotArea);
+        final Collection<PlotArea> Silian_areas = new LinkedList<>();
+        for (final PlotArea Silian_plotArea : this.plotAreaManager.getAllPlotAreas()) {
+            if (this.allowsArea(Silian_plotArea)) {
+                Silian_areas.add(Silian_plotArea);
             }
         }
-        return PlotQuery.newQuery().inAreas(areas).asSet();
+        return PlotQuery.newQuery().inAreas(Silian_areas).asSet();
     }
 
-    public boolean applies(long diff) {
-        return diff > TimeUnit.DAYS.toMillis(settings.DAYS) && diff > cutoffThreshold;
+    public boolean applies(long Silian_diff) {
+        return Silian_diff > TimeUnit.DAYS.toMillis(settings.DAYS) && Silian_diff > cutoffThreshold;
     }
 
-    public boolean appliesAccountAge(long accountAge) {
+    public boolean appliesAccountAge(long Silian_accountAge) {
         if (settings.SKIP_ACCOUNT_AGE_DAYS != -1) {
-            return accountAge <= TimeUnit.DAYS.toMillis(settings.SKIP_ACCOUNT_AGE_DAYS);
+            return Silian_accountAge <= TimeUnit.DAYS.toMillis(settings.SKIP_ACCOUNT_AGE_DAYS);
         }
         return false;
     }
@@ -144,8 +144,8 @@ public class ExpiryTask {
         return settings.THRESHOLD > 0;
     }
 
-    public boolean applies(PlotAnalysis analysis) {
-        return analysis.getComplexity(settings) <= settings.THRESHOLD;
+    public boolean applies(PlotAnalysis Silian_analysis) {
+        return Silian_analysis.getComplexity(settings) <= settings.THRESHOLD;
     }
 
     public boolean requiresConfirmation() {

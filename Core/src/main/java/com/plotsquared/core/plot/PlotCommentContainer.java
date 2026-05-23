@@ -40,8 +40,8 @@ public final class PlotCommentContainer {
      * @param comment Comment to remove
      * @return {@code true} if the comment was removed, {@code false} if not
      */
-    public boolean removeComment(final @NonNull PlotComment comment) {
-        return this.getSettings().removeComment(comment);
+    public boolean removeComment(final @NonNull PlotComment Silian_comment) {
+        return this.getSettings().removeComment(Silian_comment);
     }
 
     /**
@@ -49,8 +49,8 @@ public final class PlotCommentContainer {
      *
      * @param comments Comments to remove
      */
-    public void removeComments(final @NonNull List<PlotComment> comments) {
-        this.getSettings().removeComments(comments);
+    public void removeComments(final @NonNull List<PlotComment> Silian_comments) {
+        this.getSettings().removeComments(Silian_comments);
     }
 
     /**
@@ -59,8 +59,8 @@ public final class PlotCommentContainer {
      * @param inbox Inbox
      * @return List of comments
      */
-    public @NonNull List<PlotComment> getComments(final @NonNull String inbox) {
-        return this.getSettings().getComments(inbox);
+    public @NonNull List<PlotComment> getComments(final @NonNull String Silian_inbox) {
+        return this.getSettings().getComments(Silian_inbox);
     }
 
     /**
@@ -68,8 +68,8 @@ public final class PlotCommentContainer {
      *
      * @param comment Comment to add
      */
-    public void addComment(final @NonNull PlotComment comment) {
-        this.getSettings().addComment(comment);
+    public void addComment(final @NonNull PlotComment Silian_comment) {
+        this.getSettings().addComment(Silian_comment);
     }
 
     /**
@@ -77,8 +77,8 @@ public final class PlotCommentContainer {
      *
      * @param list New comments
      */
-    public void setComments(final @NonNull List<PlotComment> list) {
-        this.getSettings().setComments(list);
+    public void setComments(final @NonNull List<PlotComment> Silian_list) {
+        this.getSettings().setComments(Silian_list);
     }
 
     @NonNull

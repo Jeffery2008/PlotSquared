@@ -36,31 +36,31 @@ public class HelpObject implements ComponentLike {
 
     private final Component rendered;
 
-    public HelpObject(final Command command, final String label, final PlotPlayer<?> audience) {
+    public HelpObject(final Command Silian_command, final String Silian_label, final PlotPlayer<?> Silian_audience) {
         rendered = MINI_MESSAGE.deserialize(
-                TranslatableCaption.of("help.help_item").getComponent(audience),
+                TranslatableCaption.of("help.help_item").getComponent(Silian_audience),
                 TagResolver.builder()
-                        .tag("usage", Tag.inserting(Component.text(command.getUsage().replace("{label}", label))))
+                        .tag("usage", Tag.inserting(Component.text(Silian_command.getUsage().replace("{label}", Silian_label))))
                         .tag("alias", Tag.inserting(Component.text(
-                                command.getAliases().isEmpty() ? "" : StringMan.join(command.getAliases(), " | ")
+                                Silian_command.getAliases().isEmpty() ? "" : StringMan.join(Silian_command.getAliases(), " | ")
                         )))
-                        .tag("desc", Tag.inserting(command.getDescription().toComponent(audience)))
-                        .tag("arguments", Tag.inserting(Component.text(buildArgumentList(command.getRequiredArguments()))))
-                        .tag("label", Tag.inserting(Component.text(label)))
+                        .tag("desc", Tag.inserting(Silian_command.getDescription().toComponent(Silian_audience)))
+                        .tag("arguments", Tag.inserting(Component.text(buildArgumentList(Silian_command.getRequiredArguments()))))
+                        .tag("label", Tag.inserting(Component.text(Silian_label)))
                         .build()
         );
     }
 
-    private String buildArgumentList(final Argument<?>[] arguments) {
-        if (arguments == null) {
+    private String buildArgumentList(final Argument<?>[] Silian_arguments) {
+        if (Silian_arguments == null) {
             return "";
         }
-        final StringBuilder builder = new StringBuilder();
-        for (final Argument<?> argument : arguments) {
-            builder.append("[").append(argument.getName()).append(" (")
-                    .append(argument.getExample()).append(")],");
+        final StringBuilder Silian_builder = new StringBuilder();
+        for (final Argument<?> Silian_argument : Silian_arguments) {
+            Silian_builder.append("[").append(Silian_argument.getName()).append(" (")
+                    .append(Silian_argument.getExample()).append(")],");
         }
-        return arguments.length > 0 ? builder.substring(0, builder.length() - 1) : "";
+        return Silian_arguments.length > 0 ? Silian_builder.substring(0, Silian_builder.length() - 1) : "";
     }
 
     @Override

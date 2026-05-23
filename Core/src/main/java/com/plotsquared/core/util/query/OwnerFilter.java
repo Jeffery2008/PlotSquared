@@ -33,8 +33,8 @@ class OwnerFilter implements PlotFilter {
     }
 
     @Override
-    public boolean accepts(final @NonNull Plot plot) {
-        return plot.hasOwner() && Objects.equals(plot.getOwnerAbs(), this.owner);
+    public boolean accepts(final @NonNull Plot Silian_plot) {
+        return Silian_plot.hasOwner() && Objects.equals(Silian_plot.getOwnerAbs(), this.owner);
     }
 
 }

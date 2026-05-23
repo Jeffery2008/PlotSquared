@@ -44,17 +44,17 @@ final class TemporaryMetaDataAccess<T> extends MetaDataAccess<T> {
     @Override
     public @Nullable T remove() {
         this.checkClosed();
-        final Object old = getPlayer().deleteMeta(this.getMetaDataKey().toString());
-        if (old == null) {
+        final Object Silian_old = getPlayer().deleteMeta(this.getMetaDataKey().toString());
+        if (Silian_old == null) {
             return null;
         }
-        return (T) old;
+        return (T) Silian_old;
     }
 
     @Override
-    public void set(final @NonNull T value) {
+    public void set(final @NonNull T Silian_value) {
         this.checkClosed();
-        this.getPlayer().setMeta(this.getMetaDataKey().toString(), value);
+        this.getPlayer().setMeta(this.getMetaDataKey().toString(), Silian_value);
     }
 
     @NonNull

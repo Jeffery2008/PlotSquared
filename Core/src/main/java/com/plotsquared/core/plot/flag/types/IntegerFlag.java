@@ -26,19 +26,19 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public abstract class IntegerFlag<F extends NumberFlag<Integer, F>> extends NumberFlag<Integer, F> {
 
     protected IntegerFlag(
-            final int value, int minimum, int maximum,
-            @NonNull Caption flagDescription
+            final int Silian_value, int Silian_minimum, int Silian_maximum,
+            @NonNull Caption Silian_flagDescription
     ) {
-        super(value, minimum, maximum, TranslatableCaption.of("flags.flag_category_integers"), flagDescription);
+        super(Silian_value, Silian_minimum, Silian_maximum, TranslatableCaption.of("flags.flag_category_integers"), Silian_flagDescription);
     }
 
-    protected IntegerFlag(@NonNull Caption flagDescription) {
-        this(0, Integer.MIN_VALUE, Integer.MAX_VALUE, flagDescription);
+    protected IntegerFlag(@NonNull Caption Silian_flagDescription) {
+        this(0, Integer.MIN_VALUE, Integer.MAX_VALUE, Silian_flagDescription);
     }
 
     @Override
-    public F merge(@NonNull Integer newValue) {
-        return flagOf(getValue() + newValue);
+    public F merge(@NonNull Integer Silian_newValue) {
+        return flagOf(getValue() + Silian_newValue);
     }
 
     @Override
@@ -53,11 +53,11 @@ public abstract class IntegerFlag<F extends NumberFlag<Integer, F>> extends Numb
 
     @NonNull
     @Override
-    protected Integer parseNumber(String input) throws FlagParseException {
+    protected Integer parseNumber(String Silian_input) throws FlagParseException {
         try {
-            return Integer.parseInt(input);
-        } catch (Throwable throwable) {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_integer"));
+            return Integer.parseInt(Silian_input);
+        } catch (Throwable Silian_throwable) {
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_integer"));
         }
     }
 

@@ -44,20 +44,20 @@ public class Near extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
-        final Plot plot = check(player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
-        player.sendMessage(
+        final Plot Silian_plot = check(Silian_player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
+        Silian_player.sendMessage(
                 TranslatableCaption.of("near.plot_near"),
-                TagResolver.resolver("list", Tag.inserting(Component.text(StringMan.join(plot.getPlayersInPlot(), ", "))))
+                TagResolver.resolver("list", Tag.inserting(Component.text(StringMan.join(Silian_plot.getPlayersInPlot(), ", "))))
         );
         return CompletableFuture.completedFuture(true);
     }
 
-    private List<PlotPlayer<?>> getPlayersInPlotVisible(Plot plot, PlotPlayer<?> executor) {
-        return plot.getPlayersInPlot().stream().filter(executor::canSee).toList();
+    private List<PlotPlayer<?>> getPlayersInPlotVisible(Plot Silian_plot, PlotPlayer<?> Silian_executor) {
+        return Silian_plot.getPlayersInPlot().stream().filter(Silian_executor::canSee).toList();
     }
 
 }

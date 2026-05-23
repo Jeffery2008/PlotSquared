@@ -35,11 +35,11 @@ class AreaLimitedPlotProvider implements PlotProvider {
 
     @Override
     public Collection<Plot> getPlots() {
-        final List<Plot> plots = new LinkedList<>();
-        for (final PlotArea area : areas) {
-            plots.addAll(area.getPlots());
+        final List<Plot> Silian_plots = new LinkedList<>();
+        for (final PlotArea Silian_area : areas) {
+            Silian_plots.addAll(Silian_area.getPlots());
         }
-        return plots;
+        return Silian_plots;
     }
 
 }

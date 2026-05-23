@@ -71,19 +71,19 @@ public class SchematicCmd extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length < 1) {
-            player.sendMessage(
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Possible values: save, paste, exportall, list")))
             );
             return true;
         }
-        String arg = args[0].toLowerCase();
-        switch (arg) {
+        String Silian_arg = Silian_args[0].toLowerCase();
+        switch (Silian_arg) {
             case "paste" -> {
-                if (!player.hasPermission(Permission.PERMISSION_SCHEMATIC_PASTE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_PASTE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -92,8 +92,8 @@ public class SchematicCmd extends SubCommand {
                     );
                     return false;
                 }
-                if (args.length < 2) {
-                    player.sendMessage(
+                if (Silian_args.length < 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -102,44 +102,44 @@ public class SchematicCmd extends SubCommand {
                     );
                     break;
                 }
-                Location loc = player.getLocation();
-                final Plot plot = loc.getPlotAbs();
-                if (plot == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                Location Silian_loc = Silian_player.getLocation();
+                final Plot Silian_plot = Silian_loc.getPlotAbs();
+                if (Silian_plot == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                     return false;
                 }
-                if (!plot.hasOwner()) {
-                    player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+                if (!Silian_plot.hasOwner()) {
+                    Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
                     return false;
                 }
-                if (!plot.isOwner(player.getUUID()) && !player.hasPermission("plots.admin.command.schematic.paste")) {
-                    player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+                if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission("plots.admin.command.schematic.paste")) {
+                    Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
                     return false;
                 }
-                if (plot.getVolume() > Integer.MAX_VALUE) {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+                if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
                     return false;
                 }
                 if (this.running) {
-                    player.sendMessage(TranslatableCaption.of("error.task_in_process"));
+                    Silian_player.sendMessage(TranslatableCaption.of("error.task_in_process"));
                     return false;
                 }
-                final String location = args[1];
+                final String Silian_location = Silian_args[1];
                 this.running = true;
                 TaskManager.runTaskAsync(() -> {
-                    Schematic schematic = null;
-                    if (location.startsWith("url:")) {
+                    Schematic Silian_schematic = null;
+                    if (Silian_location.startsWith("url:")) {
                         try {
-                            UUID uuid = UUID.fromString(location.substring(4));
-                            URL url = URI.create(Settings.Web.URL + "uploads/" + uuid + ".schematic").toURL();
-                            schematic = this.schematicHandler.getSchematic(url);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            player.sendMessage(
+                            UUID Silian_uuid = UUID.fromString(Silian_location.substring(4));
+                            URL Silian_url = URI.create(Settings.Web.URL + "uploads/" + Silian_uuid + ".schematic").toURL();
+                            Silian_schematic = this.schematicHandler.getSchematic(Silian_url);
+                        } catch (Exception Silian_e) {
+                            Silian_e.printStackTrace();
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("schematics.schematic_invalid"),
                                     TagResolver.resolver(
                                             "reason",
-                                            Tag.inserting(Component.text("non-existent url: " + location))
+                                            Tag.inserting(Component.text("non-existent url: " + Silian_location))
                                     )
                             );
                             SchematicCmd.this.running = false;
@@ -147,14 +147,14 @@ public class SchematicCmd extends SubCommand {
                         }
                     } else {
                         try {
-                            schematic = this.schematicHandler.getSchematic(location);
-                        } catch (SchematicHandler.UnsupportedFormatException e) {
-                            e.printStackTrace();
+                            Silian_schematic = this.schematicHandler.getSchematic(Silian_location);
+                        } catch (SchematicHandler.UnsupportedFormatException Silian_e) {
+                            Silian_e.printStackTrace();
                         }
                     }
-                    if (schematic == null) {
+                    if (Silian_schematic == null) {
                         SchematicCmd.this.running = false;
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("schematics.schematic_invalid"),
                                 TagResolver.resolver(
                                         "reason",
@@ -164,21 +164,21 @@ public class SchematicCmd extends SubCommand {
                         return;
                     }
                     this.schematicHandler.paste(
-                            schematic,
-                            plot,
+                            Silian_schematic,
+                            Silian_plot,
                             0,
-                            plot.getArea().getMinBuildHeight(),
+                            Silian_plot.getArea().getMinBuildHeight(),
                             0,
                             false,
-                            player,
+                            Silian_player,
                             new RunnableVal<>() {
                                 @Override
-                                public void run(Boolean value) {
+                                public void run(Boolean Silian_value) {
                                     SchematicCmd.this.running = false;
-                                    if (value) {
-                                        player.sendMessage(TranslatableCaption.of("schematics.schematic_paste_success"));
+                                    if (Silian_value) {
+                                        Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_paste_success"));
                                     } else {
-                                        player.sendMessage(TranslatableCaption.of("schematics.schematic_paste_failed"));
+                                        Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_paste_failed"));
                                     }
                                 }
                             }
@@ -186,13 +186,13 @@ public class SchematicCmd extends SubCommand {
                 });
             }
             case "saveall", "exportall" -> {
-                if (!(player instanceof ConsolePlayer)) {
-                    player.sendMessage(TranslatableCaption.of("console.not_console"));
+                if (!(Silian_player instanceof ConsolePlayer)) {
+                    Silian_player.sendMessage(TranslatableCaption.of("console.not_console"));
                     return false;
                 }
-                if (args.length != 2) {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_world_args"));
-                    player.sendMessage(
+                if (Silian_args.length != 2) {
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_world_args"));
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -201,40 +201,40 @@ public class SchematicCmd extends SubCommand {
                     );
                     return false;
                 }
-                PlotArea area = this.plotAreaManager.getPlotAreaByString(args[1]);
-                if (area == null) {
-                    player.sendMessage(
+                PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_args[1]);
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("errors.not_valid_plot_world"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                     );
                     return false;
                 }
-                Collection<Plot> plots = area.getPlots();
-                if (plots.isEmpty()) {
-                    player.sendMessage(TranslatableCaption.of("schematic.schematic_exportall_world"));
-                    player.sendMessage(
+                Collection<Plot> Silian_plots = Silian_area.getPlots();
+                if (Silian_plots.isEmpty()) {
+                    Silian_player.sendMessage(TranslatableCaption.of("schematic.schematic_exportall_world"));
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("Use /plot sch exportall <area>")))
                     );
                     return false;
                 }
-                boolean result = this.schematicHandler.exportAll(plots, null, null,
-                        () -> player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_finished"))
+                boolean Silian_result = this.schematicHandler.exportAll(Silian_plots, null, null,
+                        () -> Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_finished"))
                 );
-                if (!result) {
-                    player.sendMessage(TranslatableCaption.of("error.task_in_process"));
+                if (!Silian_result) {
+                    Silian_player.sendMessage(TranslatableCaption.of("error.task_in_process"));
                     return false;
                 } else {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_started"));
-                    player.sendMessage(
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_started"));
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("schematics.plot_to_schem"),
-                            TagResolver.resolver("amount", Tag.inserting(Component.text(plots.size())))
+                            TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_plots.size())))
                     );
                 }
             }
             case "export", "save" -> {
-                if (!player.hasPermission(Permission.PERMISSION_SCHEMATIC_SAVE)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_SAVE)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -244,42 +244,42 @@ public class SchematicCmd extends SubCommand {
                     return false;
                 }
                 if (this.running) {
-                    player.sendMessage(TranslatableCaption.of("error.task_in_process"));
+                    Silian_player.sendMessage(TranslatableCaption.of("error.task_in_process"));
                     return false;
                 }
-                Location location = player.getLocation();
-                Plot plot = location.getPlotAbs();
-                if (plot == null) {
-                    player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                Location Silian_location = Silian_player.getLocation();
+                Plot Silian_plot = Silian_location.getPlotAbs();
+                if (Silian_plot == null) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                     return false;
                 }
-                if (!plot.hasOwner()) {
-                    player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+                if (!Silian_plot.hasOwner()) {
+                    Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
                     return false;
                 }
-                if (plot.getVolume() > Integer.MAX_VALUE) {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+                if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
                     return false;
                 }
-                if (!plot.isOwner(player.getUUID()) && !player.hasPermission("plots.admin.command.schematic.save")) {
-                    player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+                if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission("plots.admin.command.schematic.save")) {
+                    Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
                     return false;
                 }
-                ArrayList<Plot> plots = Lists.newArrayList(plot);
-                boolean result = this.schematicHandler.exportAll(plots, null, null, () -> {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_single_finished"));
+                ArrayList<Plot> Silian_plots = Lists.newArrayList(Silian_plot);
+                boolean Silian_result = this.schematicHandler.exportAll(Silian_plots, null, null, () -> {
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_single_finished"));
                     SchematicCmd.this.running = false;
                 });
-                if (!result) {
-                    player.sendMessage(TranslatableCaption.of("error.task_in_process"));
+                if (!Silian_result) {
+                    Silian_player.sendMessage(TranslatableCaption.of("error.task_in_process"));
                     return false;
                 } else {
-                    player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_started"));
+                    Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_exportall_started"));
                 }
             }
             case "list" -> {
-                if (!player.hasPermission(Permission.PERMISSION_SCHEMATIC_LIST)) {
-                    player.sendMessage(
+                if (!Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_LIST)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
@@ -288,13 +288,13 @@ public class SchematicCmd extends SubCommand {
                     );
                     return false;
                 }
-                final String string = StringMan.join(this.schematicHandler.getSchematicNames(), "$2, $1");
-                player.sendMessage(
+                final String Silian_string = StringMan.join(this.schematicHandler.getSchematicNames(), "$2, $1");
+                Silian_player.sendMessage(
                         TranslatableCaption.of("schematics.schematic_list"),
-                        TagResolver.resolver("list", Tag.inserting(Component.text(string)))
+                        TagResolver.resolver("list", Tag.inserting(Component.text(Silian_string)))
                 );
             }
-            default -> player.sendMessage(
+            default -> Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Possible values: save, paste, exportall, list")))
             );
@@ -303,36 +303,36 @@ public class SchematicCmd extends SubCommand {
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_SCHEMATIC_SAVE)) {
-                completions.add("save");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_SAVE)) {
+                Silian_completions.add("save");
             }
-            if (player.hasPermission(Permission.PERMISSION_SCHEMATIC_LIST)) {
-                completions.add("list");
+            if (Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_LIST)) {
+                Silian_completions.add("list");
             }
-            if (player.hasPermission(Permission.PERMISSION_SCHEMATIC_PASTE)) {
-                completions.add("paste");
+            if (Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC_PASTE)) {
+                Silian_completions.add("paste");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(
                             null,
                             true,
-                            completion,
+                            Silian_completion,
                             "",
                             RequiredType.NONE,
                             CommandCategory.ADMINISTRATION
                     ) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_SCHEMATIC) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_SCHEMATIC) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

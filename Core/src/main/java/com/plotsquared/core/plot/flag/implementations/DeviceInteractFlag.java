@@ -27,13 +27,13 @@ public class DeviceInteractFlag extends BooleanFlag<DeviceInteractFlag> {
     public static final DeviceInteractFlag DEVICE_INTERACT_TRUE = new DeviceInteractFlag(true);
     public static final DeviceInteractFlag DEVICE_INTERACT_FALSE = new DeviceInteractFlag(false);
 
-    private DeviceInteractFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_device_interact"));
+    private DeviceInteractFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_device_interact"));
     }
 
     @Override
-    protected DeviceInteractFlag flagOf(@NonNull Boolean value) {
-        return value ? DEVICE_INTERACT_TRUE : DEVICE_INTERACT_FALSE;
+    protected DeviceInteractFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? DEVICE_INTERACT_TRUE : DEVICE_INTERACT_FALSE;
     }
 
 }

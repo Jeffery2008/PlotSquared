@@ -43,20 +43,20 @@ public class WorldEvents implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onWorldInit(WorldInitEvent event) {
-        World world = event.getWorld();
-        String name = world.getName();
+    public void onWorldInit(WorldInitEvent Silian_event) {
+        World Silian_world = Silian_event.getWorld();
+        String Silian_name = Silian_world.getName();
         if (this.plotAreaManager instanceof final SinglePlotAreaManager single) {
-            if (single.isWorld(name)) {
-                world.setKeepSpawnInMemory(false);
+            if (single.isWorld(Silian_name)) {
+                Silian_world.setKeepSpawnInMemory(false);
                 return;
             }
         }
-        ChunkGenerator gen = world.getGenerator();
-        if (gen instanceof GeneratorWrapper) {
-            PlotSquared.get().loadWorld(name, (GeneratorWrapper<?>) gen);
+        ChunkGenerator Silian_gen = Silian_world.getGenerator();
+        if (Silian_gen instanceof GeneratorWrapper) {
+            PlotSquared.get().loadWorld(Silian_name, (GeneratorWrapper<?>) Silian_gen);
         } else {
-            PlotSquared.get().loadWorld(name, new BukkitPlotGenerator(name, gen, this.plotAreaManager));
+            PlotSquared.get().loadWorld(Silian_name, new BukkitPlotGenerator(Silian_name, Silian_gen, this.plotAreaManager));
         }
     }
 

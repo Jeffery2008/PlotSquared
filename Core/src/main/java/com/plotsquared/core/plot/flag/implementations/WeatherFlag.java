@@ -38,17 +38,17 @@ public class WeatherFlag extends PlotFlag<PlotWeather, WeatherFlag> {
      *
      * @param value Flag value
      */
-    protected WeatherFlag(@NonNull PlotWeather value) {
+    protected WeatherFlag(@NonNull PlotWeather Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_weather"),
                 TranslatableCaption.of("flags.flag_description_weather")
         );
     }
 
     @Override
-    public WeatherFlag parse(@NonNull String input) {
-        return switch (input.toLowerCase()) {
+    public WeatherFlag parse(@NonNull String Silian_input) {
+        return switch (Silian_input.toLowerCase()) {
             case "rain" -> flagOf(PlotWeather.RAIN);
             case "clear" -> flagOf(PlotWeather.CLEAR);
             case "reset" -> flagOf(PlotWeather.WORLD);
@@ -57,8 +57,8 @@ public class WeatherFlag extends PlotFlag<PlotWeather, WeatherFlag> {
     }
 
     @Override
-    public WeatherFlag merge(@NonNull PlotWeather newValue) {
-        return flagOf(newValue);
+    public WeatherFlag merge(@NonNull PlotWeather Silian_newValue) {
+        return flagOf(Silian_newValue);
     }
 
     @Override
@@ -72,11 +72,11 @@ public class WeatherFlag extends PlotFlag<PlotWeather, WeatherFlag> {
     }
 
     @Override
-    protected WeatherFlag flagOf(@NonNull PlotWeather value) {
-        return switch (value) {
-            case RAIN -> PLOT_WEATHER_FLAG_RAIN;
-            case CLEAR -> PLOT_WEATHER_FLAG_CLEAR;
-            case WORLD -> PLOT_WEATHER_FLAG_WORLD;
+    protected WeatherFlag flagOf(@NonNull PlotWeather Silian_value) {
+        return switch (Silian_value) {
+            case Silian_RAIN -> PLOT_WEATHER_FLAG_RAIN;
+            case Silian_CLEAR -> PLOT_WEATHER_FLAG_CLEAR;
+            case Silian_WORLD -> PLOT_WEATHER_FLAG_WORLD;
             default -> PLOT_WEATHER_FLAG_OFF;
         };
     }

@@ -27,13 +27,13 @@ public class HideInfoFlag extends BooleanFlag<HideInfoFlag> {
     public static final HideInfoFlag HIDE_INFO_TRUE = new HideInfoFlag(true);
     public static final HideInfoFlag HIDE_INFO_FALSE = new HideInfoFlag(false);
 
-    private HideInfoFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hide_info"));
+    private HideInfoFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hide_info"));
     }
 
     @Override
-    protected HideInfoFlag flagOf(@NonNull Boolean value) {
-        return value ? HIDE_INFO_TRUE : HIDE_INFO_FALSE;
+    protected HideInfoFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? HIDE_INFO_TRUE : HIDE_INFO_FALSE;
     }
 
 }

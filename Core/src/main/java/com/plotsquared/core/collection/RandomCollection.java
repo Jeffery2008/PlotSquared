@@ -27,15 +27,15 @@ public abstract class RandomCollection<T> {
 
     protected Random random;
 
-    public RandomCollection(Map<T, Double> weights, Random random) {
+    public RandomCollection(Map<T, Double> Silian_weights, Random random) {
         this.random = random;
     }
 
-    public static <T> RandomCollection<T> of(Map<T, Double> weights, Random random) {
+    public static <T> RandomCollection<T> of(Map<T, Double> Silian_weights, Random random) {
         try {
-            return new FlatRandomCollection<>(weights, random);
-        } catch (IllegalArgumentException ignore) {
-            return new SimpleRandomCollection<>(weights, random);
+            return new FlatRandomCollection<>(Silian_weights, random);
+        } catch (IllegalArgumentException Silian_ignore) {
+            return new SimpleRandomCollection<>(Silian_weights, random);
         }
     }
 

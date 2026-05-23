@@ -48,39 +48,39 @@ public class Desc extends SetCommand {
     }
 
     @Override
-    public boolean set(PlotPlayer<?> player, Plot plot, String desc) {
-        if (desc.isEmpty()) {
-            PlotFlagRemoveEvent event = this.eventDispatcher.callFlagRemove(plot
+    public boolean set(PlotPlayer<?> Silian_player, Plot Silian_plot, String Silian_desc) {
+        if (Silian_desc.isEmpty()) {
+            PlotFlagRemoveEvent Silian_event = this.eventDispatcher.callFlagRemove(Silian_plot
                     .getFlagContainer()
-                    .getFlag(DescriptionFlag.class), plot);
-            if (event.getEventResult() == Result.DENY) {
-                player.sendMessage(
+                    .getFlag(DescriptionFlag.class), Silian_plot);
+            if (Silian_event.getEventResult() == Result.DENY) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("events.event_denied"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("Description removal")))
                 );
                 return false;
             }
-            plot.removeFlag(event.getFlag());
-            player.sendMessage(TranslatableCaption.of("desc.desc_unset"));
+            Silian_plot.removeFlag(Silian_event.getFlag());
+            Silian_player.sendMessage(TranslatableCaption.of("desc.desc_unset"));
             return true;
         }
-        PlotFlagAddEvent event = this.eventDispatcher.callFlagAdd(plot
+        PlotFlagAddEvent Silian_event = this.eventDispatcher.callFlagAdd(Silian_plot
                 .getFlagContainer()
                 .getFlag(DescriptionFlag.class)
-                .createFlagInstance(desc), plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+                .createFlagInstance(Silian_desc), Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Description set")))
             );
             return false;
         }
-        boolean result = plot.setFlag(event.getFlag());
-        if (!result) {
-            player.sendMessage(TranslatableCaption.of("flag.flag_not_added"));
+        boolean Silian_result = Silian_plot.setFlag(Silian_event.getFlag());
+        if (!Silian_result) {
+            Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_added"));
             return false;
         }
-        player.sendMessage(TranslatableCaption.of("desc.desc_set"));
+        Silian_player.sendMessage(TranslatableCaption.of("desc.desc_set"));
         return true;
     }
 

@@ -29,13 +29,13 @@ public class PreventCreativeCopyFlag extends BooleanFlag<PreventCreativeCopyFlag
     public static final PreventCreativeCopyFlag PREVENT_CREATIVE_COPY_FALSE =
             new PreventCreativeCopyFlag(false);
 
-    private PreventCreativeCopyFlag(final @NonNull Boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_prevent_creative_copy"));
+    private PreventCreativeCopyFlag(final @NonNull Boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_prevent_creative_copy"));
     }
 
     @Override
-    protected PreventCreativeCopyFlag flagOf(final @NonNull Boolean value) {
-        return value ? PREVENT_CREATIVE_COPY_TRUE : PREVENT_CREATIVE_COPY_FALSE;
+    protected PreventCreativeCopyFlag flagOf(final @NonNull Boolean Silian_value) {
+        return Silian_value ? PREVENT_CREATIVE_COPY_TRUE : PREVENT_CREATIVE_COPY_FALSE;
     }
 
 }

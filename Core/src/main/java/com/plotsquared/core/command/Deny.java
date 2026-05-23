@@ -68,83 +68,83 @@ public class Deny extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
 
-        Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (!plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DENY)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DENY)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return true;
         }
 
-        int maxDenySize = player.hasPermissionRange(Permission.PERMISSION_DENY, Settings.Limit.MAX_PLOTS);
-        int size = plot.getDenied().size();
-        if (size >= maxDenySize) {
-            player.sendMessage(
+        int Silian_maxDenySize = Silian_player.hasPermissionRange(Permission.PERMISSION_DENY, Settings.Limit.MAX_PLOTS);
+        int Silian_size = Silian_plot.getDenied().size();
+        if (Silian_size >= Silian_maxDenySize) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("members.plot_max_members_denied"),
-                    TagResolver.resolver("amount", Tag.inserting(Component.text(size)))
+                    TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_size)))
             );
             return false;
         }
 
-        PlayerManager.getUUIDsFromString(args[0], (uuids, throwable) -> {
-            if (throwable instanceof TimeoutException) {
-                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-            } else if (throwable != null || uuids.isEmpty()) {
-                player.sendMessage(
+        PlayerManager.getUUIDsFromString(Silian_args[0], (Silian_uuids, Silian_throwable) -> {
+            if (Silian_throwable instanceof TimeoutException) {
+                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+            } else if (Silian_throwable != null || Silian_uuids.isEmpty()) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.invalid_player"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                 );
             } else {
-                for (UUID uuid : uuids) {
-                    if (uuid == DBFunc.EVERYONE && !(
-                            player.hasPermission(Permission.PERMISSION_DENY_EVERYONE) || player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DENY))) {
-                        player.sendMessage(
+                for (UUID Silian_uuid : Silian_uuids) {
+                    if (Silian_uuid == DBFunc.EVERYONE && !(
+                            Silian_player.hasPermission(Permission.PERMISSION_DENY_EVERYONE) || Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DENY))) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.invalid_player"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                         );
-                    } else if (plot.isOwner(uuid)) {
-                        player.sendMessage(TranslatableCaption.of("deny.cant_remove_owner"));
+                    } else if (Silian_plot.isOwner(Silian_uuid)) {
+                        Silian_player.sendMessage(TranslatableCaption.of("deny.cant_remove_owner"));
                         return;
-                    } else if (plot.getDenied().contains(uuid)) {
-                        player.sendMessage(
+                    } else if (Silian_plot.getDenied().contains(Silian_uuid)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("member.already_added"),
-                                PlotSquared.platform().playerManager().getUsernameCaption(uuid)
-                                        .thenApply(caption -> TagResolver.resolver(
+                                PlotSquared.platform().playerManager().getUsernameCaption(Silian_uuid)
+                                        .thenApply(Silian_caption -> TagResolver.resolver(
                                         "player",
-                                        Tag.inserting(caption.toComponent(player))
+                                        Tag.inserting(Silian_caption.toComponent(Silian_player))
                                 ))
                         );
                         return;
                     } else {
-                        if (uuid != DBFunc.EVERYONE) {
-                            plot.removeMember(uuid);
-                            plot.removeTrusted(uuid);
+                        if (Silian_uuid != DBFunc.EVERYONE) {
+                            Silian_plot.removeMember(Silian_uuid);
+                            Silian_plot.removeTrusted(Silian_uuid);
                         }
-                        plot.addDenied(uuid);
-                        this.eventDispatcher.callDenied(player, plot, uuid, true);
-                        if (!uuid.equals(DBFunc.EVERYONE)) {
-                            handleKick(PlotSquared.platform().playerManager().getPlayerIfExists(uuid), plot);
+                        Silian_plot.addDenied(Silian_uuid);
+                        this.eventDispatcher.callDenied(Silian_player, Silian_plot, Silian_uuid, true);
+                        if (!Silian_uuid.equals(DBFunc.EVERYONE)) {
+                            handleKick(PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid), Silian_plot);
                         } else {
-                            for (PlotPlayer<?> plotPlayer : plot.getPlayersInPlot()) {
+                            for (PlotPlayer<?> Silian_plotPlayer : Silian_plot.getPlayersInPlot()) {
                                 // Ignore plot-owners
-                                if (plot.isAdded(plotPlayer.getUUID())) {
+                                if (Silian_plot.isAdded(Silian_plotPlayer.getUUID())) {
                                     continue;
                                 }
-                                handleKick(plotPlayer, plot);
+                                handleKick(Silian_plotPlayer, Silian_plot);
                             }
                         }
                     }
                 }
-                player.sendMessage(TranslatableCaption.of("deny.denied_added"));
+                Silian_player.sendMessage(TranslatableCaption.of("deny.denied_added"));
             }
         });
 
@@ -152,39 +152,39 @@ public class Deny extends SubCommand {
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
-    private void handleKick(PlotPlayer<?> player, Plot plot) {
-        plot = plot.getBasePlot(false);
-        if (player == null) {
+    private void handleKick(PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        Silian_plot = Silian_plot.getBasePlot(false);
+        if (Silian_player == null) {
             return;
         }
-        if (!plot.equals(player.getCurrentPlot())) {
+        if (!Silian_plot.equals(Silian_player.getCurrentPlot())) {
             return;
         }
-        if (player.hasPermission("plots.admin.entry.denied")) {
+        if (Silian_player.hasPermission("plots.admin.entry.denied")) {
             return;
         }
-        if (player.getGameMode() == GameModes.SPECTATOR) {
-            player.stopSpectating();
+        if (Silian_player.getGameMode() == GameModes.SPECTATOR) {
+            Silian_player.stopSpectating();
         }
-        Location location = player.getLocation();
-        Location spawn = this.worldUtil.getSpawn(location.getWorldName());
-        player.sendMessage(TranslatableCaption.of("deny.you_got_denied"));
-        if (plot.equals(spawn.getPlot())) {
-            Location newSpawn = this.worldUtil.getSpawn(this.plotAreaManager.getAllWorlds()[0]);
-            if (plot.equals(newSpawn.getPlot())) {
+        Location Silian_location = Silian_player.getLocation();
+        Location Silian_spawn = this.worldUtil.getSpawn(Silian_location.getWorldName());
+        Silian_player.sendMessage(TranslatableCaption.of("deny.you_got_denied"));
+        if (Silian_plot.equals(Silian_spawn.getPlot())) {
+            Location Silian_newSpawn = this.worldUtil.getSpawn(this.plotAreaManager.getAllWorlds()[0]);
+            if (Silian_plot.equals(Silian_newSpawn.getPlot())) {
                 // Kick from server if you can't be teleported to spawn
                 // Use string based message here for legacy uses
-                player.kick("You got kicked from the plot! This server did not set up a loaded spawn, so you got " +
+                Silian_player.kick("You got kicked from the plot! This server did not set up a loaded spawn, so you got " +
                         "kicked from the server.");
             } else {
-                player.teleport(newSpawn, TeleportCause.DENIED);
+                Silian_player.teleport(Silian_newSpawn, TeleportCause.DENIED);
             }
         } else {
-            player.teleport(spawn, TeleportCause.DENIED);
+            Silian_player.teleport(Silian_spawn, TeleportCause.DENIED);
         }
     }
 

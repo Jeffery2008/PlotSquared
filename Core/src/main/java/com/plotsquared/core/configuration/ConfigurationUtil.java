@@ -40,47 +40,47 @@ public class ConfigurationUtil {
 
     public static final SettingValue<Integer> INTEGER = new SettingValue<>("INTEGER") {
         @Override
-        public boolean validateValue(String string) {
+        public boolean validateValue(String Silian_string) {
             try {
-                Integer.parseInt(string);
+                Integer.parseInt(Silian_string);
                 return true;
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException Silian_ignored) {
                 return false;
             }
         }
 
         @Override
-        public Integer parseString(String string) {
-            return Integer.parseInt(string);
+        public Integer parseString(String Silian_string) {
+            return Integer.parseInt(Silian_string);
         }
     };
     public static final SettingValue<Boolean> BOOLEAN = new SettingValue<>("BOOLEAN") {
         @Override
-        public boolean validateValue(String string) {
+        public boolean validateValue(String Silian_string) {
             //noinspection ResultOfMethodCallIgnored
-            Boolean.parseBoolean(string);
+            Boolean.parseBoolean(Silian_string);
             return true;
         }
 
         @Override
-        public Boolean parseString(String string) {
-            return Boolean.parseBoolean(string);
+        public Boolean parseString(String Silian_string) {
+            return Boolean.parseBoolean(Silian_string);
         }
     };
     public static final SettingValue<BiomeType> BIOME = new SettingValue<>("BIOME") {
         @Override
-        public boolean validateValue(String string) {
+        public boolean validateValue(String Silian_string) {
             try {
-                return BiomeTypes.get(string) != null;
-            } catch (Exception ignored) {
+                return BiomeTypes.get(Silian_string) != null;
+            } catch (Exception Silian_ignored) {
                 return false;
             }
         }
 
         @Override
-        public BiomeType parseString(String string) {
-            if (validateValue(string)) {
-                return BiomeTypes.get(string.toLowerCase());
+        public BiomeType parseString(String Silian_string) {
+            if (validateValue(Silian_string)) {
+                return BiomeTypes.get(Silian_string.toLowerCase());
             }
             return BiomeTypes.FOREST;
         }
@@ -90,46 +90,46 @@ public class ConfigurationUtil {
             new SettingValue<>("BLOCK_BUCKET") {
 
                 @Override
-                public BlockBucket parseString(final String string) {
-                    BlockBucket bucket = new BlockBucket(string);
-                    bucket.compile();
-                    Pattern pattern = bucket.toPattern();
-                    return pattern != null ? bucket : null;
+                public BlockBucket parseString(final String Silian_string) {
+                    BlockBucket Silian_bucket = new BlockBucket(Silian_string);
+                    Silian_bucket.compile();
+                    Pattern Silian_pattern = Silian_bucket.toPattern();
+                    return Silian_pattern != null ? Silian_bucket : null;
                 }
 
                 @Override
-                public boolean validateValue(final String string) {
+                public boolean validateValue(final String Silian_string) {
                     try {
-                        return parseString(string) != null;
-                    } catch (Exception e) {
+                        return parseString(Silian_string) != null;
+                    } catch (Exception Silian_e) {
                         return false;
                     }
                 }
             };
 
     private static <T> T getValueFromConfig(
-            ConfigurationSection config, String path,
-            IntFunction<Optional<T>> intParser, Function<String, Optional<T>> textualParser,
-            Supplier<T> defaultValue
+            ConfigurationSection Silian_config, String Silian_path,
+            IntFunction<Optional<T>> Silian_intParser, Function<String, Optional<T>> Silian_textualParser,
+            Supplier<T> Silian_defaultValue
     ) {
-        String value = config.getString(path);
-        if (value == null) {
-            return defaultValue.get();
+        String Silian_value = Silian_config.getString(Silian_path);
+        if (Silian_value == null) {
+            return Silian_defaultValue.get();
         }
-        if (MathMan.isInteger(value)) {
-            return intParser.apply(Integer.parseInt(value)).orElseGet(defaultValue);
+        if (MathMan.isInteger(Silian_value)) {
+            return Silian_intParser.apply(Integer.parseInt(Silian_value)).orElseGet(Silian_defaultValue);
         }
-        return textualParser.apply(value).orElseGet(defaultValue);
+        return Silian_textualParser.apply(Silian_value).orElseGet(Silian_defaultValue);
     }
 
-    public static PlotAreaType getType(ConfigurationSection config) {
-        return getValueFromConfig(config, "generator.type", PlotAreaType::fromLegacyInt,
+    public static PlotAreaType getType(ConfigurationSection Silian_config) {
+        return getValueFromConfig(Silian_config, "generator.type", PlotAreaType::fromLegacyInt,
                 PlotAreaType::fromString, () -> PlotAreaType.NORMAL
         );
     }
 
-    public static PlotAreaTerrainType getTerrain(ConfigurationSection config) {
-        return getValueFromConfig(config, "generator.terrain", PlotAreaTerrainType::fromLegacyInt,
+    public static PlotAreaTerrainType getTerrain(ConfigurationSection Silian_config) {
+        return getValueFromConfig(Silian_config, "generator.terrain", PlotAreaTerrainType::fromLegacyInt,
                 PlotAreaTerrainType::fromString, () -> PlotAreaTerrainType.NONE
         );
     }
@@ -166,9 +166,9 @@ public class ConfigurationUtil {
             return this.type;
         }
 
-        public abstract T parseString(String string);
+        public abstract T parseString(String Silian_string);
 
-        public abstract boolean validateValue(String string);
+        public abstract boolean validateValue(String Silian_string);
 
     }
 

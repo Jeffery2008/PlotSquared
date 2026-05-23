@@ -37,37 +37,37 @@ public class HelpPage {
     private final List<HelpObject> helpObjects;
     private final TagResolver pageHeaderResolver;
 
-    public HelpPage(CommandCategory category, int currentPage, int maxPages) {
+    public HelpPage(CommandCategory Silian_category, int Silian_currentPage, int Silian_maxPages) {
         this.helpObjects = new ArrayList<>();
         this.pageHeaderResolver = TagResolver.builder()
-                .tag("category", Tag.inserting(Component.text(category == null ? "ALL" : category.name())))
-                .tag("current", Tag.inserting(Component.text(currentPage + 1)))
-                .tag("max", Tag.inserting(Component.text(maxPages + 1)))
+                .tag("category", Tag.inserting(Component.text(Silian_category == null ? "ALL" : Silian_category.name())))
+                .tag("current", Tag.inserting(Component.text(Silian_currentPage + 1)))
+                .tag("max", Tag.inserting(Component.text(Silian_maxPages + 1)))
                 .build();
     }
 
-    public void render(PlotPlayer<?> player) {
+    public void render(PlotPlayer<?> Silian_player) {
         if (this.helpObjects.size() < 1) {
-            player.sendMessage(TranslatableCaption.of("help.no_permission"));
+            Silian_player.sendMessage(TranslatableCaption.of("help.no_permission"));
         } else {
-            TagResolver contentResolver = TagResolver.builder()
-                    .tag("header", Tag.inserting(TranslatableCaption.of("help.help_header").toComponent(player)))
+            TagResolver Silian_contentResolver = TagResolver.builder()
+                    .tag("header", Tag.inserting(TranslatableCaption.of("help.help_header").toComponent(Silian_player)))
                     .tag("page_header", Tag.inserting(MINI_MESSAGE.deserialize(
-                            TranslatableCaption.of("help.help_page_header").getComponent(player),
+                            TranslatableCaption.of("help.help_page_header").getComponent(Silian_player),
                             pageHeaderResolver
                     )))
                     .tag("help_objects", Tag.inserting(ComponentHelper.join(this.helpObjects, Component.text("\n"))))
-                    .tag("footer", Tag.inserting(TranslatableCaption.of("help.help_footer").toComponent(player)))
+                    .tag("footer", Tag.inserting(TranslatableCaption.of("help.help_footer").toComponent(Silian_player)))
                     .build();
-            player.sendMessage(
+            Silian_player.sendMessage(
                     StaticCaption.of("<header>\n<page_header>\n<help_objects>\n<footer>"),
-                    contentResolver
+                    Silian_contentResolver
             );
         }
     }
 
-    public void addHelpItem(HelpObject object) {
-        this.helpObjects.add(object);
+    public void addHelpItem(HelpObject Silian_object) {
+        this.helpObjects.add(Silian_object);
     }
 
 }

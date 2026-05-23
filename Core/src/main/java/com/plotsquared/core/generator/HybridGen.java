@@ -60,180 +60,180 @@ public class HybridGen extends IndependentPlotGenerator {
     }
 
     private void placeSchem(
-            HybridPlotWorld world,
-            ZeroedDelegateScopedQueueCoordinator result,
-            short relativeX,
-            short relativeZ,
-            int x,
-            int z,
-            EnumSet<SchematicFeature> features
+            HybridPlotWorld Silian_world,
+            ZeroedDelegateScopedQueueCoordinator Silian_result,
+            short Silian_relativeX,
+            short Silian_relativeZ,
+            int Silian_x,
+            int Silian_z,
+            EnumSet<SchematicFeature> Silian_features
     ) {
-        int minY; // Math.min(world.PLOT_HEIGHT, world.ROAD_HEIGHT);
-        boolean isRoad = features.contains(SchematicFeature.ROAD);
+        int Silian_minY; // Math.min(world.PLOT_HEIGHT, world.ROAD_HEIGHT);
+        boolean isRoad = Silian_features.contains(SchematicFeature.ROAD);
         if ((isRoad && Settings.Schematics.PASTE_ROAD_ON_TOP) || (!isRoad && Settings.Schematics.PASTE_ON_TOP)) {
-            minY = world.SCHEM_Y;
+            Silian_minY = Silian_world.SCHEM_Y;
         } else {
-            minY = world.getMinBuildHeight();
+            Silian_minY = Silian_world.getMinBuildHeight();
         }
-        BaseBlock[] blocks = world.G_SCH.get(MathMan.pair(relativeX, relativeZ));
-        if (blocks != null) {
-            for (int y = 0; y < blocks.length; y++) {
-                if (blocks[y] != null) {
-                    if (!features.contains(SchematicFeature.POPULATING) || blocks[y].hasNbtData()) {
-                        result.setBlock(x, minY + y, z, blocks[y]);
+        BaseBlock[] Silian_blocks = Silian_world.G_SCH.get(MathMan.pair(Silian_relativeX, Silian_relativeZ));
+        if (Silian_blocks != null) {
+            for (int Silian_y = 0; Silian_y < Silian_blocks.length; Silian_y++) {
+                if (Silian_blocks[Silian_y] != null) {
+                    if (!Silian_features.contains(SchematicFeature.POPULATING) || Silian_blocks[Silian_y].hasNbtData()) {
+                        Silian_result.setBlock(Silian_x, Silian_minY + Silian_y, Silian_z, Silian_blocks[Silian_y]);
                     }
                 }
             }
         }
-        if (!features.contains(SchematicFeature.BIOMES)) {
+        if (!Silian_features.contains(SchematicFeature.BIOMES)) {
             return;
         }
-        BiomeType biome = world.G_SCH_B.get(MathMan.pair(relativeX, relativeZ));
-        if (biome != null) {
-            result.setBiome(x, z, biome);
+        BiomeType Silian_biome = Silian_world.G_SCH_B.get(MathMan.pair(Silian_relativeX, Silian_relativeZ));
+        if (Silian_biome != null) {
+            Silian_result.setBiome(Silian_x, Silian_z, Silian_biome);
         }
     }
 
     @Override
-    public void generateChunk(@NonNull ZeroedDelegateScopedQueueCoordinator result, @NonNull PlotArea settings, boolean biomes) {
-        Preconditions.checkNotNull(result, "result cannot be null");
-        Preconditions.checkNotNull(settings, "settings cannot be null");
+    public void generateChunk(@NonNull ZeroedDelegateScopedQueueCoordinator Silian_result, @NonNull PlotArea Silian_settings, boolean Silian_biomes) {
+        Preconditions.checkNotNull(Silian_result, "result cannot be null");
+        Preconditions.checkNotNull(Silian_settings, "settings cannot be null");
 
-        HybridPlotWorld hybridPlotWorld = (HybridPlotWorld) settings;
+        HybridPlotWorld Silian_hybridPlotWorld = (HybridPlotWorld) Silian_settings;
         // Biome
-        if (biomes) {
-            result.fillBiome(hybridPlotWorld.getPlotBiome());
+        if (Silian_biomes) {
+            Silian_result.fillBiome(Silian_hybridPlotWorld.getPlotBiome());
         }
         // Bedrock
-        if (hybridPlotWorld.PLOT_BEDROCK) {
-            for (short x = 0; x < 16; x++) {
-                for (short z = 0; z < 16; z++) {
-                    result.setBlock(x, hybridPlotWorld.getMinGenHeight(), z, BlockTypes.BEDROCK.getDefaultState());
+        if (Silian_hybridPlotWorld.PLOT_BEDROCK) {
+            for (short Silian_x = 0; Silian_x < 16; Silian_x++) {
+                for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
+                    Silian_result.setBlock(Silian_x, Silian_hybridPlotWorld.getMinGenHeight(), Silian_z, BlockTypes.BEDROCK.getDefaultState());
                 }
             }
         }
-        EnumSet<SchematicFeature> roadFeatures = EnumSet.of(SchematicFeature.ROAD);
-        EnumSet<SchematicFeature> plotFeatures = EnumSet.noneOf(SchematicFeature.class);
-        if (biomes) {
-            roadFeatures.add(SchematicFeature.BIOMES);
-            plotFeatures.add(SchematicFeature.BIOMES);
+        EnumSet<SchematicFeature> Silian_roadFeatures = EnumSet.of(SchematicFeature.ROAD);
+        EnumSet<SchematicFeature> Silian_plotFeatures = EnumSet.noneOf(SchematicFeature.class);
+        if (Silian_biomes) {
+            Silian_roadFeatures.add(SchematicFeature.BIOMES);
+            Silian_plotFeatures.add(SchematicFeature.BIOMES);
         }
 
         // Coords
-        Location min = result.getMin();
-        int bx = min.getX() - hybridPlotWorld.ROAD_OFFSET_X;
-        int bz = min.getZ() - hybridPlotWorld.ROAD_OFFSET_Z;
+        Location Silian_min = Silian_result.getMin();
+        int Silian_bx = Silian_min.getX() - Silian_hybridPlotWorld.ROAD_OFFSET_X;
+        int Silian_bz = Silian_min.getZ() - Silian_hybridPlotWorld.ROAD_OFFSET_Z;
 
         // The relative X-coordinate (within the plot) of the minimum X coordinate
         // contained in the scoped queue
-        short relativeOffsetX = (short) Math.floorMod(bx, hybridPlotWorld.SIZE);
+        short Silian_relativeOffsetX = (short) Math.floorMod(Silian_bx, Silian_hybridPlotWorld.SIZE);
         // The relative Z-coordinate (within the plot) of the minimum Z coordinate
         // contained in the scoped queue
-        short relativeOffsetZ = (short) Math.floorMod(bz, hybridPlotWorld.SIZE);
+        short Silian_relativeOffsetZ = (short) Math.floorMod(Silian_bz, Silian_hybridPlotWorld.SIZE);
 
         // The X-coordinate of a given X coordinate, relative to the
         // plot (Counting from the corner with the least positive
         // coordinates)
-        short[] relativeX = new short[16];
-        boolean[] insideRoadX = new boolean[16];
-        boolean[] insideWallX = new boolean[16];
-        short offsetX = relativeOffsetX;
-        for (short i = 0; i < 16; i++) {
-            if (offsetX >= hybridPlotWorld.SIZE) {
-                offsetX -= hybridPlotWorld.SIZE;
+        short[] Silian_relativeX = new short[16];
+        boolean[] Silian_insideRoadX = new boolean[16];
+        boolean[] Silian_insideWallX = new boolean[16];
+        short Silian_offsetX = Silian_relativeOffsetX;
+        for (short Silian_i = 0; Silian_i < 16; Silian_i++) {
+            if (Silian_offsetX >= Silian_hybridPlotWorld.SIZE) {
+                Silian_offsetX -= Silian_hybridPlotWorld.SIZE;
             }
-            relativeX[i] = offsetX;
-            if (hybridPlotWorld.ROAD_WIDTH != 0) {
-                insideRoadX[i] = offsetX < hybridPlotWorld.PATH_WIDTH_LOWER || offsetX > hybridPlotWorld.PATH_WIDTH_UPPER;
-                insideWallX[i] = offsetX == hybridPlotWorld.PATH_WIDTH_LOWER || offsetX == hybridPlotWorld.PATH_WIDTH_UPPER;
+            Silian_relativeX[Silian_i] = Silian_offsetX;
+            if (Silian_hybridPlotWorld.ROAD_WIDTH != 0) {
+                Silian_insideRoadX[Silian_i] = Silian_offsetX < Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetX > Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                Silian_insideWallX[Silian_i] = Silian_offsetX == Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetX == Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
             }
-            offsetX++;
+            Silian_offsetX++;
         }
         // The Z-coordinate of a given Z coordinate, relative to the
         // plot (Counting from the corner with the least positive
         // coordinates)
-        short[] relativeZ = new short[16];
-        boolean[] insideRoadZ = new boolean[16];
-        boolean[] insideWallZ = new boolean[16];
-        short offsetZ = relativeOffsetZ;
-        for (short i = 0; i < 16; i++) {
-            if (offsetZ >= hybridPlotWorld.SIZE) {
-                offsetZ -= hybridPlotWorld.SIZE;
+        short[] Silian_relativeZ = new short[16];
+        boolean[] Silian_insideRoadZ = new boolean[16];
+        boolean[] Silian_insideWallZ = new boolean[16];
+        short Silian_offsetZ = Silian_relativeOffsetZ;
+        for (short Silian_i = 0; Silian_i < 16; Silian_i++) {
+            if (Silian_offsetZ >= Silian_hybridPlotWorld.SIZE) {
+                Silian_offsetZ -= Silian_hybridPlotWorld.SIZE;
             }
-            relativeZ[i] = offsetZ;
-            if (hybridPlotWorld.ROAD_WIDTH != 0) {
-                insideRoadZ[i] = offsetZ < hybridPlotWorld.PATH_WIDTH_LOWER || offsetZ > hybridPlotWorld.PATH_WIDTH_UPPER;
-                insideWallZ[i] = offsetZ == hybridPlotWorld.PATH_WIDTH_LOWER || offsetZ == hybridPlotWorld.PATH_WIDTH_UPPER;
+            Silian_relativeZ[Silian_i] = Silian_offsetZ;
+            if (Silian_hybridPlotWorld.ROAD_WIDTH != 0) {
+                Silian_insideRoadZ[Silian_i] = Silian_offsetZ < Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetZ > Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                Silian_insideWallZ[Silian_i] = Silian_offsetZ == Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetZ == Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
             }
-            offsetZ++;
+            Silian_offsetZ++;
         }
         // generation
-        int startY = hybridPlotWorld.getMinGenHeight() + (hybridPlotWorld.PLOT_BEDROCK ? 1 : 0);
-        for (short x = 0; x < 16; x++) {
-            if (insideRoadX[x]) {
-                for (short z = 0; z < 16; z++) {
+        int Silian_startY = Silian_hybridPlotWorld.getMinGenHeight() + (Silian_hybridPlotWorld.PLOT_BEDROCK ? 1 : 0);
+        for (short Silian_x = 0; Silian_x < 16; Silian_x++) {
+            if (Silian_insideRoadX[Silian_x]) {
+                for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
                     // Road
-                    for (int y = startY; y <= hybridPlotWorld.ROAD_HEIGHT; y++) {
-                        result.setBlock(x, y, z, hybridPlotWorld.ROAD_BLOCK.toPattern());
+                    for (int Silian_y = Silian_startY; Silian_y <= Silian_hybridPlotWorld.ROAD_HEIGHT; Silian_y++) {
+                        Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.ROAD_BLOCK.toPattern());
                     }
-                    if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                        placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                    if (Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                        placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                     }
                 }
-            } else if (insideWallX[x]) {
-                for (short z = 0; z < 16; z++) {
-                    if (insideRoadZ[z]) {
+            } else if (Silian_insideWallX[Silian_x]) {
+                for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
+                    if (Silian_insideRoadZ[Silian_z]) {
                         // road
-                        for (int y = startY; y <= hybridPlotWorld.ROAD_HEIGHT; y++) {
-                            result.setBlock(x, y, z, hybridPlotWorld.ROAD_BLOCK.toPattern());
+                        for (int Silian_y = Silian_startY; Silian_y <= Silian_hybridPlotWorld.ROAD_HEIGHT; Silian_y++) {
+                            Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.ROAD_BLOCK.toPattern());
                         }
-                        if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                        if (Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                         }
                     } else {
                         // wall
-                        for (int y = startY; y <= hybridPlotWorld.WALL_HEIGHT; y++) {
-                            result.setBlock(x, y, z, hybridPlotWorld.WALL_FILLING.toPattern());
+                        for (int Silian_y = Silian_startY; Silian_y <= Silian_hybridPlotWorld.WALL_HEIGHT; Silian_y++) {
+                            Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.WALL_FILLING.toPattern());
                         }
-                        if (!hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                            if (hybridPlotWorld.PLACE_TOP_BLOCK) {
-                                result.setBlock(x, hybridPlotWorld.WALL_HEIGHT + 1, z, hybridPlotWorld.WALL_BLOCK.toPattern());
+                        if (!Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                            if (Silian_hybridPlotWorld.PLACE_TOP_BLOCK) {
+                                Silian_result.setBlock(Silian_x, Silian_hybridPlotWorld.WALL_HEIGHT + 1, Silian_z, Silian_hybridPlotWorld.WALL_BLOCK.toPattern());
                             }
                         } else {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                         }
                     }
                 }
             } else {
-                for (short z = 0; z < 16; z++) {
-                    if (insideRoadZ[z]) {
+                for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
+                    if (Silian_insideRoadZ[Silian_z]) {
                         // road
-                        for (int y = startY; y <= hybridPlotWorld.ROAD_HEIGHT; y++) {
-                            result.setBlock(x, y, z, hybridPlotWorld.ROAD_BLOCK.toPattern());
+                        for (int Silian_y = Silian_startY; Silian_y <= Silian_hybridPlotWorld.ROAD_HEIGHT; Silian_y++) {
+                            Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.ROAD_BLOCK.toPattern());
                         }
-                        if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                        if (Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                         }
-                    } else if (insideWallZ[z]) {
+                    } else if (Silian_insideWallZ[Silian_z]) {
                         // wall
-                        for (int y = startY; y <= hybridPlotWorld.WALL_HEIGHT; y++) {
-                            result.setBlock(x, y, z, hybridPlotWorld.WALL_FILLING.toPattern());
+                        for (int Silian_y = Silian_startY; Silian_y <= Silian_hybridPlotWorld.WALL_HEIGHT; Silian_y++) {
+                            Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.WALL_FILLING.toPattern());
                         }
-                        if (!hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                            if (hybridPlotWorld.PLACE_TOP_BLOCK) {
-                                result.setBlock(x, hybridPlotWorld.WALL_HEIGHT + 1, z, hybridPlotWorld.WALL_BLOCK.toPattern());
+                        if (!Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                            if (Silian_hybridPlotWorld.PLACE_TOP_BLOCK) {
+                                Silian_result.setBlock(Silian_x, Silian_hybridPlotWorld.WALL_HEIGHT + 1, Silian_z, Silian_hybridPlotWorld.WALL_BLOCK.toPattern());
                             }
                         } else {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                         }
                     } else {
                         // plot
-                        for (int y = startY; y < hybridPlotWorld.PLOT_HEIGHT; y++) {
-                            result.setBlock(x, y, z, hybridPlotWorld.MAIN_BLOCK.toPattern());
+                        for (int Silian_y = Silian_startY; Silian_y < Silian_hybridPlotWorld.PLOT_HEIGHT; Silian_y++) {
+                            Silian_result.setBlock(Silian_x, Silian_y, Silian_z, Silian_hybridPlotWorld.MAIN_BLOCK.toPattern());
                         }
-                        result.setBlock(x, hybridPlotWorld.PLOT_HEIGHT, z, hybridPlotWorld.TOP_BLOCK.toPattern());
-                        if (hybridPlotWorld.PLOT_SCHEMATIC) {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, plotFeatures);
+                        Silian_result.setBlock(Silian_x, Silian_hybridPlotWorld.PLOT_HEIGHT, Silian_z, Silian_hybridPlotWorld.TOP_BLOCK.toPattern());
+                        if (Silian_hybridPlotWorld.PLOT_SCHEMATIC) {
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_plotFeatures);
                         }
                     }
                 }
@@ -242,129 +242,129 @@ public class HybridGen extends IndependentPlotGenerator {
     }
 
     @Override
-    public void populateChunk(final ZeroedDelegateScopedQueueCoordinator result, final PlotArea settings) {
-        HybridPlotWorld hybridPlotWorld = (HybridPlotWorld) settings;
-        if (!hybridPlotWorld.populationNeeded()) {
+    public void populateChunk(final ZeroedDelegateScopedQueueCoordinator Silian_result, final PlotArea Silian_settings) {
+        HybridPlotWorld Silian_hybridPlotWorld = (HybridPlotWorld) Silian_settings;
+        if (!Silian_hybridPlotWorld.populationNeeded()) {
             return;
         }
-        EnumSet<SchematicFeature> roadFeatures = EnumSet.of(SchematicFeature.POPULATING, SchematicFeature.ROAD);
-        EnumSet<SchematicFeature> plotFeatures = EnumSet.of(SchematicFeature.POPULATING);
+        EnumSet<SchematicFeature> Silian_roadFeatures = EnumSet.of(SchematicFeature.POPULATING, SchematicFeature.ROAD);
+        EnumSet<SchematicFeature> Silian_plotFeatures = EnumSet.of(SchematicFeature.POPULATING);
 
         // Coords
-        Location min = result.getMin();
-        int bx = min.getX() - hybridPlotWorld.ROAD_OFFSET_X;
-        int bz = min.getZ() - hybridPlotWorld.ROAD_OFFSET_Z;
+        Location Silian_min = Silian_result.getMin();
+        int Silian_bx = Silian_min.getX() - Silian_hybridPlotWorld.ROAD_OFFSET_X;
+        int Silian_bz = Silian_min.getZ() - Silian_hybridPlotWorld.ROAD_OFFSET_Z;
 
         // The relative X-coordinate (within the plot) of the minimum X coordinate
         // contained in the scoped queue
-        short relativeOffsetX = (short) Math.floorMod(bx, hybridPlotWorld.SIZE);
+        short Silian_relativeOffsetX = (short) Math.floorMod(Silian_bx, Silian_hybridPlotWorld.SIZE);
         // The relative Z-coordinate (within the plot) of the minimum Z coordinate
         // contained in the scoped queue
-        short relativeOffsetZ = (short) Math.floorMod(bz, hybridPlotWorld.SIZE);
+        short Silian_relativeOffsetZ = (short) Math.floorMod(Silian_bz, Silian_hybridPlotWorld.SIZE);
 
-        boolean allRoad = true;
-        boolean overlap = false;
+        boolean Silian_allRoad = true;
+        boolean Silian_overlap = false;
 
         // The X-coordinate of a given X coordinate, relative to the
         // plot (Counting from the corner with the least positive
         // coordinates)
-        short[] relativeX = new short[16];
-        boolean[] insideRoadX = new boolean[16];
-        boolean[] insideWallX = new boolean[16];
-        short offsetX = relativeOffsetX;
-        for (short i = 0; i < 16; i++) {
-            if (offsetX >= hybridPlotWorld.SIZE) {
-                offsetX -= hybridPlotWorld.SIZE;
-                overlap = true;
+        short[] Silian_relativeX = new short[16];
+        boolean[] Silian_insideRoadX = new boolean[16];
+        boolean[] Silian_insideWallX = new boolean[16];
+        short Silian_offsetX = Silian_relativeOffsetX;
+        for (short Silian_i = 0; Silian_i < 16; Silian_i++) {
+            if (Silian_offsetX >= Silian_hybridPlotWorld.SIZE) {
+                Silian_offsetX -= Silian_hybridPlotWorld.SIZE;
+                Silian_overlap = true;
             }
-            relativeX[i] = offsetX;
-            if (hybridPlotWorld.ROAD_WIDTH != 0) {
-                boolean insideRoad = offsetX < hybridPlotWorld.PATH_WIDTH_LOWER || offsetX > hybridPlotWorld.PATH_WIDTH_UPPER;
-                boolean insideWall = offsetX == hybridPlotWorld.PATH_WIDTH_LOWER || offsetX == hybridPlotWorld.PATH_WIDTH_UPPER;
-                insideRoadX[i] = insideRoad;
-                insideWallX[i] = insideWall;
-                allRoad &= insideRoad && insideWall;
+            Silian_relativeX[Silian_i] = Silian_offsetX;
+            if (Silian_hybridPlotWorld.ROAD_WIDTH != 0) {
+                boolean Silian_insideRoad = Silian_offsetX < Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetX > Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                boolean Silian_insideWall = Silian_offsetX == Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetX == Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                Silian_insideRoadX[Silian_i] = Silian_insideRoad;
+                Silian_insideWallX[Silian_i] = Silian_insideWall;
+                Silian_allRoad &= Silian_insideRoad && Silian_insideWall;
             }
-            offsetX++;
+            Silian_offsetX++;
         }
 
         // The Z-coordinate of a given Z coordinate, relative to the
         // plot (Counting from the corner with the least positive
         // coordinates)
-        short[] relativeZ = new short[16];
-        boolean[] insideRoadZ = new boolean[16];
-        boolean[] insideWallZ = new boolean[16];
-        short offsetZ = relativeOffsetZ;
-        for (short i = 0; i < 16; i++) {
-            if (offsetZ >= hybridPlotWorld.SIZE) {
-                offsetZ -= hybridPlotWorld.SIZE;
-                overlap = true;
+        short[] Silian_relativeZ = new short[16];
+        boolean[] Silian_insideRoadZ = new boolean[16];
+        boolean[] Silian_insideWallZ = new boolean[16];
+        short Silian_offsetZ = Silian_relativeOffsetZ;
+        for (short Silian_i = 0; Silian_i < 16; Silian_i++) {
+            if (Silian_offsetZ >= Silian_hybridPlotWorld.SIZE) {
+                Silian_offsetZ -= Silian_hybridPlotWorld.SIZE;
+                Silian_overlap = true;
             }
-            relativeZ[i] = offsetZ;
-            if (hybridPlotWorld.ROAD_WIDTH != 0) {
-                boolean insideRoad = offsetZ < hybridPlotWorld.PATH_WIDTH_LOWER || offsetZ > hybridPlotWorld.PATH_WIDTH_UPPER;
-                boolean insideWall = offsetZ == hybridPlotWorld.PATH_WIDTH_LOWER || offsetZ == hybridPlotWorld.PATH_WIDTH_UPPER;
-                insideRoadZ[i] = insideRoad;
-                insideWallZ[i] = insideWall;
-                allRoad &= insideRoad && insideWall;
+            Silian_relativeZ[Silian_i] = Silian_offsetZ;
+            if (Silian_hybridPlotWorld.ROAD_WIDTH != 0) {
+                boolean Silian_insideRoad = Silian_offsetZ < Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetZ > Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                boolean Silian_insideWall = Silian_offsetZ == Silian_hybridPlotWorld.PATH_WIDTH_LOWER || Silian_offsetZ == Silian_hybridPlotWorld.PATH_WIDTH_UPPER;
+                Silian_insideRoadZ[Silian_i] = Silian_insideRoad;
+                Silian_insideWallZ[Silian_i] = Silian_insideWall;
+                Silian_allRoad &= Silian_insideRoad && Silian_insideWall;
             }
-            offsetZ++;
+            Silian_offsetZ++;
         }
-        for (short x = 0; x < 16; x++) {
-            if (insideRoadX[x] || insideWallX[x]) {
-                if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                    for (short z = 0; z < 16; z++) {
-                        placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+        for (short Silian_x = 0; Silian_x < 16; Silian_x++) {
+            if (Silian_insideRoadX[Silian_x] || Silian_insideWallX[Silian_x]) {
+                if (Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                    for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
+                        placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                     }
                 }
             } else {
-                for (short z = 0; z < 16; z++) {
-                    if (insideRoadZ[z] || insideWallZ[z]) {
-                        if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-                            placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, roadFeatures);
+                for (short Silian_z = 0; Silian_z < 16; Silian_z++) {
+                    if (Silian_insideRoadZ[Silian_z] || Silian_insideWallZ[Silian_z]) {
+                        if (Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+                            placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_roadFeatures);
                         }
-                    } else if (hybridPlotWorld.PLOT_SCHEMATIC) {
-                        placeSchem(hybridPlotWorld, result, relativeX[x], relativeZ[z], x, z, plotFeatures);
+                    } else if (Silian_hybridPlotWorld.PLOT_SCHEMATIC) {
+                        placeSchem(Silian_hybridPlotWorld, Silian_result, Silian_relativeX[Silian_x], Silian_relativeZ[Silian_z], Silian_x, Silian_z, Silian_plotFeatures);
                     }
                 }
             }
         }
-        if (!allRoad && hybridPlotWorld.getPlotSchematicEntities() != null && !hybridPlotWorld
+        if (!Silian_allRoad && Silian_hybridPlotWorld.getPlotSchematicEntities() != null && !Silian_hybridPlotWorld
                 .getPlotSchematicEntities()
                 .isEmpty()) {
-            CuboidRegion region = CHUNK.clone();
+            CuboidRegion Silian_region = CHUNK.clone();
             try {
-                region.shift(hybridPlotWorld
+                Silian_region.shift(Silian_hybridPlotWorld
                         .getPlotSchematicMinPoint()
-                        .add(relativeOffsetX, 0, relativeOffsetZ)
-                        .subtract(hybridPlotWorld.PATH_WIDTH_LOWER + 1, 0, hybridPlotWorld.PATH_WIDTH_LOWER + 1));
-                for (Entity entity : hybridPlotWorld.getPlotSchematicEntities()) {
-                    if (region.contains(entity.getLocation().toVector().toBlockPoint())) {
-                        Vector3 pos = (entity.getLocation().toVector()
-                                .subtract(region
+                        .add(Silian_relativeOffsetX, 0, Silian_relativeOffsetZ)
+                        .subtract(Silian_hybridPlotWorld.PATH_WIDTH_LOWER + 1, 0, Silian_hybridPlotWorld.PATH_WIDTH_LOWER + 1));
+                for (Entity Silian_entity : Silian_hybridPlotWorld.getPlotSchematicEntities()) {
+                    if (Silian_region.contains(Silian_entity.getLocation().toVector().toBlockPoint())) {
+                        Vector3 Silian_pos = (Silian_entity.getLocation().toVector()
+                                .subtract(Silian_region
                                         .getMinimumPoint()
-                                        .withY(hybridPlotWorld.getPlotSchematicMinPoint().getY())
+                                        .withY(Silian_hybridPlotWorld.getPlotSchematicMinPoint().getY())
                                         .toVector3()))
-                                .add(min.getBlockVector3().withY(hybridPlotWorld.SCHEM_Y).toVector3());
-                        result.setEntity(new PopulatingEntity(
-                                entity,
-                                new com.sk89q.worldedit.util.Location(NullWorld.getInstance(), pos)
+                                .add(Silian_min.getBlockVector3().withY(Silian_hybridPlotWorld.SCHEM_Y).toVector3());
+                        Silian_result.setEntity(new PopulatingEntity(
+                                Silian_entity,
+                                new com.sk89q.worldedit.util.Location(NullWorld.getInstance(), Silian_pos)
                         ));
                     }
                 }
-            } catch (RegionOperationException e) {
-                throw new RuntimeException(e);
+            } catch (RegionOperationException Silian_e) {
+                throw new RuntimeException(Silian_e);
             }
-            if (overlap) {
+            if (Silian_overlap) {
                 try {
-                    region.shift(BlockVector3.at(-hybridPlotWorld.SIZE, 0, -hybridPlotWorld.SIZE));
-                    for (Entity entity : hybridPlotWorld.getPlotSchematicEntities()) {
-                        if (region.contains(entity.getLocation().toVector().toBlockPoint())) {
-                            result.setEntity(entity);
+                    Silian_region.shift(BlockVector3.at(-Silian_hybridPlotWorld.SIZE, 0, -Silian_hybridPlotWorld.SIZE));
+                    for (Entity Silian_entity : Silian_hybridPlotWorld.getPlotSchematicEntities()) {
+                        if (Silian_region.contains(Silian_entity.getLocation().toVector().toBlockPoint())) {
+                            Silian_result.setEntity(Silian_entity);
                         }
                     }
-                } catch (RegionOperationException e) {
-                    throw new RuntimeException(e);
+                } catch (RegionOperationException Silian_e) {
+                    throw new RuntimeException(Silian_e);
                 }
             }
         }
@@ -372,34 +372,34 @@ public class HybridGen extends IndependentPlotGenerator {
     }
 
     @Override
-    public PlotArea getNewPlotArea(String world, String id, PlotId min, PlotId max) {
-        return this.hybridPlotWorldFactory.create(world, id, this, min, max);
+    public PlotArea getNewPlotArea(String Silian_world, String Silian_id, PlotId Silian_min, PlotId Silian_max) {
+        return this.hybridPlotWorldFactory.create(Silian_world, Silian_id, this, Silian_min, Silian_max);
     }
 
     @Override
-    public void initialize(PlotArea area) {
+    public void initialize(PlotArea Silian_area) {
         // All initialization is done in the PlotArea class
     }
 
     @Override
-    public BiomeType getBiome(final PlotArea settings, final int worldX, final int worldY, final int worldZ) {
-        HybridPlotWorld hybridPlotWorld = (HybridPlotWorld) settings;
-        if (!hybridPlotWorld.PLOT_SCHEMATIC && !hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-            return hybridPlotWorld.getPlotBiome();
+    public BiomeType getBiome(final PlotArea Silian_settings, final int Silian_worldX, final int Silian_worldY, final int Silian_worldZ) {
+        HybridPlotWorld Silian_hybridPlotWorld = (HybridPlotWorld) Silian_settings;
+        if (!Silian_hybridPlotWorld.PLOT_SCHEMATIC && !Silian_hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
+            return Silian_hybridPlotWorld.getPlotBiome();
         }
-        int relativeX = worldX;
-        int relativeZ = worldZ;
-        if (hybridPlotWorld.ROAD_OFFSET_X != 0) {
-            relativeX -= hybridPlotWorld.ROAD_OFFSET_X;
+        int Silian_relativeX = Silian_worldX;
+        int Silian_relativeZ = Silian_worldZ;
+        if (Silian_hybridPlotWorld.ROAD_OFFSET_X != 0) {
+            Silian_relativeX -= Silian_hybridPlotWorld.ROAD_OFFSET_X;
         }
-        if (hybridPlotWorld.ROAD_OFFSET_Z != 0) {
-            relativeZ -= hybridPlotWorld.ROAD_OFFSET_Z;
+        if (Silian_hybridPlotWorld.ROAD_OFFSET_Z != 0) {
+            Silian_relativeZ -= Silian_hybridPlotWorld.ROAD_OFFSET_Z;
         }
-        int size = hybridPlotWorld.PLOT_WIDTH + hybridPlotWorld.ROAD_WIDTH;
-        relativeX = Math.floorMod(relativeX, size);
-        relativeZ = Math.floorMod(relativeZ, size);
-        BiomeType biome = hybridPlotWorld.G_SCH_B.get(MathMan.pair((short) relativeX, (short) relativeZ));
-        return biome == null ? hybridPlotWorld.getPlotBiome() : biome;
+        int Silian_size = Silian_hybridPlotWorld.PLOT_WIDTH + Silian_hybridPlotWorld.ROAD_WIDTH;
+        Silian_relativeX = Math.floorMod(Silian_relativeX, Silian_size);
+        Silian_relativeZ = Math.floorMod(Silian_relativeZ, Silian_size);
+        BiomeType Silian_biome = Silian_hybridPlotWorld.G_SCH_B.get(MathMan.pair((short) Silian_relativeX, (short) Silian_relativeZ));
+        return Silian_biome == null ? Silian_hybridPlotWorld.getPlotBiome() : Silian_biome;
     }
 
     private enum SchematicFeature {
@@ -456,8 +456,8 @@ public class HybridGen extends IndependentPlotGenerator {
 
         @Nullable
         @Override
-        public <T> T getFacet(final Class<? extends T> cls) {
-            return parent.getFacet(cls);
+        public <T> T getFacet(final Class<? extends T> Silian_cls) {
+            return parent.getFacet(Silian_cls);
         }
 
     }

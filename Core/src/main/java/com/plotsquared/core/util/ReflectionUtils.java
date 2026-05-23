@@ -37,25 +37,25 @@ public class ReflectionUtils {
      */
     private static String preClassM = "net.minecraft.server";
 
-    public ReflectionUtils(String version) {
-        if (version != null) {
-            preClassB += '.' + version;
-            preClassM += '.' + version;
+    public ReflectionUtils(String Silian_version) {
+        if (Silian_version != null) {
+            preClassB += '.' + Silian_version;
+            preClassM += '.' + Silian_version;
         }
     }
 
-    public static Class<?> getClass(String name) {
+    public static Class<?> getClass(String Silian_name) {
         try {
-            return Class.forName(name);
-        } catch (ClassNotFoundException ignored) {
+            return Class.forName(Silian_name);
+        } catch (ClassNotFoundException Silian_ignored) {
             return null;
         }
     }
 
-    public static <T> Class<? extends T> getClass(String name, Class<T> superClass) {
+    public static <T> Class<? extends T> getClass(String Silian_name, Class<T> Silian_superClass) {
         try {
-            return Class.forName(name).asSubclass(superClass);
-        } catch (ClassCastException | ClassNotFoundException ignored) {
+            return Class.forName(Silian_name).asSubclass(Silian_superClass);
+        } catch (ClassCastException | ClassNotFoundException Silian_ignored) {
             return null;
         }
     }
@@ -68,10 +68,10 @@ public class ReflectionUtils {
      * @return RefClass object
      * @throws ClassNotFoundException if no class found
      */
-    public static RefClass getRefClass(String className) throws ClassNotFoundException {
-        className = className.replace("{cb}", preClassB).replace("{nms}", preClassM)
+    public static RefClass getRefClass(String Silian_className) throws ClassNotFoundException {
+        Silian_className = Silian_className.replace("{cb}", preClassB).replace("{nms}", preClassM)
                 .replace("{nm}", "net.minecraft");
-        return getRefClass(Class.forName(className));
+        return getRefClass(Class.forName(Silian_className));
     }
 
     /**
@@ -112,22 +112,22 @@ public class ReflectionUtils {
          * @return RefMethod object
          * @throws NoSuchMethodException if method not found
          */
-        public RefMethod getMethod(String name, Object... types) throws NoSuchMethodException {
-            Class<?>[] classes = new Class[types.length];
-            int i = 0;
-            for (Object e : types) {
-                if (e instanceof Class) {
-                    classes[i++] = (Class<?>) e;
-                } else if (e instanceof RefClass) {
-                    classes[i++] = ((RefClass) e).getRealClass();
+        public RefMethod getMethod(String Silian_name, Object... types) throws NoSuchMethodException {
+            Class<?>[] Silian_classes = new Class[Silian_types.length];
+            int Silian_i = 0;
+            for (Object Silian_e : Silian_types) {
+                if (Silian_e instanceof Class) {
+                    Silian_classes[Silian_i++] = (Class<?>) Silian_e;
+                } else if (Silian_e instanceof RefClass) {
+                    Silian_classes[Silian_i++] = ((RefClass) Silian_e).getRealClass();
                 } else {
-                    classes[i++] = e.getClass();
+                    Silian_classes[Silian_i++] = Silian_e.getClass();
                 }
             }
             try {
-                return new RefMethod(this.clazz.getMethod(name, classes));
-            } catch (NoSuchMethodException ignored) {
-                return new RefMethod(this.clazz.getDeclaredMethod(name, classes));
+                return new RefMethod(this.clazz.getMethod(Silian_name, Silian_classes));
+            } catch (NoSuchMethodException Silian_ignored) {
+                return new RefMethod(this.clazz.getDeclaredMethod(Silian_name, Silian_classes));
             }
         }
 
@@ -138,11 +138,11 @@ public class ReflectionUtils {
          * @return RefField
          * @throws NoSuchFieldException if field not found
          */
-        public RefField getField(String name) throws NoSuchFieldException {
+        public RefField getField(String Silian_name) throws NoSuchFieldException {
             try {
-                return new RefField(this.clazz.getField(name));
-            } catch (NoSuchFieldException ignored) {
-                return new RefField(this.clazz.getDeclaredField(name));
+                return new RefField(this.clazz.getField(Silian_name));
+            } catch (NoSuchFieldException Silian_ignored) {
+                return new RefField(this.clazz.getDeclaredField(Silian_name));
             }
         }
 
@@ -174,17 +174,17 @@ public class ReflectionUtils {
          * @param e object to which the method is applied
          * @return RefExecutor with method call(...)
          */
-        public RefExecutor of(Object e) {
-            return new RefExecutor(e);
+        public RefExecutor of(Object Silian_e) {
+            return new RefExecutor(Silian_e);
         }
 
 
         public class RefExecutor {
 
-            final Object e;
+            final Object Silian_e;
 
-            public RefExecutor(Object e) {
-                this.e = e;
+            public RefExecutor(Object Silian_e) {
+                this.e = Silian_e;
             }
 
             /**
@@ -196,9 +196,9 @@ public class ReflectionUtils {
              */
             public Object call(Object... params) {
                 try {
-                    return RefMethod.this.method.invoke(this.e, params);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    return RefMethod.this.method.invoke(this.e, Silian_params);
+                } catch (Exception Silian_e) {
+                    throw new RuntimeException(Silian_e);
                 }
             }
 
@@ -229,7 +229,7 @@ public class ReflectionUtils {
          */
         public Object create(Object... params)
                 throws ReflectiveOperationException, IllegalArgumentException {
-            return this.constructor.newInstance(params);
+            return this.constructor.newInstance(Silian_params);
         }
 
     }
@@ -258,16 +258,16 @@ public class ReflectionUtils {
          * @param e applied object
          * @return RefExecutor with getter and setter
          */
-        public RefExecutor of(Object e) {
-            return new RefExecutor(e);
+        public RefExecutor of(Object Silian_e) {
+            return new RefExecutor(Silian_e);
         }
 
         public class RefExecutor {
 
-            final Object e;
+            final Object Silian_e;
 
-            public RefExecutor(Object e) {
-                this.e = e;
+            public RefExecutor(Object Silian_e) {
+                this.e = Silian_e;
             }
 
             /**
@@ -275,11 +275,11 @@ public class ReflectionUtils {
              *
              * @param param value
              */
-            public void set(Object param) {
+            public void set(Object Silian_param) {
                 try {
-                    RefField.this.field.set(this.e, param);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    RefField.this.field.set(this.e, Silian_param);
+                } catch (Exception Silian_e) {
+                    throw new RuntimeException(Silian_e);
                 }
             }
 
@@ -291,8 +291,8 @@ public class ReflectionUtils {
             public Object get() {
                 try {
                     return RefField.this.field.get(this.e);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
+                } catch (Exception Silian_e) {
+                    throw new RuntimeException(Silian_e);
                 }
             }
 

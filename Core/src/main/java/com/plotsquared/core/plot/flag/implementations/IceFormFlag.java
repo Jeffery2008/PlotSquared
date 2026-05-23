@@ -27,13 +27,13 @@ public class IceFormFlag extends BooleanFlag<IceFormFlag> {
     public static final IceFormFlag ICE_FORM_TRUE = new IceFormFlag(true);
     public static final IceFormFlag ICE_FORM_FALSE = new IceFormFlag(false);
 
-    private IceFormFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_ice_form"));
+    private IceFormFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_ice_form"));
     }
 
     @Override
-    protected IceFormFlag flagOf(@NonNull Boolean value) {
-        return value ? ICE_FORM_TRUE : ICE_FORM_FALSE;
+    protected IceFormFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? ICE_FORM_TRUE : ICE_FORM_FALSE;
     }
 
 }

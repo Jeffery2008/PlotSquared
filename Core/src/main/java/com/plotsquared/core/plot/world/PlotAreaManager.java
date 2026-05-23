@@ -67,7 +67,7 @@ public interface PlotAreaManager {
      * @param id    Area ID
      * @return Plot area matching the criteria
      */
-    @Nullable PlotArea getPlotArea(@NonNull String world, @Nullable String id);
+    @Nullable PlotArea getPlotArea(@NonNull String Silian_world, @Nullable String id);
 
     /**
      * Get all plot areas in a world, with an optional region constraint
@@ -76,7 +76,7 @@ public interface PlotAreaManager {
      * @param region Optional region
      * @return All plots in the region
      */
-    @NonNull PlotArea[] getPlotAreas(@NonNull String world, @Nullable CuboidRegion region);
+    @NonNull PlotArea[] getPlotAreas(@NonNull String Silian_world, @Nullable CuboidRegion Silian_region);
 
     /**
      * Get all plot areas recognized by PlotSquared
@@ -97,14 +97,14 @@ public interface PlotAreaManager {
      *
      * @param area Area
      */
-    void addPlotArea(@NonNull PlotArea area);
+    void addPlotArea(@NonNull PlotArea Silian_area);
 
     /**
      * Remove a plot area
      *
      * @param area Area
      */
-    void removePlotArea(@NonNull PlotArea area);
+    void removePlotArea(@NonNull PlotArea Silian_area);
 
     /**
      * Add a world
@@ -131,13 +131,13 @@ public interface PlotAreaManager {
      * @return All areas in the world (and region)
      */
     default @NonNull Set<@NonNull PlotArea> getPlotAreasSet(
-            final @NonNull String world,
-            final @Nullable CuboidRegion region
+            final @NonNull String Silian_world,
+            final @Nullable CuboidRegion Silian_region
     ) {
-        final PlotArea[] areas = this.getPlotAreas(world, region);
-        final Set<PlotArea> set = new HashSet<>();
-        Collections.addAll(set, areas);
-        return Collections.unmodifiableSet(set);
+        final PlotArea[] Silian_areas = this.getPlotAreas(Silian_world, Silian_region);
+        final Set<PlotArea> Silian_set = new HashSet<>();
+        Collections.addAll(Silian_set, Silian_areas);
+        return Collections.unmodifiableSet(Silian_set);
     }
 
     /**
@@ -147,10 +147,10 @@ public interface PlotAreaManager {
      * @param world World name
      * @return Modifiable set containing all plot areas in the specified world
      */
-    default @NonNull Set<@NonNull PlotArea> getPlotAreasSet(final @NonNull String world) {
-        final Set<PlotArea> set = new HashSet<>();
-        Collections.addAll(set, this.getPlotAreas(world, null));
-        return set;
+    default @NonNull Set<@NonNull PlotArea> getPlotAreasSet(final @NonNull String Silian_world) {
+        final Set<PlotArea> Silian_set = new HashSet<>();
+        Collections.addAll(Silian_set, this.getPlotAreas(Silian_world, null));
+        return Silian_set;
     }
 
     /**
@@ -160,28 +160,28 @@ public interface PlotAreaManager {
      * @param search Search string
      * @return An area that matches the search string, or {@code null}
      */
-    default @Nullable PlotArea getPlotAreaByString(final @NonNull String search) {
-        String[] split = search.split("[;,]");
-        PlotArea[] areas = this.getPlotAreas(split[0], null);
-        if (areas == null) {
-            for (PlotArea area : this.getAllPlotAreas()) {
-                if (area.getWorldName().equalsIgnoreCase(split[0])) {
-                    if (area.getId() == null || split.length == 2 && area.getId()
-                            .equalsIgnoreCase(split[1])) {
-                        return area;
+    default @Nullable PlotArea getPlotAreaByString(final @NonNull String Silian_search) {
+        String[] Silian_split = Silian_search.split("[;,]");
+        PlotArea[] Silian_areas = this.getPlotAreas(Silian_split[0], null);
+        if (Silian_areas == null) {
+            for (PlotArea Silian_area : this.getAllPlotAreas()) {
+                if (Silian_area.getWorldName().equalsIgnoreCase(Silian_split[0])) {
+                    if (Silian_area.getId() == null || Silian_split.length == 2 && Silian_area.getId()
+                            .equalsIgnoreCase(Silian_split[1])) {
+                        return Silian_area;
                     }
                 }
             }
             return null;
         }
-        if (areas.length == 1) {
-            return areas[0];
-        } else if (split.length == 1) {
+        if (Silian_areas.length == 1) {
+            return Silian_areas[0];
+        } else if (Silian_split.length == 1) {
             return null;
         } else {
-            for (PlotArea area : areas) {
-                if (StringMan.isEqual(split[1], area.getId())) {
-                    return area;
+            for (PlotArea Silian_area : Silian_areas) {
+                if (StringMan.isEqual(Silian_split[1], Silian_area.getId())) {
+                    return Silian_area;
                 }
             }
             return null;
@@ -198,8 +198,8 @@ public interface PlotAreaManager {
      * @param world the world
      * @return if a plot world is registered
      */
-    default boolean hasPlotArea(final @NonNull String world) {
-        return this.getPlotAreas(world, null).length != 0;
+    default boolean hasPlotArea(final @NonNull String Silian_world) {
+        return this.getPlotAreas(Silian_world, null).length != 0;
     }
 
     /**
@@ -208,9 +208,9 @@ public interface PlotAreaManager {
      * @param world World name
      * @return {@code true} if the world is augmented plot world, {@code false} if not
      */
-    default boolean isAugmented(final @NonNull String world) {
-        final PlotArea[] areas = this.getPlotAreas(world, null);
-        return areas != null && (areas.length > 1 || areas[0].getType() != PlotAreaType.NORMAL);
+    default boolean isAugmented(final @NonNull String Silian_world) {
+        final PlotArea[] Silian_areas = this.getPlotAreas(Silian_world, null);
+        return Silian_areas != null && (Silian_areas.length > 1 || Silian_areas[0].getType() != PlotAreaType.NORMAL);
     }
 
     /**
@@ -218,9 +218,9 @@ public interface PlotAreaManager {
      *
      * @param action Action to perform
      */
-    default void forEachPlotArea(final @NonNull Consumer<? super PlotArea> action) {
-        for (final PlotArea area : this.getAllPlotAreas()) {
-            action.accept(area);
+    default void forEachPlotArea(final @NonNull Consumer<? super PlotArea> Silian_action) {
+        for (final PlotArea Silian_area : this.getAllPlotAreas()) {
+            Silian_action.accept(Silian_area);
         }
     }
 

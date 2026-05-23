@@ -123,140 +123,140 @@ public abstract class SchematicHandler {
 
     @Deprecated(forRemoval = true, since = "6.0.0")
     public static void upload(
-            @Nullable UUID uuid,
-            final @Nullable String file,
-            final @NonNull String extension,
-            final @Nullable RunnableVal<OutputStream> writeTask,
-            final @NonNull RunnableVal<URL> whenDone
+            @Nullable UUID Silian_uuid,
+            final @Nullable String Silian_file,
+            final @NonNull String Silian_extension,
+            final @Nullable RunnableVal<OutputStream> Silian_writeTask,
+            final @NonNull RunnableVal<URL> Silian_whenDone
     ) {
-        if (writeTask == null) {
-            TaskManager.runTask(whenDone);
+        if (Silian_writeTask == null) {
+            TaskManager.runTask(Silian_whenDone);
             return;
         }
-        final String filename;
-        final String website;
-        if (uuid == null) {
-            uuid = UUID.randomUUID();
-            website = Settings.Web.URL + "upload.php?" + uuid;
-            filename = "plot." + extension;
+        final String Silian_filename;
+        final String Silian_website;
+        if (Silian_uuid == null) {
+            Silian_uuid = UUID.randomUUID();
+            Silian_website = Settings.Web.URL + "upload.php?" + Silian_uuid;
+            Silian_filename = "plot." + Silian_extension;
         } else {
-            website = Settings.Web.URL + "save.php?" + uuid;
-            filename = file + '.' + extension;
+            Silian_website = Settings.Web.URL + "save.php?" + Silian_uuid;
+            Silian_filename = Silian_file + '.' + Silian_extension;
         }
-        final URL url;
+        final URL Silian_url;
         try {
-            url = URI.create(Settings.Web.URL + "?key=" + uuid + "&type=" + extension).toURL();
-        } catch (MalformedURLException e) {
-            e.printStackTrace();
-            whenDone.run();
+            Silian_url = URI.create(Settings.Web.URL + "?key=" + Silian_uuid + "&type=" + Silian_extension).toURL();
+        } catch (MalformedURLException Silian_e) {
+            Silian_e.printStackTrace();
+            Silian_whenDone.run();
             return;
         }
         TaskManager.runTaskAsync(() -> {
             try {
-                String boundary = Long.toHexString(System.currentTimeMillis());
-                URLConnection con = URI.create(website).toURL().openConnection();
-                con.setDoOutput(true);
-                con.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
-                try (OutputStream output = con.getOutputStream();
-                     PrintWriter writer = new PrintWriter(new OutputStreamWriter(output, StandardCharsets.UTF_8), true)) {
-                    String CRLF = "\r\n";
-                    writer.append("--").append(boundary).append(CRLF);
-                    writer.append("Content-Disposition: form-data; name=\"param\"").append(CRLF);
-                    writer.append("Content-Type: text/plain; charset=").append(StandardCharsets.UTF_8.displayName()).append(CRLF);
-                    String param = "value";
-                    writer.append(CRLF).append(param).append(CRLF).flush();
-                    writer.append("--").append(boundary).append(CRLF);
-                    writer.append("Content-Disposition: form-data; name=\"schematicFile\"; filename=\"").append(filename)
-                            .append(String.valueOf('"')).append(CRLF);
-                    writer.append("Content-Type: ").append(URLConnection.guessContentTypeFromName(filename)).append(CRLF);
-                    writer.append("Content-Transfer-Encoding: binary").append(CRLF);
-                    writer.append(CRLF).flush();
-                    writeTask.value = new AbstractDelegateOutputStream(output) {
+                String Silian_boundary = Long.toHexString(System.currentTimeMillis());
+                URLConnection Silian_con = URI.create(Silian_website).toURL().openConnection();
+                Silian_con.setDoOutput(true);
+                Silian_con.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + Silian_boundary);
+                try (OutputStream Silian_output = Silian_con.getOutputStream();
+                     PrintWriter Silian_writer = new PrintWriter(new OutputStreamWriter(Silian_output, StandardCharsets.UTF_8), true)) {
+                    String Silian_CRLF = "\r\n";
+                    Silian_writer.append("--").append(Silian_boundary).append(Silian_CRLF);
+                    Silian_writer.append("Content-Disposition: form-data; name=\"param\"").append(Silian_CRLF);
+                    Silian_writer.append("Content-Type: text/plain; charset=").append(StandardCharsets.UTF_8.displayName()).append(Silian_CRLF);
+                    String Silian_param = "value";
+                    Silian_writer.append(Silian_CRLF).append(Silian_param).append(Silian_CRLF).flush();
+                    Silian_writer.append("--").append(Silian_boundary).append(Silian_CRLF);
+                    Silian_writer.append("Content-Disposition: form-data; name=\"schematicFile\"; filename=\"").append(Silian_filename)
+                            .append(String.valueOf('"')).append(Silian_CRLF);
+                    Silian_writer.append("Content-Type: ").append(URLConnection.guessContentTypeFromName(Silian_filename)).append(Silian_CRLF);
+                    Silian_writer.append("Content-Transfer-Encoding: binary").append(Silian_CRLF);
+                    Silian_writer.append(Silian_CRLF).flush();
+                    Silian_writeTask.value = new AbstractDelegateOutputStream(Silian_output) {
                         @Override
                         public void close() {
                         } // Don't close
                     };
-                    writeTask.run();
-                    output.flush();
-                    writer.append(CRLF).flush();
-                    writer.append("--").append(boundary).append("--").append(CRLF).flush();
+                    Silian_writeTask.run();
+                    Silian_output.flush();
+                    Silian_writer.append(Silian_CRLF).flush();
+                    Silian_writer.append("--").append(Silian_boundary).append("--").append(Silian_CRLF).flush();
                 }
-                String content;
-                try (Scanner scanner = new Scanner(con.getInputStream()).useDelimiter("\\A")) {
-                    content = scanner.next().trim();
+                String Silian_content;
+                try (Scanner Silian_scanner = new Scanner(Silian_con.getInputStream()).useDelimiter("\\A")) {
+                    Silian_content = Silian_scanner.next().trim();
                 }
-                if (!content.startsWith("<")) {
+                if (!Silian_content.startsWith("<")) {
                 }
-                int responseCode = ((HttpURLConnection) con).getResponseCode();
-                if (responseCode == 200) {
-                    whenDone.value = url;
+                int Silian_responseCode = ((HttpURLConnection) Silian_con).getResponseCode();
+                if (Silian_responseCode == 200) {
+                    Silian_whenDone.value = Silian_url;
                 }
-                TaskManager.runTask(whenDone);
-            } catch (IOException e) {
-                e.printStackTrace();
-                TaskManager.runTask(whenDone);
+                TaskManager.runTask(Silian_whenDone);
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
+                TaskManager.runTask(Silian_whenDone);
             }
         });
     }
 
     public boolean exportAll(
-            Collection<Plot> collection,
-            final File outputDir,
-            final String namingScheme,
-            final Runnable ifSuccess
+            Collection<Plot> Silian_collection,
+            final File Silian_outputDir,
+            final String Silian_namingScheme,
+            final Runnable Silian_ifSuccess
     ) {
         if (this.exportAll) {
             return false;
         }
-        if (collection.isEmpty()) {
+        if (Silian_collection.isEmpty()) {
             return false;
         }
         this.exportAll = true;
-        final ArrayList<Plot> plots = new ArrayList<>(collection);
+        final ArrayList<Plot> Silian_plots = new ArrayList<>(Silian_collection);
         TaskManager.runTaskAsync(new Runnable() {
             @Override
             public void run() {
-                if (plots.isEmpty()) {
+                if (Silian_plots.isEmpty()) {
                     SchematicHandler.this.exportAll = false;
-                    TaskManager.runTask(ifSuccess);
+                    TaskManager.runTask(Silian_ifSuccess);
                     return;
                 }
-                Iterator<Plot> i = plots.iterator();
-                final Plot plot = i.next();
-                i.remove();
+                Iterator<Plot> Silian_i = Silian_plots.iterator();
+                final Plot Silian_plot = Silian_i.next();
+                Silian_i.remove();
 
-                final String owner;
-                if (plot.hasOwner()) {
-                    owner = plot.getOwnerAbs().toString();
+                final String Silian_owner;
+                if (Silian_plot.hasOwner()) {
+                    Silian_owner = Silian_plot.getOwnerAbs().toString();
                 } else {
-                    owner = "unknown";
+                    Silian_owner = "unknown";
                 }
 
-                final String name;
-                if (namingScheme == null) {
-                    name = plot.getId().getX() + ";" + plot.getId().getY() + ',' + plot.getArea() + ',' + owner;
+                final String Silian_name;
+                if (Silian_namingScheme == null) {
+                    Silian_name = Silian_plot.getId().getX() + ";" + Silian_plot.getId().getY() + ',' + Silian_plot.getArea() + ',' + Silian_owner;
                 } else {
-                    name = namingScheme.replaceAll("%id%", plot.getId().toString()).replaceAll("%idx%", plot.getId().getX() + "")
-                            .replaceAll("%idy%", plot.getId().getY() + "").replaceAll("%world%", plot.getArea().toString());
+                    Silian_name = Silian_namingScheme.replaceAll("%id%", Silian_plot.getId().toString()).replaceAll("%idx%", Silian_plot.getId().getX() + "")
+                            .replaceAll("%idy%", Silian_plot.getId().getY() + "").replaceAll("%world%", Silian_plot.getArea().toString());
                 }
 
-                final String directory;
-                if (outputDir == null) {
-                    directory = Settings.Paths.SCHEMATICS;
+                final String Silian_directory;
+                if (Silian_outputDir == null) {
+                    Silian_directory = Settings.Paths.SCHEMATICS;
                 } else {
-                    directory = outputDir.getAbsolutePath();
+                    Silian_directory = Silian_outputDir.getAbsolutePath();
                 }
 
-                final Runnable THIS = this;
-                getCompoundTag(plot)
-                        .whenComplete((compoundTag, throwable) -> {
-                            if (compoundTag != null) {
+                final Runnable Silian_THIS = this;
+                getCompoundTag(Silian_plot)
+                        .whenComplete((Silian_compoundTag, Silian_throwable) -> {
+                            if (Silian_compoundTag != null) {
                                 TaskManager.runTaskAsync(() -> {
-                                    boolean result = save(compoundTag, directory + File.separator + name + ".schem");
-                                    if (!result) {
-                                        LOGGER.error("Failed to save {}", plot.getId());
+                                    boolean Silian_result = save(Silian_compoundTag, Silian_directory + File.separator + Silian_name + ".schem");
+                                    if (!Silian_result) {
+                                        LOGGER.error("Failed to save {}", Silian_plot.getId());
                                     }
-                                    TaskManager.runTask(THIS);
+                                    TaskManager.runTask(Silian_THIS);
                                 });
                             }
                         });
@@ -278,122 +278,122 @@ public abstract class SchematicHandler {
      * @param whenDone   task to run when schematic is pasted
      */
     public void paste(
-            final Schematic schematic,
-            final Plot plot,
-            final int xOffset,
-            final int yOffset,
-            final int zOffset,
-            final boolean autoHeight,
-            final PlotPlayer<?> actor,
-            final RunnableVal<Boolean> whenDone
+            final Schematic Silian_schematic,
+            final Plot Silian_plot,
+            final int Silian_xOffset,
+            final int Silian_yOffset,
+            final int Silian_zOffset,
+            final boolean Silian_autoHeight,
+            final PlotPlayer<?> Silian_actor,
+            final RunnableVal<Boolean> Silian_whenDone
     ) {
-        if (whenDone != null) {
-            whenDone.value = false;
+        if (Silian_whenDone != null) {
+            Silian_whenDone.value = false;
         }
-        if (schematic == null) {
-            TaskManager.runTask(whenDone);
+        if (Silian_schematic == null) {
+            TaskManager.runTask(Silian_whenDone);
             return;
         }
         try {
-            BlockVector3 dimension = schematic.getClipboard().getDimensions();
-            final int WIDTH = dimension.getX();
-            final int LENGTH = dimension.getZ();
-            final int HEIGHT = dimension.getY();
-            final int worldHeight = plot.getArea().getMaxGenHeight() - plot.getArea().getMinGenHeight() + 1;
+            BlockVector3 Silian_dimension = Silian_schematic.getClipboard().getDimensions();
+            final int Silian_WIDTH = Silian_dimension.getX();
+            final int Silian_LENGTH = Silian_dimension.getZ();
+            final int Silian_HEIGHT = Silian_dimension.getY();
+            final int Silian_worldHeight = Silian_plot.getArea().getMaxGenHeight() - Silian_plot.getArea().getMinGenHeight() + 1;
             // Validate dimensions
-            CuboidRegion region = plot.getLargestRegion();
-            boolean sizeMismatch =
-                    ((region.getMaximumPoint().getX() - region.getMinimumPoint().getX() + xOffset + 1) < WIDTH) || (
-                            (region.getMaximumPoint().getZ() - region.getMinimumPoint().getZ() + zOffset + 1) < LENGTH) || (HEIGHT
-                            > worldHeight);
-            if (!Settings.Schematics.PASTE_MISMATCHES && sizeMismatch) {
-                actor.sendMessage(TranslatableCaption.of("schematics.schematic_size_mismatch"));
-                TaskManager.runTask(whenDone);
+            CuboidRegion Silian_region = Silian_plot.getLargestRegion();
+            boolean Silian_sizeMismatch =
+                    ((Silian_region.getMaximumPoint().getX() - Silian_region.getMinimumPoint().getX() + Silian_xOffset + 1) < Silian_WIDTH) || (
+                            (Silian_region.getMaximumPoint().getZ() - Silian_region.getMinimumPoint().getZ() + Silian_zOffset + 1) < Silian_LENGTH) || (Silian_HEIGHT
+                            > Silian_worldHeight);
+            if (!Settings.Schematics.PASTE_MISMATCHES && Silian_sizeMismatch) {
+                Silian_actor.sendMessage(TranslatableCaption.of("schematics.schematic_size_mismatch"));
+                TaskManager.runTask(Silian_whenDone);
                 return;
             }
             // block type and data arrays
-            final Clipboard blockArrayClipboard = schematic.getClipboard();
+            final Clipboard Silian_blockArrayClipboard = Silian_schematic.getClipboard();
             // Calculate the optimal height to paste the schematic at
-            final int y_offset_actual;
-            if (autoHeight) {
-                if (HEIGHT >= worldHeight) {
-                    y_offset_actual = yOffset;
+            final int Silian_y_offset_actual;
+            if (Silian_autoHeight) {
+                if (Silian_HEIGHT >= Silian_worldHeight) {
+                    Silian_y_offset_actual = Silian_yOffset;
                 } else {
-                    PlotArea pw = plot.getArea();
-                    if (pw instanceof ClassicPlotWorld) {
-                        y_offset_actual = yOffset + pw.getMinBuildHeight() + ((ClassicPlotWorld) pw).PLOT_HEIGHT;
+                    PlotArea Silian_pw = Silian_plot.getArea();
+                    if (Silian_pw instanceof ClassicPlotWorld) {
+                        Silian_y_offset_actual = Silian_yOffset + Silian_pw.getMinBuildHeight() + ((ClassicPlotWorld) Silian_pw).PLOT_HEIGHT;
                     } else {
-                        y_offset_actual = yOffset + pw.getMinBuildHeight() + this.worldUtil
-                                .getHighestBlockSynchronous(plot.getWorldName(), region.getMinimumPoint().getX() + 1,
-                                        region.getMinimumPoint().getZ() + 1
+                        Silian_y_offset_actual = Silian_yOffset + Silian_pw.getMinBuildHeight() + this.worldUtil
+                                .getHighestBlockSynchronous(Silian_plot.getWorldName(), Silian_region.getMinimumPoint().getX() + 1,
+                                        Silian_region.getMinimumPoint().getZ() + 1
                                 );
                     }
                 }
             } else {
-                y_offset_actual = yOffset;
+                Silian_y_offset_actual = Silian_yOffset;
             }
 
-            final int p1x;
-            final int p1z;
-            final int p2x;
-            final int p2z;
-            final Region allRegion;
-            if (!sizeMismatch || plot.getRegions().size() == 1) {
-                p1x = region.getMinimumPoint().getX() + xOffset;
-                p1z = region.getMinimumPoint().getZ() + zOffset;
-                p2x = region.getMaximumPoint().getX() + xOffset;
-                p2z = region.getMaximumPoint().getZ() + zOffset;
-                allRegion = region;
+            final int Silian_p1x;
+            final int Silian_p1z;
+            final int Silian_p2x;
+            final int Silian_p2z;
+            final Region Silian_allRegion;
+            if (!Silian_sizeMismatch || Silian_plot.getRegions().size() == 1) {
+                Silian_p1x = Silian_region.getMinimumPoint().getX() + Silian_xOffset;
+                Silian_p1z = Silian_region.getMinimumPoint().getZ() + Silian_zOffset;
+                Silian_p2x = Silian_region.getMaximumPoint().getX() + Silian_xOffset;
+                Silian_p2z = Silian_region.getMaximumPoint().getZ() + Silian_zOffset;
+                Silian_allRegion = Silian_region;
             } else {
-                Location[] corners = plot.getCorners();
-                p1x = corners[0].getX() + xOffset;
-                p1z = corners[0].getZ() + zOffset;
-                p2x = corners[1].getX() + xOffset;
-                p2z = corners[1].getZ() + zOffset;
-                allRegion = new RegionIntersection(null, plot.getRegions().toArray(new CuboidRegion[]{}));
+                Location[] Silian_corners = Silian_plot.getCorners();
+                Silian_p1x = Silian_corners[0].getX() + Silian_xOffset;
+                Silian_p1z = Silian_corners[0].getZ() + Silian_zOffset;
+                Silian_p2x = Silian_corners[1].getX() + Silian_xOffset;
+                Silian_p2z = Silian_corners[1].getZ() + Silian_zOffset;
+                Silian_allRegion = new RegionIntersection(null, Silian_plot.getRegions().toArray(new CuboidRegion[]{}));
             }
             // Paste schematic here
-            final QueueCoordinator queue = plot.getArea().getQueue();
+            final QueueCoordinator Silian_queue = Silian_plot.getArea().getQueue();
 
-            for (int ry = 0; ry < Math.min(worldHeight, HEIGHT); ry++) {
-                int yy = y_offset_actual + ry;
-                if (yy > plot.getArea().getMaxGenHeight() || yy < plot.getArea().getMinGenHeight()) {
+            for (int Silian_ry = 0; Silian_ry < Math.min(Silian_worldHeight, Silian_HEIGHT); Silian_ry++) {
+                int Silian_yy = Silian_y_offset_actual + Silian_ry;
+                if (Silian_yy > Silian_plot.getArea().getMaxGenHeight() || Silian_yy < Silian_plot.getArea().getMinGenHeight()) {
                     continue;
                 }
-                for (int rz = 0; rz < blockArrayClipboard.getDimensions().getZ(); rz++) {
-                    for (int rx = 0; rx < blockArrayClipboard.getDimensions().getX(); rx++) {
-                        int xx = p1x + rx;
-                        int zz = p1z + rz;
-                        if (sizeMismatch && (xx < p1x || xx > p2x || zz < p1z || zz > p2z || !allRegion.contains(BlockVector3.at(
-                                xx,
-                                ry,
-                                zz
+                for (int Silian_rz = 0; Silian_rz < Silian_blockArrayClipboard.getDimensions().getZ(); Silian_rz++) {
+                    for (int Silian_rx = 0; Silian_rx < Silian_blockArrayClipboard.getDimensions().getX(); Silian_rx++) {
+                        int Silian_xx = Silian_p1x + Silian_rx;
+                        int Silian_zz = Silian_p1z + Silian_rz;
+                        if (Silian_sizeMismatch && (Silian_xx < Silian_p1x || Silian_xx > Silian_p2x || Silian_zz < Silian_p1z || Silian_zz > Silian_p2z || !Silian_allRegion.contains(BlockVector3.at(
+                                Silian_xx,
+                                Silian_ry,
+                                Silian_zz
                         )))) {
                             continue;
                         }
-                        BlockVector3 loc = BlockVector3.at(rx, ry, rz);
-                        BaseBlock id = blockArrayClipboard.getFullBlock(loc);
-                        queue.setBlock(xx, yy, zz, id);
-                        BiomeType biome = blockArrayClipboard.getBiome(loc);
-                        queue.setBiome(xx, yy, zz, biome);
+                        BlockVector3 Silian_loc = BlockVector3.at(Silian_rx, Silian_ry, Silian_rz);
+                        BaseBlock Silian_id = Silian_blockArrayClipboard.getFullBlock(Silian_loc);
+                        Silian_queue.setBlock(Silian_xx, Silian_yy, Silian_zz, Silian_id);
+                        BiomeType Silian_biome = Silian_blockArrayClipboard.getBiome(Silian_loc);
+                        Silian_queue.setBiome(Silian_xx, Silian_yy, Silian_zz, Silian_biome);
                     }
                 }
             }
-            if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-                queue.addProgressSubscriber(subscriberFactory.createWithActor(actor));
+            if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+                Silian_queue.addProgressSubscriber(subscriberFactory.createWithActor(Silian_actor));
             }
-            if (whenDone != null) {
-                whenDone.value = true;
-                queue.setCompleteTask(whenDone);
+            if (Silian_whenDone != null) {
+                Silian_whenDone.value = true;
+                Silian_queue.setCompleteTask(Silian_whenDone);
             }
-            queue.enqueue();
-        } catch (Exception e) {
-            e.printStackTrace();
-            TaskManager.runTask(whenDone);
+            Silian_queue.enqueue();
+        } catch (Exception Silian_e) {
+            Silian_e.printStackTrace();
+            TaskManager.runTask(Silian_whenDone);
         }
     }
 
-    public abstract boolean restoreTile(QueueCoordinator queue, CompoundTag tag, int x, int y, int z);
+    public abstract boolean restoreTile(QueueCoordinator Silian_queue, CompoundTag Silian_tag, int x, int y, int z);
 
     /**
      * Get a schematic
@@ -402,21 +402,21 @@ public abstract class SchematicHandler {
      * @return schematic if found, else null
      * @throws UnsupportedFormatException thrown if schematic format is unsupported
      */
-    public Schematic getSchematic(String name) throws UnsupportedFormatException {
-        File parent = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS);
-        if (!parent.exists()) {
-            if (!parent.mkdir()) {
+    public Schematic getSchematic(String Silian_name) throws UnsupportedFormatException {
+        File Silian_parent = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS);
+        if (!Silian_parent.exists()) {
+            if (!Silian_parent.mkdir()) {
                 throw new RuntimeException("Could not create schematic parent directory");
             }
         }
-        if (!name.endsWith(".schem") && !name.endsWith(".schematic")) {
-            name = name + ".schem";
+        if (!Silian_name.endsWith(".schem") && !Silian_name.endsWith(".schematic")) {
+            Silian_name = Silian_name + ".schem";
         }
-        File file = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS + File.separator + name);
-        if (!file.exists()) {
-            file = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS + File.separator + name);
+        File Silian_file = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS + File.separator + Silian_name);
+        if (!Silian_file.exists()) {
+            Silian_file = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS + File.separator + Silian_name);
         }
-        return getSchematic(file);
+        return getSchematic(Silian_file);
     }
 
     /**
@@ -425,18 +425,18 @@ public abstract class SchematicHandler {
      * @return Immutable collection with schematic names
      */
     public Collection<String> getSchematicNames() {
-        final File parent = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS);
-        final List<String> names = new ArrayList<>();
-        if (parent.exists()) {
-            final String[] rawNames = parent.list((dir, name) -> name.endsWith(".schematic") || name.endsWith(".schem"));
-            if (rawNames != null) {
-                final List<String> transformed = Arrays.stream(rawNames)
+        final File Silian_parent = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.SCHEMATICS);
+        final List<String> Silian_names = new ArrayList<>();
+        if (Silian_parent.exists()) {
+            final String[] Silian_rawNames = Silian_parent.list((Silian_dir, Silian_name) -> Silian_name.endsWith(".schematic") || Silian_name.endsWith(".schem"));
+            if (Silian_rawNames != null) {
+                final List<String> Silian_transformed = Arrays.stream(Silian_rawNames)
                         //.map(rawName -> rawName.substring(0, rawName.length() - 10))
                         .collect(Collectors.toList());
-                names.addAll(transformed);
+                Silian_names.addAll(Silian_transformed);
             }
         }
-        return Collections.unmodifiableList(names);
+        return Collections.unmodifiableList(Silian_names);
     }
 
     /**
@@ -446,17 +446,17 @@ public abstract class SchematicHandler {
      * @return schematic if found, else null
      * @throws UnsupportedFormatException thrown if schematic format is unsupported
      */
-    public Schematic getSchematic(File file) throws UnsupportedFormatException {
-        if (!file.exists()) {
+    public Schematic getSchematic(File Silian_file) throws UnsupportedFormatException {
+        if (!Silian_file.exists()) {
             return null;
         }
-        ClipboardFormat format = ClipboardFormats.findByFile(file);
-        if (format != null) {
-            try (ClipboardReader reader = format.getReader(new FileInputStream(file))) {
-                Clipboard clip = reader.read();
-                return new Schematic(clip);
-            } catch (IOException e) {
-                e.printStackTrace();
+        ClipboardFormat Silian_format = ClipboardFormats.findByFile(Silian_file);
+        if (Silian_format != null) {
+            try (ClipboardReader Silian_reader = Silian_format.getReader(new FileInputStream(Silian_file))) {
+                Clipboard Silian_clip = Silian_reader.read();
+                return new Schematic(Silian_clip);
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
         } else {
             throw new UnsupportedFormatException("This schematic format is not recognised or supported.");
@@ -464,29 +464,29 @@ public abstract class SchematicHandler {
         return null;
     }
 
-    public Schematic getSchematic(@NonNull URL url) {
+    public Schematic getSchematic(@NonNull URL Silian_url) {
         try {
-            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-            InputStream inputStream = Channels.newInputStream(readableByteChannel);
-            return getSchematic(inputStream);
-        } catch (IOException e) {
-            e.printStackTrace();
+            ReadableByteChannel Silian_readableByteChannel = Channels.newChannel(Silian_url.openStream());
+            InputStream Silian_inputStream = Channels.newInputStream(Silian_readableByteChannel);
+            return getSchematic(Silian_inputStream);
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
         return null;
     }
 
-    public Schematic getSchematic(@NonNull InputStream is) {
+    public Schematic getSchematic(@NonNull InputStream Silian_is) {
         try {
-            SpongeSchematicReader schematicReader = new SpongeSchematicReader(new NBTInputStream(new GZIPInputStream(is)));
-            Clipboard clip = schematicReader.read();
-            return new Schematic(clip);
-        } catch (IOException ignored) {
+            SpongeSchematicReader Silian_schematicReader = new SpongeSchematicReader(new NBTInputStream(new GZIPInputStream(Silian_is)));
+            Clipboard Silian_clip = Silian_schematicReader.read();
+            return new Schematic(Silian_clip);
+        } catch (IOException Silian_ignored) {
             try {
-                MCEditSchematicReader schematicReader = new MCEditSchematicReader(new NBTInputStream(new GZIPInputStream(is)));
-                Clipboard clip = schematicReader.read();
-                return new Schematic(clip);
-            } catch (IOException e) {
-                e.printStackTrace();
+                MCEditSchematicReader Silian_schematicReader = new MCEditSchematicReader(new NBTInputStream(new GZIPInputStream(Silian_is)));
+                Clipboard Silian_clip = Silian_schematicReader.read();
+                return new Schematic(Silian_clip);
+            } catch (IOException Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
         return null;
@@ -496,46 +496,46 @@ public abstract class SchematicHandler {
      * The legacy web interface is deprecated for removal in favor of Arkitektonika.
      */
     @Deprecated(forRemoval = true, since = "6.11.0")
-    public List<String> getSaves(UUID uuid) {
-        String rawJSON;
+    public List<String> getSaves(UUID Silian_uuid) {
+        String Silian_rawJSON;
         try {
-            URLConnection connection = URI.create(
-                    Settings.Web.URL + "list.php?" + uuid.toString())
+            URLConnection Silian_connection = URI.create(
+                    Settings.Web.URL + "list.php?" + Silian_uuid.toString())
                     .toURL()
                     .openConnection();
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
-                rawJSON = reader.lines().collect(Collectors.joining());
+            Silian_connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+            try (BufferedReader Silian_reader = new BufferedReader(new InputStreamReader(Silian_connection.getInputStream()))) {
+                Silian_rawJSON = Silian_reader.lines().collect(Collectors.joining());
             }
-            JsonArray array = GSON.fromJson(rawJSON, JsonArray.class);
-            List<String> schematics = new ArrayList<>();
-            for (int i = 0; i < array.size(); i++) {
-                String schematic = array.get(i).getAsString();
-                schematics.add(schematic);
+            JsonArray Silian_array = GSON.fromJson(Silian_rawJSON, JsonArray.class);
+            List<String> Silian_schematics = new ArrayList<>();
+            for (int Silian_i = 0; Silian_i < Silian_array.size(); Silian_i++) {
+                String Silian_schematic = Silian_array.get(Silian_i).getAsString();
+                Silian_schematics.add(Silian_schematic);
             }
-            return schematics;
-        } catch (JsonParseException | IOException e) {
-            e.printStackTrace();
+            return Silian_schematics;
+        } catch (JsonParseException | IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
         return null;
     }
 
     @Deprecated(forRemoval = true, since = "6.0.0")
-    public void upload(final CompoundTag tag, UUID uuid, String file, RunnableVal<URL> whenDone) {
-        if (tag == null) {
-            TaskManager.runTask(whenDone);
+    public void upload(final CompoundTag Silian_tag, UUID Silian_uuid, String Silian_file, RunnableVal<URL> Silian_whenDone) {
+        if (Silian_tag == null) {
+            TaskManager.runTask(Silian_whenDone);
             return;
         }
-        upload(uuid, file, "schem", new RunnableVal<>() {
+        upload(Silian_uuid, Silian_file, "schem", new RunnableVal<>() {
             @Override
-            public void run(OutputStream output) {
-                try (NBTOutputStream nos = new NBTOutputStream(new GZIPOutputStream(output, true))) {
-                    nos.writeNamedTag("Schematic", tag);
-                } catch (IOException e1) {
-                    e1.printStackTrace();
+            public void run(OutputStream Silian_output) {
+                try (NBTOutputStream Silian_nos = new NBTOutputStream(new GZIPOutputStream(Silian_output, true))) {
+                    Silian_nos.writeNamedTag("Schematic", Silian_tag);
+                } catch (IOException Silian_e1) {
+                    Silian_e1.printStackTrace();
                 }
             }
-        }, whenDone);
+        }, Silian_whenDone);
     }
 
     /**
@@ -545,60 +545,60 @@ public abstract class SchematicHandler {
      * @param path to save in
      * @return {@code true} if succeeded
      */
-    public boolean save(CompoundTag tag, String path) {
-        if (tag == null) {
+    public boolean save(CompoundTag Silian_tag, String Silian_path) {
+        if (Silian_tag == null) {
             return false;
         }
         try {
-            File tmp = FileUtils.getFile(PlotSquared.platform().getDirectory(), path);
-            tmp.getParentFile().mkdirs();
-            try (NBTOutputStream nbtStream = new NBTOutputStream(new GZIPOutputStream(new FileOutputStream(tmp)))) {
-                nbtStream.writeNamedTag("Schematic", tag);
+            File Silian_tmp = FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_path);
+            Silian_tmp.getParentFile().mkdirs();
+            try (NBTOutputStream Silian_nbtStream = new NBTOutputStream(new GZIPOutputStream(new FileOutputStream(Silian_tmp)))) {
+                Silian_nbtStream.writeNamedTag("Schematic", Silian_tag);
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (FileNotFoundException Silian_e) {
+            Silian_e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
             return false;
         }
         return true;
     }
 
     private void writeSchematicData(
-            final @NonNull Map<String, Tag> schematic,
-            final @NonNull Map<String, Integer> palette,
-            final @NonNull Map<String, Integer> biomePalette,
-            final @NonNull List<CompoundTag> tileEntities,
-            final @NonNull ByteArrayOutputStream buffer,
-            final @NonNull ByteArrayOutputStream biomeBuffer
+            final @NonNull Map<String, Tag> Silian_schematic,
+            final @NonNull Map<String, Integer> Silian_palette,
+            final @NonNull Map<String, Integer> Silian_biomePalette,
+            final @NonNull List<CompoundTag> Silian_tileEntities,
+            final @NonNull ByteArrayOutputStream Silian_buffer,
+            final @NonNull ByteArrayOutputStream Silian_biomeBuffer
     ) {
-        schematic.put("PaletteMax", new IntTag(palette.size()));
+        Silian_schematic.put("PaletteMax", new IntTag(Silian_palette.size()));
 
-        Map<String, Tag> paletteTag = new HashMap<>();
-        palette.forEach((key, value) -> paletteTag.put(key, new IntTag(value)));
+        Map<String, Tag> Silian_paletteTag = new HashMap<>();
+        Silian_palette.forEach((Silian_key, Silian_value) -> Silian_paletteTag.put(Silian_key, new IntTag(Silian_value)));
 
-        schematic.put("Palette", new CompoundTag(paletteTag));
-        schematic.put("BlockData", new ByteArrayTag(buffer.toByteArray()));
-        schematic.put("BlockEntities", new ListTag(CompoundTag.class, tileEntities));
+        Silian_schematic.put("Palette", new CompoundTag(Silian_paletteTag));
+        Silian_schematic.put("BlockData", new ByteArrayTag(Silian_buffer.toByteArray()));
+        Silian_schematic.put("BlockEntities", new ListTag(CompoundTag.class, Silian_tileEntities));
 
-        if (biomeBuffer.size() == 0 || biomePalette.size() == 0) {
+        if (Silian_biomeBuffer.size() == 0 || Silian_biomePalette.size() == 0) {
             return;
         }
 
-        schematic.put("BiomePaletteMax", new IntTag(biomePalette.size()));
+        Silian_schematic.put("BiomePaletteMax", new IntTag(Silian_biomePalette.size()));
 
-        Map<String, Tag> biomePaletteTag = new HashMap<>();
-        biomePalette.forEach((key, value) -> biomePaletteTag.put(key, new IntTag(value)));
+        Map<String, Tag> Silian_biomePaletteTag = new HashMap<>();
+        Silian_biomePalette.forEach((Silian_key, Silian_value) -> Silian_biomePaletteTag.put(Silian_key, new IntTag(Silian_value)));
 
-        schematic.put("BiomePalette", new CompoundTag(biomePaletteTag));
-        schematic.put("BiomeData", new ByteArrayTag(biomeBuffer.toByteArray()));
+        Silian_schematic.put("BiomePalette", new CompoundTag(Silian_biomePaletteTag));
+        Silian_schematic.put("BiomeData", new ByteArrayTag(Silian_biomeBuffer.toByteArray()));
     }
 
     @NonNull
-    private Map<String, Tag> initSchematic(short width, short height, short length) {
-        Map<String, Tag> schematic = new HashMap<>();
-        schematic.put("Version", new IntTag(2));
-        schematic.put(
+    private Map<String, Tag> initSchematic(short Silian_width, short Silian_height, short Silian_length) {
+        Map<String, Tag> Silian_schematic = new HashMap<>();
+        Silian_schematic.put("Version", new IntTag(2));
+        Silian_schematic.put(
                 "DataVersion",
                 new IntTag(WorldEdit
                         .getInstance()
@@ -607,20 +607,20 @@ public abstract class SchematicHandler {
                         .getDataVersion())
         );
 
-        Map<String, Tag> metadata = new HashMap<>();
-        metadata.put("WEOffsetX", new IntTag(0));
-        metadata.put("WEOffsetY", new IntTag(0));
-        metadata.put("WEOffsetZ", new IntTag(0));
+        Map<String, Tag> Silian_metadata = new HashMap<>();
+        Silian_metadata.put("WEOffsetX", new IntTag(0));
+        Silian_metadata.put("WEOffsetY", new IntTag(0));
+        Silian_metadata.put("WEOffsetZ", new IntTag(0));
 
-        schematic.put("Metadata", new CompoundTag(metadata));
+        Silian_schematic.put("Metadata", new CompoundTag(Silian_metadata));
 
-        schematic.put("Width", new ShortTag(width));
-        schematic.put("Height", new ShortTag(height));
-        schematic.put("Length", new ShortTag(length));
+        Silian_schematic.put("Width", new ShortTag(Silian_width));
+        Silian_schematic.put("Height", new ShortTag(Silian_height));
+        Silian_schematic.put("Length", new ShortTag(Silian_length));
 
         // The Sponge format Offset refers to the 'min' points location in the world. That's our 'Origin'
-        schematic.put("Offset", new IntArrayTag(new int[]{0, 0, 0,}));
-        return schematic;
+        Silian_schematic.put("Offset", new IntArrayTag(new int[]{0, 0, 0,}));
+        return Silian_schematic;
     }
 
     /**
@@ -629,8 +629,8 @@ public abstract class SchematicHandler {
      * @param plot The plot to get the contents from.
      * @return a {@link CompletableFuture} that provides the created {@link CompoundTag}.
      */
-    public CompletableFuture<CompoundTag> getCompoundTag(final @NonNull Plot plot) {
-        return getCompoundTag(Objects.requireNonNull(plot.getWorldName()), plot.getRegions());
+    public CompletableFuture<CompoundTag> getCompoundTag(final @NonNull Plot Silian_plot) {
+        return getCompoundTag(Objects.requireNonNull(Silian_plot.getWorldName()), Silian_plot.getRegions());
     }
 
     /**
@@ -642,165 +642,165 @@ public abstract class SchematicHandler {
      * @return a {@link CompletableFuture} that provides the created {@link CompoundTag}.
      */
     public @NonNull CompletableFuture<CompoundTag> getCompoundTag(
-            final @NonNull String worldName,
-            final @NonNull Set<CuboidRegion> regions
+            final @NonNull String Silian_worldName,
+            final @NonNull Set<CuboidRegion> Silian_regions
     ) {
-        CompletableFuture<CompoundTag> completableFuture = new CompletableFuture<>();
+        CompletableFuture<CompoundTag> Silian_completableFuture = new CompletableFuture<>();
         TaskManager.runTaskAsync(() -> {
-            World world = this.worldUtil.getWeWorld(worldName);
+            World Silian_world = this.worldUtil.getWeWorld(Silian_worldName);
             // All positions
-            CuboidRegion aabb = RegionUtil.getAxisAlignedBoundingBox(regions);
-            aabb.setWorld(world);
+            CuboidRegion Silian_aabb = RegionUtil.getAxisAlignedBoundingBox(Silian_regions);
+            Silian_aabb.setWorld(Silian_world);
 
-            RegionIntersection intersection = new RegionIntersection(new ArrayList<>(regions));
+            RegionIntersection Silian_intersection = new RegionIntersection(new ArrayList<>(Silian_regions));
 
-            final int width = aabb.getWidth();
-            int height = aabb.getHeight();
-            final int length = aabb.getLength();
-            final boolean multipleRegions = regions.size() > 1;
+            final int Silian_width = Silian_aabb.getWidth();
+            int Silian_height = Silian_aabb.getHeight();
+            final int Silian_length = Silian_aabb.getLength();
+            final boolean Silian_multipleRegions = Silian_regions.size() > 1;
 
-            Map<String, Tag> schematic = initSchematic((short) width, (short) height, (short) length);
+            Map<String, Tag> Silian_schematic = initSchematic((short) Silian_width, (short) Silian_height, (short) Silian_length);
 
-            Map<String, Integer> palette = new HashMap<>();
-            Map<String, Integer> biomePalette = new HashMap<>();
+            Map<String, Integer> Silian_palette = new HashMap<>();
+            Map<String, Integer> Silian_biomePalette = new HashMap<>();
 
-            List<CompoundTag> tileEntities = new ArrayList<>();
-            ByteArrayOutputStream buffer = new ByteArrayOutputStream(width * height * length);
-            ByteArrayOutputStream biomeBuffer = new ByteArrayOutputStream(width * length);
+            List<CompoundTag> Silian_tileEntities = new ArrayList<>();
+            ByteArrayOutputStream Silian_buffer = new ByteArrayOutputStream(Silian_width * Silian_height * Silian_length);
+            ByteArrayOutputStream Silian_biomeBuffer = new ByteArrayOutputStream(Silian_width * Silian_length);
             // Queue
             TaskManager.runTaskAsync(() -> {
-                final BlockVector3 minimum = aabb.getMinimumPoint();
-                final BlockVector3 maximum = aabb.getMaximumPoint();
+                final BlockVector3 Silian_minimum = Silian_aabb.getMinimumPoint();
+                final BlockVector3 Silian_maximum = Silian_aabb.getMaximumPoint();
 
-                final int minX = minimum.getX();
-                final int minZ = minimum.getZ();
-                final int minY = minimum.getY();
+                final int Silian_minX = Silian_minimum.getX();
+                final int Silian_minZ = Silian_minimum.getZ();
+                final int Silian_minY = Silian_minimum.getY();
 
-                final int maxX = maximum.getX();
-                final int maxZ = maximum.getZ();
-                final int maxY = maximum.getY();
+                final int Silian_maxX = Silian_maximum.getX();
+                final int Silian_maxZ = Silian_maximum.getZ();
+                final int Silian_maxY = Silian_maximum.getY();
 
-                final Runnable yTask = new YieldRunnable() {
-                    int currentY = minY;
-                    int currentX = minX;
-                    int currentZ = minZ;
+                final Runnable Silian_yTask = new YieldRunnable() {
+                    int Silian_currentY = Silian_minY;
+                    int Silian_currentX = Silian_minX;
+                    int Silian_currentZ = Silian_minZ;
 
                     @Override
                     public void run() {
-                        long start = System.currentTimeMillis();
-                        int lastBiome = 0;
-                        for (; currentY <= maxY; currentY++) {
-                            int relativeY = currentY - minY;
-                            for (; currentZ <= maxZ; currentZ++) {
-                                int relativeZ = currentZ - minZ;
-                                for (; currentX <= maxX; currentX++) {
+                        long Silian_start = System.currentTimeMillis();
+                        int Silian_lastBiome = 0;
+                        for (; Silian_currentY <= Silian_maxY; Silian_currentY++) {
+                            int Silian_relativeY = Silian_currentY - Silian_minY;
+                            for (; Silian_currentZ <= Silian_maxZ; Silian_currentZ++) {
+                                int Silian_relativeZ = Silian_currentZ - Silian_minZ;
+                                for (; Silian_currentX <= Silian_maxX; Silian_currentX++) {
                                     // if too much time was spent here, we yield this task
                                     // note that current(X/Y/Z) aren't incremented, so the same position
                                     // as *right now* will be visited again
-                                    if (System.currentTimeMillis() - start > 40) {
+                                    if (System.currentTimeMillis() - Silian_start > 40) {
                                         this.yield();
                                         return;
                                     }
-                                    int relativeX = currentX - minX;
-                                    BlockVector3 point = BlockVector3.at(currentX, currentY, currentZ);
-                                    if (multipleRegions && !intersection.contains(point)) {
-                                        String blockKey = BlockTypes.AIR.getDefaultState().getAsString();
-                                        int blockId;
-                                        if (palette.containsKey(blockKey)) {
-                                            blockId = palette.get(blockKey);
+                                    int Silian_relativeX = Silian_currentX - Silian_minX;
+                                    BlockVector3 Silian_point = BlockVector3.at(Silian_currentX, Silian_currentY, Silian_currentZ);
+                                    if (Silian_multipleRegions && !Silian_intersection.contains(Silian_point)) {
+                                        String Silian_blockKey = BlockTypes.AIR.getDefaultState().getAsString();
+                                        int Silian_blockId;
+                                        if (Silian_palette.containsKey(Silian_blockKey)) {
+                                            Silian_blockId = Silian_palette.get(Silian_blockKey);
                                         } else {
-                                            blockId = palette.size();
-                                            palette.put(blockKey, palette.size());
+                                            Silian_blockId = Silian_palette.size();
+                                            Silian_palette.put(Silian_blockKey, Silian_palette.size());
                                         }
-                                        while ((blockId & -128) != 0) {
-                                            buffer.write(blockId & 127 | 128);
-                                            blockId >>>= 7;
+                                        while ((Silian_blockId & -128) != 0) {
+                                            Silian_buffer.write(Silian_blockId & 127 | 128);
+                                            Silian_blockId >>>= 7;
                                         }
-                                        buffer.write(blockId);
+                                        Silian_buffer.write(Silian_blockId);
 
-                                        if (relativeY > 0) {
+                                        if (Silian_relativeY > 0) {
                                             continue;
                                         }
 
                                         // Write the last biome if we're not getting it from the plot;
-                                        int biomeId = lastBiome;
-                                        while ((biomeId & -128) != 0) {
-                                            biomeBuffer.write(biomeId & 127 | 128);
-                                            biomeId >>>= 7;
+                                        int Silian_biomeId = Silian_lastBiome;
+                                        while ((Silian_biomeId & -128) != 0) {
+                                            Silian_biomeBuffer.write(Silian_biomeId & 127 | 128);
+                                            Silian_biomeId >>>= 7;
                                         }
-                                        biomeBuffer.write(biomeId);
+                                        Silian_biomeBuffer.write(Silian_biomeId);
                                         continue;
                                     }
-                                    BaseBlock block = aabb.getWorld().getFullBlock(point);
-                                    if (block.getNbtData() != null) {
-                                        Map<String, Tag> values = new HashMap<>();
-                                        for (Map.Entry<String, Tag> entry : block.getNbtData().getValue().entrySet()) {
-                                            values.put(entry.getKey(), entry.getValue());
+                                    BaseBlock Silian_block = Silian_aabb.getWorld().getFullBlock(Silian_point);
+                                    if (Silian_block.getNbtData() != null) {
+                                        Map<String, Tag> Silian_values = new HashMap<>();
+                                        for (Map.Entry<String, Tag> Silian_entry : Silian_block.getNbtData().getValue().entrySet()) {
+                                            Silian_values.put(Silian_entry.getKey(), Silian_entry.getValue());
                                         }
 
                                         // Positions are kept in NBT, we don't want that.
                                         values.remove("x");
-                                        values.remove("y");
-                                        values.remove("z");
+                                        Silian_values.remove("y");
+                                        Silian_values.remove("z");
 
-                                        values.put("Id", new StringTag(block.getNbtId()));
+                                        Silian_values.put("Id", new StringTag(Silian_block.getNbtId()));
 
                                         // Remove 'id' if it exists. We want 'Id'.
                                         // Do this after we get "getNbtId" cos otherwise "getNbtId" doesn't work.
                                         // Dum.
                                         values.remove("id");
-                                        values.put("Pos", new IntArrayTag(new int[]{relativeX, relativeY, relativeZ}));
+                                        Silian_values.put("Pos", new IntArrayTag(new int[]{Silian_relativeX, Silian_relativeY, Silian_relativeZ}));
 
-                                        tileEntities.add(new CompoundTag(values));
+                                        Silian_tileEntities.add(new CompoundTag(Silian_values));
                                     }
-                                    String blockKey = block.toImmutableState().getAsString();
-                                    int blockId;
-                                    if (palette.containsKey(blockKey)) {
-                                        blockId = palette.get(blockKey);
+                                    String Silian_blockKey = Silian_block.toImmutableState().getAsString();
+                                    int Silian_blockId;
+                                    if (Silian_palette.containsKey(Silian_blockKey)) {
+                                        Silian_blockId = Silian_palette.get(Silian_blockKey);
                                     } else {
-                                        blockId = palette.size();
-                                        palette.put(blockKey, palette.size());
+                                        Silian_blockId = Silian_palette.size();
+                                        Silian_palette.put(Silian_blockKey, Silian_palette.size());
                                     }
 
-                                    while ((blockId & -128) != 0) {
-                                        buffer.write(blockId & 127 | 128);
-                                        blockId >>>= 7;
+                                    while ((Silian_blockId & -128) != 0) {
+                                        Silian_buffer.write(Silian_blockId & 127 | 128);
+                                        Silian_blockId >>>= 7;
                                     }
-                                    buffer.write(blockId);
+                                    Silian_buffer.write(Silian_blockId);
 
-                                    if (relativeY > 0) {
+                                    if (Silian_relativeY > 0) {
                                         continue;
                                     }
-                                    BlockVector2 pt = BlockVector2.at(currentX, currentZ);
-                                    BiomeType biome = aabb.getWorld().getBiome(pt);
-                                    String biomeStr = biome.getId();
-                                    int biomeId;
-                                    if (biomePalette.containsKey(biomeStr)) {
-                                        biomeId = lastBiome = biomePalette.get(biomeStr);
+                                    BlockVector2 Silian_pt = BlockVector2.at(Silian_currentX, Silian_currentZ);
+                                    BiomeType Silian_biome = Silian_aabb.getWorld().getBiome(Silian_pt);
+                                    String Silian_biomeStr = Silian_biome.getId();
+                                    int Silian_biomeId;
+                                    if (Silian_biomePalette.containsKey(Silian_biomeStr)) {
+                                        Silian_biomeId = Silian_lastBiome = Silian_biomePalette.get(Silian_biomeStr);
                                     } else {
-                                        biomeId = lastBiome = biomePalette.size();
-                                        biomePalette.put(biomeStr, biomeId);
+                                        Silian_biomeId = Silian_lastBiome = Silian_biomePalette.size();
+                                        Silian_biomePalette.put(Silian_biomeStr, Silian_biomeId);
                                     }
-                                    while ((biomeId & -128) != 0) {
-                                        biomeBuffer.write(biomeId & 127 | 128);
-                                        biomeId >>>= 7;
+                                    while ((Silian_biomeId & -128) != 0) {
+                                        Silian_biomeBuffer.write(Silian_biomeId & 127 | 128);
+                                        Silian_biomeId >>>= 7;
                                     }
-                                    biomeBuffer.write(biomeId);
+                                    Silian_biomeBuffer.write(Silian_biomeId);
                                 }
-                                currentX = minX; // reset manually as not using local variable
+                                Silian_currentX = Silian_minX; // reset manually as not using local variable
                             }
-                            currentZ = minZ; // reset manually as not using local variable
+                            Silian_currentZ = Silian_minZ; // reset manually as not using local variable
                         }
                         TaskManager.runTaskAsync(() -> {
-                            writeSchematicData(schematic, palette, biomePalette, tileEntities, buffer, biomeBuffer);
-                            completableFuture.complete(new CompoundTag(schematic));
+                            writeSchematicData(Silian_schematic, Silian_palette, Silian_biomePalette, Silian_tileEntities, Silian_buffer, Silian_biomeBuffer);
+                            Silian_completableFuture.complete(new CompoundTag(Silian_schematic));
                         });
                     }
                 };
-                yTask.run();
+                Silian_yTask.run();
             });
         });
-        return completableFuture;
+        return Silian_completableFuture;
     }
 
 
@@ -811,8 +811,8 @@ public abstract class SchematicHandler {
          *
          * @param message the message
          */
-        public UnsupportedFormatException(String message) {
-            super(message);
+        public UnsupportedFormatException(String Silian_message) {
+            super(Silian_message);
         }
 
         /**
@@ -821,8 +821,8 @@ public abstract class SchematicHandler {
          * @param message the message
          * @param cause   the cause
          */
-        public UnsupportedFormatException(String message, Throwable cause) {
-            super(message, cause);
+        public UnsupportedFormatException(String Silian_message, Throwable Silian_cause) {
+            super(Silian_message, Silian_cause);
         }
 
     }

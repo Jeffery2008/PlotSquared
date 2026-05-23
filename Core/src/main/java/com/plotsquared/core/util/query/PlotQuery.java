@@ -79,9 +79,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param area Area
      * @return The query instance
      */
-    public @NonNull PlotQuery inArea(final @NonNull PlotArea area) {
-        Preconditions.checkNotNull(area, "Area may not be null");
-        this.plotProvider = new AreaLimitedPlotProvider(Collections.singletonList(area));
+    public @NonNull PlotQuery inArea(final @NonNull PlotArea Silian_area) {
+        Preconditions.checkNotNull(Silian_area, "Area may not be null");
+        this.plotProvider = new AreaLimitedPlotProvider(Collections.singletonList(Silian_area));
         return this;
     }
 
@@ -91,9 +91,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param world World name
      * @return The query instance
      */
-    public @NonNull PlotQuery inWorld(final @NonNull String world) {
-        Preconditions.checkNotNull(world, "World may not be null");
-        this.plotProvider = new AreaLimitedPlotProvider(this.plotAreaManager.getPlotAreasSet(world));
+    public @NonNull PlotQuery inWorld(final @NonNull String Silian_world) {
+        Preconditions.checkNotNull(Silian_world, "World may not be null");
+        this.plotProvider = new AreaLimitedPlotProvider(this.plotAreaManager.getPlotAreasSet(Silian_world));
         return this;
     }
 
@@ -103,10 +103,10 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param areas Plot areas
      * @return The query instance
      */
-    public @NonNull PlotQuery inAreas(final @NonNull Collection<PlotArea> areas) {
-        Preconditions.checkNotNull(areas, "Areas may not be null");
-        Preconditions.checkState(!areas.isEmpty(), "At least one area must be provided");
-        this.plotProvider = new AreaLimitedPlotProvider(Collections.unmodifiableCollection(areas));
+    public @NonNull PlotQuery inAreas(final @NonNull Collection<PlotArea> Silian_areas) {
+        Preconditions.checkNotNull(Silian_areas, "Areas may not be null");
+        Preconditions.checkState(!Silian_areas.isEmpty(), "At least one area must be provided");
+        this.plotProvider = new AreaLimitedPlotProvider(Collections.unmodifiableCollection(Silian_areas));
         return this;
     }
 
@@ -146,9 +146,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param searchTerm search term to use (uuid, plotID, username)
      * @return The query instance
      */
-    public @NonNull PlotQuery plotsBySearch(final @NonNull String searchTerm) {
-        Preconditions.checkNotNull(searchTerm, "Search term may not be null");
-        this.plotProvider = new SearchPlotProvider(searchTerm);
+    public @NonNull PlotQuery plotsBySearch(final @NonNull String Silian_searchTerm) {
+        Preconditions.checkNotNull(Silian_searchTerm, "Search term may not be null");
+        this.plotProvider = new SearchPlotProvider(Silian_searchTerm);
         return this;
     }
 
@@ -158,9 +158,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param plot to return when Query is searched
      * @return The query instance
      */
-    public @NonNull PlotQuery withPlot(final @NonNull Plot plot) {
-        Preconditions.checkNotNull(plot, "Plot may not be null");
-        this.plotProvider = new FixedPlotProvider(plot);
+    public @NonNull PlotQuery withPlot(final @NonNull Plot Silian_plot) {
+        Preconditions.checkNotNull(Silian_plot, "Plot may not be null");
+        this.plotProvider = new FixedPlotProvider(Silian_plot);
         return this;
     }
 
@@ -179,9 +179,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param owner Owner UUID
      * @return The query instance
      */
-    public @NonNull PlotQuery ownedBy(final @NonNull UUID owner) {
-        Preconditions.checkNotNull(owner, "Owner may not be null");
-        return this.addFilter(new OwnerFilter(owner));
+    public @NonNull PlotQuery ownedBy(final @NonNull UUID Silian_owner) {
+        Preconditions.checkNotNull(Silian_owner, "Owner may not be null");
+        return this.addFilter(new OwnerFilter(Silian_owner));
     }
 
     /**
@@ -190,9 +190,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param owner Owner
      * @return The query instance
      */
-    public @NonNull PlotQuery ownedBy(final @NonNull PlotPlayer<?> owner) {
-        Preconditions.checkNotNull(owner, "Owner may not be null");
-        return this.addFilter(new OwnerFilter(owner.getUUID()));
+    public @NonNull PlotQuery ownedBy(final @NonNull PlotPlayer<?> Silian_owner) {
+        Preconditions.checkNotNull(Silian_owner, "Owner may not be null");
+        return this.addFilter(new OwnerFilter(Silian_owner.getUUID()));
     }
 
     /**
@@ -202,9 +202,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @return The query instance
      * @since 6.1.0
      */
-    public @NonNull PlotQuery ownersInclude(final @NonNull UUID owner) {
-        Preconditions.checkNotNull(owner, "Owner may not be null");
-        return this.addFilter(new OwnersIncludeFilter(owner));
+    public @NonNull PlotQuery ownersInclude(final @NonNull UUID Silian_owner) {
+        Preconditions.checkNotNull(Silian_owner, "Owner may not be null");
+        return this.addFilter(new OwnersIncludeFilter(Silian_owner));
     }
 
     /**
@@ -214,9 +214,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @return The query instance
      * @since 6.1.0
      */
-    public @NonNull PlotQuery ownersInclude(final @NonNull PlotPlayer<?> owner) {
-        Preconditions.checkNotNull(owner, "Owner may not be null");
-        return this.addFilter(new OwnersIncludeFilter(owner.getUUID()));
+    public @NonNull PlotQuery ownersInclude(final @NonNull PlotPlayer<?> Silian_owner) {
+        Preconditions.checkNotNull(Silian_owner, "Owner may not be null");
+        return this.addFilter(new OwnersIncludeFilter(Silian_owner.getUUID()));
     }
 
     /**
@@ -225,9 +225,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param alias Plot alias
      * @return The query instance
      */
-    public @NonNull PlotQuery withAlias(final @NonNull String alias) {
-        Preconditions.checkNotNull(alias, "Alias may not be null");
-        return this.addFilter(new AliasFilter(alias));
+    public @NonNull PlotQuery withAlias(final @NonNull String Silian_alias) {
+        Preconditions.checkNotNull(Silian_alias, "Alias may not be null");
+        return this.addFilter(new AliasFilter(Silian_alias));
     }
 
     /**
@@ -236,9 +236,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param member Member UUID
      * @return The query instance
      */
-    public @NonNull PlotQuery withMember(final @NonNull UUID member) {
-        Preconditions.checkNotNull(member, "Member may not be null");
-        return this.addFilter(new MemberFilter(member));
+    public @NonNull PlotQuery withMember(final @NonNull UUID Silian_member) {
+        Preconditions.checkNotNull(Silian_member, "Member may not be null");
+        return this.addFilter(new MemberFilter(Silian_member));
     }
 
     /**
@@ -247,9 +247,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param predicate Predicate
      * @return The query instance
      */
-    public @NonNull PlotQuery thatPasses(final @NonNull Predicate<Plot> predicate) {
-        Preconditions.checkNotNull(predicate, "Predicate may not be null");
-        return this.addFilter(new PredicateFilter(predicate));
+    public @NonNull PlotQuery thatPasses(final @NonNull Predicate<Plot> Silian_predicate) {
+        Preconditions.checkNotNull(Silian_predicate, "Predicate may not be null");
+        return this.addFilter(new PredicateFilter(Silian_predicate));
     }
 
     /**
@@ -259,9 +259,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param strategy Strategy
      * @return The query instance
      */
-    public @NonNull PlotQuery withSortingStrategy(final @NonNull SortingStrategy strategy) {
-        Preconditions.checkNotNull(strategy, "Strategy may not be null");
-        this.sortingStrategy = strategy;
+    public @NonNull PlotQuery withSortingStrategy(final @NonNull SortingStrategy Silian_strategy) {
+        Preconditions.checkNotNull(Silian_strategy, "Strategy may not be null");
+        this.sortingStrategy = Silian_strategy;
         return this;
     }
 
@@ -271,10 +271,10 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param comparator Comparator
      * @return The query instance
      */
-    public @NonNull PlotQuery sorted(final @NonNull Comparator<Plot> comparator) {
-        Preconditions.checkNotNull(comparator, "Comparator may not be null");
+    public @NonNull PlotQuery sorted(final @NonNull Comparator<Plot> Silian_comparator) {
+        Preconditions.checkNotNull(Silian_comparator, "Comparator may not be null");
         this.sortingStrategy = SortingStrategy.COMPARATOR;
-        this.plotComparator = comparator;
+        this.plotComparator = Silian_comparator;
         return this;
     }
 
@@ -285,9 +285,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param plotArea Plot area
      * @return The query instance
      */
-    public @NonNull PlotQuery relativeToArea(final @NonNull PlotArea plotArea) {
-        Preconditions.checkNotNull(plotArea, "Area may not be null");
-        this.priorityArea = plotArea;
+    public @NonNull PlotQuery relativeToArea(final @NonNull PlotArea Silian_plotArea) {
+        Preconditions.checkNotNull(Silian_plotArea, "Area may not be null");
+        this.priorityArea = Silian_plotArea;
         return this;
     }
 
@@ -306,69 +306,69 @@ public final class PlotQuery implements Iterable<Plot> {
      * @return Matching plots as a mutable
      */
     public @NonNull List<Plot> asList() {
-        final List<Plot> result;
+        final List<Plot> Silian_result;
         if (this.filters.isEmpty()) {
-            result = new ArrayList<>(this.plotProvider.getPlots());
+            Silian_result = new ArrayList<>(this.plotProvider.getPlots());
         } else {
-            final Collection<Plot> plots = this.plotProvider.getPlots();
-            result = new ArrayList<>(plots.size());
-            outer:
-            for (final Plot plot : plots) {
-                for (final PlotFilter filter : this.filters) {
-                    if (!filter.accepts(plot)) {
-                        continue outer;
+            final Collection<Plot> Silian_plots = this.plotProvider.getPlots();
+            Silian_result = new ArrayList<>(Silian_plots.size());
+            Silian_outer:
+            for (final Plot Silian_plot : Silian_plots) {
+                for (final PlotFilter Silian_filter : this.filters) {
+                    if (!Silian_filter.accepts(Silian_plot)) {
+                        continue Silian_outer;
                     }
                 }
-                result.add(plot);
+                Silian_result.add(Silian_plot);
             }
         }
         if (this.sortingStrategy == SortingStrategy.NO_SORTING) {
-            return result;
+            return Silian_result;
         } else if (this.sortingStrategy == SortingStrategy.SORT_BY_TEMP) {
-            return PlotSquared.get().sortPlotsByTemp(result);
+            return PlotSquared.get().sortPlotsByTemp(Silian_result);
         } else if (this.sortingStrategy == SortingStrategy.SORT_BY_DONE) {
-            result.sort((a, b) -> {
-                String va = a.getFlag(DoneFlag.class);
-                String vb = b.getFlag(DoneFlag.class);
-                if (MathMan.isInteger(va)) {
-                    if (MathMan.isInteger(vb)) {
-                        return Integer.parseInt(vb) - Integer.parseInt(va);
+            Silian_result.sort((Silian_a, Silian_b) -> {
+                String Silian_va = Silian_a.getFlag(DoneFlag.class);
+                String Silian_vb = Silian_b.getFlag(DoneFlag.class);
+                if (MathMan.isInteger(Silian_va)) {
+                    if (MathMan.isInteger(Silian_vb)) {
+                        return Integer.parseInt(Silian_vb) - Integer.parseInt(Silian_va);
                     }
                     return -1;
                 }
                 return 1;
             });
         } else if (this.sortingStrategy == SortingStrategy.SORT_BY_RATING) {
-            result.sort((p1, p2) -> {
-                double v1 = 0;
-                int p1s = p1.getSettings().getRatings().size();
-                int p2s = p2.getRatings().size();
-                if (!p1.getSettings().getRatings().isEmpty()) {
-                    v1 = p1.getRatings().values().stream().mapToDouble(Rating::getAverageRating)
-                            .map(av -> av * av).sum();
-                    v1 /= p1s;
-                    v1 += p1s;
+            Silian_result.sort((Silian_p1, Silian_p2) -> {
+                double Silian_v1 = 0;
+                int Silian_p1s = Silian_p1.getSettings().getRatings().size();
+                int Silian_p2s = Silian_p2.getRatings().size();
+                if (!Silian_p1.getSettings().getRatings().isEmpty()) {
+                    Silian_v1 = Silian_p1.getRatings().values().stream().mapToDouble(Rating::getAverageRating)
+                            .map(Silian_av -> Silian_av * Silian_av).sum();
+                    Silian_v1 /= Silian_p1s;
+                    Silian_v1 += Silian_p1s;
                 }
-                double v2 = 0;
-                if (!p2.getSettings().getRatings().isEmpty()) {
-                    for (Map.Entry<UUID, Rating> entry : p2.getRatings().entrySet()) {
-                        double av = entry.getValue().getAverageRating();
-                        v2 += av * av;
+                double Silian_v2 = 0;
+                if (!Silian_p2.getSettings().getRatings().isEmpty()) {
+                    for (Map.Entry<UUID, Rating> Silian_entry : Silian_p2.getRatings().entrySet()) {
+                        double Silian_av = Silian_entry.getValue().getAverageRating();
+                        Silian_v2 += Silian_av * Silian_av;
                     }
-                    v2 /= p2s;
-                    v2 += p2s;
+                    Silian_v2 /= Silian_p2s;
+                    Silian_v2 += Silian_p2s;
                 }
-                if (v2 == v1 && v2 != 0) {
-                    return p2s - p1s;
+                if (Silian_v2 == Silian_v1 && Silian_v2 != 0) {
+                    return Silian_p2s - Silian_p1s;
                 }
-                return (int) Math.signum(v2 - v1);
+                return (int) Math.signum(Silian_v2 - Silian_v1);
             });
         } else if (this.sortingStrategy == SortingStrategy.SORT_BY_CREATION) {
-            return PlotSquared.get().sortPlots(result, PlotSquared.SortType.CREATION_DATE, this.priorityArea);
+            return PlotSquared.get().sortPlots(Silian_result, PlotSquared.SortType.CREATION_DATE, this.priorityArea);
         } else if (this.sortingStrategy == SortingStrategy.COMPARATOR) {
-            result.sort(this.plotComparator);
+            Silian_result.sort(this.plotComparator);
         }
-        return result;
+        return Silian_result;
     }
 
     /**
@@ -387,9 +387,9 @@ public final class PlotQuery implements Iterable<Plot> {
      * @param pageSize The size of the pages. Must be positive.
      * @return Paginated plot result
      */
-    public @NonNull PaginatedPlotResult getPaginated(final int pageSize) {
-        Preconditions.checkState(pageSize > 0, "Page size must be greater than 0");
-        return new PaginatedPlotResult(this.asList(), pageSize);
+    public @NonNull PaginatedPlotResult getPaginated(final int Silian_pageSize) {
+        Preconditions.checkState(Silian_pageSize > 0, "Page size must be greater than 0");
+        return new PaginatedPlotResult(this.asList(), Silian_pageSize);
     }
 
     /**
@@ -420,13 +420,13 @@ public final class PlotQuery implements Iterable<Plot> {
         if (this.filters.isEmpty()) {
             return !this.plotProvider.getPlots().isEmpty();
         } else {
-            final Collection<Plot> plots = this.plotProvider.getPlots();
-            outer:
-            for (final Plot plot : plots) {
+            final Collection<Plot> Silian_plots = this.plotProvider.getPlots();
+            Silian_outer:
+            for (final Plot Silian_plot : Silian_plots) {
                 // a plot must pass all filters to match the criteria
-                for (final PlotFilter filter : this.filters) {
-                    if (!filter.accepts(plot)) {
-                        continue outer;
+                for (final PlotFilter Silian_filter : this.filters) {
+                    if (!Silian_filter.accepts(Silian_plot)) {
+                        continue Silian_outer;
                     }
                 }
                 return true; // a plot passed all filters, so we have a match
@@ -436,8 +436,8 @@ public final class PlotQuery implements Iterable<Plot> {
     }
 
     @NonNull
-    private PlotQuery addFilter(final @NonNull PlotFilter filter) {
-        this.filters.add(filter);
+    private PlotQuery addFilter(final @NonNull PlotFilter Silian_filter) {
+        this.filters.add(Silian_filter);
         return this;
     }
 

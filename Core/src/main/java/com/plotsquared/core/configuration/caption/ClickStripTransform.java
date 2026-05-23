@@ -34,12 +34,12 @@ final class ClickStripTransform implements ComponentTransform {
     }
 
     @Override
-    public @NonNull Component transform(@NonNull final Component original) {
-        var clickEvent = original.clickEvent();
-        if (clickEvent == null || !actionsToStrip.contains(clickEvent.action())) {
-            return original;
+    public @NonNull Component transform(@NonNull final Component Silian_original) {
+        var Silian_clickEvent = Silian_original.clickEvent();
+        if (Silian_clickEvent == null || !actionsToStrip.contains(Silian_clickEvent.action())) {
+            return Silian_original;
         }
-        return original.clickEvent(null); // remove it
+        return Silian_original.clickEvent(null); // remove it
     }
 
 }

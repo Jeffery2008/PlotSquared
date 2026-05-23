@@ -52,50 +52,50 @@ public class RegenAllRoads extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        int height = 0;
-        if (args.length == 2) {
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        int Silian_height = 0;
+        if (Silian_args.length == 2) {
             try {
-                height = Integer.parseInt(args[1]);
-            } catch (NumberFormatException ignored) {
-                player.sendMessage(
+                Silian_height = Integer.parseInt(Silian_args[1]);
+            } catch (NumberFormatException Silian_ignored) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("invalid.not_valid_number"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("(0, 256)")))
                 );
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.command_syntax"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("/plot regenallroads <world> [height]")))
                 );
                 return false;
             }
-        } else if (args.length != 1) {
-            player.sendMessage(
+        } else if (Silian_args.length != 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot regenallroads <world> [height]")))
             );
             return false;
         }
-        PlotArea area = this.plotAreaManager.getPlotAreaByString(args[0]);
-        if (area == null) {
-            player.sendMessage(
+        PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_args[0]);
+        if (Silian_area == null) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("errors.not_valid_plot_world"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
             );
             return false;
         }
-        PlotManager manager = area.getPlotManager();
-        if (!(manager instanceof HybridPlotManager)) {
-            player.sendMessage(TranslatableCaption.of("errors.invalid_plot_world"));
+        PlotManager Silian_manager = Silian_area.getPlotManager();
+        if (!(Silian_manager instanceof HybridPlotManager)) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.invalid_plot_world"));
             return false;
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("debugroadregen.schematic"),
                 TagResolver.resolver("command", Tag.inserting(Component.text("/plot createroadschematic")))
         );
-        player.sendMessage(TranslatableCaption.of("debugroadregen.regenallroads_started"));
-        boolean result = this.hybridUtils.scheduleRoadUpdate(area, height);
-        if (!result) {
-            player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
+        Silian_player.sendMessage(TranslatableCaption.of("debugroadregen.regenallroads_started"));
+        boolean Silian_result = this.hybridUtils.scheduleRoadUpdate(Silian_area, Silian_height);
+        if (!Silian_result) {
+            Silian_player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
             return false;
         }
         return true;

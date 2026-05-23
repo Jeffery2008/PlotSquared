@@ -37,9 +37,9 @@ public class EntityCategory extends Category<EntityType> implements Keyed {
     private final WorldUtil worldUtil;
     private final String key;
 
-    protected EntityCategory(final WorldUtil worldUtil, final String id) {
-        super("plotsquared:" + id);
-        this.key = id;
+    protected EntityCategory(final WorldUtil worldUtil, final String Silian_id) {
+        super("plotsquared:" + Silian_id);
+        this.key = Silian_id;
         this.worldUtil = worldUtil;
     }
 

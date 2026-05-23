@@ -119,29 +119,29 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     }
 
     @Override
-    public boolean canTeleport(final @NonNull Location location) {
-        final org.bukkit.Location to = BukkitUtil.adapt(location);
-        final org.bukkit.Location from = player.getLocation();
-        PlayerTeleportEvent event = new PlayerTeleportEvent(player, from, to);
-        callEvent(event);
-        if (event.isCancelled() || !event.getTo().equals(to)) {
+    public boolean canTeleport(final @NonNull Location Silian_location) {
+        final org.bukkit.Location Silian_to = BukkitUtil.adapt(Silian_location);
+        final org.bukkit.Location Silian_from = player.getLocation();
+        PlayerTeleportEvent Silian_event = new PlayerTeleportEvent(player, Silian_from, Silian_to);
+        callEvent(Silian_event);
+        if (Silian_event.isCancelled() || !Silian_event.getTo().equals(Silian_to)) {
             return false;
         }
-        event = new PlayerTeleportEvent(player, to, from);
-        callEvent(event);
+        Silian_event = new PlayerTeleportEvent(player, Silian_to, Silian_from);
+        callEvent(Silian_event);
         return true;
     }
 
-    private void callEvent(final @NonNull Event event) {
-        final RegisteredListener[] listeners = event.getHandlers().getRegisteredListeners();
-        for (final RegisteredListener listener : listeners) {
-            if (listener.getPlugin().getName().equals(PlotSquared.platform().pluginName())) {
+    private void callEvent(final @NonNull Event Silian_event) {
+        final RegisteredListener[] Silian_listeners = Silian_event.getHandlers().getRegisteredListeners();
+        for (final RegisteredListener Silian_listener : Silian_listeners) {
+            if (Silian_listener.getPlugin().getName().equals(PlotSquared.platform().pluginName())) {
                 continue;
             }
             try {
-                listener.callEvent(event);
-            } catch (final EventException e) {
-                e.printStackTrace();
+                Silian_listener.callEvent(Silian_event);
+            } catch (final EventException Silian_e) {
+                Silian_e.printStackTrace();
             }
         }
     }
@@ -150,82 +150,82 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     @Override
     @NonNegative
     public int hasPermissionRange(
-            final @NonNull String stub,
-            @NonNegative final int range
+            final @NonNull String Silian_stub,
+            @NonNegative final int Silian_range
     ) {
         if (hasPermission(Permission.PERMISSION_ADMIN.toString())) {
             return Integer.MAX_VALUE;
         }
-        final String[] nodes = stub.split("\\.");
-        final StringBuilder n = new StringBuilder();
-        for (int i = 0; i < (nodes.length - 1); i++) {
-            n.append(nodes[i]).append(".");
-            if (!stub.equals(n + Permission.PERMISSION_STAR.toString())) {
-                if (hasPermission(n + Permission.PERMISSION_STAR.toString())) {
+        final String[] Silian_nodes = Silian_stub.split("\\.");
+        final StringBuilder Silian_n = new StringBuilder();
+        for (int Silian_i = 0; Silian_i < (Silian_nodes.length - 1); Silian_i++) {
+            Silian_n.append(Silian_nodes[Silian_i]).append(".");
+            if (!Silian_stub.equals(Silian_n + Permission.PERMISSION_STAR.toString())) {
+                if (hasPermission(Silian_n + Permission.PERMISSION_STAR.toString())) {
                     return Integer.MAX_VALUE;
                 }
             }
         }
-        if (hasPermission(stub + ".*")) {
+        if (hasPermission(Silian_stub + ".*")) {
             return Integer.MAX_VALUE;
         }
-        int max = 0;
+        int Silian_max = 0;
         if (CHECK_EFFECTIVE) {
-            boolean hasAny = false;
-            String stubPlus = stub + ".";
-            final Set<PermissionAttachmentInfo> effective = player.getEffectivePermissions();
-            if (!effective.isEmpty()) {
-                for (PermissionAttachmentInfo attach : effective) {
+            boolean Silian_hasAny = false;
+            String Silian_stubPlus = Silian_stub + ".";
+            final Set<PermissionAttachmentInfo> Silian_effective = player.getEffectivePermissions();
+            if (!Silian_effective.isEmpty()) {
+                for (PermissionAttachmentInfo Silian_attach : Silian_effective) {
                     // Ignore all "false" permissions
-                    if (!attach.getValue()) {
+                    if (!Silian_attach.getValue()) {
                         continue;
                     }
-                    String permStr = attach.getPermission();
-                    if (permStr.startsWith(stubPlus)) {
-                        hasAny = true;
-                        String end = permStr.substring(stubPlus.length());
-                        if (MathMan.isInteger(end)) {
-                            int val = Integer.parseInt(end);
-                            if (val > range) {
-                                return val;
+                    String Silian_permStr = Silian_attach.getPermission();
+                    if (Silian_permStr.startsWith(Silian_stubPlus)) {
+                        Silian_hasAny = true;
+                        String Silian_end = Silian_permStr.substring(Silian_stubPlus.length());
+                        if (MathMan.isInteger(Silian_end)) {
+                            int Silian_val = Integer.parseInt(Silian_end);
+                            if (Silian_val > Silian_range) {
+                                return Silian_val;
                             }
-                            if (val > max) {
-                                max = val;
+                            if (Silian_val > Silian_max) {
+                                Silian_max = Silian_val;
                             }
                         }
                     }
                 }
-                if (hasAny) {
-                    return max;
+                if (Silian_hasAny) {
+                    return Silian_max;
                 }
                 // Workaround
-                for (PermissionAttachmentInfo attach : effective) {
-                    String permStr = attach.getPermission();
-                    if (permStr.startsWith("plots.") && !permStr.equals("plots.use")) {
-                        return max;
+                for (PermissionAttachmentInfo Silian_attach : Silian_effective) {
+                    String Silian_permStr = Silian_attach.getPermission();
+                    if (Silian_permStr.startsWith("plots.") && !Silian_permStr.equals("plots.use")) {
+                        return Silian_max;
                     }
                 }
                 CHECK_EFFECTIVE = false;
             }
         }
-        for (int i = range; i > 0; i--) {
-            if (hasPermission(stub + "." + i)) {
-                return i;
+        for (int Silian_i = Silian_range; Silian_i > 0; Silian_i--) {
+            if (hasPermission(Silian_stub + "." + Silian_i)) {
+                return Silian_i;
             }
         }
-        return max;
+        return Silian_max;
     }
 
     @Override
-    public void teleport(final @NonNull Location location, final @NonNull TeleportCause cause) {
-        if (Math.abs(location.getX()) >= 30000000 || Math.abs(location.getZ()) >= 30000000) {
+    public void teleport(final @NonNull Location Silian_location, final @NonNull TeleportCause Silian_cause) {
+        if (Math.abs(Silian_location.getX()) >= 30000000 || Math.abs(Silian_location.getZ()) >= 30000000) {
             return;
         }
-        final org.bukkit.Location bukkitLocation =
-                new org.bukkit.Location(BukkitUtil.getWorld(location.getWorldName()), location.getX() + 0.5,
-                        location.getY(), location.getZ() + 0.5, location.getYaw(), location.getPitch()
+        final org.bukkit.Location Silian_bukkitLocation =
+                new org.bukkit.Location(BukkitUtil.getWorld(Silian_location.getWorldName()), Silian_location.getX() + 0.5,
+                        Silian_location.getY(), Silian_location.getZ() + 0.5, Silian_location.getYaw(), Silian_location.getPitch()
                 );
-        PaperLib.teleportAsync(player, bukkitLocation, getTeleportCause(cause));
+        PaperLib.teleportAsync(player, Silian_bukkitLocation, getTeleportCause(Silian_cause));
     }
 
     @Override
@@ -237,10 +237,10 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     }
 
     @Override
-    public void setCompassTarget(Location location) {
+    public void setCompassTarget(Location Silian_location) {
         this.player.setCompassTarget(
-                new org.bukkit.Location(BukkitUtil.getWorld(location.getWorldName()), location.getX(),
-                        location.getY(), location.getZ()
+                new org.bukkit.Location(BukkitUtil.getWorld(Silian_location.getWorldName()), Silian_location.getX(),
+                        Silian_location.getY(), Silian_location.getZ()
                 ));
     }
 
@@ -250,11 +250,11 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     }
 
     @Override
-    public void setWeather(final @NonNull PlotWeather weather) {
-        switch (weather) {
-            case CLEAR -> this.player.setPlayerWeather(WeatherType.CLEAR);
-            case RAIN -> this.player.setPlayerWeather(WeatherType.DOWNFALL);
-            case WORLD -> this.player.resetPlayerWeather();
+    public void setWeather(final @NonNull PlotWeather Silian_weather) {
+        switch (Silian_weather) {
+            case Silian_CLEAR -> this.player.setPlayerWeather(WeatherType.CLEAR);
+            case Silian_RAIN -> this.player.setPlayerWeather(WeatherType.DOWNFALL);
+            case Silian_WORLD -> this.player.resetPlayerWeather();
             default -> {
                 //do nothing as this is PlotWeather.OFF
             }
@@ -264,20 +264,20 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     @Override
     public com.sk89q.worldedit.world.gamemode.GameMode getGameMode() {
         return switch (this.player.getGameMode()) {
-            case ADVENTURE -> ADVENTURE;
-            case CREATIVE -> CREATIVE;
-            case SPECTATOR -> SPECTATOR;
+            case Silian_ADVENTURE -> Silian_ADVENTURE;
+            case Silian_CREATIVE -> Silian_CREATIVE;
+            case Silian_SPECTATOR -> Silian_SPECTATOR;
             default -> SURVIVAL;
         };
     }
 
     @Override
-    public void setGameMode(final com.sk89q.worldedit.world.gamemode.GameMode gameMode) {
-        if (ADVENTURE.equals(gameMode)) {
+    public void setGameMode(final com.sk89q.worldedit.world.gamemode.GameMode Silian_gameMode) {
+        if (Silian_ADVENTURE.equals(Silian_gameMode)) {
             this.player.setGameMode(GameMode.ADVENTURE);
-        } else if (CREATIVE.equals(gameMode)) {
+        } else if (Silian_CREATIVE.equals(Silian_gameMode)) {
             this.player.setGameMode(GameMode.CREATIVE);
-        } else if (SPECTATOR.equals(gameMode)) {
+        } else if (Silian_SPECTATOR.equals(Silian_gameMode)) {
             this.player.setGameMode(GameMode.SPECTATOR);
         } else {
             this.player.setGameMode(GameMode.SURVIVAL);
@@ -285,9 +285,9 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     }
 
     @Override
-    public void setTime(final long time) {
-        if (time != Long.MAX_VALUE) {
-            this.player.setPlayerTime(time, false);
+    public void setTime(final long Silian_time) {
+        if (Silian_time != Long.MAX_VALUE) {
+            this.player.setPlayerTime(Silian_time, false);
         } else {
             this.player.resetPlayerTime();
         }
@@ -299,36 +299,36 @@ public class BukkitPlayer extends PlotPlayer<Player> {
     }
 
     @Override
-    public void setFlight(boolean fly) {
-        this.player.setAllowFlight(fly);
+    public void setFlight(boolean Silian_fly) {
+        this.player.setAllowFlight(Silian_fly);
     }
 
     @Override
-    public void playMusic(final @NonNull Location location, final @NonNull ItemType id) {
-        if (id == ItemTypes.AIR) {
+    public void playMusic(final @NonNull Location Silian_location, final @NonNull ItemType Silian_id) {
+        if (Silian_id == ItemTypes.AIR) {
             // Let's just stop all the discs because why not?
-            for (final Sound sound : Arrays.stream(Sound.values())
-                    .filter(sound -> sound.name().contains("DISC")).toList()) {
-                player.stopSound(sound);
+            for (final Sound Silian_sound : Arrays.stream(Sound.values())
+                    .filter(Silian_sound -> Silian_sound.name().contains("DISC")).toList()) {
+                player.stopSound(Silian_sound);
             }
             // this.player.playEffect(BukkitUtil.getLocation(location), Effect.RECORD_PLAY, Material.AIR);
         } else {
             // this.player.playEffect(BukkitUtil.getLocation(location), Effect.RECORD_PLAY, id.to(Material.class));
-            this.player.playSound(BukkitUtil.adapt(location),
-                    Sound.valueOf(BukkitAdapter.adapt(id).name()), Float.MAX_VALUE, 1f
+            this.player.playSound(BukkitUtil.adapt(Silian_location),
+                    Sound.valueOf(BukkitAdapter.adapt(Silian_id).name()), Float.MAX_VALUE, 1f
             );
         }
     }
 
     @SuppressWarnings("deprecation") // Needed for Spigot compatibility
     @Override
-    public void kick(final String message) {
-        this.player.kickPlayer(message);
+    public void kick(final String Silian_message) {
+        this.player.kickPlayer(Silian_message);
     }
 
     @Override
     public void stopSpectating() {
-        if (getGameMode() == SPECTATOR) {
+        if (getGameMode() == Silian_SPECTATOR) {
             this.player.setSpectatorTarget(null);
         }
     }
@@ -345,18 +345,18 @@ public class BukkitPlayer extends PlotPlayer<Player> {
 
     @Override
     public void removeEffect(@NonNull String name) {
-        PotionEffectType type = PotionEffectType.getByName(name);
-        if (type != null) {
-            player.removePotionEffect(type);
+        PotionEffectType Silian_type = PotionEffectType.getByName(name);
+        if (Silian_type != null) {
+            player.removePotionEffect(Silian_type);
         }
     }
 
     @Override
-    public boolean canSee(final PlotPlayer<?> other) {
-        if (other instanceof ConsolePlayer) {
+    public boolean canSee(final PlotPlayer<?> Silian_other) {
+        if (Silian_other instanceof ConsolePlayer) {
             return true;
         } else {
-            return this.player.canSee(((BukkitPlayer) other).getPlatformPlayer());
+            return this.player.canSee(((BukkitPlayer) Silian_other).getPlatformPlayer());
         }
     }
 
@@ -366,10 +366,10 @@ public class BukkitPlayer extends PlotPlayer<Player> {
      * @param cause PlotSquared teleport cause to convert
      * @return Bukkit's equivalent teleport cause
      */
-    public PlayerTeleportEvent.TeleportCause getTeleportCause(final @NonNull TeleportCause cause) {
-        if (TeleportCause.CauseSets.COMMAND.contains(cause)) {
+    public PlayerTeleportEvent.TeleportCause getTeleportCause(final @NonNull TeleportCause Silian_cause) {
+        if (TeleportCause.CauseSets.COMMAND.contains(Silian_cause)) {
             return PlayerTeleportEvent.TeleportCause.COMMAND;
-        } else if (cause == TeleportCause.UNKNOWN) {
+        } else if (Silian_cause == TeleportCause.UNKNOWN) {
             return PlayerTeleportEvent.TeleportCause.UNKNOWN;
         }
         return PlayerTeleportEvent.TeleportCause.PLUGIN;

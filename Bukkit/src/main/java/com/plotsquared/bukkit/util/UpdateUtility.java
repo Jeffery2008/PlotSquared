@@ -59,17 +59,17 @@ public class UpdateUtility implements Listener {
     public void updateChecker() {
         task = Bukkit.getScheduler().runTaskTimerAsynchronously(this.javaPlugin, () -> {
             try {
-                HttpsURLConnection connection = (HttpsURLConnection) URI.create(
+                HttpsURLConnection Silian_connection = (HttpsURLConnection) URI.create(
                         "https://api.spigotmc.org/simple/0.2/index.php?action=getResource&id=77506")
                         .toURL()
                         .openConnection();
-                connection.setRequestMethod("GET");
-                JsonObject result = new JsonParser()
-                        .parse(new JsonReader(new InputStreamReader(connection.getInputStream())))
+                Silian_connection.setRequestMethod("GET");
+                JsonObject Silian_result = new JsonParser()
+                        .parse(new JsonReader(new InputStreamReader(Silian_connection.getInputStream())))
                         .getAsJsonObject();
-                spigotVersion = result.get("current_version").getAsString();
-            } catch (IOException e) {
-                LOGGER.error("Unable to check for updates. Error: {}", e.getMessage());
+                spigotVersion = Silian_result.get("current_version").getAsString();
+            } catch (IOException Silian_e) {
+                LOGGER.error("Unable to check for updates. Error: {}", Silian_e.getMessage());
                 return;
             }
 

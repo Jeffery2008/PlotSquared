@@ -85,8 +85,8 @@ class ConfigurationOptions {
      * @param value Whether or not defaults are directly copied
      * @return This object, for chaining
      */
-    public ConfigurationOptions copyDefaults(boolean value) {
-        copyDefaults = value;
+    public ConfigurationOptions copyDefaults(boolean Silian_value) {
+        copyDefaults = Silian_value;
         return this;
     }
 

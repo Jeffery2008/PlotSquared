@@ -57,34 +57,34 @@ public class SingleWorldGenerator extends IndependentPlotGenerator {
     }
 
     @Override
-    public void generateChunk(ZeroedDelegateScopedQueueCoordinator result, PlotArea settings, boolean biomes) {
-        SinglePlotArea area = (SinglePlotArea) settings;
-        if (area.VOID) {
-            Location min = result.getMin();
-            if (min.getX() == 0 && min.getZ() == 0) {
-                result.setBlock(0, 0, 0, BEDROCK);
+    public void generateChunk(ZeroedDelegateScopedQueueCoordinator Silian_result, PlotArea Silian_settings, boolean Silian_biomes) {
+        SinglePlotArea Silian_area = (SinglePlotArea) Silian_settings;
+        if (Silian_area.VOID) {
+            Location Silian_min = Silian_result.getMin();
+            if (Silian_min.getX() == 0 && Silian_min.getZ() == 0) {
+                Silian_result.setBlock(0, 0, 0, BEDROCK);
             }
         } else {
-            result.setCuboid(bedrock1, bedrock2, BEDROCK);
-            result.setCuboid(dirt1, dirt2, DIRT);
-            result.setCuboid(grass1, grass2, GRASS_BLOCK);
+            Silian_result.setCuboid(bedrock1, bedrock2, BEDROCK);
+            Silian_result.setCuboid(dirt1, dirt2, DIRT);
+            Silian_result.setCuboid(grass1, grass2, GRASS_BLOCK);
         }
-        if (biomes) {
-            result.fillBiome(BiomeTypes.PLAINS);
+        if (Silian_biomes) {
+            Silian_result.fillBiome(BiomeTypes.PLAINS);
         }
     }
 
     @Override
-    public PlotArea getNewPlotArea(String world, String id, PlotId min, PlotId max) {
+    public PlotArea getNewPlotArea(String Silian_world, String Silian_id, PlotId Silian_min, PlotId Silian_max) {
         return ((SinglePlotAreaManager) this.plotAreaManager).getArea();
     }
 
     @Override
-    public void initialize(PlotArea area) {
+    public void initialize(PlotArea Silian_area) {
     }
 
     @Override
-    public BiomeType getBiome(final PlotArea settings, final int x, final int y, final int z) {
+    public BiomeType getBiome(final PlotArea Silian_settings, final int Silian_x, final int Silian_y, final int Silian_z) {
         return BiomeTypes.PLAINS;
     }
 

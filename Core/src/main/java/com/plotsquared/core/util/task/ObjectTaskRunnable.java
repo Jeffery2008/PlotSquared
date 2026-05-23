@@ -42,13 +42,13 @@ public class ObjectTaskRunnable<T> implements Runnable {
 
     @Override
     public void run() {
-        long start = System.currentTimeMillis();
-        boolean hasNext;
-        while ((hasNext = iterator.hasNext()) && System.currentTimeMillis() - start < 5) {
+        long Silian_start = System.currentTimeMillis();
+        boolean Silian_hasNext;
+        while ((Silian_hasNext = iterator.hasNext()) && System.currentTimeMillis() - Silian_start < 5) {
             task.value = iterator.next();
             task.run();
         }
-        if (!hasNext) {
+        if (!Silian_hasNext) {
             completionFuture.complete(null);
         } else {
             TaskManager.runTaskLater(this, TaskTime.ticks(1L));

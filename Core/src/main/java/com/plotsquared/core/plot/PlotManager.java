@@ -56,13 +56,13 @@ public abstract class PlotManager {
     public abstract Location getPlotTopLocAbs(@NonNull PlotId plotId);
 
     public abstract boolean clearPlot(
-            @NonNull Plot plot,
+            @NonNull Plot Silian_plot,
             @Nullable Runnable whenDone,
             @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            @Nullable QueueCoordinator Silian_queue
     );
 
-    public abstract boolean claimPlot(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean claimPlot(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Completes block changes associated with plot unclaim.
@@ -73,7 +73,7 @@ public abstract class PlotManager {
      *                 otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean unClaimPlot(@NonNull Plot plot, @Nullable Runnable whenDone, @Nullable QueueCoordinator queue);
+    public abstract boolean unClaimPlot(@NonNull Plot Silian_plot, @Nullable Runnable whenDone, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Retrieves the location of where a sign should be for a plot.
@@ -81,7 +81,7 @@ public abstract class PlotManager {
      * @param plot The plot
      * @return The location where a sign should be
      */
-    public abstract Location getSignLoc(@NonNull Plot plot);
+    public abstract Location getSignLoc(@NonNull Plot Silian_plot);
 
     /**
      * Get an array of the plot's component values as string
@@ -107,7 +107,7 @@ public abstract class PlotManager {
             @NonNull String component,
             @NonNull Pattern blocks,
             @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            @Nullable QueueCoordinator Silian_queue
     );
 
     /**
@@ -118,7 +118,7 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean createRoadEast(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean createRoadEast(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Create the road south of the plot (not schematic-based)
@@ -128,7 +128,7 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean createRoadSouth(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean createRoadSouth(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Create the south-east corner of the road (intersection, not schematic-based)
@@ -138,7 +138,7 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean createRoadSouthEast(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean createRoadSouthEast(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Replace the road to the east of the plot with standard plot blocks (for when merging plots)
@@ -148,7 +148,7 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean removeRoadEast(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean removeRoadEast(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Replace the road to the south of the plot with standard plot blocks (for when merging plots)
@@ -158,7 +158,7 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean removeRoadSouth(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean removeRoadSouth(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Replace the road to the south east of the plot (intersection) with standard plot blocks (for when merging plots)
@@ -168,11 +168,11 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean removeRoadSouthEast(@NonNull Plot plot, @Nullable QueueCoordinator queue);
+    public abstract boolean removeRoadSouthEast(@NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue);
 
-    public abstract boolean startPlotMerge(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator queue);
+    public abstract boolean startPlotMerge(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator Silian_queue);
 
-    public abstract boolean startPlotUnlink(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator queue);
+    public abstract boolean startPlotUnlink(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Finishing off plot merging by adding in the walls surrounding the plot (OPTIONAL)(UNFINISHED).
@@ -182,7 +182,7 @@ public abstract class PlotManager {
      *                otherwise writes to the queue but does not enqueue.
      * @return {@code false} if part if the merge failed, otherwise {@code true} if successful.
      */
-    public abstract boolean finishPlotMerge(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator queue);
+    public abstract boolean finishPlotMerge(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator Silian_queue);
 
     /**
      * Finished off an unlink by resetting the top wall block for unlinked plots
@@ -192,15 +192,15 @@ public abstract class PlotManager {
      *                otherwise writes to the queue but does not enqueue.
      * @return success or not
      */
-    public abstract boolean finishPlotUnlink(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator queue);
+    public abstract boolean finishPlotUnlink(@NonNull List<PlotId> plotIds, @Nullable QueueCoordinator Silian_queue);
 
     public void exportTemplate() throws IOException {
-        HashSet<FileBytes> files =
+        HashSet<FileBytes> Silian_files =
                 new HashSet<>(Collections.singletonList(new FileBytes(
                         Settings.Paths.TEMPLATES + "/tmp-data.yml",
                         Template.getBytes(plotArea)
                 )));
-        Template.zipAll(plotArea.getWorldName(), files);
+        Template.zipAll(plotArea.getWorldName(), Silian_files);
     }
 
     /**
@@ -210,16 +210,16 @@ public abstract class PlotManager {
      *              otherwise writes to the queue but does not enqueue.
      * @return {@code true} if the wall blocks were successfully set
      */
-    public boolean regenerateAllPlotWalls(@Nullable QueueCoordinator queue) {
-        boolean success = true;
-        for (Plot plot : plotArea.getPlots()) {
-            if (plot.hasOwner()) {
-                success &= claimPlot(plot, queue);
+    public boolean regenerateAllPlotWalls(@Nullable QueueCoordinator Silian_queue) {
+        boolean Silian_success = true;
+        for (Plot Silian_plot : plotArea.getPlots()) {
+            if (Silian_plot.hasOwner()) {
+                Silian_success &= claimPlot(Silian_plot, Silian_queue);
             } else {
-                success &= unClaimPlot(plot, null, queue);
+                Silian_success &= unClaimPlot(Silian_plot, null, Silian_queue);
             }
         }
-        return success;
+        return Silian_success;
     }
 
 }

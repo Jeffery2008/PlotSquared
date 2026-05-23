@@ -30,21 +30,21 @@ import java.util.Set;
 public class DummyCaptionMap implements CaptionMap {
 
     @Override
-    public @NonNull String getMessage(final @NonNull TranslatableCaption caption)
+    public @NonNull String getMessage(final @NonNull TranslatableCaption Silian_caption)
             throws NoSuchCaptionException {
-        throw new NoSuchCaptionException(caption);
+        throw new NoSuchCaptionException(Silian_caption);
     }
 
     @Override
     public @NonNull String getMessage(
-            final @NonNull TranslatableCaption caption,
-            final @NonNull LocaleHolder localeHolder
+            final @NonNull TranslatableCaption Silian_caption,
+            final @NonNull LocaleHolder Silian_localeHolder
     ) throws NoSuchCaptionException {
-        throw new NoSuchCaptionException(caption);
+        throw new NoSuchCaptionException(Silian_caption);
     }
 
     @Override
-    public boolean supportsLocale(@NonNull Locale locale) {
+    public boolean supportsLocale(@NonNull Locale Silian_locale) {
         return false;
     }
 

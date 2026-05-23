@@ -70,277 +70,277 @@ public class HybridPlotManager extends ClassicPlotManager {
 
     @Override
     public void exportTemplate() throws IOException {
-        HashSet<FileBytes> files = Sets.newHashSet(new FileBytes(
+        HashSet<FileBytes> Silian_files = Sets.newHashSet(new FileBytes(
                 Settings.Paths.TEMPLATES + "/tmp-data.yml",
                 Template.getBytes(hybridPlotWorld)
         ));
-        String dir =
+        String Silian_dir =
                 Settings.Paths.SCHEMATICS + File.separator + "GEN_ROAD_SCHEMATIC" + File.separator + hybridPlotWorld.getWorldName() + File.separator;
         try {
-            File sideRoad = FileUtils.getFile(PlotSquared.platform().getDirectory(), dir + "sideroad.schem");
-            String newDir =
+            File Silian_sideRoad = FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_dir + "sideroad.schem");
+            String Silian_newDir =
                     Settings.Paths.SCHEMATICS + File.separator + "GEN_ROAD_SCHEMATIC" + File.separator + "__TEMP_DIR__" + File.separator;
-            if (sideRoad.exists()) {
-                files.add(new FileBytes(newDir + "sideroad.schem", Files.readAllBytes(sideRoad.toPath())));
+            if (Silian_sideRoad.exists()) {
+                Silian_files.add(new FileBytes(Silian_newDir + "sideroad.schem", Files.readAllBytes(Silian_sideRoad.toPath())));
             }
-            File intersection = FileUtils.getFile(PlotSquared.platform().getDirectory(), dir + "intersection.schem");
-            if (intersection.exists()) {
-                files.add(new FileBytes(newDir + "intersection.schem", Files.readAllBytes(intersection.toPath())));
+            File Silian_intersection = FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_dir + "intersection.schem");
+            if (Silian_intersection.exists()) {
+                Silian_files.add(new FileBytes(Silian_newDir + "intersection.schem", Files.readAllBytes(Silian_intersection.toPath())));
             }
-            File plot = FileUtils.getFile(PlotSquared.platform().getDirectory(), dir + "plot.schem");
-            if (plot.exists()) {
-                files.add(new FileBytes(newDir + "plot.schem", Files.readAllBytes(plot.toPath())));
+            File Silian_plot = FileUtils.getFile(PlotSquared.platform().getDirectory(), Silian_dir + "plot.schem");
+            if (Silian_plot.exists()) {
+                Silian_files.add(new FileBytes(Silian_newDir + "plot.schem", Files.readAllBytes(Silian_plot.toPath())));
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
-        Template.zipAll(hybridPlotWorld.getWorldName(), files);
+        Template.zipAll(hybridPlotWorld.getWorldName(), Silian_files);
     }
 
     @Override
-    public boolean createRoadEast(final @NonNull Plot plot, @Nullable QueueCoordinator queue) {
-        boolean enqueue = false;
-        if (queue == null) {
-            queue = hybridPlotWorld.getQueue();
-            enqueue = true;
+    public boolean createRoadEast(final @NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue) {
+        boolean Silian_enqueue = false;
+        if (Silian_queue == null) {
+            Silian_queue = hybridPlotWorld.getQueue();
+            Silian_enqueue = true;
         }
-        super.createRoadEast(plot, queue);
-        PlotId id = plot.getId();
-        PlotId id2 = PlotId.of(id.getX() + 1, id.getY());
-        Location bot = getPlotBottomLocAbs(id2);
-        Location top = getPlotTopLocAbs(id);
-        Location pos1 = Location.at(
+        super.createRoadEast(Silian_plot, Silian_queue);
+        PlotId Silian_id = Silian_plot.getId();
+        PlotId Silian_id2 = PlotId.of(Silian_id.getX() + 1, Silian_id.getY());
+        Location Silian_bot = getPlotBottomLocAbs(Silian_id2);
+        Location Silian_top = getPlotTopLocAbs(Silian_id);
+        Location Silian_pos1 = Location.at(
                 hybridPlotWorld.getWorldName(),
-                top.getX() + 1,
+                Silian_top.getX() + 1,
                 hybridPlotWorld.getMinGenHeight(),
-                bot.getZ() - 1
+                Silian_bot.getZ() - 1
         );
-        Location pos2 = Location.at(
+        Location Silian_pos2 = Location.at(
                 hybridPlotWorld.getWorldName(),
-                bot.getX(),
+                Silian_bot.getX(),
                 hybridPlotWorld.getMaxGenHeight(),
-                top.getZ() + 1
+                Silian_top.getZ() + 1
         );
-        this.resetBiome(hybridPlotWorld, pos1, pos2);
+        this.resetBiome(hybridPlotWorld, Silian_pos1, Silian_pos2);
         if (!hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
             return true;
         }
-        createSchemAbs(queue, pos1, pos2, true);
-        return !enqueue || queue.enqueue();
+        createSchemAbs(Silian_queue, Silian_pos1, Silian_pos2, true);
+        return !Silian_enqueue || Silian_queue.enqueue();
     }
 
     private void resetBiome(
             final @NonNull HybridPlotWorld hybridPlotWorld,
-            final @NonNull Location pos1,
-            final @NonNull Location pos2
+            final @NonNull Location Silian_pos1,
+            final @NonNull Location Silian_pos2
     ) {
-        BiomeType biome = hybridPlotWorld.getPlotBiome();
+        BiomeType Silian_biome = hybridPlotWorld.getPlotBiome();
         if (!Objects.equals(PlotSquared.platform().worldUtil()
                 .getBiomeSynchronous(
                         hybridPlotWorld.getWorldName(),
-                        (pos1.getX() + pos2.getX()) / 2,
-                        (pos1.getZ() + pos2.getZ()) / 2
-                ), biome)) {
+                        (Silian_pos1.getX() + Silian_pos2.getX()) / 2,
+                        (Silian_pos1.getZ() + Silian_pos2.getZ()) / 2
+                ), Silian_biome)) {
             WorldUtil.setBiome(
                     hybridPlotWorld.getWorldName(),
-                    new CuboidRegion(pos1.getBlockVector3(), pos2.getBlockVector3()),
-                    biome
+                    new CuboidRegion(Silian_pos1.getBlockVector3(), Silian_pos2.getBlockVector3()),
+                    Silian_biome
             );
         }
     }
 
     private void createSchemAbs(
-            final @NonNull QueueCoordinator queue,
-            final @NonNull Location pos1,
-            final @NonNull Location pos2,
-            boolean isRoad
+            final @NonNull QueueCoordinator Silian_queue,
+            final @NonNull Location Silian_pos1,
+            final @NonNull Location Silian_pos2,
+            boolean Silian_isRoad
     ) {
-        int size = hybridPlotWorld.SIZE;
-        int minY;
-        if ((isRoad && Settings.Schematics.PASTE_ROAD_ON_TOP) || (!isRoad && Settings.Schematics.PASTE_ON_TOP)) {
-            minY = hybridPlotWorld.SCHEM_Y;
+        int Silian_size = hybridPlotWorld.SIZE;
+        int Silian_minY;
+        if ((Silian_isRoad && Settings.Schematics.PASTE_ROAD_ON_TOP) || (!Silian_isRoad && Settings.Schematics.PASTE_ON_TOP)) {
+            Silian_minY = hybridPlotWorld.SCHEM_Y;
         } else {
-            minY = hybridPlotWorld.getMinBuildHeight();
+            Silian_minY = hybridPlotWorld.getMinBuildHeight();
         }
-        int schemYDiff = (isRoad ? hybridPlotWorld.getRoadYStart() : hybridPlotWorld.getPlotYStart()) - minY;
-        BaseBlock airBlock = BlockTypes.AIR.getDefaultState().toBaseBlock();
-        for (int x = pos1.getX(); x <= pos2.getX(); x++) {
-            short absX = (short) ((x - hybridPlotWorld.ROAD_OFFSET_X) % size);
-            if (absX < 0) {
-                absX += size;
+        int Silian_schemYDiff = (Silian_isRoad ? hybridPlotWorld.getRoadYStart() : hybridPlotWorld.getPlotYStart()) - Silian_minY;
+        BaseBlock Silian_airBlock = BlockTypes.AIR.getDefaultState().toBaseBlock();
+        for (int Silian_x = Silian_pos1.getX(); Silian_x <= Silian_pos2.getX(); Silian_x++) {
+            short Silian_absX = (short) ((Silian_x - hybridPlotWorld.ROAD_OFFSET_X) % Silian_size);
+            if (Silian_absX < 0) {
+                Silian_absX += Silian_size;
             }
-            for (int z = pos1.getZ(); z <= pos2.getZ(); z++) {
-                short absZ = (short) ((z - hybridPlotWorld.ROAD_OFFSET_Z) % size);
-                if (absZ < 0) {
-                    absZ += size;
+            for (int Silian_z = Silian_pos1.getZ(); Silian_z <= Silian_pos2.getZ(); Silian_z++) {
+                short Silian_absZ = (short) ((Silian_z - hybridPlotWorld.ROAD_OFFSET_Z) % Silian_size);
+                if (Silian_absZ < 0) {
+                    Silian_absZ += Silian_size;
                 }
-                BaseBlock[] blocks = hybridPlotWorld.G_SCH.get(MathMan.pair(absX, absZ));
-                if (blocks != null) {
-                    for (int y = 0; y < blocks.length; y++) {
-                        if (blocks[y] != null) {
-                            queue.setBlock(x, minY + y, z, blocks[y]);
-                        } else if (y > schemYDiff) {
+                BaseBlock[] Silian_blocks = hybridPlotWorld.G_SCH.get(MathMan.pair(Silian_absX, Silian_absZ));
+                if (Silian_blocks != null) {
+                    for (int Silian_y = 0; Silian_y < Silian_blocks.length; Silian_y++) {
+                        if (Silian_blocks[Silian_y] != null) {
+                            Silian_queue.setBlock(Silian_x, Silian_minY + Silian_y, Silian_z, Silian_blocks[Silian_y]);
+                        } else if (Silian_y > Silian_schemYDiff) {
                             // This is necessary, otherwise any blocks not specified in the schematic will remain after a clear.
                             // This should only be done where the schematic has actually "started"
-                            queue.setBlock(x, minY + y, z, airBlock);
-                        } else if (isRoad) {
-                            queue.setBlock(x, minY + y, z, hybridPlotWorld.ROAD_BLOCK.toPattern());
+                            Silian_queue.setBlock(Silian_x, Silian_minY + Silian_y, Silian_z, Silian_airBlock);
+                        } else if (Silian_isRoad) {
+                            Silian_queue.setBlock(Silian_x, Silian_minY + Silian_y, Silian_z, hybridPlotWorld.ROAD_BLOCK.toPattern());
                         } else {
-                            queue.setBlock(x, minY + y, z, hybridPlotWorld.MAIN_BLOCK.toPattern());
+                            Silian_queue.setBlock(Silian_x, Silian_minY + Silian_y, Silian_z, hybridPlotWorld.MAIN_BLOCK.toPattern());
                         }
                     }
                 }
-                BiomeType biome = hybridPlotWorld.G_SCH_B.get(MathMan.pair(absX, absZ));
-                if (biome != null) {
-                    queue.setBiome(x, z, biome);
+                BiomeType Silian_biome = hybridPlotWorld.G_SCH_B.get(MathMan.pair(Silian_absX, Silian_absZ));
+                if (Silian_biome != null) {
+                    Silian_queue.setBiome(Silian_x, Silian_z, Silian_biome);
                 } else {
-                    queue.setBiome(x, z, hybridPlotWorld.getPlotBiome());
+                    Silian_queue.setBiome(Silian_x, Silian_z, hybridPlotWorld.getPlotBiome());
                 }
             }
         }
     }
 
     @Override
-    public boolean createRoadSouth(final @NonNull Plot plot, @Nullable QueueCoordinator queue) {
-        boolean enqueue = false;
-        if (queue == null) {
-            enqueue = true;
-            queue = hybridPlotWorld.getQueue();
+    public boolean createRoadSouth(final @NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue) {
+        boolean Silian_enqueue = false;
+        if (Silian_queue == null) {
+            Silian_enqueue = true;
+            Silian_queue = hybridPlotWorld.getQueue();
         }
-        super.createRoadSouth(plot, queue);
-        PlotId id = plot.getId();
-        PlotId id2 = PlotId.of(id.getX(), id.getY() + 1);
-        Location bot = getPlotBottomLocAbs(id2);
-        Location top = getPlotTopLocAbs(id);
-        Location pos1 = Location.at(
+        super.createRoadSouth(Silian_plot, Silian_queue);
+        PlotId Silian_id = Silian_plot.getId();
+        PlotId Silian_id2 = PlotId.of(Silian_id.getX(), Silian_id.getY() + 1);
+        Location Silian_bot = getPlotBottomLocAbs(Silian_id2);
+        Location Silian_top = getPlotTopLocAbs(Silian_id);
+        Location Silian_pos1 = Location.at(
                 hybridPlotWorld.getWorldName(),
-                bot.getX() - 1,
+                Silian_bot.getX() - 1,
                 hybridPlotWorld.getMinGenHeight(),
-                top.getZ() + 1
+                Silian_top.getZ() + 1
         );
-        Location pos2 = Location.at(
+        Location Silian_pos2 = Location.at(
                 hybridPlotWorld.getWorldName(),
-                top.getX() + 1,
+                Silian_top.getX() + 1,
                 hybridPlotWorld.getMaxGenHeight(),
-                bot.getZ()
+                Silian_bot.getZ()
         );
-        this.resetBiome(hybridPlotWorld, pos1, pos2);
+        this.resetBiome(hybridPlotWorld, Silian_pos1, Silian_pos2);
         if (!hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
             return true;
         }
-        createSchemAbs(queue, pos1, pos2, true);
-        return !enqueue || queue.enqueue();
+        createSchemAbs(Silian_queue, Silian_pos1, Silian_pos2, true);
+        return !Silian_enqueue || Silian_queue.enqueue();
     }
 
     @Override
-    public boolean createRoadSouthEast(final @NonNull Plot plot, @Nullable QueueCoordinator queue) {
-        boolean enqueue = false;
-        if (queue == null) {
-            enqueue = true;
-            queue = hybridPlotWorld.getQueue();
+    public boolean createRoadSouthEast(final @NonNull Plot Silian_plot, @Nullable QueueCoordinator Silian_queue) {
+        boolean Silian_enqueue = false;
+        if (Silian_queue == null) {
+            Silian_enqueue = true;
+            Silian_queue = hybridPlotWorld.getQueue();
         }
-        super.createRoadSouthEast(plot, queue);
-        PlotId id = plot.getId();
-        PlotId id2 = PlotId.of(id.getX() + 1, id.getY() + 1);
-        Location pos1 = getPlotTopLocAbs(id).add(1, 0, 1);
-        Location pos2 = getPlotBottomLocAbs(id2);
-        createSchemAbs(queue, pos1, pos2, true);
+        super.createRoadSouthEast(Silian_plot, Silian_queue);
+        PlotId Silian_id = Silian_plot.getId();
+        PlotId Silian_id2 = PlotId.of(Silian_id.getX() + 1, Silian_id.getY() + 1);
+        Location Silian_pos1 = getPlotTopLocAbs(Silian_id).add(1, 0, 1);
+        Location Silian_pos2 = getPlotBottomLocAbs(Silian_id2);
+        createSchemAbs(Silian_queue, Silian_pos1, Silian_pos2, true);
         if (hybridPlotWorld.ROAD_SCHEMATIC_ENABLED) {
-            createSchemAbs(queue, pos1, pos2, true);
+            createSchemAbs(Silian_queue, Silian_pos1, Silian_pos2, true);
         }
-        return !enqueue || queue.enqueue();
+        return !Silian_enqueue || Silian_queue.enqueue();
     }
 
     @Override
     public boolean clearPlot(
-            final @NonNull Plot plot,
-            final @Nullable Runnable whenDone,
-            @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            final @NonNull Plot Silian_plot,
+            final @Nullable Runnable Silian_whenDone,
+            @Nullable PlotPlayer<?> Silian_actor,
+            @Nullable QueueCoordinator Silian_queue
     ) {
         if (this.regionManager.notifyClear(this)) {
             //If this returns false, the clear didn't work
-            if (this.regionManager.handleClear(plot, whenDone, this, actor)) {
+            if (this.regionManager.handleClear(Silian_plot, Silian_whenDone, this, Silian_actor)) {
                 return true;
             }
         }
-        final Location pos1 = plot.getBottomAbs();
-        final Location pos2 = plot.getExtendedTopAbs();
+        final Location Silian_pos1 = Silian_plot.getBottomAbs();
+        final Location Silian_pos2 = Silian_plot.getExtendedTopAbs();
         // If augmented
-        final boolean canRegen =
+        final boolean Silian_canRegen =
                 (hybridPlotWorld.getType() == PlotAreaType.AUGMENTED) && (hybridPlotWorld.getTerrain() != PlotAreaTerrainType.NONE) && REGENERATIVE_CLEAR;
         // The component blocks
-        final Pattern plotfloor = hybridPlotWorld.TOP_BLOCK.toPattern();
-        final Pattern filling = hybridPlotWorld.MAIN_BLOCK.toPattern();
+        final Pattern Silian_plotfloor = hybridPlotWorld.TOP_BLOCK.toPattern();
+        final Pattern Silian_filling = hybridPlotWorld.MAIN_BLOCK.toPattern();
 
-        final Pattern bedrock;
+        final Pattern Silian_bedrock;
         if (hybridPlotWorld.PLOT_BEDROCK) {
-            bedrock = BlockTypes.BEDROCK.getDefaultState();
+            Silian_bedrock = BlockTypes.BEDROCK.getDefaultState();
         } else {
-            bedrock = hybridPlotWorld.MAIN_BLOCK.toPattern();
+            Silian_bedrock = hybridPlotWorld.MAIN_BLOCK.toPattern();
         }
 
-        final BiomeType biome = hybridPlotWorld.getPlotBiome();
-        boolean enqueue = false;
-        if (queue == null) {
-            enqueue = true;
-            queue = hybridPlotWorld.getQueue();
+        final BiomeType Silian_biome = hybridPlotWorld.getPlotBiome();
+        boolean Silian_enqueue = false;
+        if (Silian_queue == null) {
+            Silian_enqueue = true;
+            Silian_queue = hybridPlotWorld.getQueue();
         }
-        if (actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
-            queue.addProgressSubscriber(subscriberFactory.createWithActor(actor));
+        if (Silian_actor != null && Settings.QUEUE.NOTIFY_PROGRESS) {
+            Silian_queue.addProgressSubscriber(subscriberFactory.createWithActor(Silian_actor));
         }
-        if (whenDone != null) {
-            queue.setCompleteTask(whenDone);
+        if (Silian_whenDone != null) {
+            Silian_queue.setCompleteTask(Silian_whenDone);
         }
-        if (!canRegen) {
+        if (!Silian_canRegen) {
             if (hybridPlotWorld.getMinBuildHeight() < hybridPlotWorld.getMinGenHeight()) {
-                queue.setCuboid(
-                        pos1.withY(hybridPlotWorld.getMinBuildHeight()),
-                        pos2.withY(hybridPlotWorld.getMinGenHeight()),
+                Silian_queue.setCuboid(
+                        Silian_pos1.withY(hybridPlotWorld.getMinBuildHeight()),
+                        Silian_pos2.withY(hybridPlotWorld.getMinGenHeight()),
                         BlockTypes.AIR.getDefaultState()
                 );
             }
-            queue.setCuboid(
-                    pos1.withY(hybridPlotWorld.getMinGenHeight()),
-                    pos2.withY(hybridPlotWorld.getMinGenHeight()),
-                    hybridPlotWorld.PLOT_BEDROCK ? bedrock : filling
+            Silian_queue.setCuboid(
+                    Silian_pos1.withY(hybridPlotWorld.getMinGenHeight()),
+                    Silian_pos2.withY(hybridPlotWorld.getMinGenHeight()),
+                    hybridPlotWorld.PLOT_BEDROCK ? Silian_bedrock : Silian_filling
             );
             // Each component has a different layer
-            queue.setCuboid(
-                    pos1.withY(hybridPlotWorld.getMinGenHeight() + 1),
-                    pos2.withY(hybridPlotWorld.PLOT_HEIGHT - 1),
-                    filling
+            Silian_queue.setCuboid(
+                    Silian_pos1.withY(hybridPlotWorld.getMinGenHeight() + 1),
+                    Silian_pos2.withY(hybridPlotWorld.PLOT_HEIGHT - 1),
+                    Silian_filling
             );
-            queue.setCuboid(pos1.withY(hybridPlotWorld.PLOT_HEIGHT), pos2.withY(hybridPlotWorld.PLOT_HEIGHT), plotfloor);
-            queue.setCuboid(
-                    pos1.withY(hybridPlotWorld.PLOT_HEIGHT + 1),
-                    pos2.withY(hybridPlotWorld.getMaxGenHeight()),
+            Silian_queue.setCuboid(Silian_pos1.withY(hybridPlotWorld.PLOT_HEIGHT), Silian_pos2.withY(hybridPlotWorld.PLOT_HEIGHT), Silian_plotfloor);
+            Silian_queue.setCuboid(
+                    Silian_pos1.withY(hybridPlotWorld.PLOT_HEIGHT + 1),
+                    Silian_pos2.withY(hybridPlotWorld.getMaxGenHeight()),
                     BlockTypes.AIR.getDefaultState()
             );
             if (hybridPlotWorld.getMaxGenHeight() < hybridPlotWorld.getMaxBuildHeight() - 1) {
-                queue.setCuboid(
-                        pos1.withY(hybridPlotWorld.getMaxGenHeight()),
-                        pos2.withY(hybridPlotWorld.getMaxBuildHeight() - 1),
+                Silian_queue.setCuboid(
+                        Silian_pos1.withY(hybridPlotWorld.getMaxGenHeight()),
+                        Silian_pos2.withY(hybridPlotWorld.getMaxBuildHeight() - 1),
                         BlockTypes.AIR.getDefaultState()
                 );
             }
-            queue.setBiomeCuboid(pos1, pos2, biome);
+            Silian_queue.setBiomeCuboid(Silian_pos1, Silian_pos2, Silian_biome);
         } else {
-            queue.setRegenRegion(new CuboidRegion(pos1.getBlockVector3(), pos2.getBlockVector3()));
+            Silian_queue.setRegenRegion(new CuboidRegion(Silian_pos1.getBlockVector3(), Silian_pos2.getBlockVector3()));
         }
-        pastePlotSchematic(queue, pos1, pos2);
-        return !enqueue || queue.enqueue();
+        pastePlotSchematic(Silian_queue, Silian_pos1, Silian_pos2);
+        return !Silian_enqueue || Silian_queue.enqueue();
     }
 
     public void pastePlotSchematic(
-            final @NonNull QueueCoordinator queue,
-            final @NonNull Location bottom,
-            final @NonNull Location top
+            final @NonNull QueueCoordinator Silian_queue,
+            final @NonNull Location Silian_bottom,
+            final @NonNull Location Silian_top
     ) {
         if (!hybridPlotWorld.PLOT_SCHEMATIC) {
             return;
         }
-        createSchemAbs(queue, bottom, top, false);
+        createSchemAbs(Silian_queue, Silian_bottom, Silian_top, false);
     }
 
     /**
@@ -350,8 +350,8 @@ public class HybridPlotManager extends ClassicPlotManager {
      * @return The location where a sign should be
      */
     @Override
-    public Location getSignLoc(final @NonNull Plot plot) {
-        return hybridPlotWorld.getSignLocation(plot);
+    public Location getSignLoc(final @NonNull Plot Silian_plot) {
+        return hybridPlotWorld.getSignLocation(Silian_plot);
     }
 
     public HybridPlotWorld getHybridPlotWorld() {

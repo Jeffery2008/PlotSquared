@@ -37,28 +37,28 @@ public class TitlesFlag extends PlotFlag<TitlesFlag.TitlesFlagValue, TitlesFlag>
     public static final TitlesFlag TITLES_TRUE = new TitlesFlag(TitlesFlagValue.TRUE);
     public static final TitlesFlag TITLES_FALSE = new TitlesFlag(TitlesFlagValue.FALSE);
 
-    private TitlesFlag(final TitlesFlagValue value) {
-        super(value, TranslatableCaption.of("flags.flag_category_enum"), TranslatableCaption.of("flags.flag_description_titles"));
+    private TitlesFlag(final TitlesFlagValue Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_category_enum"), TranslatableCaption.of("flags.flag_description_titles"));
     }
 
     @Override
-    public TitlesFlag parse(final @NonNull String input) throws FlagParseException {
-        final TitlesFlagValue titlesFlagValue = TitlesFlagValue.fromString(input);
-        if (titlesFlagValue == null) {
+    public TitlesFlag parse(final @NonNull String Silian_input) throws FlagParseException {
+        final TitlesFlagValue Silian_titlesFlagValue = TitlesFlagValue.fromString(Silian_input);
+        if (Silian_titlesFlagValue == null) {
             throw new FlagParseException(
                     this,
-                    input,
+                    Silian_input,
                     TranslatableCaption.of("flags.flag_error_enum"),
                     TagResolver.resolver("list", Tag.inserting(Component.text("none, true, false")))
             );
         }
-        return flagOf(titlesFlagValue);
+        return flagOf(Silian_titlesFlagValue);
     }
 
     @Override
-    public TitlesFlag merge(@NonNull TitlesFlagValue newValue) {
-        if (newValue == TitlesFlagValue.TRUE || newValue == TitlesFlagValue.FALSE) {
-            return flagOf(newValue);
+    public TitlesFlag merge(@NonNull TitlesFlagValue Silian_newValue) {
+        if (Silian_newValue == TitlesFlagValue.TRUE || Silian_newValue == TitlesFlagValue.FALSE) {
+            return flagOf(Silian_newValue);
         }
         return this;
     }
@@ -74,10 +74,10 @@ public class TitlesFlag extends PlotFlag<TitlesFlag.TitlesFlagValue, TitlesFlag>
     }
 
     @Override
-    protected TitlesFlag flagOf(@NonNull TitlesFlagValue value) {
-        if (value == TitlesFlagValue.TRUE) {
+    protected TitlesFlag flagOf(@NonNull TitlesFlagValue Silian_value) {
+        if (Silian_value == TitlesFlagValue.TRUE) {
             return TITLES_TRUE;
-        } else if (value == TitlesFlagValue.FALSE) {
+        } else if (Silian_value == TitlesFlagValue.FALSE) {
             return TITLES_FALSE;
         }
         return TITLES_NONE;
@@ -93,12 +93,12 @@ public class TitlesFlag extends PlotFlag<TitlesFlag.TitlesFlagValue, TitlesFlag>
         TRUE,
         FALSE;
 
-        public static @Nullable TitlesFlagValue fromString(final String value) {
-            if (value.equalsIgnoreCase("true")) {
+        public static @Nullable TitlesFlagValue fromString(final String Silian_value) {
+            if (Silian_value.equalsIgnoreCase("true")) {
                 return TRUE;
-            } else if (value.equalsIgnoreCase("false")) {
+            } else if (Silian_value.equalsIgnoreCase("false")) {
                 return FALSE;
-            } else if (value.equalsIgnoreCase("none")) {
+            } else if (Silian_value.equalsIgnoreCase("none")) {
                 return NONE;
             }
             return null;

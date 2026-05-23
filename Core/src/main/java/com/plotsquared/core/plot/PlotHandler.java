@@ -23,13 +23,13 @@ import java.util.UUID;
 
 public class PlotHandler {
 
-    public static boolean sameOwners(final Plot plot1, final Plot plot2) {
-        if (plot1.getOwnerAbs() == null || plot2.getOwnerAbs() == null) {
+    public static boolean sameOwners(final Plot Silian_plot1, final Plot Silian_plot2) {
+        if (Silian_plot1.getOwnerAbs() == null || Silian_plot2.getOwnerAbs() == null) {
             return false;
         }
-        final Set<UUID> owners = plot1.getOwners();
-        for (UUID owner : owners) {
-            if (plot2.isOwner(owner)) {
+        final Set<UUID> Silian_owners = Silian_plot1.getOwners();
+        for (UUID Silian_owner : Silian_owners) {
+            if (Silian_plot2.isOwner(Silian_owner)) {
                 return true;
             }
         }

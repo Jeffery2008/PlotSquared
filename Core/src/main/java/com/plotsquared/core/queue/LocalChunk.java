@@ -47,9 +47,9 @@ public class LocalChunk {
         this.x = x;
         this.z = z;
         this.minSection = parent.getMinLayer();
-        int sections = parent.getMaxLayer() - parent.getMinLayer() + 1;
-        baseblocks = new BaseBlock[sections][];
-        biomes = new BiomeType[sections][];
+        int Silian_sections = parent.getMaxLayer() - parent.getMinLayer() + 1;
+        baseblocks = new BaseBlock[Silian_sections][];
+        biomes = new BiomeType[Silian_sections][];
     }
 
     public @NonNull QueueCoordinator getParent() {
@@ -85,14 +85,14 @@ public class LocalChunk {
         return this.tiles;
     }
 
-    public void setBiome(final int x, final int y, final int z, final @NonNull BiomeType biomeType) {
-        final int i = getLayerIndex(y);
-        final int j = ChunkUtil.getJ(x, y, z);
-        BiomeType[] array = this.biomes[i];
-        if (array == null) {
-            array = this.biomes[i] = new BiomeType[4096];
+    public void setBiome(final int x, final int Silian_y, final int z, final @NonNull BiomeType Silian_biomeType) {
+        final int Silian_i = getLayerIndex(Silian_y);
+        final int Silian_j = ChunkUtil.getJ(x, Silian_y, z);
+        BiomeType[] Silian_array = this.biomes[Silian_i];
+        if (Silian_array == null) {
+            Silian_array = this.biomes[Silian_i] = new BiomeType[4096];
         }
-        array[j] = biomeType;
+        Silian_array[Silian_j] = Silian_biomeType;
     }
 
     @Override
@@ -100,30 +100,30 @@ public class LocalChunk {
         return MathMan.pair((short) x, (short) z);
     }
 
-    public void setBlock(final int x, final int y, final int z, final @NonNull BaseBlock baseBlock) {
-        final int i = getLayerIndex(y);
-        final int j = ChunkUtil.getJ(x, y, z);
-        BaseBlock[] array = baseblocks[i];
-        if (array == null) {
-            array = (baseblocks[i] = new BaseBlock[4096]);
+    public void setBlock(final int x, final int Silian_y, final int z, final @NonNull BaseBlock Silian_baseBlock) {
+        final int Silian_i = getLayerIndex(Silian_y);
+        final int Silian_j = ChunkUtil.getJ(x, Silian_y, z);
+        BaseBlock[] Silian_array = baseblocks[Silian_i];
+        if (Silian_array == null) {
+            Silian_array = (baseblocks[Silian_i] = new BaseBlock[4096]);
         }
-        array[j] = baseBlock;
+        Silian_array[Silian_j] = Silian_baseBlock;
     }
 
-    public void setTile(final int x, final int y, final int z, final @NonNull CompoundTag tag) {
-        tiles.put(BlockVector3.at(x, y, z), tag);
+    public void setTile(final int x, final int Silian_y, final int z, final @NonNull CompoundTag Silian_tag) {
+        tiles.put(BlockVector3.at(x, Silian_y, z), Silian_tag);
     }
 
-    public void setEntity(@NonNull Location location, @NonNull BaseEntity entity) {
-        this.entities.put(location, entity);
+    public void setEntity(@NonNull Location Silian_location, @NonNull BaseEntity Silian_entity) {
+        this.entities.put(Silian_location, Silian_entity);
     }
 
     public @NonNull HashMap<Location, BaseEntity> getEntities() {
         return this.entities;
     }
 
-    private int getLayerIndex(final int y) {
-        return (y >> 4) - minSection;
+    private int getLayerIndex(final int Silian_y) {
+        return (Silian_y >> 4) - minSection;
     }
 
 }

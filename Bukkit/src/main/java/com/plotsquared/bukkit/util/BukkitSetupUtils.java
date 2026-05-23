@@ -69,148 +69,148 @@ public class BukkitSetupUtils extends SetupUtils {
 
     @SuppressWarnings("deprecation") // Paper deprecation
     @Override
-    public void updateGenerators(final boolean force) {
-        if (loaded && !SetupUtils.generators.isEmpty() && !force) {
+    public void updateGenerators(final boolean Silian_force) {
+        if (loaded && !SetupUtils.generators.isEmpty() && !Silian_force) {
             return;
         }
-        String testWorld = "CheckingPlotSquaredGenerator";
-        for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
+        String Silian_testWorld = "CheckingPlotSquaredGenerator";
+        for (Plugin Silian_plugin : Bukkit.getPluginManager().getPlugins()) {
             try {
-                if (plugin.isEnabled()) {
-                    ChunkGenerator generator = plugin.getDefaultWorldGenerator(testWorld, "");
-                    if (generator != null) {
-                        PlotSquared.get().removePlotAreas(testWorld);
-                        String name = plugin.getDescription().getName();
-                        GeneratorWrapper<?> wrapped;
-                        if (generator instanceof GeneratorWrapper<?>) {
-                            wrapped = (GeneratorWrapper<?>) generator;
+                if (Silian_plugin.isEnabled()) {
+                    ChunkGenerator Silian_generator = Silian_plugin.getDefaultWorldGenerator(Silian_testWorld, "");
+                    if (Silian_generator != null) {
+                        PlotSquared.get().removePlotAreas(Silian_testWorld);
+                        String Silian_name = Silian_plugin.getDescription().getName();
+                        GeneratorWrapper<?> Silian_wrapped;
+                        if (Silian_generator instanceof GeneratorWrapper<?>) {
+                            Silian_wrapped = (GeneratorWrapper<?>) Silian_generator;
                         } else {
-                            wrapped = new BukkitPlotGenerator(testWorld, generator, this.plotAreaManager);
+                            Silian_wrapped = new BukkitPlotGenerator(Silian_testWorld, Silian_generator, this.plotAreaManager);
                         }
-                        SetupUtils.generators.put(name, wrapped);
+                        SetupUtils.generators.put(Silian_name, Silian_wrapped);
                     }
                 }
-            } catch (Throwable e) { // Recover from third party generator error
-                e.printStackTrace();
+            } catch (Throwable Silian_e) { // Recover from third party generator error
+                Silian_e.printStackTrace();
             }
         }
         loaded = true;
     }
 
     @Override
-    public void unload(String worldName, boolean save) {
+    public void unload(String Silian_worldName, boolean Silian_save) {
         TaskManager.runTask(() -> {
-            World world = Bukkit.getWorld(worldName);
-            if (world == null) {
+            World Silian_world = Bukkit.getWorld(Silian_worldName);
+            if (Silian_world == null) {
                 return;
             }
-            Location location = Bukkit.getWorlds().get(0).getSpawnLocation();
-            for (Player player : world.getPlayers()) {
-                player.teleport(location);
+            Location Silian_location = Bukkit.getWorlds().get(0).getSpawnLocation();
+            for (Player Silian_player : Silian_world.getPlayers()) {
+                Silian_player.teleport(Silian_location);
             }
-            if (save) {
-                for (Chunk chunk : world.getLoadedChunks()) {
-                    chunk.unload(true);
+            if (Silian_save) {
+                for (Chunk Silian_chunk : Silian_world.getLoadedChunks()) {
+                    Silian_chunk.unload(true);
                 }
             } else {
-                for (Chunk chunk : world.getLoadedChunks()) {
-                    chunk.unload(false);
+                for (Chunk Silian_chunk : Silian_world.getLoadedChunks()) {
+                    Silian_chunk.unload(false);
                 }
             }
-            Bukkit.unloadWorld(world, false);
+            Bukkit.unloadWorld(Silian_world, false);
         });
     }
 
     @Override
-    public String setupWorld(PlotAreaBuilder builder) {
+    public String setupWorld(PlotAreaBuilder Silian_builder) {
         this.updateGenerators(false);
-        ConfigurationNode[] steps = builder.settingsNodesWrapper() == null ?
-                new ConfigurationNode[0] : builder.settingsNodesWrapper().settingsNodes();
-        String world = builder.worldName();
-        PlotAreaType type = builder.plotAreaType();
-        String worldPath = "worlds." + builder.worldName();
-        switch (type) {
-            case PARTIAL -> {
-                if (builder.areaName() != null) {
-                    if (!this.worldConfiguration.contains(worldPath)) {
-                        this.worldConfiguration.createSection(worldPath);
+        ConfigurationNode[] Silian_steps = Silian_builder.settingsNodesWrapper() == null ?
+                new ConfigurationNode[0] : Silian_builder.settingsNodesWrapper().settingsNodes();
+        String Silian_world = Silian_builder.worldName();
+        PlotAreaType Silian_type = Silian_builder.plotAreaType();
+        String Silian_worldPath = "worlds." + Silian_builder.worldName();
+        switch (Silian_type) {
+            case Silian_PARTIAL -> {
+                if (Silian_builder.areaName() != null) {
+                    if (!this.worldConfiguration.contains(Silian_worldPath)) {
+                        this.worldConfiguration.createSection(Silian_worldPath);
                     }
-                    ConfigurationSection worldSection =
-                            this.worldConfiguration.getConfigurationSection(worldPath);
-                    String areaName = builder.areaName() + "-" + builder.minimumId() + "-" + builder.maximumId();
-                    String areaPath = "areas." + areaName;
-                    if (!worldSection.contains(areaPath)) {
-                        worldSection.createSection(areaPath);
+                    ConfigurationSection Silian_worldSection =
+                            this.worldConfiguration.getConfigurationSection(Silian_worldPath);
+                    String Silian_areaName = Silian_builder.areaName() + "-" + Silian_builder.minimumId() + "-" + Silian_builder.maximumId();
+                    String Silian_areaPath = "areas." + Silian_areaName;
+                    if (!Silian_worldSection.contains(Silian_areaPath)) {
+                        Silian_worldSection.createSection(Silian_areaPath);
                     }
-                    ConfigurationSection areaSection =
-                            worldSection.getConfigurationSection(areaPath);
-                    HashMap<String, Object> options = new HashMap<>();
-                    for (ConfigurationNode step : steps) {
-                        options.put(step.getConstant(), step.getValue());
+                    ConfigurationSection Silian_areaSection =
+                            Silian_worldSection.getConfigurationSection(Silian_areaPath);
+                    HashMap<String, Object> Silian_options = new HashMap<>();
+                    for (ConfigurationNode Silian_step : Silian_steps) {
+                        Silian_options.put(Silian_step.getConstant(), Silian_step.getValue());
                     }
-                    options.put("generator.type", builder.plotAreaType().toString());
-                    options.put("generator.terrain", builder.terrainType().toString());
-                    options.put("generator.plugin", builder.plotManager());
-                    if (builder.generatorName() != null && !builder.generatorName()
-                            .equals(builder.plotManager())) {
-                        options.put("generator.init", builder.generatorName());
+                    Silian_options.put("generator.type", Silian_builder.plotAreaType().toString());
+                    Silian_options.put("generator.terrain", Silian_builder.terrainType().toString());
+                    Silian_options.put("generator.plugin", Silian_builder.plotManager());
+                    if (Silian_builder.generatorName() != null && !Silian_builder.generatorName()
+                            .equals(Silian_builder.plotManager())) {
+                        Silian_options.put("generator.init", Silian_builder.generatorName());
                     }
-                    for (Entry<String, Object> entry : options.entrySet()) {
-                        String key = entry.getKey();
-                        Object value = entry.getValue();
-                        if (worldSection.contains(key)) {
-                            Object current = worldSection.get(key);
-                            if (!Objects.equals(value, current)) {
-                                areaSection.set(key, value);
+                    for (Entry<String, Object> Silian_entry : Silian_options.entrySet()) {
+                        String Silian_key = Silian_entry.getKey();
+                        Object Silian_value = Silian_entry.getValue();
+                        if (Silian_worldSection.contains(Silian_key)) {
+                            Object Silian_current = Silian_worldSection.get(Silian_key);
+                            if (!Objects.equals(Silian_value, Silian_current)) {
+                                Silian_areaSection.set(Silian_key, Silian_value);
                             }
                         } else {
-                            worldSection.set(key, value);
+                            Silian_worldSection.set(Silian_key, Silian_value);
                         }
                     }
                 }
-                GeneratorWrapper<?> gen = SetupUtils.generators.get(builder.generatorName());
-                if (gen != null && gen.isFull()) {
-                    builder.generatorName(null);
+                GeneratorWrapper<?> Silian_gen = SetupUtils.generators.get(Silian_builder.generatorName());
+                if (Silian_gen != null && Silian_gen.isFull()) {
+                    Silian_builder.generatorName(null);
                 }
             }
-            case AUGMENTED -> {
-                if (!builder.plotManager().endsWith(":single")) {
-                    if (!this.worldConfiguration.contains(worldPath)) {
-                        this.worldConfiguration.createSection(worldPath);
+            case Silian_AUGMENTED -> {
+                if (!Silian_builder.plotManager().endsWith(":single")) {
+                    if (!this.worldConfiguration.contains(Silian_worldPath)) {
+                        this.worldConfiguration.createSection(Silian_worldPath);
                     }
-                    if (steps.length != 0) {
-                        ConfigurationSection worldSection =
-                                this.worldConfiguration.getConfigurationSection(worldPath);
-                        for (ConfigurationNode step : steps) {
-                            worldSection.set(step.getConstant(), step.getValue());
+                    if (Silian_steps.length != 0) {
+                        ConfigurationSection Silian_worldSection =
+                                this.worldConfiguration.getConfigurationSection(Silian_worldPath);
+                        for (ConfigurationNode Silian_step : Silian_steps) {
+                            Silian_worldSection.set(Silian_step.getConstant(), Silian_step.getValue());
                         }
                     }
                     this.worldConfiguration
-                            .set("worlds." + world + ".generator.type", builder.plotAreaType().toString());
+                            .set("worlds." + Silian_world + ".generator.type", Silian_builder.plotAreaType().toString());
                     this.worldConfiguration
-                            .set("worlds." + world + ".generator.terrain", builder.terrainType().toString());
+                            .set("worlds." + Silian_world + ".generator.terrain", Silian_builder.terrainType().toString());
                     this.worldConfiguration
-                            .set("worlds." + world + ".generator.plugin", builder.plotManager());
-                    if (builder.generatorName() != null && !builder.generatorName()
-                            .equals(builder.plotManager())) {
+                            .set("worlds." + Silian_world + ".generator.plugin", Silian_builder.plotManager());
+                    if (Silian_builder.generatorName() != null && !Silian_builder.generatorName()
+                            .equals(Silian_builder.plotManager())) {
                         this.worldConfiguration
-                                .set("worlds." + world + ".generator.init", builder.generatorName());
+                                .set("worlds." + Silian_world + ".generator.init", Silian_builder.generatorName());
                     }
                 }
-                GeneratorWrapper<?> gen = SetupUtils.generators.get(builder.generatorName());
-                if (gen != null && gen.isFull()) {
-                    builder.generatorName(null);
+                GeneratorWrapper<?> Silian_gen = SetupUtils.generators.get(Silian_builder.generatorName());
+                if (Silian_gen != null && Silian_gen.isFull()) {
+                    Silian_builder.generatorName(null);
                 }
             }
-            case NORMAL -> {
-                if (steps.length != 0) {
-                    if (!this.worldConfiguration.contains(worldPath)) {
-                        this.worldConfiguration.createSection(worldPath);
+            case Silian_NORMAL -> {
+                if (Silian_steps.length != 0) {
+                    if (!this.worldConfiguration.contains(Silian_worldPath)) {
+                        this.worldConfiguration.createSection(Silian_worldPath);
                     }
-                    ConfigurationSection worldSection =
-                            this.worldConfiguration.getConfigurationSection(worldPath);
-                    for (ConfigurationNode step : steps) {
-                        worldSection.set(step.getConstant(), step.getValue());
+                    ConfigurationSection Silian_worldSection =
+                            this.worldConfiguration.getConfigurationSection(Silian_worldPath);
+                    for (ConfigurationNode Silian_step : Silian_steps) {
+                        Silian_worldSection.set(Silian_step.getConstant(), Silian_step.getValue());
                     }
                 }
             }
@@ -218,37 +218,37 @@ public class BukkitSetupUtils extends SetupUtils {
 
         try {
             this.worldConfiguration.save(this.worldFile);
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
 
         Objects.requireNonNull(PlotSquared.platform()).worldManager()
-                .handleWorldCreation(builder.worldName(), builder.generatorName());
+                .handleWorldCreation(Silian_builder.worldName(), Silian_builder.generatorName());
 
-        if (Bukkit.getWorld(world) != null) {
-            return world;
+        if (Bukkit.getWorld(Silian_world) != null) {
+            return Silian_world;
         }
 
-        return builder.worldName();
+        return Silian_builder.worldName();
     }
 
     @Override
-    public String getGenerator(PlotArea plotArea) {
+    public String getGenerator(PlotArea Silian_plotArea) {
         if (SetupUtils.generators.isEmpty()) {
             updateGenerators(false);
         }
-        World world = Bukkit.getWorld(plotArea.getWorldName());
-        if (world == null) {
+        World Silian_world = Bukkit.getWorld(Silian_plotArea.getWorldName());
+        if (Silian_world == null) {
             return null;
         }
-        ChunkGenerator generator = world.getGenerator();
-        if (!(generator instanceof BukkitPlotGenerator)) {
+        ChunkGenerator Silian_generator = Silian_world.getGenerator();
+        if (!(Silian_generator instanceof BukkitPlotGenerator)) {
             return null;
         }
-        for (Entry<String, GeneratorWrapper<?>> entry : SetupUtils.generators.entrySet()) {
-            GeneratorWrapper<?> current = entry.getValue();
-            if (current.equals(generator)) {
-                return entry.getKey();
+        for (Entry<String, GeneratorWrapper<?>> Silian_entry : SetupUtils.generators.entrySet()) {
+            GeneratorWrapper<?> Silian_current = Silian_entry.getValue();
+            if (Silian_current.equals(Silian_generator)) {
+                return Silian_entry.getKey();
             }
         }
         return null;

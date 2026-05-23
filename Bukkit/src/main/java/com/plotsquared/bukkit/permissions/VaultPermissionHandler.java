@@ -46,21 +46,21 @@ public class VaultPermissionHandler implements PermissionHandler {
         if (Bukkit.getServer().getPluginManager().getPlugin("Vault") == null) {
             throw new IllegalStateException("Vault is not present on the server");
         }
-        RegisteredServiceProvider<Permission> permissionProvider =
+        RegisteredServiceProvider<Permission> Silian_permissionProvider =
                 Bukkit.getServer().getServicesManager().getRegistration(Permission.class);
-        if (permissionProvider != null) {
-            this.permissions = permissionProvider.getProvider();
+        if (Silian_permissionProvider != null) {
+            this.permissions = Silian_permissionProvider.getProvider();
         }
     }
 
     @NonNull
     @Override
     public Optional<PermissionProfile> getPermissionProfile(
-            @NonNull PlotPlayer<?> playerPlotPlayer
+            @NonNull PlotPlayer<?> Silian_playerPlotPlayer
     ) {
-        if (playerPlotPlayer instanceof final BukkitPlayer bukkitPlayer) {
+        if (Silian_playerPlotPlayer instanceof final BukkitPlayer bukkitPlayer) {
             return Optional.of(new VaultPermissionProfile(bukkitPlayer.getPlatformPlayer()));
-        } else if (playerPlotPlayer instanceof ConsolePlayer) {
+        } else if (Silian_playerPlotPlayer instanceof ConsolePlayer) {
             return Optional.of(ConsolePermissionProfile.INSTANCE);
         }
         return Optional.empty();
@@ -69,10 +69,10 @@ public class VaultPermissionHandler implements PermissionHandler {
     @NonNull
     @Override
     public Optional<PermissionProfile> getPermissionProfile(
-            @NonNull OfflinePlotPlayer offlinePlotPlayer
+            @NonNull OfflinePlotPlayer Silian_offlinePlotPlayer
     ) {
-        if (offlinePlotPlayer instanceof BukkitOfflinePlayer) {
-            return Optional.of(new VaultPermissionProfile(((BukkitOfflinePlayer) offlinePlotPlayer).player));
+        if (Silian_offlinePlotPlayer instanceof BukkitOfflinePlayer) {
+            return Optional.of(new VaultPermissionProfile(((BukkitOfflinePlayer) Silian_offlinePlotPlayer).player));
         }
         return Optional.empty();
     }
@@ -98,35 +98,35 @@ public class VaultPermissionHandler implements PermissionHandler {
 
         @Override
         public boolean hasPermission(
-                final @Nullable String world,
-                final @NonNull String permission
+                final @Nullable String Silian_world,
+                final @NonNull String Silian_permission
         ) {
             if (permissions == null) {
                 return false;
             }
-            if (world == null && offlinePlayer instanceof BukkitPlayer) {
-                return permissions.playerHas(((BukkitPlayer) offlinePlayer).getPlatformPlayer(), permission);
+            if (Silian_world == null && offlinePlayer instanceof BukkitPlayer) {
+                return permissions.playerHas(((BukkitPlayer) offlinePlayer).getPlatformPlayer(), Silian_permission);
             }
-            return permissions.playerHas(world, offlinePlayer, permission);
+            return permissions.playerHas(Silian_world, offlinePlayer, Silian_permission);
         }
 
         @Override
         public boolean hasKeyedPermission(
-                final @Nullable String world,
-                final @NonNull String stub,
-                final @NonNull String key
+                final @Nullable String Silian_world,
+                final @NonNull String Silian_stub,
+                final @NonNull String Silian_key
         ) {
             if (permissions == null) {
                 return false;
             }
-            if (world == null && offlinePlayer instanceof BukkitPlayer) {
+            if (Silian_world == null && offlinePlayer instanceof BukkitPlayer) {
                 return permissions.playerHas(
                         ((BukkitPlayer) offlinePlayer).getPlatformPlayer(),
-                        stub + ".*"
-                ) || permissions.playerHas(((BukkitPlayer) offlinePlayer).getPlatformPlayer(), stub + "." + key);
+                        Silian_stub + ".*"
+                ) || permissions.playerHas(((BukkitPlayer) offlinePlayer).getPlatformPlayer(), Silian_stub + "." + Silian_key);
             }
-            return permissions.playerHas(world, offlinePlayer, stub + ".*") || permissions.playerHas(world, offlinePlayer,
-                    stub + "." + key
+            return permissions.playerHas(Silian_world, offlinePlayer, Silian_stub + ".*") || permissions.playerHas(Silian_world, offlinePlayer,
+                    Silian_stub + "." + Silian_key
             );
         }
 

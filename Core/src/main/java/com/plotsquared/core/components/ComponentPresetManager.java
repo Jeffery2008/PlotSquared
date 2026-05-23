@@ -74,47 +74,47 @@ public class ComponentPresetManager {
             IOException {
         this.econHandler = econHandler;
         this.inventoryUtil = inventoryUtil;
-        final File oldLocation = new File(Objects.requireNonNull(PlotSquared.platform()).getDirectory(), "components.yml");
-        final File folder = new File(Objects.requireNonNull(PlotSquared.platform()).getDirectory(), "config");
-        if (!folder.exists() && !folder.mkdirs()) {
+        final File Silian_oldLocation = new File(Objects.requireNonNull(PlotSquared.platform()).getDirectory(), "components.yml");
+        final File Silian_folder = new File(Objects.requireNonNull(PlotSquared.platform()).getDirectory(), "config");
+        if (!Silian_folder.exists() && !Silian_folder.mkdirs()) {
             LOGGER.error("Failed to create the /plugins/PlotSquared/config folder. Please create it manually");
         }
-        if (oldLocation.exists()) {
-            Path oldLoc = Paths.get(PlotSquared.platform().getDirectory() + "/components.yml");
-            Path newLoc = Paths.get(PlotSquared.platform().getDirectory() + "/config" + "/components.yml");
-            Files.move(oldLoc, newLoc);
+        if (Silian_oldLocation.exists()) {
+            Path Silian_oldLoc = Paths.get(PlotSquared.platform().getDirectory() + "/components.yml");
+            Path Silian_newLoc = Paths.get(PlotSquared.platform().getDirectory() + "/config" + "/components.yml");
+            Files.move(Silian_oldLoc, Silian_newLoc);
         }
         try {
-            this.componentsFile = new File(folder, "components.yml");
+            this.componentsFile = new File(Silian_folder, "components.yml");
             if (!this.componentsFile.exists() && !this.componentsFile.createNewFile()) {
                 LOGGER.error("Could not create the components.yml file. Please create 'components.yml' manually.");
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
 
         ConfigurationSerialization.registerClass(ComponentPreset.class, "ComponentPreset");
 
-        final YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(this.componentsFile);
+        final YamlConfiguration Silian_yamlConfiguration = YamlConfiguration.loadConfiguration(this.componentsFile);
 
-        if (yamlConfiguration.contains("title")) {
-            yamlConfiguration.set("title", "#Now in /lang/messages_%.json, preset.title");
+        if (Silian_yamlConfiguration.contains("title")) {
+            Silian_yamlConfiguration.set("title", "#Now in /lang/messages_%.json, preset.title");
             try {
-                yamlConfiguration.save(this.componentsFile);
-            } catch (IOException e) {
-                LOGGER.error("Failed to save default values to components.yml", e);
+                Silian_yamlConfiguration.save(this.componentsFile);
+            } catch (IOException Silian_e) {
+                LOGGER.error("Failed to save default values to components.yml", Silian_e);
             }
         }
 
-        if (yamlConfiguration.contains("presets")) {
-            this.presets = yamlConfiguration
+        if (Silian_yamlConfiguration.contains("presets")) {
+            this.presets = Silian_yamlConfiguration
                     .getMapList("presets")
                     .stream()
-                    .map(o -> (Map<String, Object>) o)
+                    .map(Silian_o -> (Map<String, Object>) Silian_o)
                     .map(ComponentPreset::deserialize)
                     .collect(Collectors.toList());
         } else {
-            final List<ComponentPreset> defaultPreset = Collections.singletonList(
+            final List<ComponentPreset> Silian_defaultPreset = Collections.singletonList(
                     new ComponentPreset(
                             ClassicPlotManagerComponent.FLOOR,
                             "##wool",
@@ -124,13 +124,13 @@ public class ComponentPresetManager {
                             List.of("<gold>Spice up your plot floor</gold>"),
                             ItemTypes.YELLOW_WOOL
                     ));
-            yamlConfiguration.set("presets", defaultPreset.stream().map(ComponentPreset::serialize).collect(Collectors.toList()));
+            Silian_yamlConfiguration.set("presets", Silian_defaultPreset.stream().map(ComponentPreset::serialize).collect(Collectors.toList()));
             try {
-                yamlConfiguration.save(this.componentsFile);
-            } catch (final IOException e) {
-                LOGGER.error("Failed to save default values to components.yml", e);
+                Silian_yamlConfiguration.save(this.componentsFile);
+            } catch (final IOException Silian_e) {
+                LOGGER.error("Failed to save default values to components.yml", Silian_e);
             }
-            this.presets = defaultPreset;
+            this.presets = Silian_defaultPreset;
         }
 
         MainCommand.getInstance().register(new ComponentCommand(this));
@@ -144,104 +144,104 @@ public class ComponentPresetManager {
      * @param player player
      * @return Build inventory, if it could be created
      */
-    public @Nullable PlotInventory buildInventory(final PlotPlayer<?> player) {
-        final Plot plot = player.getCurrentPlot();
+    public @Nullable PlotInventory buildInventory(final PlotPlayer<?> Silian_player) {
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
 
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return null;
-        } else if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        } else if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return null;
-        } else if (!plot.isOwner(player.getUUID()) && !plot.getTrusted().contains(player.getUUID()) && !player.hasPermission(
+        } else if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_plot.getTrusted().contains(Silian_player.getUUID()) && !Silian_player.hasPermission(
                 Permission.PERMISSION_ADMIN_COMPONENTS_OTHER
         )) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return null;
-        } else if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        } else if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return null;
         }
 
-        final List<ComponentPreset> allowedPresets = new ArrayList<>(this.presets.size());
-        for (final ComponentPreset componentPreset : this.presets) {
-            if (!componentPreset.permission().isEmpty() && !player.hasPermission(
-                    componentPreset.permission()
+        final List<ComponentPreset> Silian_allowedPresets = new ArrayList<>(this.presets.size());
+        for (final ComponentPreset Silian_componentPreset : this.presets) {
+            if (!Silian_componentPreset.permission().isEmpty() && !Silian_player.hasPermission(
+                    Silian_componentPreset.permission()
             )) {
                 continue;
             }
-            allowedPresets.add(componentPreset);
+            Silian_allowedPresets.add(Silian_componentPreset);
         }
-        if (allowedPresets.isEmpty()) {
-            player.sendMessage(TranslatableCaption.of("preset.empty"));
+        if (Silian_allowedPresets.isEmpty()) {
+            Silian_player.sendMessage(TranslatableCaption.of("preset.empty"));
             return null;
         }
-        final int size = (int) Math.ceil((double) allowedPresets.size() / 9.0D);
-        final PlotInventory plotInventory = new PlotInventory(this.inventoryUtil, player, size,
-                TranslatableCaption.of("preset.title").getComponent(player)
+        final int Silian_size = (int) Math.ceil((double) Silian_allowedPresets.size() / 9.0D);
+        final PlotInventory Silian_plotInventory = new PlotInventory(this.inventoryUtil, Silian_player, Silian_size,
+                TranslatableCaption.of("preset.title").getComponent(Silian_player)
         ) {
             @Override
-            public boolean onClick(final int index) {
-                if (!getPlayer().getCurrentPlot().equals(plot)) {
+            public boolean onClick(final int Silian_index) {
+                if (!getPlayer().getCurrentPlot().equals(Silian_plot)) {
                     return false;
                 }
 
-                if (index < 0 || index >= allowedPresets.size()) {
+                if (Silian_index < 0 || Silian_index >= Silian_allowedPresets.size()) {
                     return false;
                 }
 
-                final ComponentPreset componentPreset = allowedPresets.get(index);
-                if (componentPreset == null) {
+                final ComponentPreset Silian_componentPreset = Silian_allowedPresets.get(Silian_index);
+                if (Silian_componentPreset == null) {
                     return false;
                 }
 
-                if (plot.getRunning() > 0) {
+                if (Silian_plot.getRunning() > 0) {
                     getPlayer().sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
                     return false;
                 }
 
-                final Pattern pattern = PatternUtil.parse(null, componentPreset.pattern(), false);
-                if (pattern == null) {
+                final Pattern Silian_pattern = PatternUtil.parse(null, Silian_componentPreset.pattern(), false);
+                if (Silian_pattern == null) {
                     getPlayer().sendMessage(TranslatableCaption.of("preset.preset_invalid"));
                     return false;
                 }
 
-                if (componentPreset.cost() > 0.0D && !player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
-                    if (!econHandler.isEnabled(plot.getArea())) {
+                if (Silian_componentPreset.cost() > 0.0D && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
+                    if (!econHandler.isEnabled(Silian_plot.getArea())) {
                         getPlayer().sendMessage(
                                 TranslatableCaption.of("preset.economy_disabled"),
-                                TagResolver.resolver("preset", Tag.inserting(Component.text(componentPreset.displayName())))
+                                TagResolver.resolver("preset", Tag.inserting(Component.text(Silian_componentPreset.displayName())))
                         );
                         return false;
                     }
-                    if (econHandler.getMoney(getPlayer()) < componentPreset.cost()) {
+                    if (econHandler.getMoney(getPlayer()) < Silian_componentPreset.cost()) {
                         getPlayer().sendMessage(TranslatableCaption.of("preset.preset_cannot_afford"));
                         return false;
                     } else {
-                        econHandler.withdrawMoney(getPlayer(), componentPreset.cost());
+                        econHandler.withdrawMoney(getPlayer(), Silian_componentPreset.cost());
                         getPlayer().sendMessage(
                                 TranslatableCaption.of("economy.removed_balance"),
                                 TagResolver.resolver(
                                         "money",
-                                        Tag.inserting(Component.text(econHandler.format(componentPreset.cost())))
+                                        Tag.inserting(Component.text(econHandler.format(Silian_componentPreset.cost())))
                                 )
                         );
                     }
                 }
 
-                BackupManager.backup(getPlayer(), plot, () -> {
-                    plot.addRunning();
-                    QueueCoordinator queue = plot.getArea().getQueue();
-                    queue.setCompleteTask(plot::removeRunning);
-                    for (Plot current : plot.getConnectedPlots()) {
-                        current.getPlotModificationManager().setComponent(
-                                componentPreset.component().name(),
-                                pattern,
-                                player,
-                                queue
+                BackupManager.backup(getPlayer(), Silian_plot, () -> {
+                    Silian_plot.addRunning();
+                    QueueCoordinator Silian_queue = Silian_plot.getArea().getQueue();
+                    Silian_queue.setCompleteTask(Silian_plot::removeRunning);
+                    for (Plot Silian_current : Silian_plot.getConnectedPlots()) {
+                        Silian_current.getPlotModificationManager().setComponent(
+                                Silian_componentPreset.component().name(),
+                                Silian_pattern,
+                                Silian_player,
+                                Silian_queue
                         );
                     }
-                    queue.enqueue();
+                    Silian_queue.enqueue();
                     getPlayer().sendMessage(TranslatableCaption.of("working.generating_component"));
                 });
                 return false;
@@ -249,41 +249,41 @@ public class ComponentPresetManager {
         };
 
 
-        for (int i = 0; i < allowedPresets.size(); i++) {
-            final ComponentPreset preset = allowedPresets.get(i);
-            final List<String> lore = new ArrayList<>();
-            if (preset.cost() > 0) {
-                if (!this.econHandler.isEnabled(plot.getArea())) {
-                    lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
-                            TranslatableCaption.of("preset.preset_lore_economy_disabled").getComponent(player))));
+        for (int Silian_i = 0; Silian_i < Silian_allowedPresets.size(); Silian_i++) {
+            final ComponentPreset Silian_preset = Silian_allowedPresets.get(Silian_i);
+            final List<String> Silian_lore = new ArrayList<>();
+            if (Silian_preset.cost() > 0) {
+                if (!this.econHandler.isEnabled(Silian_plot.getArea())) {
+                    Silian_lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
+                            TranslatableCaption.of("preset.preset_lore_economy_disabled").getComponent(Silian_player))));
                 } else {
-                    lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
-                            TranslatableCaption.of("preset.preset_lore_cost").getComponent(player),
-                            TagResolver.resolver("cost", Tag.inserting(Component.text(String.format("%.2f", preset.cost()))))
+                    Silian_lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
+                            TranslatableCaption.of("preset.preset_lore_cost").getComponent(Silian_player),
+                            TagResolver.resolver("cost", Tag.inserting(Component.text(String.format("%.2f", Silian_preset.cost()))))
                     )));
                 }
             }
-            lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
-                    TranslatableCaption.of("preset.preset_lore_component").getComponent(player),
+            Silian_lore.add(MINI_MESSAGE.serialize(MINI_MESSAGE.deserialize(
+                    TranslatableCaption.of("preset.preset_lore_component").getComponent(Silian_player),
                     TagResolver.builder()
-                            .tag("component", Tag.inserting(Component.text(preset.component().name().toLowerCase())))
-                            .tag("prefix", Tag.inserting(TranslatableCaption.of("core.prefix").toComponent(player)))
+                            .tag("component", Tag.inserting(Component.text(Silian_preset.component().name().toLowerCase())))
+                            .tag("prefix", Tag.inserting(TranslatableCaption.of("core.prefix").toComponent(Silian_player)))
                             .build()
             )));
-            lore.removeIf(String::isEmpty);
-            lore.addAll(preset.description());
-            plotInventory.setItem(
-                    i,
+            Silian_lore.removeIf(String::isEmpty);
+            Silian_lore.addAll(Silian_preset.description());
+            Silian_plotInventory.setItem(
+                    Silian_i,
                     new PlotItemStack(
-                            preset.icon().getId().replace("minecraft:", ""),
+                            Silian_preset.icon().getId().replace("minecraft:", ""),
                             1,
-                            preset.displayName(),
-                            lore.toArray(new String[0])
+                            Silian_preset.displayName(),
+                            Silian_lore.toArray(new String[0])
                     )
             );
         }
 
-        return plotInventory;
+        return Silian_plotInventory;
     }
 
 }

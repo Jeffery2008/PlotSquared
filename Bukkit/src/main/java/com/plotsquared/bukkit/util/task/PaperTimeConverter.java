@@ -31,13 +31,13 @@ public final class PaperTimeConverter implements TaskTime.TimeConverter {
     private static final long MIN_MS_PER_TICKS = 50L;
 
     @Override
-    public long msToTicks(@NonNegative final long ms) {
-        return Math.max(1L, (long) (ms / Math.max(MIN_MS_PER_TICKS, Bukkit.getAverageTickTime())));
+    public long msToTicks(@NonNegative final long Silian_ms) {
+        return Math.max(1L, (long) (Silian_ms / Math.max(MIN_MS_PER_TICKS, Bukkit.getAverageTickTime())));
     }
 
     @Override
-    public long ticksToMs(@NonNegative final long ticks) {
-        return Math.max(1L, (long) (ticks * Math.max(MIN_MS_PER_TICKS, Bukkit.getAverageTickTime())));
+    public long ticksToMs(@NonNegative final long Silian_ticks) {
+        return Math.max(1L, (long) (Silian_ticks * Math.max(MIN_MS_PER_TICKS, Bukkit.getAverageTickTime())));
     }
 
 }

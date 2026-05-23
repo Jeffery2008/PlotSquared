@@ -44,28 +44,28 @@ public class MVdWPlaceholders {
     ) {
         this.plugin = plugin;
         this.registry = registry;
-        for (final Placeholder placeholder : registry.getPlaceholders()) {
-            this.addPlaceholder(placeholder);
+        for (final Placeholder Silian_placeholder : registry.getPlaceholders()) {
+            this.addPlaceholder(Silian_placeholder);
         }
         PlotSquared.get().getEventDispatcher().registerListener(this);
     }
 
     @Subscribe
-    public void onNewPlaceholder(final PlaceholderRegistry.@NonNull PlaceholderAddedEvent event) {
-        this.addPlaceholder(event.placeholder());
+    public void onNewPlaceholder(final PlaceholderRegistry.@NonNull PlaceholderAddedEvent Silian_event) {
+        this.addPlaceholder(Silian_event.placeholder());
     }
 
-    private void addPlaceholder(final @NonNull Placeholder placeholder) {
+    private void addPlaceholder(final @NonNull Placeholder Silian_placeholder) {
         PlaceholderAPI.registerPlaceholder(
                 plugin,
-                PREFIX + String.format("%s", placeholder.getKey()),
-                placeholderReplaceEvent -> {
-                    if (!placeholderReplaceEvent.isOnline() || placeholderReplaceEvent.getPlayer() == null) {
+                PREFIX + String.format("%s", Silian_placeholder.getKey()),
+                Silian_placeholderReplaceEvent -> {
+                    if (!Silian_placeholderReplaceEvent.isOnline() || Silian_placeholderReplaceEvent.getPlayer() == null) {
                         return "";
                     }
-                    final PlotPlayer<Player> player = BukkitUtil.adapt(placeholderReplaceEvent.getPlayer());
-                    String key = placeholderReplaceEvent.getPlaceholder().substring(PREFIX.length());
-                    return registry.getPlaceholderValue(key, player);
+                    final PlotPlayer<Player> Silian_player = BukkitUtil.adapt(Silian_placeholderReplaceEvent.getPlayer());
+                    String Silian_key = Silian_placeholderReplaceEvent.getPlaceholder().substring(PREFIX.length());
+                    return registry.getPlaceholderValue(Silian_key, Silian_player);
                 }
         );
     }

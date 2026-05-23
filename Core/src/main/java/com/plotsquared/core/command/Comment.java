@@ -42,9 +42,9 @@ import java.util.Locale;
 public class Comment extends SubCommand {
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        if (args.length < 2) {
-            player.sendMessage(
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length < 2) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("comment.comment_syntax"),
                     TagResolver.builder()
                             .tag("command", Tag.inserting(Component.text("/plot comment [X;Z]")))
@@ -55,18 +55,18 @@ public class Comment extends SubCommand {
         }
 
         // Attempt to extract a plot out of the first argument
-        Plot plot = null;
-        if (!CommentManager.inboxes.containsKey(args[0].toLowerCase(Locale.ENGLISH))) {
-            plot = Plot.getPlotFromString(player, args[0], false);
+        Plot Silian_plot = null;
+        if (!CommentManager.inboxes.containsKey(Silian_args[0].toLowerCase(Locale.ENGLISH))) {
+            Silian_plot = Plot.getPlotFromString(Silian_player, Silian_args[0], false);
         }
 
-        int index;
-        if (plot == null) {
-            index = 1;
-            plot = player.getLocation().getPlotAbs();
+        int Silian_index;
+        if (Silian_plot == null) {
+            Silian_index = 1;
+            Silian_plot = Silian_player.getLocation().getPlotAbs();
         } else {
-            if (args.length < 3) {
-                player.sendMessage(
+            if (Silian_args.length < 3) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("comment.comment_syntax"),
                         TagResolver.builder()
                                 .tag("command", Tag.inserting(Component.text("/plot comment [X;Z]")))
@@ -75,12 +75,12 @@ public class Comment extends SubCommand {
                 );
                 return false;
             }
-            index = 2;
+            Silian_index = 2;
         }
 
-        CommentInbox inbox = CommentManager.inboxes.get(args[index - 1].toLowerCase());
-        if (inbox == null) {
-            player.sendMessage(
+        CommentInbox Silian_inbox = CommentManager.inboxes.get(Silian_args[Silian_index - 1].toLowerCase());
+        if (Silian_inbox == null) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("comment.comment_syntax"),
                     TagResolver.builder()
                             .tag("command", Tag.inserting(Component.text("/plot comment [X;Z]")))
@@ -90,20 +90,20 @@ public class Comment extends SubCommand {
             return false;
         }
 
-        if (!inbox.canWrite(plot, player)) {
-            player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox"));
+        if (!Silian_inbox.canWrite(Silian_plot, Silian_player)) {
+            Silian_player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox"));
             return false;
         }
 
-        String message = StringMan.join(Arrays.copyOfRange(args, index, args.length), " ");
-        PlotComment comment =
-                new PlotComment(player.getLocation().getWorldName(), plot.getId(), message,
-                        player.getName(), inbox.toString(), System.currentTimeMillis()
+        String Silian_message = StringMan.join(Arrays.copyOfRange(Silian_args, Silian_index, Silian_args.length), " ");
+        PlotComment Silian_comment =
+                new PlotComment(Silian_player.getLocation().getWorldName(), Silian_plot.getId(), Silian_message,
+                        Silian_player.getName(), Silian_inbox.toString(), System.currentTimeMillis()
                 );
-        boolean result = inbox.addComment(plot, comment);
-        if (!result) {
-            player.sendMessage(TranslatableCaption.of("comment.no_plot_inbox"));
-            player.sendMessage(
+        boolean Silian_result = Silian_inbox.addComment(Silian_plot, Silian_comment);
+        if (!Silian_result) {
+            Silian_player.sendMessage(TranslatableCaption.of("comment.no_plot_inbox"));
+            Silian_player.sendMessage(
                     TranslatableCaption.of("comment.comment_syntax"),
                     TagResolver.builder()
                             .tag("command", Tag.inserting(Component.text("/plot comment [X;Z]")))
@@ -113,13 +113,13 @@ public class Comment extends SubCommand {
             return false;
         }
 
-        for (final PlotPlayer<?> pp : PlotSquared.platform().playerManager().getPlayers()) {
-            if (pp.getAttribute("chatspy")) {
-                pp.sendMessage(StaticCaption.of("/plot comment " + StringMan.join(args, " ")));
+        for (final PlotPlayer<?> Silian_pp : PlotSquared.platform().playerManager().getPlayers()) {
+            if (Silian_pp.getAttribute("chatspy")) {
+                Silian_pp.sendMessage(StaticCaption.of("/plot comment " + StringMan.join(Silian_args, " ")));
             }
         }
 
-        player.sendMessage(TranslatableCaption.of("comment.comment_added"));
+        Silian_player.sendMessage(TranslatableCaption.of("comment.comment_added"));
         return true;
     }
 

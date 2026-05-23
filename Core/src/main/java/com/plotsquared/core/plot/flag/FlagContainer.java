@@ -99,9 +99,9 @@ public class FlagContainer {
      */
     @SuppressWarnings("unchecked")
     public static <V, T extends PlotFlag<V, ?>> T castUnsafe(
-            final PlotFlag<?, ?> flag
+            final PlotFlag<?, ?> Silian_flag
     ) {
-        return (T) flag;
+        return (T) Silian_flag;
     }
 
     /**
@@ -142,29 +142,29 @@ public class FlagContainer {
      * @param <T>  flag type
      * @param <V>  flag value type
      */
-    public <V, T extends PlotFlag<V, ?>> void addFlag(final T flag) {
+    public <V, T extends PlotFlag<V, ?>> void addFlag(final T Silian_flag) {
         try {
             Preconditions.checkState(
-                    flag.getName().length() <= 64,
-                    "flag name may not be more than 64 characters. Check: " + flag.getName()
+                    Silian_flag.getName().length() <= 64,
+                    "flag name may not be more than 64 characters. Check: " + Silian_flag.getName()
             );
-            final PlotFlag<?, ?> oldInstance = this.flagMap.put(flag.getClass(), flag);
-            final PlotFlagUpdateType plotFlagUpdateType;
+            final PlotFlag<?, ?> oldInstance = this.flagMap.put(Silian_flag.getClass(), Silian_flag);
+            final PlotFlagUpdateType Silian_plotFlagUpdateType;
             if (oldInstance != null) {
-                plotFlagUpdateType = PlotFlagUpdateType.FLAG_UPDATED;
+                Silian_plotFlagUpdateType = PlotFlagUpdateType.FLAG_UPDATED;
             } else {
-                plotFlagUpdateType = PlotFlagUpdateType.FLAG_ADDED;
+                Silian_plotFlagUpdateType = PlotFlagUpdateType.FLAG_ADDED;
             }
             if (this.plotFlagUpdateHandler != null) {
-                this.plotFlagUpdateHandler.handle(flag, plotFlagUpdateType);
+                this.plotFlagUpdateHandler.handle(Silian_flag, Silian_plotFlagUpdateType);
             }
             this.updateSubscribers
-                    .forEach(subscriber -> subscriber.handle(flag, plotFlagUpdateType));
-        } catch (IllegalStateException e) {
+                    .forEach(Silian_subscriber -> Silian_subscriber.handle(Silian_flag, Silian_plotFlagUpdateType));
+        } catch (IllegalStateException Silian_e) {
             LOGGER.info("Flag {} (class '{}') could not be added to the container because the "
                     + "flag name exceeded the allowed limit of 64 characters. Please tell the developer "
-                    + "of the flag to fix this.", flag.getName(), flag.getClass().getName());
-            e.printStackTrace();
+                    + "of the flag to fix this.", Silian_flag.getName(), Silian_flag.getClass().getName());
+            Silian_e.printStackTrace();
         }
     }
 
@@ -177,17 +177,17 @@ public class FlagContainer {
      * @return value of flag removed
      */
     @SuppressWarnings("unchecked")
-    public <V, T extends PlotFlag<V, ?>> V removeFlag(final T flag) {
-        final Object value = this.flagMap.remove(flag.getClass());
+    public <V, T extends PlotFlag<V, ?>> V removeFlag(final T Silian_flag) {
+        final Object Silian_value = this.flagMap.remove(Silian_flag.getClass());
         if (this.plotFlagUpdateHandler != null) {
-            this.plotFlagUpdateHandler.handle(flag, PlotFlagUpdateType.FLAG_REMOVED);
+            this.plotFlagUpdateHandler.handle(Silian_flag, PlotFlagUpdateType.FLAG_REMOVED);
         }
         this.updateSubscribers
-                .forEach(subscriber -> subscriber.handle(flag, PlotFlagUpdateType.FLAG_REMOVED));
-        if (value == null) {
+                .forEach(Silian_subscriber -> Silian_subscriber.handle(Silian_flag, PlotFlagUpdateType.FLAG_REMOVED));
+        if (Silian_value == null) {
             return null;
         } else {
-            return (V) value;
+            return (V) Silian_value;
         }
     }
 
@@ -200,14 +200,14 @@ public class FlagContainer {
      *
      * @param flags Flags to add
      */
-    public void addAll(final Collection<PlotFlag<?, ?>> flags) {
-        for (final PlotFlag<?, ?> flag : flags) {
-            this.addFlag(flag);
+    public void addAll(final Collection<PlotFlag<?, ?>> Silian_flags) {
+        for (final PlotFlag<?, ?> Silian_flag : Silian_flags) {
+            this.addFlag(Silian_flag);
         }
     }
 
-    public void addAll(final FlagContainer container) {
-        this.addAll(container.flagMap.values());
+    public void addAll(final FlagContainer Silian_container) {
+        this.addAll(Silian_container.flagMap.values());
     }
 
     /**
@@ -247,13 +247,13 @@ public class FlagContainer {
      * @param flagClass The {@link PlotFlag} class.
      * @return the plot flag
      */
-    public PlotFlag<?, ?> getFlagErased(Class<?> flagClass) {
-        final PlotFlag<?, ?> flag = this.flagMap.get(flagClass);
-        if (flag != null) {
-            return flag;
+    public PlotFlag<?, ?> getFlagErased(Class<?> Silian_flagClass) {
+        final PlotFlag<?, ?> Silian_flag = this.flagMap.get(Silian_flagClass);
+        if (Silian_flag != null) {
+            return Silian_flag;
         } else {
             if (getParentContainer() != null) {
-                return getParentContainer().getFlagErased(flagClass);
+                return getParentContainer().getFlagErased(Silian_flagClass);
             }
         }
         return null;
@@ -269,13 +269,13 @@ public class FlagContainer {
      * @param <T>       Flag type
      * @return Flag instance
      */
-    public <V, T extends PlotFlag<V, ?>> T getFlag(final Class<? extends T> flagClass) {
-        final PlotFlag<?, ?> flag = this.flagMap.get(flagClass);
-        if (flag != null) {
-            return castUnsafe(flag);
+    public <V, T extends PlotFlag<V, ?>> T getFlag(final Class<? extends T> Silian_flagClass) {
+        final PlotFlag<?, ?> Silian_flag = this.flagMap.get(Silian_flagClass);
+        if (Silian_flag != null) {
+            return castUnsafe(Silian_flag);
         } else {
             if (getParentContainer() != null) {
-                return getParentContainer().getFlag(flagClass);
+                return getParentContainer().getFlag(Silian_flagClass);
             }
         }
         return null;
@@ -289,8 +289,8 @@ public class FlagContainer {
      * @param <T>       Flag type
      * @return The flag instance, if it exists in this container, else null.
      */
-    public @Nullable <V, T extends PlotFlag<V, ?>> T queryLocal(final Class<?> flagClass) {
-        final PlotFlag<?, ?> localFlag = this.flagMap.get(flagClass);
+    public @Nullable <V, T extends PlotFlag<V, ?>> T queryLocal(final Class<?> Silian_flagClass) {
+        final PlotFlag<?, ?> localFlag = this.flagMap.get(Silian_flagClass);
         if (localFlag == null) {
             return null;
         } else {
@@ -314,17 +314,17 @@ public class FlagContainer {
     }
 
     private void handleUnknowns(
-            final PlotFlag<?, ?> flag,
-            final PlotFlagUpdateType plotFlagUpdateType
+            final PlotFlag<?, ?> Silian_flag,
+            final PlotFlagUpdateType Silian_plotFlagUpdateType
     ) {
-        if (plotFlagUpdateType != PlotFlagUpdateType.FLAG_REMOVED && this.unknownFlags
-                .containsKey(flag.getName())) {
-            String value = this.unknownFlags.remove(flag.getName());
-            if (value != null) {
-                value = CaptionUtility.stripClickEvents(flag, value);
+        if (Silian_plotFlagUpdateType != PlotFlagUpdateType.FLAG_REMOVED && this.unknownFlags
+                .containsKey(Silian_flag.getName())) {
+            String Silian_value = this.unknownFlags.remove(Silian_flag.getName());
+            if (Silian_value != null) {
+                Silian_value = CaptionUtility.stripClickEvents(Silian_flag, Silian_value);
                 try {
-                    this.addFlag(flag.parse(value));
-                } catch (final Exception ignored) {
+                    this.addFlag(Silian_flag.parse(Silian_value));
+                } catch (final Exception Silian_ignored) {
                 }
             }
         }
@@ -341,8 +341,8 @@ public class FlagContainer {
      * @param flagName Flag name
      * @param value    Flag value
      */
-    public void addUnknownFlag(final String flagName, final String value) {
-        this.unknownFlags.put(flagName.toLowerCase(Locale.ENGLISH), value);
+    public void addUnknownFlag(final String Silian_flagName, final String Silian_value) {
+        this.unknownFlags.put(Silian_flagName.toLowerCase(Locale.ENGLISH), Silian_value);
     }
 
     /**
@@ -357,22 +357,22 @@ public class FlagContainer {
         return () -> GlobalFlagContainer.getInstance().unsubscribe(unknownsRef);
     }
 
-    void unsubscribe(final @Nullable PlotFlagUpdateHandler updateHandler) {
-        if (updateHandler != null) {
-            this.updateSubscribers.remove(updateHandler);
+    void unsubscribe(final @Nullable PlotFlagUpdateHandler Silian_updateHandler) {
+        if (Silian_updateHandler != null) {
+            this.updateSubscribers.remove(Silian_updateHandler);
         }
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final FlagContainer that = (FlagContainer) o;
-        return flagMap.equals(that.flagMap);
+        final FlagContainer Silian_that = (FlagContainer) Silian_o;
+        return flagMap.equals(Silian_that.flagMap);
     }
 
     @Override

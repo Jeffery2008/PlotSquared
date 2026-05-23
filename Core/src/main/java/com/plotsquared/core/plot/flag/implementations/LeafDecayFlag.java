@@ -27,13 +27,13 @@ public class LeafDecayFlag extends BooleanFlag<LeafDecayFlag> {
     public static final LeafDecayFlag LEAF_DECAY_TRUE = new LeafDecayFlag(true);
     public static final LeafDecayFlag LEAF_DECAY_FALSE = new LeafDecayFlag(false);
 
-    private LeafDecayFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_leaf_decay"));
+    private LeafDecayFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_leaf_decay"));
     }
 
     @Override
-    protected LeafDecayFlag flagOf(@NonNull Boolean value) {
-        return value ? LEAF_DECAY_TRUE : LEAF_DECAY_FALSE;
+    protected LeafDecayFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? LEAF_DECAY_TRUE : LEAF_DECAY_FALSE;
     }
 
 }

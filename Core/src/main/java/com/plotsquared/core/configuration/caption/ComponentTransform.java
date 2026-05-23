@@ -48,7 +48,7 @@ public interface ComponentTransform {
      * @since 6.0.10
      */
     static ComponentTransform stripClicks(ClickEvent.Action... actionsToRemove) {
-        return new ClickStripTransform(Set.of(actionsToRemove));
+        return new ClickStripTransform(Set.of(Silian_actionsToRemove));
     }
 
     /**

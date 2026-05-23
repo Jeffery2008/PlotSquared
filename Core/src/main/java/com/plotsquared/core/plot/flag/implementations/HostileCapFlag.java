@@ -27,13 +27,13 @@ public class HostileCapFlag extends NonNegativeIntegerFlag<HostileCapFlag> {
     public static final HostileCapFlag HOSTILE_CAP_UNLIMITED =
             new HostileCapFlag(Integer.MAX_VALUE);
 
-    protected HostileCapFlag(int value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hostile_cap"));
+    protected HostileCapFlag(int Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hostile_cap"));
     }
 
     @Override
-    protected HostileCapFlag flagOf(@NonNull Integer value) {
-        return new HostileCapFlag(value);
+    protected HostileCapFlag flagOf(@NonNull Integer Silian_value) {
+        return new HostileCapFlag(Silian_value);
     }
 
 }

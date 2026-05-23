@@ -50,64 +50,64 @@ public class Unlink extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        if (!plot.isMerged()) {
-            player.sendMessage(TranslatableCaption.of("merge.unlink_impossible"));
+        if (!Silian_plot.isMerged()) {
+            Silian_player.sendMessage(TranslatableCaption.of("merge.unlink_impossible"));
             return false;
         }
-        final boolean createRoad;
-        if (args.length != 0) {
-            if (args.length != 1 || !StringMan.isEqualIgnoreCaseToAny(args[0], "true", "false")) {
-                sendUsage(player);
+        final boolean Silian_createRoad;
+        if (Silian_args.length != 0) {
+            if (Silian_args.length != 1 || !StringMan.isEqualIgnoreCaseToAny(Silian_args[0], "true", "false")) {
+                sendUsage(Silian_player);
                 return false;
             }
-            createRoad = Boolean.parseBoolean(args[0]);
+            Silian_createRoad = Boolean.parseBoolean(Silian_args[0]);
         } else {
-            createRoad = true;
+            Silian_createRoad = true;
         }
 
-        PlotUnlinkEvent event = this.eventDispatcher
-                .callUnlink(plot.getArea(), plot, createRoad, createRoad,
+        PlotUnlinkEvent Silian_event = this.eventDispatcher
+                .callUnlink(Silian_plot.getArea(), Silian_plot, Silian_createRoad, Silian_createRoad,
                         PlotUnlinkEvent.REASON.PLAYER_COMMAND
                 );
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Unlink")))
             );
             return true;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        if (!force && !plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_UNLINK)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        if (!Silian_force && !Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_UNLINK)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return true;
         }
-        Runnable runnable = () -> {
-            if (!plot.getPlotModificationManager().unlinkPlot(createRoad, createRoad)) {
-                player.sendMessage(TranslatableCaption.of("merge.unmerge_cancelled"));
+        Runnable Silian_runnable = () -> {
+            if (!Silian_plot.getPlotModificationManager().unlinkPlot(Silian_createRoad, Silian_createRoad)) {
+                Silian_player.sendMessage(TranslatableCaption.of("merge.unmerge_cancelled"));
                 return;
             }
-            player.sendMessage(TranslatableCaption.of("merge.unlink_success"));
-            eventDispatcher.callPostUnlink(plot, PlotUnlinkEvent.REASON.PLAYER_COMMAND);
+            Silian_player.sendMessage(TranslatableCaption.of("merge.unlink_success"));
+            eventDispatcher.callPostUnlink(Silian_plot, PlotUnlinkEvent.REASON.PLAYER_COMMAND);
         };
-        if (hasConfirmation(player)) {
-            CmdConfirm.addPending(player, "/plot unlink " + plot.getId(), runnable);
+        if (hasConfirmation(Silian_player)) {
+            CmdConfirm.addPending(Silian_player, "/plot unlink " + Silian_plot.getId(), Silian_runnable);
         } else {
-            TaskManager.runTask(runnable);
+            TaskManager.runTask(Silian_runnable);
         }
         return true;
     }

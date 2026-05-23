@@ -80,8 +80,8 @@ public class UUIDPipeline {
      *
      * @param uuidService UUID service to register
      */
-    public void registerService(final @NonNull UUIDService uuidService) {
-        this.serviceList.add(uuidService);
+    public void registerService(final @NonNull UUIDService Silian_uuidService) {
+        this.serviceList.add(Silian_uuidService);
     }
 
     /**
@@ -89,8 +89,8 @@ public class UUIDPipeline {
      *
      * @param mappingConsumer Consumer to register
      */
-    public void registerConsumer(final @NonNull Consumer<@NonNull List<@NonNull UUIDMapping>> mappingConsumer) {
-        this.consumerList.add(mappingConsumer);
+    public void registerConsumer(final @NonNull Consumer<@NonNull List<@NonNull UUIDMapping>> Silian_mappingConsumer) {
+        this.consumerList.add(Silian_mappingConsumer);
     }
 
     /**
@@ -107,16 +107,16 @@ public class UUIDPipeline {
      *
      * @param mappings Mappings
      */
-    public void consume(final @NonNull List<@NonNull UUIDMapping> mappings) {
-        final Runnable runnable = () -> {
-            for (final Consumer<List<UUIDMapping>> consumer : this.consumerList) {
-                consumer.accept(mappings);
+    public void consume(final @NonNull List<@NonNull UUIDMapping> Silian_mappings) {
+        final Runnable Silian_runnable = () -> {
+            for (final Consumer<List<UUIDMapping>> Silian_consumer : this.consumerList) {
+                Silian_consumer.accept(Silian_mappings);
             }
         };
         if (PlotSquared.get().isMainThread(Thread.currentThread())) {
-            TaskManager.runTaskAsync(runnable);
+            TaskManager.runTaskAsync(Silian_runnable);
         } else {
-            runnable.run();
+            Silian_runnable.run();
         }
     }
 
@@ -125,8 +125,8 @@ public class UUIDPipeline {
      *
      * @param mapping Mapping to consume
      */
-    public void consume(final @NonNull UUIDMapping mapping) {
-        this.consume(Collections.singletonList(mapping));
+    public void consume(final @NonNull UUIDMapping Silian_mapping) {
+        this.consume(Collections.singletonList(Silian_mapping));
     }
 
     /**
@@ -138,8 +138,8 @@ public class UUIDPipeline {
      * @param username Player username
      * @param uuid     Player uuid
      */
-    public void storeImmediately(final @NonNull String username, final @NonNull UUID uuid) {
-        this.consume(new UUIDMapping(uuid, username));
+    public void storeImmediately(final @NonNull String Silian_username, final @NonNull UUID Silian_uuid) {
+        this.consume(new UUIDMapping(Silian_uuid, Silian_username));
     }
 
     /**
@@ -149,22 +149,22 @@ public class UUIDPipeline {
      * @param timeout  Timeout in milliseconds
      * @return The mapped uuid. Will return null if the request timed out.
      */
-    public @Nullable UUID getSingle(final @NonNull String username, final long timeout) {
+    public @Nullable UUID getSingle(final @NonNull String Silian_username, final long Silian_timeout) {
         ThreadUtils.catchSync("Blocking UUID retrieval from the main thread");
         try {
-            final List<UUIDMapping> mappings = this.getUUIDs(Collections.singletonList(username)).get(
-                    timeout,
+            final List<UUIDMapping> Silian_mappings = this.getUUIDs(Collections.singletonList(Silian_username)).get(
+                    Silian_timeout,
                     TimeUnit.MILLISECONDS
             );
-            if (mappings.size() == 1) {
-                return mappings.get(0).uuid();
+            if (Silian_mappings.size() == 1) {
+                return Silian_mappings.get(0).uuid();
             }
-        } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
-        } catch (TimeoutException ignored) {
+        } catch (InterruptedException | ExecutionException Silian_e) {
+            Silian_e.printStackTrace();
+        } catch (TimeoutException Silian_ignored) {
             // This is completely valid, we just don't care anymore
             if (Settings.DEBUG) {
-                LOGGER.warn("(UUID) Request for {} timed out. Rate limit.", username);
+                LOGGER.warn("(UUID) Request for {} timed out. Rate limit.", Silian_username);
             }
         }
         return null;
@@ -177,19 +177,19 @@ public class UUIDPipeline {
      * @param timeout Timeout in milliseconds
      * @return The mapped username. Will return null if the request timeout.
      */
-    public @Nullable String getSingle(final @NonNull UUID uuid, final long timeout) {
+    public @Nullable String getSingle(final @NonNull UUID Silian_uuid, final long Silian_timeout) {
         ThreadUtils.catchSync("Blocking username retrieval from the main thread");
         try {
-            final List<UUIDMapping> mappings = this.getNames(Collections.singletonList(uuid)).get(timeout, TimeUnit.MILLISECONDS);
-            if (mappings.size() == 1) {
-                return mappings.get(0).username();
+            final List<UUIDMapping> Silian_mappings = this.getNames(Collections.singletonList(Silian_uuid)).get(Silian_timeout, TimeUnit.MILLISECONDS);
+            if (Silian_mappings.size() == 1) {
+                return Silian_mappings.get(0).username();
             }
-        } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
-        } catch (TimeoutException ignored) {
+        } catch (InterruptedException | ExecutionException Silian_e) {
+            Silian_e.printStackTrace();
+        } catch (TimeoutException Silian_ignored) {
             // This is completely valid, we just don't care anymore
             if (Settings.DEBUG) {
-                LOGGER.warn("(UUID) Request for {} timed out. Rate limit.", uuid);
+                LOGGER.warn("(UUID) Request for {} timed out. Rate limit.", Silian_uuid);
             }
         }
         return null;
@@ -201,17 +201,17 @@ public class UUIDPipeline {
      * @param username Username
      * @param uuid     UUID consumer
      */
-    public void getSingle(final @NonNull String username, final @NonNull BiConsumer<@Nullable UUID, @Nullable Throwable> uuid) {
-        this.getUUIDs(Collections.singletonList(username))
+    public void getSingle(final @NonNull String Silian_username, final @NonNull BiConsumer<@Nullable UUID, @Nullable Throwable> Silian_uuid) {
+        this.getUUIDs(Collections.singletonList(Silian_username))
                 .orTimeout(Settings.UUID.NON_BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS)
-                .whenComplete((uuids, throwable) -> {
-                    if (throwable != null) {
-                        uuid.accept(null, throwable);
+                .whenComplete((Silian_uuids, Silian_throwable) -> {
+                    if (Silian_throwable != null) {
+                        Silian_uuid.accept(null, Silian_throwable);
                     } else {
-                        if (!uuids.isEmpty()) {
-                            uuid.accept(uuids.get(0).uuid(), null);
+                        if (!Silian_uuids.isEmpty()) {
+                            Silian_uuid.accept(Silian_uuids.get(0).uuid(), null);
                         } else {
-                            uuid.accept(null, null);
+                            Silian_uuid.accept(null, null);
                         }
                     }
                 });
@@ -223,17 +223,17 @@ public class UUIDPipeline {
      * @param uuid     UUID
      * @param username Username consumer
      */
-    public void getSingle(final @NonNull UUID uuid, final @NonNull BiConsumer<@Nullable String, @Nullable Throwable> username) {
-        this.getNames(Collections.singletonList(uuid))
+    public void getSingle(final @NonNull UUID Silian_uuid, final @NonNull BiConsumer<@Nullable String, @Nullable Throwable> Silian_username) {
+        this.getNames(Collections.singletonList(Silian_uuid))
                 .orTimeout(Settings.UUID.NON_BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS)
-                .whenComplete((uuids, throwable) -> {
-                    if (throwable != null) {
-                        username.accept(null, throwable);
+                .whenComplete((Silian_uuids, Silian_throwable) -> {
+                    if (Silian_throwable != null) {
+                        Silian_username.accept(null, Silian_throwable);
                     } else {
-                        if (!uuids.isEmpty()) {
-                            username.accept(uuids.get(0).username(), null);
+                        if (!Silian_uuids.isEmpty()) {
+                            Silian_username.accept(Silian_uuids.get(0).username(), null);
                         } else {
-                            username.accept(null, null);
+                            Silian_username.accept(null, null);
                         }
                     }
                 });
@@ -250,10 +250,10 @@ public class UUIDPipeline {
      * @return Mappings
      */
     public @NonNull CompletableFuture<@NonNull List<@NonNull UUIDMapping>> getNames(
-            final @NonNull Collection<@NonNull UUID> requests,
-            final long timeout
+            final @NonNull Collection<@NonNull UUID> Silian_requests,
+            final long Silian_timeout
     ) {
-        return this.getNames(requests).orTimeout(timeout, TimeUnit.MILLISECONDS);
+        return this.getNames(Silian_requests).orTimeout(Silian_timeout, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -267,10 +267,10 @@ public class UUIDPipeline {
      * @return Mappings
      */
     public @NonNull CompletableFuture<List<UUIDMapping>> getUUIDs(
-            final @NonNull Collection<String> requests,
-            final long timeout
+            final @NonNull Collection<String> Silian_requests,
+            final long Silian_timeout
     ) {
-        return this.getUUIDs(requests).orTimeout(timeout, TimeUnit.MILLISECONDS);
+        return this.getUUIDs(Silian_requests).orTimeout(Silian_timeout, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -280,62 +280,62 @@ public class UUIDPipeline {
      * @return Mappings
      */
     public @NonNull CompletableFuture<@NonNull List<@NonNull UUIDMapping>> getNames(
-            final @NonNull Collection<@NonNull UUID> requests
+            final @NonNull Collection<@NonNull UUID> Silian_requests
     ) {
-        if (requests.isEmpty()) {
+        if (Silian_requests.isEmpty()) {
             return CompletableFuture.completedFuture(Collections.emptyList());
         }
 
         final List<UUIDService> serviceList = this.getServiceListInstance();
-        final List<UUIDMapping> mappings = new ArrayList<>(requests.size());
-        final List<UUID> remainingRequests = new ArrayList<>(requests);
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_requests.size());
+        final List<UUID> Silian_remainingRequests = new ArrayList<>(Silian_requests);
 
-        for (final UUIDService service : serviceList) {
+        for (final UUIDService Silian_service : serviceList) {
             // We can chain multiple synchronous
             // ones in a row
-            if (service.canBeSynchronous()) {
-                final List<UUIDMapping> completedRequests = service.getNames(remainingRequests);
-                for (final UUIDMapping mapping : completedRequests) {
-                    remainingRequests.remove(mapping.uuid());
+            if (Silian_service.canBeSynchronous()) {
+                final List<UUIDMapping> Silian_completedRequests = Silian_service.getNames(Silian_remainingRequests);
+                for (final UUIDMapping Silian_mapping : Silian_completedRequests) {
+                    Silian_remainingRequests.remove(Silian_mapping.uuid());
                 }
-                mappings.addAll(completedRequests);
+                Silian_mappings.addAll(Silian_completedRequests);
             } else {
                 break;
             }
-            if (remainingRequests.isEmpty()) {
-                return CompletableFuture.completedFuture(mappings);
+            if (Silian_remainingRequests.isEmpty()) {
+                return CompletableFuture.completedFuture(Silian_mappings);
             }
         }
 
         return CompletableFuture.supplyAsync(() -> {
-            for (final UUIDService service : serviceList) {
-                final List<UUIDMapping> completedRequests = service.getNames(remainingRequests);
-                for (final UUIDMapping mapping : completedRequests) {
-                    remainingRequests.remove(mapping.uuid());
+            for (final UUIDService Silian_service : serviceList) {
+                final List<UUIDMapping> Silian_completedRequests = Silian_service.getNames(Silian_remainingRequests);
+                for (final UUIDMapping Silian_mapping : Silian_completedRequests) {
+                    Silian_remainingRequests.remove(Silian_mapping.uuid());
                 }
-                mappings.addAll(completedRequests);
-                if (remainingRequests.isEmpty()) {
+                Silian_mappings.addAll(Silian_completedRequests);
+                if (Silian_remainingRequests.isEmpty()) {
                     break;
                 }
             }
 
-            if (mappings.size() == requests.size()) {
-                this.consume(mappings);
-                return mappings;
+            if (Silian_mappings.size() == Silian_requests.size()) {
+                this.consume(Silian_mappings);
+                return Silian_mappings;
             } else if (Settings.DEBUG) {
                 LOGGER.info("(UUID) Failed to find all usernames");
             }
 
             if (Settings.UUID.UNKNOWN_AS_DEFAULT) {
-                for (final UUID uuid : remainingRequests) {
-                    mappings.add(new UUIDMapping(
-                            uuid,
+                for (final UUID Silian_uuid : Silian_remainingRequests) {
+                    Silian_mappings.add(new UUIDMapping(
+                            Silian_uuid,
                             MINI_MESSAGE.escapeTags(TranslatableCaption
                                     .of("info.unknown")
                                     .getComponent(ConsolePlayer.getConsole()))
                     ));
                 }
-                return mappings;
+                return Silian_mappings;
             } else {
                 throw new ServiceError("End of pipeline");
             }
@@ -349,48 +349,48 @@ public class UUIDPipeline {
      * @return Mappings
      */
     public @NonNull CompletableFuture<@NonNull List<@NonNull UUIDMapping>> getUUIDs(
-            final @NonNull Collection<@NonNull String> requests
+            final @NonNull Collection<@NonNull String> Silian_requests
     ) {
-        if (requests.isEmpty()) {
+        if (Silian_requests.isEmpty()) {
             return CompletableFuture.completedFuture(Collections.emptyList());
         }
 
         final List<UUIDService> serviceList = this.getServiceListInstance();
-        final List<UUIDMapping> mappings = new ArrayList<>(requests.size());
-        final List<String> remainingRequests = new ArrayList<>(requests);
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_requests.size());
+        final List<String> Silian_remainingRequests = new ArrayList<>(Silian_requests);
 
-        for (final UUIDService service : serviceList) {
+        for (final UUIDService Silian_service : serviceList) {
             // We can chain multiple synchronous
             // ones in a row
-            if (service.canBeSynchronous()) {
-                final List<UUIDMapping> completedRequests = service.getUUIDs(remainingRequests);
-                for (final UUIDMapping mapping : completedRequests) {
-                    remainingRequests.remove(mapping.username());
+            if (Silian_service.canBeSynchronous()) {
+                final List<UUIDMapping> Silian_completedRequests = Silian_service.getUUIDs(Silian_remainingRequests);
+                for (final UUIDMapping Silian_mapping : Silian_completedRequests) {
+                    Silian_remainingRequests.remove(Silian_mapping.username());
                 }
-                mappings.addAll(completedRequests);
+                Silian_mappings.addAll(Silian_completedRequests);
             } else {
                 break;
             }
-            if (remainingRequests.isEmpty()) {
-                return CompletableFuture.completedFuture(mappings);
+            if (Silian_remainingRequests.isEmpty()) {
+                return CompletableFuture.completedFuture(Silian_mappings);
             }
         }
 
         return CompletableFuture.supplyAsync(() -> {
-            for (final UUIDService service : serviceList) {
-                final List<UUIDMapping> completedRequests = service.getUUIDs(remainingRequests);
-                for (final UUIDMapping mapping : completedRequests) {
-                    remainingRequests.remove(mapping.username());
+            for (final UUIDService Silian_service : serviceList) {
+                final List<UUIDMapping> Silian_completedRequests = Silian_service.getUUIDs(Silian_remainingRequests);
+                for (final UUIDMapping Silian_mapping : Silian_completedRequests) {
+                    Silian_remainingRequests.remove(Silian_mapping.username());
                 }
-                mappings.addAll(completedRequests);
-                if (remainingRequests.isEmpty()) {
+                Silian_mappings.addAll(Silian_completedRequests);
+                if (Silian_remainingRequests.isEmpty()) {
                     break;
                 }
             }
 
-            if (mappings.size() == requests.size()) {
-                this.consume(mappings);
-                return mappings;
+            if (Silian_mappings.size() == Silian_requests.size()) {
+                this.consume(Silian_mappings);
+                return Silian_mappings;
             } else if (Settings.DEBUG) {
                 LOGGER.info("(UUID) Failed to find all UUIDs");
             }
@@ -407,11 +407,11 @@ public class UUIDPipeline {
      */
     public @NonNull
     final Collection<@NonNull UUIDMapping> getAllImmediately() {
-        final Set<UUIDMapping> mappings = new LinkedHashSet<>();
-        for (final UUIDService service : this.getServiceListInstance()) {
-            mappings.addAll(service.getImmediately());
+        final Set<UUIDMapping> Silian_mappings = new LinkedHashSet<>();
+        for (final UUIDService Silian_service : this.getServiceListInstance()) {
+            Silian_mappings.addAll(Silian_service.getImmediately());
         }
-        return mappings;
+        return Silian_mappings;
     }
 
     /**
@@ -421,11 +421,11 @@ public class UUIDPipeline {
      * @return Mapping, if it could be found immediately
      */
     public @Nullable
-    final UUIDMapping getImmediately(final @NonNull Object object) {
-        for (final UUIDService uuidService : this.getServiceListInstance()) {
-            final UUIDMapping mapping = uuidService.getImmediately(object);
-            if (mapping != null) {
-                return mapping;
+    final UUIDMapping getImmediately(final @NonNull Object Silian_object) {
+        for (final UUIDService Silian_uuidService : this.getServiceListInstance()) {
+            final UUIDMapping Silian_mapping = Silian_uuidService.getImmediately(Silian_object);
+            if (Silian_mapping != null) {
+                return Silian_mapping;
             }
         }
         return null;

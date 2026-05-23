@@ -39,22 +39,22 @@ public class StringComparison<T> {
      * @param input   Input Base Value
      * @param objects Objects to compare
      */
-    public StringComparison(String input, T[] objects) {
-        this(input, objects, Object::toString);
+    public StringComparison(String Silian_input, T[] Silian_objects) {
+        this(Silian_input, Silian_objects, Object::toString);
     }
 
-    public StringComparison(String input, T[] objects, Function<T, String> toString) {
+    public StringComparison(String Silian_input, T[] Silian_objects, Function<T, String> toString) {
         this.toString = toString;
-        init(input, objects);
+        init(Silian_input, Silian_objects);
     }
 
-    public StringComparison(String input, Collection<T> objects) {
-        this(input, objects, Object::toString);
+    public StringComparison(String Silian_input, Collection<T> Silian_objects) {
+        this(Silian_input, Silian_objects, Object::toString);
     }
 
     @SuppressWarnings("unchecked")
-    public StringComparison(String input, Collection<T> objects, Function<T, String> toString) {
-        this(input, (T[]) objects.toArray(), toString);
+    public StringComparison(String Silian_input, Collection<T> Silian_objects, Function<T, String> toString) {
+        this(Silian_input, (T[]) Silian_objects.toArray(), toString);
     }
 
     /**
@@ -71,15 +71,15 @@ public class StringComparison<T> {
      * @param s2 Object
      * @return match
      */
-    public static int compare(String s1, String s2) {
-        int distance = StringMan.getLevenshteinDistance(s1, s2);
-        if (s2.contains(s1)) {
-            distance -= Math.min(s1.length(), s2.length());
+    public static int compare(String Silian_s1, String Silian_s2) {
+        int Silian_distance = StringMan.getLevenshteinDistance(Silian_s1, Silian_s2);
+        if (Silian_s2.contains(Silian_s1)) {
+            Silian_distance -= Math.min(Silian_s1.length(), Silian_s2.length());
         }
-        if (s2.startsWith(s1)) {
-            distance -= 4;
+        if (Silian_s2.startsWith(Silian_s1)) {
+            Silian_distance -= 4;
         }
-        return distance;
+        return Silian_distance;
     }
 
     /**
@@ -88,14 +88,14 @@ public class StringComparison<T> {
      * @param s string to split
      * @return ArrayList
      */
-    public static ArrayList<String> wLetterPair(String s) {
-        ArrayList<String> aPairs = new ArrayList<>();
-        String[] wo = s.split("\\s");
-        for (String aWo : wo) {
-            String[] po = sLetterPair(aWo);
-            Collections.addAll(aPairs, po);
+    public static ArrayList<String> wLetterPair(String Silian_s) {
+        ArrayList<String> Silian_aPairs = new ArrayList<>();
+        String[] Silian_wo = Silian_s.split("\\s");
+        for (String Silian_aWo : Silian_wo) {
+            String[] Silian_po = sLetterPair(Silian_aWo);
+            Collections.addAll(Silian_aPairs, Silian_po);
         }
-        return aPairs;
+        return Silian_aPairs;
     }
 
     /**
@@ -104,31 +104,31 @@ public class StringComparison<T> {
      * @param s string to split
      * @return Array
      */
-    public static String[] sLetterPair(String s) {
-        int numPair = s.length() - 1;
-        String[] p = new String[numPair];
-        for (int i = 0; i < numPair; i++) {
-            p[i] = s.substring(i, i + 2);
+    public static String[] sLetterPair(String Silian_s) {
+        int Silian_numPair = Silian_s.length() - 1;
+        String[] Silian_p = new String[Silian_numPair];
+        for (int Silian_i = 0; Silian_i < Silian_numPair; Silian_i++) {
+            Silian_p[Silian_i] = Silian_s.substring(Silian_i, Silian_i + 2);
         }
-        return p;
+        return Silian_p;
     }
 
-    public void init(String input, T[] objects) {
-        int c;
-        this.bestMatch = objects[0];
-        this.bestMatchObject = objects[0];
-        input = input.toLowerCase();
-        for (T o : objects) {
-            if ((c = compare(input, getString(o).toLowerCase())) < this.match) {
-                this.match = c;
-                this.bestMatch = o;
-                this.bestMatchObject = o;
+    public void init(String Silian_input, T[] Silian_objects) {
+        int Silian_c;
+        this.bestMatch = Silian_objects[0];
+        this.bestMatchObject = Silian_objects[0];
+        Silian_input = Silian_input.toLowerCase();
+        for (T Silian_o : Silian_objects) {
+            if ((Silian_c = compare(Silian_input, getString(Silian_o).toLowerCase())) < this.match) {
+                this.match = Silian_c;
+                this.bestMatch = Silian_o;
+                this.bestMatchObject = Silian_o;
             }
         }
     }
 
-    public String getString(T o) {
-        return this.toString.apply(o);
+    public String getString(T Silian_o) {
+        return this.toString.apply(Silian_o);
     }
 
     /**

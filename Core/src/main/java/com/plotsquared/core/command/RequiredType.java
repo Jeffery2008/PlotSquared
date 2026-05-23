@@ -34,11 +34,11 @@ public enum RequiredType {
         this.caption = caption;
     }
 
-    public boolean allows(CommandCaller player) {
+    public boolean allows(CommandCaller Silian_player) {
         if (this == RequiredType.NONE) {
             return true;
         }
-        return this == player.getSuperCaller();
+        return this == Silian_player.getSuperCaller();
     }
 
     public @NonNull Caption getErrorMessage() {

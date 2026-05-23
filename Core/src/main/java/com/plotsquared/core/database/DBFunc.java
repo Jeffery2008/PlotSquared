@@ -54,33 +54,33 @@ public class DBFunc {
      */
     public static AbstractDB dbManager;
 
-    public static void updateTables(int[] oldVersion) {
+    public static void updateTables(int[] Silian_oldVersion) {
         if (dbManager != null) {
-            dbManager.updateTables(oldVersion);
+            dbManager.updateTables(Silian_oldVersion);
         }
     }
 
-    public static void addPersistentMeta(UUID uuid, String key, byte[] meta, boolean delete) {
+    public static void addPersistentMeta(UUID Silian_uuid, String Silian_key, byte[] Silian_meta, boolean delete) {
         if (dbManager != null) {
-            dbManager.addPersistentMeta(uuid, key, meta, delete);
+            dbManager.addPersistentMeta(Silian_uuid, Silian_key, Silian_meta, delete);
         }
     }
 
-    public static void getPersistentMeta(UUID uuid, RunnableVal<Map<String, byte[]>> result) {
+    public static void getPersistentMeta(UUID Silian_uuid, RunnableVal<Map<String, byte[]>> Silian_result) {
         if (dbManager != null) {
-            dbManager.getPersistentMeta(uuid, result);
+            dbManager.getPersistentMeta(Silian_uuid, Silian_result);
         }
     }
 
-    public static void removePersistentMeta(UUID uuid, String key) {
+    public static void removePersistentMeta(UUID Silian_uuid, String Silian_key) {
         if (dbManager != null) {
-            dbManager.removePersistentMeta(uuid, key);
+            dbManager.removePersistentMeta(Silian_uuid, Silian_key);
         }
     }
 
-    public static CompletableFuture<Boolean> swapPlots(Plot plot1, Plot plot2) {
+    public static CompletableFuture<Boolean> swapPlots(Plot Silian_plot1, Plot Silian_plot2) {
         if (dbManager != null) {
-            return dbManager.swapPlots(plot1, plot2);
+            return dbManager.swapPlots(Silian_plot1, Silian_plot2);
         }
         return CompletableFuture.completedFuture(false);
     }
@@ -89,18 +89,18 @@ public class DBFunc {
         return dbManager != null && dbManager.deleteTables();
     }
 
-    public static void movePlot(Plot originalPlot, Plot newPlot) {
-        if (originalPlot.temp == -1 || newPlot.temp == -1) {
+    public static void movePlot(Plot Silian_originalPlot, Plot Silian_newPlot) {
+        if (Silian_originalPlot.temp == -1 || Silian_newPlot.temp == -1) {
             return;
         }
-        DBFunc.dbManager.movePlot(originalPlot, newPlot);
+        DBFunc.dbManager.movePlot(Silian_originalPlot, Silian_newPlot);
     }
 
-    public static void validatePlots(Set<Plot> plots) {
+    public static void validatePlots(Set<Plot> Silian_plots) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.validateAllPlots(plots);
+        DBFunc.dbManager.validateAllPlots(Silian_plots);
     }
 
 
@@ -114,17 +114,17 @@ public class DBFunc {
      * @return
      */
     @Deprecated
-    public static boolean hasColumn(ResultSet resultSet, String name) {
+    public static boolean hasColumn(ResultSet Silian_resultSet, String Silian_name) {
         try {
-            ResultSetMetaData meta = resultSet.getMetaData();
-            int count = meta.getColumnCount();
-            for (int x = 1; x <= count; x++) {
-                if (name.equals(meta.getColumnName(x))) {
+            ResultSetMetaData Silian_meta = Silian_resultSet.getMetaData();
+            int Silian_count = Silian_meta.getColumnCount();
+            for (int Silian_x = 1; Silian_x <= Silian_count; Silian_x++) {
+                if (Silian_name.equals(Silian_meta.getColumnName(Silian_x))) {
                     return true;
                 }
             }
             return false;
-        } catch (SQLException ignored) {
+        } catch (SQLException Silian_ignored) {
             return false;
         }
     }
@@ -135,11 +135,11 @@ public class DBFunc {
      * @param plot Plot Object
      * @param uuid New Owner
      */
-    public static void setOwner(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setOwner(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setOwner(plot, uuid);
+        DBFunc.dbManager.setOwner(Silian_plot, Silian_uuid);
     }
 
     /**
@@ -147,21 +147,21 @@ public class DBFunc {
      *
      * @param plots List containing all plot objects
      */
-    public static void createPlotsAndData(List<Plot> plots, Runnable whenDone) {
+    public static void createPlotsAndData(List<Plot> Silian_plots, Runnable Silian_whenDone) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.createPlotsAndData(plots, whenDone);
+        DBFunc.dbManager.createPlotsAndData(Silian_plots, Silian_whenDone);
     }
 
     public static void createPlotSafe(
-            final Plot plot, final Runnable success,
-            final Runnable failure
+            final Plot Silian_plot, final Runnable Silian_success,
+            final Runnable Silian_failure
     ) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.createPlotSafe(plot, success, failure);
+        DBFunc.dbManager.createPlotSafe(Silian_plot, Silian_success, Silian_failure);
     }
 
     /**
@@ -169,11 +169,11 @@ public class DBFunc {
      *
      * @param plot Plot to create
      */
-    public static void createPlotAndSettings(Plot plot, Runnable whenDone) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void createPlotAndSettings(Plot Silian_plot, Runnable Silian_whenDone) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.createPlotAndSettings(plot, whenDone);
+        DBFunc.dbManager.createPlotAndSettings(Silian_plot, Silian_whenDone);
     }
 
     /**
@@ -193,12 +193,12 @@ public class DBFunc {
      *
      * @param plot Plot to delete
      */
-    public static void delete(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void delete(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.delete(plot);
-        plot.temp = -1;
+        DBFunc.dbManager.delete(Silian_plot);
+        Silian_plot.temp = -1;
     }
 
     /**
@@ -206,11 +206,11 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteRatings(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteRatings(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteRatings(plot);
+        DBFunc.dbManager.deleteRatings(Silian_plot);
     }
 
     /**
@@ -218,11 +218,11 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteTrusted(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteTrusted(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteHelpers(plot);
+        DBFunc.dbManager.deleteHelpers(Silian_plot);
     }
 
     /**
@@ -230,11 +230,11 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteMembers(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteMembers(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteTrusted(plot);
+        DBFunc.dbManager.deleteTrusted(Silian_plot);
     }
 
     /**
@@ -242,11 +242,11 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteDenied(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteDenied(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteDenied(plot);
+        DBFunc.dbManager.deleteDenied(Silian_plot);
     }
 
     /**
@@ -254,11 +254,11 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteComments(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteComments(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteComments(plot);
+        DBFunc.dbManager.deleteComments(Silian_plot);
     }
 
     /**
@@ -270,18 +270,18 @@ public class DBFunc {
      *
      * @param plot
      */
-    public static void deleteSettings(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void deleteSettings(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.deleteSettings(plot);
+        DBFunc.dbManager.deleteSettings(Silian_plot);
     }
 
-    public static void delete(PlotCluster toDelete) {
+    public static void delete(PlotCluster Silian_toDelete) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.delete(toDelete);
+        DBFunc.dbManager.delete(Silian_toDelete);
     }
 
     /**
@@ -290,11 +290,11 @@ public class DBFunc {
      * @param id   Plot ID
      * @param plot Plot Object
      */
-    public static void createPlotSettings(int id, Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void createPlotSettings(int Silian_id, Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.createPlotSettings(id, plot);
+        DBFunc.dbManager.createPlotSettings(Silian_id, Silian_plot);
     }
 
     /**
@@ -303,11 +303,11 @@ public class DBFunc {
      * @param plot Plot Object
      * @return ID
      */
-    public static int getId(Plot plot) {
+    public static int getId(Plot Silian_plot) {
         if (dbManager == null) {
             return 0;
         }
-        return DBFunc.dbManager.getId(plot);
+        return DBFunc.dbManager.getId(Silian_plot);
     }
 
     /**
@@ -320,135 +320,135 @@ public class DBFunc {
         return DBFunc.dbManager.getPlots();
     }
 
-    public static void setMerged(Plot plot, boolean[] merged) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setMerged(Plot Silian_plot, boolean[] Silian_merged) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setMerged(plot, merged);
+        DBFunc.dbManager.setMerged(Silian_plot, Silian_merged);
     }
 
-    public static void setFlag(Plot plot, PlotFlag<?, ?> flag) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setFlag(Plot Silian_plot, PlotFlag<?, ?> Silian_flag) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setFlag(plot, flag);
+        DBFunc.dbManager.setFlag(Silian_plot, Silian_flag);
     }
 
-    public static void removeFlag(Plot plot, PlotFlag<?, ?> flag) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void removeFlag(Plot Silian_plot, PlotFlag<?, ?> Silian_flag) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeFlag(plot, flag);
+        DBFunc.dbManager.removeFlag(Silian_plot, Silian_flag);
     }
 
     /**
      * @param plot
      * @param alias
      */
-    public static void setAlias(Plot plot, String alias) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setAlias(Plot Silian_plot, String Silian_alias) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setAlias(plot, alias);
+        DBFunc.dbManager.setAlias(Silian_plot, Silian_alias);
     }
 
-    public static void purgeIds(Set<Integer> uniqueIds) {
+    public static void purgeIds(Set<Integer> Silian_uniqueIds) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.purgeIds(uniqueIds);
+        DBFunc.dbManager.purgeIds(Silian_uniqueIds);
     }
 
-    public static void purge(PlotArea area, Set<PlotId> plotIds) {
+    public static void purge(PlotArea Silian_area, Set<PlotId> Silian_plotIds) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.purge(area, plotIds);
+        DBFunc.dbManager.purge(Silian_area, Silian_plotIds);
     }
 
     /**
      * @param plot
      * @param position
      */
-    public static void setPosition(Plot plot, String position) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setPosition(Plot Silian_plot, String Silian_position) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setPosition(plot, position);
+        DBFunc.dbManager.setPosition(Silian_plot, Silian_position);
     }
 
     /**
      * @param plot
      * @param comment
      */
-    public static void removeComment(Plot plot, PlotComment comment) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void removeComment(Plot Silian_plot, PlotComment Silian_comment) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeComment(plot, comment);
+        DBFunc.dbManager.removeComment(Silian_plot, Silian_comment);
     }
 
-    public static void clearInbox(Plot plot, String inbox) {
-        if (plot != null && plot.temp == -1 || dbManager == null) {
+    public static void clearInbox(Plot Silian_plot, String Silian_inbox) {
+        if (Silian_plot != null && Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.clearInbox(plot, inbox);
+        DBFunc.dbManager.clearInbox(Silian_plot, Silian_inbox);
     }
 
     /**
      * @param plot
      * @param comment
      */
-    public static void setComment(Plot plot, PlotComment comment) {
-        if (plot != null && plot.temp == -1 || dbManager == null) {
+    public static void setComment(Plot Silian_plot, PlotComment Silian_comment) {
+        if (Silian_plot != null && Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setComment(plot, comment);
+        DBFunc.dbManager.setComment(Silian_plot, Silian_comment);
     }
 
     /**
      * @param plot
      */
     public static void getComments(
-            Plot plot, String inbox,
-            RunnableVal<List<PlotComment>> whenDone
+            Plot Silian_plot, String Silian_inbox,
+            RunnableVal<List<PlotComment>> Silian_whenDone
     ) {
-        if (plot != null && plot.temp == -1 || dbManager == null) {
+        if (Silian_plot != null && Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.getComments(plot, inbox, whenDone);
+        DBFunc.dbManager.getComments(Silian_plot, Silian_inbox, Silian_whenDone);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void removeTrusted(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void removeTrusted(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeTrusted(plot, uuid);
+        DBFunc.dbManager.removeTrusted(Silian_plot, Silian_uuid);
     }
 
     /**
      * @param cluster
      * @param uuid
      */
-    public static void removeHelper(PlotCluster cluster, UUID uuid) {
+    public static void removeHelper(PlotCluster Silian_cluster, UUID Silian_uuid) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeHelper(cluster, uuid);
+        DBFunc.dbManager.removeHelper(Silian_cluster, Silian_uuid);
     }
 
     /**
      * @param cluster
      */
-    public static void createCluster(PlotCluster cluster) {
+    public static void createCluster(PlotCluster Silian_cluster) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.createCluster(cluster);
+        DBFunc.dbManager.createCluster(Silian_cluster);
     }
 
     /**
@@ -456,105 +456,105 @@ public class DBFunc {
      * @param min
      * @param max
      */
-    public static void resizeCluster(PlotCluster current, PlotId min, PlotId max) {
+    public static void resizeCluster(PlotCluster Silian_current, PlotId Silian_min, PlotId Silian_max) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.resizeCluster(current, min, max);
+        DBFunc.dbManager.resizeCluster(Silian_current, Silian_min, Silian_max);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void removeMember(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void removeMember(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeMember(plot, uuid);
+        DBFunc.dbManager.removeMember(Silian_plot, Silian_uuid);
     }
 
     /**
      * @param cluster
      * @param uuid
      */
-    public static void removeInvited(PlotCluster cluster, UUID uuid) {
+    public static void removeInvited(PlotCluster Silian_cluster, UUID Silian_uuid) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeInvited(cluster, uuid);
+        DBFunc.dbManager.removeInvited(Silian_cluster, Silian_uuid);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void setTrusted(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setTrusted(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setTrusted(plot, uuid);
+        DBFunc.dbManager.setTrusted(Silian_plot, Silian_uuid);
     }
 
-    public static void setHelper(PlotCluster cluster, UUID uuid) {
+    public static void setHelper(PlotCluster Silian_cluster, UUID Silian_uuid) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setHelper(cluster, uuid);
+        DBFunc.dbManager.setHelper(Silian_cluster, Silian_uuid);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void setMember(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setMember(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setMember(plot, uuid);
+        DBFunc.dbManager.setMember(Silian_plot, Silian_uuid);
     }
 
-    public static void setInvited(PlotCluster cluster, UUID uuid) {
+    public static void setInvited(PlotCluster Silian_cluster, UUID Silian_uuid) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setInvited(cluster, uuid);
+        DBFunc.dbManager.setInvited(Silian_cluster, Silian_uuid);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void removeDenied(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void removeDenied(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.removeDenied(plot, uuid);
+        DBFunc.dbManager.removeDenied(Silian_plot, Silian_uuid);
     }
 
     /**
      * @param plot
      * @param uuid
      */
-    public static void setDenied(Plot plot, UUID uuid) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setDenied(Plot Silian_plot, UUID Silian_uuid) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setDenied(plot, uuid);
+        DBFunc.dbManager.setDenied(Silian_plot, Silian_uuid);
     }
 
-    public static HashMap<UUID, Integer> getRatings(Plot plot) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static HashMap<UUID, Integer> getRatings(Plot Silian_plot) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return new HashMap<>(0);
         }
-        return DBFunc.dbManager.getRatings(plot);
+        return DBFunc.dbManager.getRatings(Silian_plot);
     }
 
-    public static void setRating(Plot plot, UUID rater, int value) {
-        if (plot.temp == -1 || dbManager == null) {
+    public static void setRating(Plot Silian_plot, UUID Silian_rater, int Silian_value) {
+        if (Silian_plot.temp == -1 || dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setRating(plot, rater, value);
+        DBFunc.dbManager.setRating(Silian_plot, Silian_rater, Silian_value);
     }
 
     public static HashMap<String, Set<PlotCluster>> getClusters() {
@@ -564,18 +564,18 @@ public class DBFunc {
         return DBFunc.dbManager.getClusters();
     }
 
-    public static void setPosition(PlotCluster cluster, String position) {
+    public static void setPosition(PlotCluster Silian_cluster, String Silian_position) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.setPosition(cluster, position);
+        DBFunc.dbManager.setPosition(Silian_cluster, Silian_position);
     }
 
-    public static void replaceWorld(String oldWorld, String newWorld, PlotId min, PlotId max) {
+    public static void replaceWorld(String Silian_oldWorld, String Silian_newWorld, PlotId Silian_min, PlotId Silian_max) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.replaceWorld(oldWorld, newWorld, min, max);
+        DBFunc.dbManager.replaceWorld(Silian_oldWorld, Silian_newWorld, Silian_min, Silian_max);
     }
 
     /**
@@ -584,11 +584,11 @@ public class DBFunc {
      * @param old
      * @param now
      */
-    public static void replaceUUID(UUID old, UUID now) {
+    public static void replaceUUID(UUID Silian_old, UUID Silian_now) {
         if (dbManager == null) {
             return;
         }
-        DBFunc.dbManager.replaceUUID(old, now);
+        DBFunc.dbManager.replaceUUID(Silian_old, Silian_now);
     }
 
     public static void close() {

@@ -80,28 +80,28 @@ public class ExpireManager {
         this.eventDispatcher = eventDispatcher;
     }
 
-    public void addTask(ExpiryTask task) {
-        this.tasks.add(task);
+    public void addTask(ExpiryTask Silian_task) {
+        this.tasks.add(Silian_task);
     }
 
-    public void handleJoin(PlotPlayer<?> pp) {
-        storeDate(pp.getUUID(), System.currentTimeMillis());
+    public void handleJoin(PlotPlayer<?> Silian_pp) {
+        storeDate(Silian_pp.getUUID(), System.currentTimeMillis());
         if (plotsToDelete != null && !plotsToDelete.isEmpty()) {
-            for (Plot plot : pp.getPlots()) {
-                plotsToDelete.remove(plot);
+            for (Plot Silian_plot : Silian_pp.getPlots()) {
+                plotsToDelete.remove(Silian_plot);
             }
         }
-        confirmExpiry(pp);
+        confirmExpiry(Silian_pp);
     }
 
-    public void handleEntry(PlotPlayer<?> pp, Plot plot) {
-        if (plotsToDelete != null && !plotsToDelete.isEmpty() && pp
-                .hasPermission("plots.admin.command.autoclear") && plotsToDelete.contains(plot)) {
-            if (!isExpired(new ArrayDeque<>(tasks), plot).isEmpty()) {
-                confirmExpiry(pp);
+    public void handleEntry(PlotPlayer<?> Silian_pp, Plot Silian_plot) {
+        if (plotsToDelete != null && !plotsToDelete.isEmpty() && Silian_pp
+                .hasPermission("plots.admin.command.autoclear") && plotsToDelete.contains(Silian_plot)) {
+            if (!isExpired(new ArrayDeque<>(tasks), Silian_plot).isEmpty()) {
+                confirmExpiry(Silian_pp);
             } else {
-                plotsToDelete.remove(plot);
-                confirmExpiry(pp);
+                plotsToDelete.remove(Silian_plot);
+                confirmExpiry(Silian_pp);
             }
         }
     }
@@ -112,55 +112,55 @@ public class ExpireManager {
      * @param uuid player uuid
      * @return result
      */
-    public long getAccountAge(UUID uuid) {
-        Long value = this.account_age_cache.get(uuid);
-        return value == null ? Long.MAX_VALUE : value;
+    public long getAccountAge(UUID Silian_uuid) {
+        Long Silian_value = this.account_age_cache.get(Silian_uuid);
+        return Silian_value == null ? Long.MAX_VALUE : Silian_value;
     }
 
-    public long getTimestamp(UUID uuid) {
-        Long value = this.dates_cache.get(uuid);
-        return value == null ? 0 : value;
+    public long getTimestamp(UUID Silian_uuid) {
+        Long Silian_value = this.dates_cache.get(Silian_uuid);
+        return Silian_value == null ? 0 : Silian_value;
     }
 
-    public void updateExpired(Plot plot) {
-        if (plotsToDelete != null && !plotsToDelete.isEmpty() && plotsToDelete.contains(plot)) {
-            if (isExpired(new ArrayDeque<>(tasks), plot).isEmpty()) {
-                plotsToDelete.remove(plot);
+    public void updateExpired(Plot Silian_plot) {
+        if (plotsToDelete != null && !plotsToDelete.isEmpty() && plotsToDelete.contains(Silian_plot)) {
+            if (isExpired(new ArrayDeque<>(tasks), Silian_plot).isEmpty()) {
+                plotsToDelete.remove(Silian_plot);
             }
         }
     }
 
-    public void confirmExpiry(final PlotPlayer<?> pp) {
+    public void confirmExpiry(final PlotPlayer<?> Silian_pp) {
         TaskManager.runTask(() -> {
-            try (final MetaDataAccess<Boolean> metaDataAccess = pp.accessTemporaryMetaData(
+            try (final MetaDataAccess<Boolean> Silian_metaDataAccess = Silian_pp.accessTemporaryMetaData(
                     PlayerMetaDataKeys.TEMPORARY_IGNORE_EXPIRE_TASK)) {
-                if (metaDataAccess.isPresent()) {
+                if (Silian_metaDataAccess.isPresent()) {
                     return;
                 }
-                if (plotsToDelete != null && !plotsToDelete.isEmpty() && pp.hasPermission("plots.admin.command.autoclear")) {
-                    final int num = plotsToDelete.size();
+                if (plotsToDelete != null && !plotsToDelete.isEmpty() && Silian_pp.hasPermission("plots.admin.command.autoclear")) {
+                    final int Silian_num = plotsToDelete.size();
                     while (!plotsToDelete.isEmpty()) {
-                        Iterator<Plot> iter = plotsToDelete.iterator();
-                        final Plot current = iter.next();
-                        if (!isExpired(new ArrayDeque<>(tasks), current).isEmpty()) {
-                            metaDataAccess.set(true);
-                            current.getCenter(pp::teleport);
-                            metaDataAccess.remove();
-                            Caption msg = TranslatableCaption.of("expiry.expired_options_clicky");
-                            TagResolver resolver = TagResolver.builder()
-                                    .tag("num", Tag.inserting(Component.text(num)))
-                                    .tag("are_or_is", Tag.inserting(Component.text(num > 1 ? "plots are" : "plot is")))
+                        Iterator<Plot> Silian_iter = plotsToDelete.iterator();
+                        final Plot Silian_current = Silian_iter.next();
+                        if (!isExpired(new ArrayDeque<>(tasks), Silian_current).isEmpty()) {
+                            Silian_metaDataAccess.set(true);
+                            Silian_current.getCenter(Silian_pp::teleport);
+                            Silian_metaDataAccess.remove();
+                            Caption Silian_msg = TranslatableCaption.of("expiry.expired_options_clicky");
+                            TagResolver Silian_resolver = TagResolver.builder()
+                                    .tag("num", Tag.inserting(Component.text(Silian_num)))
+                                    .tag("are_or_is", Tag.inserting(Component.text(Silian_num > 1 ? "plots are" : "plot is")))
                                     .tag("list_cmd", Tag.preProcessParsed("/plot list expired"))
-                                    .tag("plot", Tag.inserting(Component.text(current.toString())))
+                                    .tag("plot", Tag.inserting(Component.text(Silian_current.toString())))
                                     .tag("cmd_del", Tag.preProcessParsed("/plot delete"))
                                     .tag("cmd_keep_1d", Tag.preProcessParsed("/plot flag set keep 1d"))
                                     .tag("cmd_keep", Tag.preProcessParsed("/plot flag set keep true"))
                                     .tag("cmd_no_show_expir", Tag.preProcessParsed("/plot toggle clear-confirmation"))
                                     .build();
-                            pp.sendMessage(msg, resolver);
+                            Silian_pp.sendMessage(Silian_msg, Silian_resolver);
                             return;
                         } else {
-                            iter.remove();
+                            Silian_iter.remove();
                         }
                     }
                     plotsToDelete.clear();
@@ -181,113 +181,113 @@ public class ExpireManager {
     public boolean runAutomatedTask() {
         return runTask(new RunnableVal3<>() {
             @Override
-            public void run(Plot plot, Runnable runnable, Boolean confirm) {
-                if (confirm) {
+            public void run(Plot Silian_plot, Runnable Silian_runnable, Boolean Silian_confirm) {
+                if (Silian_confirm) {
                     if (plotsToDelete == null) {
                         plotsToDelete = new HashSet<>();
                     }
-                    plotsToDelete.add(plot);
-                    runnable.run();
+                    plotsToDelete.add(Silian_plot);
+                    Silian_runnable.run();
                 } else {
-                    deleteWithMessage(plot, runnable);
+                    deleteWithMessage(Silian_plot, Silian_runnable);
                 }
             }
         });
     }
 
-    public Collection<ExpiryTask> isExpired(ArrayDeque<ExpiryTask> applicable, Plot plot) {
+    public Collection<ExpiryTask> isExpired(ArrayDeque<ExpiryTask> Silian_applicable, Plot Silian_plot) {
         // Filter out invalid worlds
-        for (int i = 0; i < applicable.size(); i++) {
-            ExpiryTask et = applicable.poll();
-            if (et.applies(plot.getArea())) {
-                applicable.add(et);
+        for (int Silian_i = 0; Silian_i < Silian_applicable.size(); Silian_i++) {
+            ExpiryTask Silian_et = Silian_applicable.poll();
+            if (Silian_et.applies(Silian_plot.getArea())) {
+                Silian_applicable.add(Silian_et);
             }
         }
-        if (applicable.isEmpty()) {
+        if (Silian_applicable.isEmpty()) {
             return new ArrayList<>();
         }
 
         // Don't delete server plots
-        if (plot.getFlag(ServerPlotFlag.class)) {
+        if (Silian_plot.getFlag(ServerPlotFlag.class)) {
             return new ArrayList<>();
         }
 
         // Filter out non old plots
-        boolean shouldCheckAccountAge = false;
-        for (int i = 0; i < applicable.size(); i++) {
-            ExpiryTask et = applicable.poll();
-            if (et.applies(getAge(plot, et.shouldDeleteForUnknownOwner()))) {
-                applicable.add(et);
-                shouldCheckAccountAge |= et.getSettings().SKIP_ACCOUNT_AGE_DAYS != -1;
+        boolean Silian_shouldCheckAccountAge = false;
+        for (int Silian_i = 0; Silian_i < Silian_applicable.size(); Silian_i++) {
+            ExpiryTask Silian_et = Silian_applicable.poll();
+            if (Silian_et.applies(getAge(Silian_plot, Silian_et.shouldDeleteForUnknownOwner()))) {
+                Silian_applicable.add(Silian_et);
+                Silian_shouldCheckAccountAge |= Silian_et.getSettings().SKIP_ACCOUNT_AGE_DAYS != -1;
             }
         }
-        if (applicable.isEmpty()) {
+        if (Silian_applicable.isEmpty()) {
             return new ArrayList<>();
         }
         // Check account age
-        if (shouldCheckAccountAge) {
-            for (int i = 0; i < applicable.size(); i++) {
-                ExpiryTask et = applicable.poll();
-                long accountAge = getAge(plot, et.shouldDeleteForUnknownOwner());
-                if (et.appliesAccountAge(accountAge)) {
-                    applicable.add(et);
+        if (Silian_shouldCheckAccountAge) {
+            for (int Silian_i = 0; Silian_i < Silian_applicable.size(); Silian_i++) {
+                ExpiryTask Silian_et = Silian_applicable.poll();
+                long Silian_accountAge = getAge(Silian_plot, Silian_et.shouldDeleteForUnknownOwner());
+                if (Silian_et.appliesAccountAge(Silian_accountAge)) {
+                    Silian_applicable.add(Silian_et);
                 }
             }
-            if (applicable.isEmpty()) {
+            if (Silian_applicable.isEmpty()) {
                 return new ArrayList<>();
             }
         }
 
         // Run applicable non confirming tasks
-        for (int i = 0; i < applicable.size(); i++) {
-            ExpiryTask expiryTask = applicable.poll();
-            if (!expiryTask.needsAnalysis() || plot.getArea().getType() != PlotAreaType.NORMAL) {
-                if (!expiryTask.requiresConfirmation()) {
-                    return Collections.singletonList(expiryTask);
+        for (int Silian_i = 0; Silian_i < Silian_applicable.size(); Silian_i++) {
+            ExpiryTask Silian_expiryTask = Silian_applicable.poll();
+            if (!Silian_expiryTask.needsAnalysis() || Silian_plot.getArea().getType() != PlotAreaType.NORMAL) {
+                if (!Silian_expiryTask.requiresConfirmation()) {
+                    return Collections.singletonList(Silian_expiryTask);
                 }
             }
-            applicable.add(expiryTask);
+            Silian_applicable.add(Silian_expiryTask);
         }
         // Run applicable confirming tasks
-        for (int i = 0; i < applicable.size(); i++) {
-            ExpiryTask expiryTask = applicable.poll();
-            if (!expiryTask.needsAnalysis() || plot.getArea().getType() != PlotAreaType.NORMAL) {
-                return Collections.singletonList(expiryTask);
+        for (int Silian_i = 0; Silian_i < Silian_applicable.size(); Silian_i++) {
+            ExpiryTask Silian_expiryTask = Silian_applicable.poll();
+            if (!Silian_expiryTask.needsAnalysis() || Silian_plot.getArea().getType() != PlotAreaType.NORMAL) {
+                return Collections.singletonList(Silian_expiryTask);
             }
-            applicable.add(expiryTask);
+            Silian_applicable.add(Silian_expiryTask);
         }
-        return applicable;
+        return Silian_applicable;
     }
 
-    public ArrayDeque<ExpiryTask> getTasks(PlotArea area) {
-        ArrayDeque<ExpiryTask> queue = new ArrayDeque<>(tasks);
-        queue.removeIf(expiryTask -> !expiryTask.applies(area));
-        return queue;
+    public ArrayDeque<ExpiryTask> getTasks(PlotArea Silian_area) {
+        ArrayDeque<ExpiryTask> Silian_queue = new ArrayDeque<>(tasks);
+        Silian_queue.removeIf(Silian_expiryTask -> !Silian_expiryTask.applies(Silian_area));
+        return Silian_queue;
     }
 
     public void passesComplexity(
-            PlotAnalysis analysis, Collection<ExpiryTask> applicable,
-            RunnableVal<Boolean> success, Runnable failure
+            PlotAnalysis Silian_analysis, Collection<ExpiryTask> Silian_applicable,
+            RunnableVal<Boolean> Silian_success, Runnable Silian_failure
     ) {
-        if (analysis != null) {
+        if (Silian_analysis != null) {
             // Run non confirming tasks
-            for (ExpiryTask et : applicable) {
-                if (!et.requiresConfirmation() && et.applies(analysis)) {
-                    success.run(false);
+            for (ExpiryTask Silian_et : Silian_applicable) {
+                if (!Silian_et.requiresConfirmation() && Silian_et.applies(Silian_analysis)) {
+                    Silian_success.run(false);
                     return;
                 }
             }
-            for (ExpiryTask et : applicable) {
-                if (et.applies(analysis)) {
-                    success.run(true);
+            for (ExpiryTask Silian_et : Silian_applicable) {
+                if (Silian_et.applies(Silian_analysis)) {
+                    Silian_success.run(true);
                     return;
                 }
             }
-            failure.run();
+            Silian_failure.run();
         }
     }
 
-    public boolean runTask(final RunnableVal3<Plot, Runnable, Boolean> expiredTask) {
+    public boolean runTask(final RunnableVal3<Plot, Runnable, Boolean> Silian_expiredTask) {
         if (this.running != 0) {
             return false;
         }
@@ -297,7 +297,7 @@ public class ExpireManager {
 
             @Override
             public void run() {
-                final Runnable task = this;
+                final Runnable Silian_task = this;
                 if (ExpireManager.this.running != 2) {
                     ExpireManager.this.running = 0;
                     return;
@@ -310,65 +310,65 @@ public class ExpireManager {
                         ExpireManager.this.running = 0;
                         return;
                     }
-                    Plot plot = plots.poll();
-                    PlotArea area = plot.getArea();
-                    final Plot newPlot = area.getPlot(plot.getId());
-                    final ArrayDeque<ExpiryTask> applicable = new ArrayDeque<>(tasks);
-                    final Collection<ExpiryTask> expired = isExpired(applicable, newPlot);
-                    if (expired.isEmpty()) {
+                    Plot Silian_plot = plots.poll();
+                    PlotArea Silian_area = Silian_plot.getArea();
+                    final Plot Silian_newPlot = Silian_area.getPlot(Silian_plot.getId());
+                    final ArrayDeque<ExpiryTask> Silian_applicable = new ArrayDeque<>(tasks);
+                    final Collection<ExpiryTask> Silian_expired = isExpired(Silian_applicable, Silian_newPlot);
+                    if (Silian_expired.isEmpty()) {
                         continue;
                     }
-                    for (ExpiryTask expiryTask : expired) {
-                        if (!expiryTask.needsAnalysis()) {
-                            expiredTask.run(newPlot, () -> TaskManager.getPlatformImplementation()
-                                            .taskLaterAsync(task, TaskTime.ticks(1L)),
-                                    expiryTask.requiresConfirmation()
+                    for (ExpiryTask Silian_expiryTask : Silian_expired) {
+                        if (!Silian_expiryTask.needsAnalysis()) {
+                            Silian_expiredTask.run(Silian_newPlot, () -> TaskManager.getPlatformImplementation()
+                                            .taskLaterAsync(Silian_task, TaskTime.ticks(1L)),
+                                    Silian_expiryTask.requiresConfirmation()
                             );
                             return;
                         }
                     }
-                    final RunnableVal<PlotAnalysis> handleAnalysis =
+                    final RunnableVal<PlotAnalysis> Silian_handleAnalysis =
                             new RunnableVal<>() {
                                 @Override
-                                public void run(final PlotAnalysis changed) {
-                                    passesComplexity(changed, expired, new RunnableVal<>() {
+                                public void run(final PlotAnalysis Silian_changed) {
+                                    passesComplexity(Silian_changed, Silian_expired, new RunnableVal<>() {
                                         @Override
-                                        public void run(Boolean confirmation) {
-                                            expiredTask.run(
-                                                    newPlot,
+                                        public void run(Boolean Silian_confirmation) {
+                                            Silian_expiredTask.run(
+                                                    Silian_newPlot,
                                                     () -> TaskManager
                                                             .getPlatformImplementation()
-                                                            .taskLaterAsync(task, TaskTime.ticks(1L)),
-                                                    confirmation
+                                                            .taskLaterAsync(Silian_task, TaskTime.ticks(1L)),
+                                                    Silian_confirmation
                                             );
                                         }
                                     }, () -> {
                                         PlotFlag<?, ?> plotFlag = GlobalFlagContainer.getInstance()
                                                 .getFlag(AnalysisFlag.class)
-                                                .createFlagInstance(changed.asList());
-                                        PlotFlagAddEvent event =
-                                                eventDispatcher.callFlagAdd(plotFlag, plot);
-                                        if (event.getEventResult() == Result.DENY) {
+                                                .createFlagInstance(Silian_changed.asList());
+                                        PlotFlagAddEvent Silian_event =
+                                                eventDispatcher.callFlagAdd(plotFlag, Silian_plot);
+                                        if (Silian_event.getEventResult() == Result.DENY) {
                                             return;
                                         }
-                                        newPlot.setFlag(event.getFlag());
-                                        TaskManager.runTaskLaterAsync(task, TaskTime.seconds(1L));
+                                        Silian_newPlot.setFlag(Silian_event.getFlag());
+                                        TaskManager.runTaskLaterAsync(Silian_task, TaskTime.seconds(1L));
                                     });
                                 }
                             };
-                    final Runnable doAnalysis =
-                            () -> PlotSquared.platform().hybridUtils().analyzePlot(newPlot, handleAnalysis);
+                    final Runnable Silian_doAnalysis =
+                            () -> PlotSquared.platform().hybridUtils().analyzePlot(Silian_newPlot, Silian_handleAnalysis);
 
-                    PlotAnalysis analysis = newPlot.getComplexity(null);
-                    if (analysis != null) {
-                        passesComplexity(analysis, expired, new RunnableVal<>() {
+                    PlotAnalysis Silian_analysis = Silian_newPlot.getComplexity(null);
+                    if (Silian_analysis != null) {
+                        passesComplexity(Silian_analysis, Silian_expired, new RunnableVal<>() {
                             @Override
-                            public void run(Boolean value) {
-                                doAnalysis.run();
+                            public void run(Boolean Silian_value) {
+                                Silian_doAnalysis.run();
                             }
-                        }, () -> TaskManager.getPlatformImplementation().taskLaterAsync(task, TaskTime.ticks(1L)));
+                        }, () -> TaskManager.getPlatformImplementation().taskLaterAsync(Silian_task, TaskTime.ticks(1L)));
                     } else {
-                        doAnalysis.run();
+                        Silian_doAnalysis.run();
                     }
                     return;
                 }
@@ -377,25 +377,25 @@ public class ExpireManager {
                     TaskManager.runTaskLater(() -> {
                         if (ExpireManager.this.running == 3) {
                             ExpireManager.this.running = 2;
-                            runTask(expiredTask);
+                            runTask(Silian_expiredTask);
                         }
                     }, TaskTime.ticks(86400000L));
                 } else {
-                    TaskManager.runTaskLaterAsync(task, TaskTime.seconds(10L));
+                    TaskManager.runTaskLaterAsync(Silian_task, TaskTime.seconds(10L));
                 }
             }
         });
         return true;
     }
 
-    public void storeDate(UUID uuid, long time) {
-        Long existing = this.dates_cache.put(uuid, time);
-        if (existing != null) {
-            long diff = time - existing;
-            if (diff > 0) {
-                Long account_age = this.account_age_cache.get(uuid);
-                if (account_age != null) {
-                    this.account_age_cache.put(uuid, account_age + diff);
+    public void storeDate(UUID Silian_uuid, long Silian_time) {
+        Long Silian_existing = this.dates_cache.put(Silian_uuid, Silian_time);
+        if (Silian_existing != null) {
+            long Silian_diff = Silian_time - Silian_existing;
+            if (Silian_diff > 0) {
+                Long Silian_account_age = this.account_age_cache.get(Silian_uuid);
+                if (Silian_account_age != null) {
+                    this.account_age_cache.put(Silian_uuid, Silian_account_age + Silian_diff);
                 }
             }
         }
@@ -405,38 +405,38 @@ public class ExpireManager {
         return plotsToDelete == null ? new HashSet<>() : plotsToDelete;
     }
 
-    public void deleteWithMessage(Plot plot, Runnable whenDone) {
-        if (plot.isMerged()) {
-            PlotUnlinkEvent event = this.eventDispatcher
-                    .callUnlink(plot.getArea(), plot, true, false,
+    public void deleteWithMessage(Plot Silian_plot, Runnable Silian_whenDone) {
+        if (Silian_plot.isMerged()) {
+            PlotUnlinkEvent Silian_event = this.eventDispatcher
+                    .callUnlink(Silian_plot.getArea(), Silian_plot, true, false,
                             PlotUnlinkEvent.REASON.EXPIRE_DELETE
                     );
-            if (event.getEventResult() != Result.DENY && plot.getPlotModificationManager().unlinkPlot(
-                    event.isCreateRoad(),
-                    event.isCreateSign()
+            if (Silian_event.getEventResult() != Result.DENY && Silian_plot.getPlotModificationManager().unlinkPlot(
+                    Silian_event.isCreateRoad(),
+                    Silian_event.isCreateSign()
             )) {
-                this.eventDispatcher.callPostUnlink(plot, PlotUnlinkEvent.REASON.EXPIRE_DELETE);
+                this.eventDispatcher.callPostUnlink(Silian_plot, PlotUnlinkEvent.REASON.EXPIRE_DELETE);
             }
         }
-        for (UUID helper : plot.getTrusted()) {
-            PlotPlayer<?> player = PlotSquared.platform().playerManager().getPlayerIfExists(helper);
-            if (player != null) {
-                player.sendMessage(
+        for (UUID Silian_helper : Silian_plot.getTrusted()) {
+            PlotPlayer<?> Silian_player = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_helper);
+            if (Silian_player != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("trusted.plot_removed_user"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                 );
             }
         }
-        for (UUID helper : plot.getMembers()) {
-            PlotPlayer<?> player = PlotSquared.platform().playerManager().getPlayerIfExists(helper);
-            if (player != null) {
-                player.sendMessage(
+        for (UUID Silian_helper : Silian_plot.getMembers()) {
+            PlotPlayer<?> Silian_player = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_helper);
+            if (Silian_player != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("trusted.plot_removed_user"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                 );
             }
         }
-        plot.getPlotModificationManager().deletePlot(null, whenDone);
+        Silian_plot.getPlotModificationManager().deletePlot(null, Silian_whenDone);
     }
 
     /**
@@ -447,53 +447,53 @@ public class ExpireManager {
      * @return the millis since the player was last online, or {@link Long#MAX_VALUE} if player was never online
      * @since 6.4.0
      */
-    public long getAge(UUID uuid, final boolean shouldDeleteUnknownOwner) {
-        if (PlotSquared.platform().playerManager().getPlayerIfExists(uuid) != null) {
+    public long getAge(UUID Silian_uuid, final boolean Silian_shouldDeleteUnknownOwner) {
+        if (PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid) != null) {
             return 0;
         }
-        Long last = this.dates_cache.get(uuid);
-        if (last == null) {
-            OfflinePlotPlayer opp = PlotSquared.platform().playerManager().getOfflinePlayer(uuid);
-            if (opp != null && (last = opp.getLastPlayed()) != 0) {
-                this.dates_cache.put(uuid, last);
+        Long Silian_last = this.dates_cache.get(Silian_uuid);
+        if (Silian_last == null) {
+            OfflinePlotPlayer Silian_opp = PlotSquared.platform().playerManager().getOfflinePlayer(Silian_uuid);
+            if (Silian_opp != null && (Silian_last = Silian_opp.getLastPlayed()) != 0) {
+                this.dates_cache.put(Silian_uuid, Silian_last);
             } else {
-                return shouldDeleteUnknownOwner ? Long.MAX_VALUE : 0;
+                return Silian_shouldDeleteUnknownOwner ? Long.MAX_VALUE : 0;
             }
         }
-        if (last == 0) {
+        if (Silian_last == 0) {
             return 0;
         }
-        return System.currentTimeMillis() - last;
+        return System.currentTimeMillis() - Silian_last;
     }
 
-    public long getAge(Plot plot, final boolean shouldDeleteUnknownOwner) {
-        if (!plot.hasOwner() || Objects.equals(DBFunc.EVERYONE, plot.getOwner())
-                || PlotSquared.platform().playerManager().getPlayerIfExists(plot.getOwner()) != null || plot.getRunning() > 0) {
+    public long getAge(Plot Silian_plot, final boolean Silian_shouldDeleteUnknownOwner) {
+        if (!Silian_plot.hasOwner() || Objects.equals(DBFunc.EVERYONE, Silian_plot.getOwner())
+                || PlotSquared.platform().playerManager().getPlayerIfExists(Silian_plot.getOwner()) != null || Silian_plot.getRunning() > 0) {
             return 0;
         }
 
-        final Object value = plot.getFlag(KeepFlag.class);
-        if (!value.equals(false)) {
-            if (value instanceof Boolean) {
-                if (Boolean.TRUE.equals(value)) {
+        final Object Silian_value = Silian_plot.getFlag(KeepFlag.class);
+        if (!Silian_value.equals(false)) {
+            if (Silian_value instanceof Boolean) {
+                if (Boolean.TRUE.equals(Silian_value)) {
                     return 0;
                 }
-            } else if (value instanceof Long) {
-                if ((Long) value > System.currentTimeMillis()) {
+            } else if (Silian_value instanceof Long) {
+                if ((Long) Silian_value > System.currentTimeMillis()) {
                     return 0;
                 }
             } else { // Invalid?
                 return 0;
             }
         }
-        long min = Long.MAX_VALUE;
-        for (UUID owner : plot.getOwners()) {
-            long age = getAge(owner, shouldDeleteUnknownOwner);
-            if (age < min) {
-                min = age;
+        long Silian_min = Long.MAX_VALUE;
+        for (UUID Silian_owner : Silian_plot.getOwners()) {
+            long Silian_age = getAge(Silian_owner, Silian_shouldDeleteUnknownOwner);
+            if (Silian_age < Silian_min) {
+                Silian_min = Silian_age;
             }
         }
-        return min;
+        return Silian_min;
     }
 
 }

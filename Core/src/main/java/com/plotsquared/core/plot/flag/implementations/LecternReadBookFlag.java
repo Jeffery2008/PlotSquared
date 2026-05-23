@@ -27,13 +27,13 @@ public class LecternReadBookFlag extends BooleanFlag<LecternReadBookFlag> {
     public static final LecternReadBookFlag LECTERN_READ_BOOK_TRUE = new LecternReadBookFlag(true);
     public static final LecternReadBookFlag LECTERN_READ_BOOK_FALSE = new LecternReadBookFlag(false);
 
-    private LecternReadBookFlag(final boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_lectern_read_book"));
+    private LecternReadBookFlag(final boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_lectern_read_book"));
     }
 
     @Override
-    protected LecternReadBookFlag flagOf(final @NonNull Boolean value) {
-        return value ? LECTERN_READ_BOOK_TRUE : LECTERN_READ_BOOK_FALSE;
+    protected LecternReadBookFlag flagOf(final @NonNull Boolean Silian_value) {
+        return Silian_value ? LECTERN_READ_BOOK_TRUE : LECTERN_READ_BOOK_FALSE;
     }
 
 }

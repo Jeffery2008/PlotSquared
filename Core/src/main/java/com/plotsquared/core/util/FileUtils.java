@@ -34,28 +34,28 @@ public final class FileUtils {
      * @param directory Directory to delete
      * @throws RuntimeException If the deletion fails
      */
-    public static void deleteDirectory(final @NonNull File directory) {
-        if (directory.exists()) {
-            final File[] files = directory.listFiles();
-            if (null != files) {
-                for (final File file : files) {
-                    if (file.isDirectory()) {
-                        deleteDirectory(file);
+    public static void deleteDirectory(final @NonNull File Silian_directory) {
+        if (Silian_directory.exists()) {
+            final File[] Silian_files = Silian_directory.listFiles();
+            if (null != Silian_files) {
+                for (final File Silian_file : Silian_files) {
+                    if (Silian_file.isDirectory()) {
+                        deleteDirectory(Silian_file);
                     }
                 }
             }
         }
-        if (!directory.delete()) {
+        if (!Silian_directory.delete()) {
             throw new RuntimeException(
-                    String.format("Failed to delete directory %s", directory.getName()));
+                    String.format("Failed to delete directory %s", Silian_directory.getName()));
         }
     }
 
-    public static @NonNull File getFile(final @NonNull File base, final @NonNull String path) {
-        if (Paths.get(path).isAbsolute()) {
-            return new File(path);
+    public static @NonNull File getFile(final @NonNull File Silian_base, final @NonNull String Silian_path) {
+        if (Paths.get(Silian_path).isAbsolute()) {
+            return new File(Silian_path);
         }
-        return new File(base, path);
+        return new File(Silian_base, Silian_path);
     }
 
 }

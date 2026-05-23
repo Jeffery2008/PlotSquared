@@ -45,53 +45,53 @@ import java.util.stream.Collectors;
 public class Info extends SubCommand {
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        Plot plot;
-        String arg;
-        if (args.length > 0) {
-            arg = args[0];
-            switch (arg) {
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Plot Silian_plot;
+        String Silian_arg;
+        if (Silian_args.length > 0) {
+            Silian_arg = Silian_args[0];
+            switch (Silian_arg) {
                 // TODO: (re?)implement /plot info inv. (it was never properly implemented)
                 case "trusted", "alias", "biome", "denied", "flags", "id", "size", "members", "creationdate", "seen", "owner", "rating", "likes" ->
-                        plot = Plot
-                                .getPlotFromString(player, null, false);
+                        Silian_plot = Plot
+                                .getPlotFromString(Silian_player, null, false);
                 default -> {
-                    plot = Plot.getPlotFromString(player, arg, false);
-                    if (args.length == 2) {
-                        arg = args[1];
+                    Silian_plot = Plot.getPlotFromString(Silian_player, Silian_arg, false);
+                    if (Silian_args.length == 2) {
+                        Silian_arg = Silian_args[1];
                     } else {
-                        arg = null;
+                        Silian_arg = null;
                     }
                 }
             }
-            if (plot == null) {
-                plot = player.getCurrentPlot();
+            if (Silian_plot == null) {
+                Silian_plot = Silian_player.getCurrentPlot();
             }
         } else {
-            arg = null;
-            plot = player.getCurrentPlot();
+            Silian_arg = null;
+            Silian_plot = Silian_player.getCurrentPlot();
         }
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
 
-        if (arg != null) {
-            if (args.length == 1) {
-                args = new String[0];
+        if (Silian_arg != null) {
+            if (Silian_args.length == 1) {
+                Silian_args = new String[0];
             } else {
-                args = new String[]{args[1]};
+                Silian_args = new String[]{Silian_args[1]};
             }
         }
 
         // hide-info flag
-        if (plot.getFlag(HideInfoFlag.class)) {
-            boolean allowed = false;
-            for (final String argument : args) {
-                if (argument.equalsIgnoreCase("-f")) {
-                    if (!player
+        if (Silian_plot.getFlag(HideInfoFlag.class)) {
+            boolean Silian_allowed = false;
+            for (final String Silian_argument : Silian_args) {
+                if (Silian_argument.equalsIgnoreCase("-f")) {
+                    if (!Silian_player
                             .hasPermission(Permission.PERMISSION_AREA_INFO_FORCE.toString())) {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver(
                                         "node",
@@ -100,77 +100,77 @@ public class Info extends SubCommand {
                         );
                         return true;
                     }
-                    allowed = true;
+                    Silian_allowed = true;
                     break;
                 }
             }
-            if (!allowed) {
-                player.sendMessage(TranslatableCaption.of("info.plot_info_hidden"));
+            if (!Silian_allowed) {
+                Silian_player.sendMessage(TranslatableCaption.of("info.plot_info_hidden"));
                 return true;
             }
         }
 
-        boolean hasOwner = plot.hasOwner();
+        boolean Silian_hasOwner = Silian_plot.hasOwner();
         // Wildcard player {added}
-        boolean containsEveryone = plot.getTrusted().contains(DBFunc.EVERYONE);
-        boolean trustedEveryone = plot.getMembers().contains(DBFunc.EVERYONE);
+        boolean Silian_containsEveryone = Silian_plot.getTrusted().contains(DBFunc.EVERYONE);
+        boolean Silian_trustedEveryone = Silian_plot.getMembers().contains(DBFunc.EVERYONE);
         // Unclaimed?
-        if (!hasOwner && !containsEveryone && !trustedEveryone) {
-            player.sendMessage(
+        if (!Silian_hasOwner && !Silian_containsEveryone && !Silian_trustedEveryone) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("info.plot_info_unclaimed"),
                     TagResolver.resolver(
                             "plot",
-                            Tag.inserting(Component.text(plot.getId().getX() + ";" + plot.getId().getY()))
+                            Tag.inserting(Component.text(Silian_plot.getId().getX() + ";" + Silian_plot.getId().getY()))
                     )
             );
             return true;
         }
-        Caption info = TranslatableCaption.of("info.plot_info_format");
-        boolean full;
-        if (arg != null) {
-            info = getCaption(arg);
-            if (info == null) {
+        Caption Silian_info = TranslatableCaption.of("info.plot_info_format");
+        boolean Silian_full;
+        if (Silian_arg != null) {
+            Silian_info = getCaption(Silian_arg);
+            if (Silian_info == null) {
                 if (Settings.Ratings.USE_LIKES) {
-                    player.sendMessage(StaticCaption.of(
+                    Silian_player.sendMessage(StaticCaption.of(
                             "&6Categories&7: &amembers&7, &aalias&7, &abiome&7, &aseen&7, &adenied&7, &aflags&7, &aid&7, &asize&7, &atrusted&7, "
                                     + "&aowner&7, " + " &alikes"));
                 } else {
-                    player.sendMessage(StaticCaption.of(
+                    Silian_player.sendMessage(StaticCaption.of(
                             "&6Categories&7: &amembers&7, &aalias&7, &abiome&7, &aseen&7, &adenied&7, &aflags&7, &aid&7, &asize&7, &atrusted&7, "
                                     + "&aowner&7, " + " &arating"));
                 }
                 return false;
             }
-            full = true;
+            Silian_full = true;
         } else {
-            full = false;
+            Silian_full = false;
         }
-        plot.format(info, player, full).thenAcceptAsync(player::sendMessage);
+        Silian_plot.format(Silian_info, Silian_player, Silian_full).thenAcceptAsync(Silian_player::sendMessage);
         return true;
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        final List<String> completions = new LinkedList<>();
-        if (player.hasPermission(Permission.PERMISSION_AREA_INFO_FORCE)) {
-            completions.add("-f");
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        final List<String> Silian_completions = new LinkedList<>();
+        if (Silian_player.hasPermission(Permission.PERMISSION_AREA_INFO_FORCE)) {
+            Silian_completions.add("-f");
         }
 
-        final List<Command> commands = completions.stream().filter(completion -> completion
+        final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                         .toLowerCase()
-                        .startsWith(args[0].toLowerCase()))
-                .map(completion -> new Command(null, true, completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
+                        .startsWith(Silian_args[0].toLowerCase()))
+                .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
                 }).collect(Collectors.toCollection(LinkedList::new));
 
-        if (player.hasPermission(Permission.PERMISSION_AREA_INFO_FORCE) && args[0].length() > 0) {
-            commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+        if (Silian_player.hasPermission(Permission.PERMISSION_AREA_INFO_FORCE) && Silian_args[0].length() > 0) {
+            Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
         }
 
-        return commands;
+        return Silian_commands;
     }
 
-    private Caption getCaption(String string) {
-        return switch (string) {
+    private Caption getCaption(String Silian_string) {
+        return switch (Silian_string) {
             case "trusted" -> TranslatableCaption.of("info.plot_info_trusted");
             case "alias" -> TranslatableCaption.of("info.plot_info_alias");
             case "biome" -> TranslatableCaption.of("info.plot_info_biome");

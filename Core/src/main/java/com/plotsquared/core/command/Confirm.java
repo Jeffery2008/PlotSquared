@@ -23,25 +23,25 @@ import com.plotsquared.core.configuration.caption.TranslatableCaption;
 import com.plotsquared.core.player.PlotPlayer;
 import com.plotsquared.core.util.task.TaskManager;
 
-@CommandDeclaration(command = "confirm",
+@CommandDeclaration(Silian_command = "confirm",
         permission = "plots.confirm",
         category = CommandCategory.INFO)
 public class Confirm extends SubCommand {
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        CmdInstance command = CmdConfirm.getPending(player);
-        if (command == null) {
-            player.sendMessage(TranslatableCaption.of("confirm.failed_confirm"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        CmdInstance Silian_command = CmdConfirm.getPending(Silian_player);
+        if (Silian_command == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("confirm.failed_confirm"));
             return false;
         }
-        CmdConfirm.removePending(player);
-        if ((System.currentTimeMillis() - command.timestamp)
+        CmdConfirm.removePending(Silian_player);
+        if ((System.currentTimeMillis() - Silian_command.timestamp)
                 > Settings.Confirmation.CONFIRMATION_TIMEOUT_SECONDS * 1000) {
-            player.sendMessage(TranslatableCaption.of("confirm.expired_confirm"));
+            Silian_player.sendMessage(TranslatableCaption.of("confirm.expired_confirm"));
             return false;
         }
-        TaskManager.runTask(command.command);
+        TaskManager.runTask(Silian_command.command);
         return true;
     }
 

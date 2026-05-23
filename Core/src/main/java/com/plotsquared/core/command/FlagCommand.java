@@ -65,7 +65,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-@CommandDeclaration(command = "flag",
+@CommandDeclaration(Silian_command = "flag",
         aliases = {"f", "flag"},
         usage = "/plot flag <set | remove | add | list | info> <flag> <value>",
         category = CommandCategory.SETTINGS,
@@ -82,8 +82,8 @@ public final class FlagCommand extends Command {
         this.eventDispatcher = eventDispatcher;
     }
 
-    private static boolean sendMessage(PlotPlayer<?> player) {
-        player.sendMessage(
+    private static boolean sendMessage(PlotPlayer<?> Silian_player) {
+        Silian_player.sendMessage(
                 TranslatableCaption.of("commandconfig.command_syntax"),
                 TagResolver.resolver(
                         "value",
@@ -94,82 +94,82 @@ public final class FlagCommand extends Command {
     }
 
     private static boolean checkPermValue(
-            final @NonNull PlotPlayer<?> player,
-            final @NonNull PlotFlag<?, ?> flag, @NonNull String key, @NonNull String value
+            final @NonNull PlotPlayer<?> Silian_player,
+            final @NonNull PlotFlag<?, ?> Silian_flag, @NonNull String Silian_key, @NonNull String Silian_value
     ) {
-        key = key.toLowerCase();
-        value = value.toLowerCase();
-        String perm = Permission.PERMISSION_SET_FLAG_KEY_VALUE.format(key.toLowerCase(), value.toLowerCase());
-        if (flag instanceof IntegerFlag && MathMan.isInteger(value)) {
+        Silian_key = Silian_key.toLowerCase();
+        Silian_value = Silian_value.toLowerCase();
+        String Silian_perm = Permission.PERMISSION_SET_FLAG_KEY_VALUE.format(Silian_key.toLowerCase(), Silian_value.toLowerCase());
+        if (Silian_flag instanceof IntegerFlag && MathMan.isInteger(Silian_value)) {
             try {
-                int numeric = Integer.parseInt(value);
-                perm = perm.substring(0, perm.length() - value.length() - 1);
-                boolean result = false;
-                if (numeric > 0) {
-                    int checkRange = PlotSquared.get().getPlatform().equalsIgnoreCase("bukkit") ?
-                            numeric :
+                int Silian_numeric = Integer.parseInt(Silian_value);
+                Silian_perm = Silian_perm.substring(0, Silian_perm.length() - Silian_value.length() - 1);
+                boolean Silian_result = false;
+                if (Silian_numeric > 0) {
+                    int Silian_checkRange = PlotSquared.get().getPlatform().equalsIgnoreCase("bukkit") ?
+                            Silian_numeric :
                             Settings.Limit.MAX_PLOTS;
-                    result = player.hasPermissionRange(perm, checkRange) >= numeric;
+                    Silian_result = Silian_player.hasPermissionRange(Silian_perm, Silian_checkRange) >= Silian_numeric;
                 }
-                if (!result) {
-                    player.sendMessage(
+                if (!Silian_result) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("permission.no_permission"),
                             TagResolver.resolver(
                                     "node",
-                                    Tag.inserting(Component.text(perm + "." + numeric))
+                                    Tag.inserting(Component.text(Silian_perm + "." + Silian_numeric))
                             )
                     );
                 }
-                return result;
-            } catch (NumberFormatException ignore) {
+                return Silian_result;
+            } catch (NumberFormatException Silian_ignore) {
             }
-        } else if (flag instanceof final ListFlag<?, ?> listFlag) {
+        } else if (Silian_flag instanceof final ListFlag<?, ?> listFlag) {
             try {
-                PlotFlag<? extends List<?>, ?> parsedFlag = listFlag.parse(value);
-                for (final Object entry : parsedFlag.getValue()) {
+                PlotFlag<? extends List<?>, ?> Silian_parsedFlag = listFlag.parse(Silian_value);
+                for (final Object Silian_entry : Silian_parsedFlag.getValue()) {
                     final String permission = Permission.PERMISSION_SET_FLAG_KEY_VALUE.format(
-                            key.toLowerCase(),
-                            entry.toString().toLowerCase()
+                            Silian_key.toLowerCase(),
+                            Silian_entry.toString().toLowerCase()
                     );
-                    final boolean result = player.hasPermission(permission);
-                    if (!result) {
-                        player.sendMessage(
+                    final boolean Silian_result = Silian_player.hasPermission(permission);
+                    if (!Silian_result) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("permission.no_permission"),
                                 TagResolver.resolver("node", Tag.inserting(Component.text(permission)))
                         );
                         return false;
                     }
                 }
-            } catch (final FlagParseException e) {
-                player.sendMessage(
+            } catch (final FlagParseException Silian_e) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("flag.flag_parse_error"),
                         TagResolver.builder()
-                                .tag("flag_name", Tag.inserting(Component.text(flag.getName())))
-                                .tag("flag_value", Tag.inserting(Component.text(e.getValue())))
-                                .tag("error", Tag.inserting(e.getErrorMessage().toComponent(player)))
+                                .tag("flag_name", Tag.inserting(Component.text(Silian_flag.getName())))
+                                .tag("flag_value", Tag.inserting(Component.text(Silian_e.getValue())))
+                                .tag("error", Tag.inserting(Silian_e.getErrorMessage().toComponent(Silian_player)))
                                 .build()
                 );
                 return false;
-            } catch (final Exception e) {
+            } catch (final Exception Silian_e) {
                 return false;
             }
             return true;
         }
-        boolean result;
-        String basePerm = Permission.PERMISSION_SET_FLAG_KEY.format(key.toLowerCase());
-        if (flag.isValuedPermission()) {
-            result = player.hasKeyedPermission(basePerm, value);
+        boolean Silian_result;
+        String Silian_basePerm = Permission.PERMISSION_SET_FLAG_KEY.format(Silian_key.toLowerCase());
+        if (Silian_flag.isValuedPermission()) {
+            Silian_result = Silian_player.hasKeyedPermission(Silian_basePerm, Silian_value);
         } else {
-            result = player.hasPermission(basePerm);
-            perm = basePerm;
+            Silian_result = Silian_player.hasPermission(Silian_basePerm);
+            Silian_perm = Silian_basePerm;
         }
-        if (!result) {
-            player.sendMessage(
+        if (!Silian_result) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
-                    TagResolver.resolver("node", Tag.inserting(Component.text(perm)))
+                    TagResolver.resolver("node", Tag.inserting(Component.text(Silian_perm)))
             );
         }
-        return result;
+        return Silian_result;
     }
 
     /**
@@ -177,19 +177,19 @@ public final class FlagCommand extends Command {
      *
      * @return {@code true} if the player is allowed to modify the flags at their current location
      */
-    private static boolean checkRequirements(final @NonNull PlotPlayer<?> player) {
-        final Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    private static boolean checkRequirements(final @NonNull PlotPlayer<?> Silian_player) {
+        final Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
             return false;
         }
-        if (!plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_SET_FLAG_OTHER)) {
-            player.sendMessage(
+        if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_SET_FLAG_OTHER)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_SET_FLAG_OTHER))
             );
@@ -208,492 +208,492 @@ public final class FlagCommand extends Command {
      */
     @Nullable
     private static PlotFlag<?, ?> getFlag(
-            final @NonNull PlotPlayer<?> player,
-            final @NonNull String arg
+            final @NonNull PlotPlayer<?> Silian_player,
+            final @NonNull String Silian_arg
     ) {
-        if (arg.length() > 0) {
-            final PlotFlag<?, ?> flag = GlobalFlagContainer.getInstance().getFlagFromString(arg);
-            if (flag instanceof InternalFlag || flag == null) {
-                boolean suggested = false;
+        if (Silian_arg.length() > 0) {
+            final PlotFlag<?, ?> Silian_flag = GlobalFlagContainer.getInstance().getFlagFromString(Silian_arg);
+            if (Silian_flag instanceof InternalFlag || Silian_flag == null) {
+                boolean Silian_suggested = false;
                 try {
                     final StringComparison<PlotFlag<?, ?>> stringComparison =
                             new StringComparison<>(
-                                    arg,
+                                    Silian_arg,
                                     GlobalFlagContainer.getInstance().getFlagMap().values(),
-                                    PlotFlag::getName
+                                    PlotFlag::Silian_getName
                             );
-                    final String best = stringComparison.getBestMatch();
-                    if (best != null) {
-                        player.sendMessage(
+                    final String Silian_best = stringComparison.getBestMatch();
+                    if (Silian_best != null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("flag.not_valid_flag_suggested"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(best)))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_best)))
                         );
-                        suggested = true;
+                        Silian_suggested = true;
                     }
-                } catch (final Exception ignored) { /* Happens sometimes because of mean code */ }
-                if (!suggested) {
-                    player.sendMessage(TranslatableCaption.of("flag.not_valid_flag"));
+                } catch (final Exception Silian_ignored) { /* Happens sometimes because of mean code */ }
+                if (!Silian_suggested) {
+                    Silian_player.sendMessage(TranslatableCaption.of("flag.not_valid_flag"));
                 }
                 return null;
             }
-            return flag;
+            return Silian_flag;
         }
         return null;
     }
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
-        if (args.length == 0 || !Arrays
+        if (Silian_args.length == 0 || !Arrays
                 .asList("set", "s", "list", "l", "delete", "remove", "r", "add", "a", "info", "i")
-                .contains(args[0].toLowerCase(Locale.ENGLISH))) {
-            new HelpMenu(player).setCategory(CommandCategory.SETTINGS)
+                .contains(Silian_args[0].toLowerCase(Locale.ENGLISH))) {
+            new HelpMenu(Silian_player).setCategory(CommandCategory.SETTINGS)
                     .setCommands(this.getCommands()).generateMaxPages()
-                    .generatePage(0, getParent().toString(), player).render();
+                    .generatePage(0, getParent().toString(), Silian_player).render();
             return CompletableFuture.completedFuture(true);
         }
-        return super.execute(player, args, confirm, whenDone);
+        return super.execute(Silian_player, Silian_args, Silian_confirm, Silian_whenDone);
     }
 
     @Override
     public Collection<Command> tab(
-            final PlotPlayer<?> player, final String[] args,
-            final boolean space
+            final PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final boolean Silian_space
     ) {
-        if (args.length == 1) {
+        if (Silian_args.length == 1) {
             return Stream
                     .of("set", "add", "remove", "delete", "info", "list")
-                    .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                    .map(value -> new Command(null, false, value, "", RequiredType.NONE, null) {
+                    .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                    .map(Silian_value -> new Command(null, false, Silian_value, "", RequiredType.NONE, null) {
                     }).collect(Collectors.toList());
         } else if (Arrays.asList("set", "add", "remove", "delete", "info")
-                .contains(args[0].toLowerCase(Locale.ENGLISH)) && args.length == 2) {
+                .contains(Silian_args[0].toLowerCase(Locale.ENGLISH)) && Silian_args.length == 2) {
             return GlobalFlagContainer.getInstance().getRecognizedPlotFlags().stream()
-                    .filter(flag -> !(flag instanceof InternalFlag))
-                    .filter(flag -> flag.getName().startsWith(args[1].toLowerCase(Locale.ENGLISH)))
-                    .map(flag -> new Command(null, false, flag.getName(), "", RequiredType.NONE, null) {
+                    .filter(Silian_flag -> !(Silian_flag instanceof InternalFlag))
+                    .filter(Silian_flag -> Silian_flag.getName().startsWith(Silian_args[1].toLowerCase(Locale.ENGLISH)))
+                    .map(Silian_flag -> new Command(null, false, Silian_flag.getName(), "", RequiredType.NONE, null) {
                     }).collect(Collectors.toList());
         } else if (Arrays.asList("set", "add", "remove", "delete")
-                .contains(args[0].toLowerCase(Locale.ENGLISH)) && args.length == 3) {
+                .contains(Silian_args[0].toLowerCase(Locale.ENGLISH)) && Silian_args.length == 3) {
             try {
-                final PlotFlag<?, ?> flag =
-                        GlobalFlagContainer.getInstance().getFlagFromString(args[1]);
-                if (flag != null) {
-                    Stream<String> stream = flag.getTabCompletions().stream();
-                    if (flag instanceof ListFlag && args[2].contains(",")) {
-                        final String[] split = args[2].split(",");
+                final PlotFlag<?, ?> Silian_flag =
+                        GlobalFlagContainer.getInstance().getFlagFromString(Silian_args[1]);
+                if (Silian_flag != null) {
+                    Stream<String> Silian_stream = Silian_flag.getTabCompletions().stream();
+                    if (Silian_flag instanceof ListFlag && Silian_args[2].contains(",")) {
+                        final String[] Silian_split = Silian_args[2].split(",");
                         // Prefix earlier values onto all suggestions
-                        StringBuilder prefix = new StringBuilder();
-                        for (int i = 0; i < split.length - 1; i++) {
-                            prefix.append(split[i]).append(",");
+                        StringBuilder Silian_prefix = new StringBuilder();
+                        for (int Silian_i = 0; Silian_i < Silian_split.length - 1; Silian_i++) {
+                            Silian_prefix.append(Silian_split[Silian_i]).append(",");
                         }
-                        final String cmp;
-                        if (!args[2].endsWith(",")) {
-                            cmp = split[split.length - 1];
+                        final String Silian_cmp;
+                        if (!Silian_args[2].endsWith(",")) {
+                            Silian_cmp = Silian_split[Silian_split.length - 1];
                         } else {
-                            prefix.append(split[split.length - 1]).append(",");
-                            cmp = "";
+                            Silian_prefix.append(Silian_split[Silian_split.length - 1]).append(",");
+                            Silian_cmp = "";
                         }
-                        return stream
-                                .filter(value -> value.startsWith(cmp.toLowerCase(Locale.ENGLISH))).map(
-                                        value -> new Command(null, false, prefix + value, "",
+                        return Silian_stream
+                                .filter(Silian_value -> Silian_value.startsWith(Silian_cmp.toLowerCase(Locale.ENGLISH))).map(
+                                        Silian_value -> new Command(null, false, Silian_prefix + Silian_value, "",
                                                 RequiredType.NONE, null
                                         ) {
                                         }).collect(Collectors.toList());
                     } else {
-                        return stream
-                                .filter(value -> value.startsWith(args[2].toLowerCase(Locale.ENGLISH)))
-                                .map(value -> new Command(null, false, value, "", RequiredType.NONE,
+                        return Silian_stream
+                                .filter(Silian_value -> Silian_value.startsWith(Silian_args[2].toLowerCase(Locale.ENGLISH)))
+                                .map(Silian_value -> new Command(null, false, Silian_value, "", RequiredType.NONE,
                                         null
                                 ) {
                                 }).collect(Collectors.toList());
                     }
                 }
-            } catch (final Exception ignored) {
+            } catch (final Exception Silian_ignored) {
             }
         }
-        return tabOf(player, args, space);
+        return tabOf(Silian_player, Silian_args, Silian_space);
     }
 
-    @CommandDeclaration(command = "set",
+    @CommandDeclaration(Silian_command = "set",
             aliases = {"s", "set"},
             usage = "/plot flag set <flag> <value>",
             category = CommandCategory.SETTINGS,
             requiredType = RequiredType.NONE,
             permission = "plots.set.flag")
     public void set(
-            final Command command, final PlotPlayer<?> player, final String[] args,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final Command Silian_command, final PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (!checkRequirements(player)) {
+        if (!checkRequirements(Silian_player)) {
             return;
         }
-        if (args.length < 2) {
-            player.sendMessage(
+        if (Silian_args.length < 2) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot flag set <flag> <value>")))
             );
             return;
         }
-        final PlotFlag<?, ?> plotFlag = getFlag(player, args[0]);
-        if (plotFlag == null) {
+        final PlotFlag<?, ?> Silian_plotFlag = getFlag(Silian_player, Silian_args[0]);
+        if (Silian_plotFlag == null) {
             return;
         }
-        Plot plot = player.getLocation().getPlotAbs();
-        PlotFlagAddEvent event = eventDispatcher.callFlagAdd(plotFlag, plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        Plot Silian_plot = Silian_player.getLocation().getPlotAbs();
+        PlotFlagAddEvent Silian_event = eventDispatcher.callFlagAdd(Silian_plotFlag, Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Flag set")))
             );
             return;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        String value = StringMan.join(Arrays.copyOfRange(args, 1, args.length), " ");
-        if (!force && !checkPermValue(player, plotFlag, args[0], value)) {
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        String Silian_value = StringMan.join(Arrays.copyOfRange(Silian_args, 1, Silian_args.length), " ");
+        if (!Silian_force && !checkPermValue(Silian_player, Silian_plotFlag, Silian_args[0], Silian_value)) {
             return;
         }
-        value = CaptionUtility.stripClickEvents(plotFlag, value);
-        final PlotFlag<?, ?> parsed;
+        Silian_value = CaptionUtility.stripClickEvents(Silian_plotFlag, Silian_value);
+        final PlotFlag<?, ?> Silian_parsed;
         try {
-            parsed = plotFlag.parse(value);
-        } catch (final FlagParseException e) {
-            player.sendMessage(
+            Silian_parsed = Silian_plotFlag.parse(Silian_value);
+        } catch (final FlagParseException Silian_e) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_parse_error"),
                     TagResolver.builder()
-                            .tag("flag_name", Tag.inserting(Component.text(plotFlag.getName())))
-                            .tag("flag_value", Tag.inserting(Component.text(e.getValue())))
-                            .tag("error", Tag.inserting(e.getErrorMessage().toComponent(player)))
+                            .tag("flag_name", Tag.inserting(Component.text(Silian_plotFlag.getName())))
+                            .tag("flag_value", Tag.inserting(Component.text(Silian_e.getValue())))
+                            .tag("error", Tag.inserting(Silian_e.getErrorMessage().toComponent(Silian_player)))
                             .build()
             );
             return;
         }
-        plot.setFlag(parsed);
-        player.sendMessage(
+        Silian_plot.setFlag(Silian_parsed);
+        Silian_player.sendMessage(
                 TranslatableCaption.of("flag.flag_added"),
                 TagResolver.builder()
-                        .tag("flag", Tag.inserting(Component.text(args[0])))
-                        .tag("value", Tag.inserting(Component.text(parsed.toString())))
+                        .tag("flag", Tag.inserting(Component.text(Silian_args[0])))
+                        .tag("value", Tag.inserting(Component.text(Silian_parsed.toString())))
                         .build()
         );
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    @CommandDeclaration(command = "add",
+    @CommandDeclaration(Silian_command = "add",
             aliases = {"a", "add"},
             usage = "/plot flag add <flag> <value>",
             category = CommandCategory.SETTINGS,
             requiredType = RequiredType.NONE,
             permission = "plots.flag.add")
     public void add(
-            final Command command, PlotPlayer<?> player, final String[] args,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final Command Silian_command, PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (!checkRequirements(player)) {
+        if (!checkRequirements(Silian_player)) {
             return;
         }
-        if (args.length < 2) {
-            player.sendMessage(
+        if (Silian_args.length < 2) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot flag add <flag> <values>")))
             );
             return;
         }
-        final PlotFlag<?, ?> plotFlag = getFlag(player, args[0]);
-        if (plotFlag == null) {
+        final PlotFlag<?, ?> Silian_plotFlag = getFlag(Silian_player, Silian_args[0]);
+        if (Silian_plotFlag == null) {
             return;
         }
-        Plot plot = player.getLocation().getPlotAbs();
-        PlotFlagAddEvent event = eventDispatcher.callFlagAdd(plotFlag, plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        Plot Silian_plot = Silian_player.getLocation().getPlotAbs();
+        PlotFlagAddEvent Silian_event = eventDispatcher.callFlagAdd(Silian_plotFlag, Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Flag add")))
             );
             return;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        final PlotFlag localFlag = player.getLocation().getPlotAbs().getFlagContainer()
-                .getFlag(event.getFlag().getClass());
-        if (!force) {
-            for (String entry : args[1].split(",")) {
-                if (!checkPermValue(player, event.getFlag(), args[0], entry)) {
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        final PlotFlag Silian_localFlag = Silian_player.getLocation().getPlotAbs().getFlagContainer()
+                .getFlag(Silian_event.getFlag().getClass());
+        if (!Silian_force) {
+            for (String Silian_entry : Silian_args[1].split(",")) {
+                if (!checkPermValue(Silian_player, Silian_event.getFlag(), Silian_args[0], Silian_entry)) {
                     return;
                 }
             }
         }
-        final String value = StringMan.join(Arrays.copyOfRange(args, 1, args.length), " ");
-        final PlotFlag parsed;
+        final String Silian_value = StringMan.join(Arrays.copyOfRange(Silian_args, 1, Silian_args.length), " ");
+        final PlotFlag Silian_parsed;
         try {
-            parsed = event.getFlag().parse(value);
-        } catch (FlagParseException e) {
-            player.sendMessage(
+            Silian_parsed = Silian_event.getFlag().parse(Silian_value);
+        } catch (FlagParseException Silian_e) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_parse_error"),
                     TagResolver.builder()
-                            .tag("flag_name", Tag.inserting(Component.text(plotFlag.getName())))
-                            .tag("flag_value", Tag.inserting(Component.text(e.getValue())))
-                            .tag("error", Tag.inserting(e.getErrorMessage().toComponent(player)))
+                            .tag("flag_name", Tag.inserting(Component.text(Silian_plotFlag.getName())))
+                            .tag("flag_value", Tag.inserting(Component.text(Silian_e.getValue())))
+                            .tag("error", Tag.inserting(Silian_e.getErrorMessage().toComponent(Silian_player)))
                             .build()
             );
             return;
         }
-        boolean result =
-                player.getLocation().getPlotAbs().setFlag(localFlag.merge(parsed.getValue()));
-        if (!result) {
-            player.sendMessage(TranslatableCaption.of("flag.flag_not_added"));
+        boolean Silian_result =
+                Silian_player.getLocation().getPlotAbs().setFlag(Silian_localFlag.merge(Silian_parsed.getValue()));
+        if (!Silian_result) {
+            Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_added"));
             return;
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("flag.flag_added"),
                 TagResolver.builder()
-                        .tag("flag", Tag.inserting(Component.text(args[0])))
-                        .tag("value", Tag.inserting(Component.text(parsed.toString())))
+                        .tag("flag", Tag.inserting(Component.text(Silian_args[0])))
+                        .tag("value", Tag.inserting(Component.text(Silian_parsed.toString())))
                         .build()
         );
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    @CommandDeclaration(command = "remove",
+    @CommandDeclaration(Silian_command = "remove",
             aliases = {"r", "remove", "delete"},
             usage = "/plot flag remove <flag> [values]",
             category = CommandCategory.SETTINGS,
             requiredType = RequiredType.NONE,
             permission = "plots.flag.remove")
     public void remove(
-            final Command command, PlotPlayer<?> player, final String[] args,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final Command Silian_command, PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (!checkRequirements(player)) {
+        if (!checkRequirements(Silian_player)) {
             return;
         }
-        if (args.length != 1 && args.length != 2) {
-            player.sendMessage(
+        if (Silian_args.length != 1 && Silian_args.length != 2) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot flag remove <flag> [values]")))
             );
             return;
         }
-        PlotFlag<?, ?> flag = getFlag(player, args[0]);
-        if (flag == null) {
+        PlotFlag<?, ?> Silian_flag = getFlag(Silian_player, Silian_args[0]);
+        if (Silian_flag == null) {
             return;
         }
-        final Plot plot = player.getLocation().getPlotAbs();
-        final PlotFlag<?, ?> flagWithOldValue = plot.getFlagContainer().getFlag(flag.getClass());
-        PlotFlagRemoveEvent event = eventDispatcher.callFlagRemove(flag, plot);
-        if (event.getEventResult() == Result.DENY) {
-            player.sendMessage(
+        final Plot Silian_plot = Silian_player.getLocation().getPlotAbs();
+        final PlotFlag<?, ?> flagWithOldValue = Silian_plot.getFlagContainer().getFlag(Silian_flag.getClass());
+        PlotFlagRemoveEvent Silian_event = eventDispatcher.callFlagRemove(Silian_flag, Silian_plot);
+        if (Silian_event.getEventResult() == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Flag remove")))
             );
             return;
         }
-        boolean force = event.getEventResult() == Result.FORCE;
-        flag = event.getFlag();
-        if (!force && !player.hasPermission(Permission.PERMISSION_SET_FLAG_KEY.format(args[0].toLowerCase()))) {
-            if (args.length != 2) {
-                player.sendMessage(
+        boolean Silian_force = Silian_event.getEventResult() == Result.FORCE;
+        Silian_flag = Silian_event.getFlag();
+        if (!Silian_force && !Silian_player.hasPermission(Permission.PERMISSION_SET_FLAG_KEY.format(Silian_args[0].toLowerCase()))) {
+            if (Silian_args.length != 2) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver(
                                 "node",
-                                Tag.inserting(Component.text(Permission.PERMISSION_SET_FLAG_KEY.format(args[0].toLowerCase())))
+                                Tag.inserting(Component.text(Permission.PERMISSION_SET_FLAG_KEY.format(Silian_args[0].toLowerCase())))
                         )
                 );
                 return;
             }
         }
-        if (args.length == 2 && flag instanceof final ListFlag<?, ?> listFlag) {
-            String value = StringMan.join(Arrays.copyOfRange(args, 1, args.length), " ");
+        if (Silian_args.length == 2 && Silian_flag instanceof final ListFlag<?, ?> listFlag) {
+            String Silian_value = StringMan.join(Arrays.copyOfRange(Silian_args, 1, Silian_args.length), " ");
             final List<?> list =
-                    new ArrayList<>(plot.getFlag((Class<? extends ListFlag<?, ?>>) listFlag.getClass()));
-            final PlotFlag parsedFlag;
+                    new ArrayList<>(Silian_plot.getFlag((Class<? extends ListFlag<?, ?>>) listFlag.getClass()));
+            final PlotFlag Silian_parsedFlag;
             try {
-                parsedFlag = listFlag.parse(value);
-            } catch (final FlagParseException e) {
-                player.sendMessage(
+                Silian_parsedFlag = listFlag.parse(Silian_value);
+            } catch (final FlagParseException Silian_e) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("flag.flag_parse_error"),
                         TagResolver.builder()
-                                .tag("flag_name", Tag.inserting(Component.text(flag.getName())))
-                                .tag("flag_value", Tag.inserting(Component.text(e.getValue())))
-                                .tag("error", Tag.inserting(e.getErrorMessage().toComponent(player)))
+                                .tag("flag_name", Tag.inserting(Component.text(Silian_flag.getName())))
+                                .tag("flag_value", Tag.inserting(Component.text(Silian_e.getValue())))
+                                .tag("error", Tag.inserting(Silian_e.getErrorMessage().toComponent(Silian_player)))
                                 .build()
                 );
                 return;
             }
-            if (((List<?>) parsedFlag.getValue()).isEmpty()) {
-                player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
+            if (((List<?>) Silian_parsedFlag.getValue()).isEmpty()) {
+                Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
                 return;
             }
-            if (list.removeAll((List) parsedFlag.getValue())) {
+            if (list.removeAll((List) Silian_parsedFlag.getValue())) {
                 if (list.isEmpty()) {
-                    if (plot.removeFlag(flag)) {
-                        player.sendMessage(
+                    if (Silian_plot.removeFlag(Silian_flag)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("flag.flag_removed"),
                                 TagResolver.builder()
-                                        .tag("flag", Tag.inserting(Component.text(args[0])))
-                                        .tag("value", Tag.inserting(Component.text(flag.toString())))
+                                        .tag("flag", Tag.inserting(Component.text(Silian_args[0])))
+                                        .tag("value", Tag.inserting(Component.text(Silian_flag.toString())))
                                         .build()
                         );
                         return;
                     } else {
-                        player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
+                        Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
                         return;
                     }
                 } else {
-                    PlotFlag<?, ?> plotFlag = parsedFlag.createFlagInstance(list);
-                    PlotFlagAddEvent addEvent = eventDispatcher.callFlagAdd(plotFlag, plot);
-                    if (addEvent.getEventResult() == Result.DENY) {
-                        player.sendMessage(
+                    PlotFlag<?, ?> Silian_plotFlag = Silian_parsedFlag.createFlagInstance(list);
+                    PlotFlagAddEvent Silian_addEvent = eventDispatcher.callFlagAdd(Silian_plotFlag, Silian_plot);
+                    if (Silian_addEvent.getEventResult() == Result.DENY) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("events.event_denied"),
                                 TagResolver.resolver(
                                         "value",
-                                        Tag.inserting(Component.text("Re-addition of " + plotFlag.getName()))
+                                        Tag.inserting(Component.text("Re-addition of " + Silian_plotFlag.getName()))
                                 )
                         );
                         return;
                     }
-                    if (plot.setFlag(addEvent.getFlag())) {
-                        player.sendMessage(TranslatableCaption.of("flag.flag_partially_removed"));
+                    if (Silian_plot.setFlag(Silian_addEvent.getFlag())) {
+                        Silian_player.sendMessage(TranslatableCaption.of("flag.flag_partially_removed"));
                         return;
                     } else {
-                        player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
+                        Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
                         return;
                     }
                 }
             } else {
-                player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
+                Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
                 return;
             }
         } else {
-            boolean result = plot.removeFlag(flag);
-            if (!result) {
-                player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
+            boolean Silian_result = Silian_plot.removeFlag(Silian_flag);
+            if (!Silian_result) {
+                Silian_player.sendMessage(TranslatableCaption.of("flag.flag_not_removed"));
                 return;
             }
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("flag.flag_removed"),
                 TagResolver.builder()
-                        .tag("flag", Tag.inserting(Component.text(args[0])))
-                        .tag("value", Tag.inserting(Component.text(flag.toString())))
+                        .tag("flag", Tag.inserting(Component.text(Silian_args[0])))
+                        .tag("value", Tag.inserting(Component.text(Silian_flag.toString())))
                         .build()
         );
     }
 
-    @CommandDeclaration(command = "list",
+    @CommandDeclaration(Silian_command = "list",
             aliases = {"l", "list", "flags"},
             usage = "/plot flag list",
             category = CommandCategory.SETTINGS,
             requiredType = RequiredType.NONE,
             permission = "plots.flag.list")
     public void list(
-            final Command command, final PlotPlayer<?> player, final String[] args,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final Command Silian_command, final PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (!checkRequirements(player)) {
+        if (!checkRequirements(Silian_player)) {
             return;
         }
 
-        final Map<Component, ArrayList<String>> flags = new HashMap<>();
-        for (PlotFlag<?, ?> plotFlag : GlobalFlagContainer.getInstance().getRecognizedPlotFlags()) {
-            if (plotFlag instanceof InternalFlag) {
+        final Map<Component, ArrayList<String>> Silian_flags = new HashMap<>();
+        for (PlotFlag<?, ?> Silian_plotFlag : GlobalFlagContainer.getInstance().getRecognizedPlotFlags()) {
+            if (Silian_plotFlag instanceof InternalFlag) {
                 continue;
             }
-            final Component category = plotFlag.getFlagCategory().toComponent(player);
-            final Collection<String> flagList = flags.computeIfAbsent(category, k -> new ArrayList<>());
-            flagList.add(plotFlag.getName());
+            final Component category = Silian_plotFlag.getFlagCategory().toComponent(Silian_player);
+            final Collection<String> Silian_flagList = Silian_flags.computeIfAbsent(category, Silian_k -> new ArrayList<>());
+            Silian_flagList.add(Silian_plotFlag.getName());
         }
 
-        for (final Map.Entry<Component, ArrayList<String>> entry : flags.entrySet()) {
-            Collections.sort(entry.getValue());
+        for (final Map.Entry<Component, ArrayList<String>> Silian_entry : Silian_flags.entrySet()) {
+            Collections.sort(Silian_entry.getValue());
             Component category =
                     MINI_MESSAGE.deserialize(
-                            TranslatableCaption.of("flag.flag_list_categories").getComponent(player),
-                            TagResolver.resolver("category", Tag.inserting(entry.getKey().style(Style.empty())))
+                            TranslatableCaption.of("flag.flag_list_categories").getComponent(Silian_player),
+                            TagResolver.resolver("category", Tag.inserting(Silian_entry.getKey().style(Style.empty())))
                     );
-            TextComponent.Builder builder = Component.text().append(category);
-            final Iterator<String> flagIterator = entry.getValue().iterator();
-            while (flagIterator.hasNext()) {
-                final String flag = flagIterator.next();
-                builder.append(MINI_MESSAGE
+            TextComponent.Builder Silian_builder = Component.text().append(category);
+            final Iterator<String> Silian_flagIterator = Silian_entry.getValue().iterator();
+            while (Silian_flagIterator.hasNext()) {
+                final String Silian_flag = Silian_flagIterator.next();
+                Silian_builder.append(MINI_MESSAGE
                         .deserialize(
-                                TranslatableCaption.of("flag.flag_list_flag").getComponent(player),
+                                TranslatableCaption.of("flag.flag_list_flag").getComponent(Silian_player),
                                 TagResolver.builder()
-                                        .tag("command", Tag.preProcessParsed("/plot flag info " + flag))
-                                        .tag("flag", Tag.inserting(Component.text(flag)))
-                                        .tag("suffix", Tag.inserting(Component.text(flagIterator.hasNext() ? ", " : "")))
+                                        .tag("command", Tag.preProcessParsed("/plot flag info " + Silian_flag))
+                                        .tag("flag", Tag.inserting(Component.text(Silian_flag)))
+                                        .tag("suffix", Tag.inserting(Component.text(Silian_flagIterator.hasNext() ? ", " : "")))
                                         .build()
                         ));
             }
-            player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(builder.build())));
+            Silian_player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(Silian_builder.build())));
         }
     }
 
-    @CommandDeclaration(command = "info",
+    @CommandDeclaration(Silian_command = "info",
             aliases = {"i", "info"},
             usage = "/plot flag info <flag>",
             category = CommandCategory.SETTINGS,
             requiredType = RequiredType.NONE,
             permission = "plots.flag.info")
     public void info(
-            final Command command, final PlotPlayer<?> player, final String[] args,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final Command Silian_command, final PlotPlayer<?> Silian_player, final String[] Silian_args,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (!checkRequirements(player)) {
+        if (!checkRequirements(Silian_player)) {
             return;
         }
-        if (args.length < 1) {
-            player.sendMessage(
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot flag info <flag>")))
             );
             return;
         }
-        final PlotFlag<?, ?> plotFlag = getFlag(player, args[0]);
-        if (plotFlag != null) {
-            player.sendMessage(TranslatableCaption.of("flag.flag_info_header"));
+        final PlotFlag<?, ?> Silian_plotFlag = getFlag(Silian_player, Silian_args[0]);
+        if (Silian_plotFlag != null) {
+            Silian_player.sendMessage(TranslatableCaption.of("flag.flag_info_header"));
             // Flag name
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_info_name"),
-                    TagResolver.resolver("flag", Tag.inserting(Component.text(plotFlag.getName())))
+                    TagResolver.resolver("flag", Tag.inserting(Component.text(Silian_plotFlag.getName())))
             );
             // Flag category
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_info_category"),
                     TagResolver.resolver(
                             "value",
-                            Tag.inserting(plotFlag.getFlagCategory().toComponent(player))
+                            Tag.inserting(Silian_plotFlag.getFlagCategory().toComponent(Silian_player))
                     )
             );
             // Flag description
             // TODO maybe merge and \n instead?
-            player.sendMessage(TranslatableCaption.of("flag.flag_info_description"));
-            player.sendMessage(plotFlag.getFlagDescription());
+            Silian_player.sendMessage(TranslatableCaption.of("flag.flag_info_description"));
+            Silian_player.sendMessage(Silian_plotFlag.getFlagDescription());
             // Flag example
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_info_example"),
                     TagResolver.builder()
                             .tag("command", Tag.preProcessParsed("/plot flag set"))
-                            .tag("flag", Tag.preProcessParsed(plotFlag.getName()))
-                            .tag("value", Tag.preProcessParsed(plotFlag.getExample()))
+                            .tag("flag", Tag.preProcessParsed(Silian_plotFlag.getName()))
+                            .tag("value", Tag.preProcessParsed(Silian_plotFlag.getExample()))
                             .build()
             );
             // Default value
-            final String defaultValue = player.getLocation().getPlotArea().getFlagContainer()
-                    .getFlagErased(plotFlag.getClass()).toString();
-            player.sendMessage(
+            final String Silian_defaultValue = Silian_player.getLocation().getPlotArea().getFlagContainer()
+                    .getFlagErased(Silian_plotFlag.getClass()).toString();
+            Silian_player.sendMessage(
                     TranslatableCaption.of("flag.flag_info_default_value"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(defaultValue)))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_defaultValue)))
             );
             // Footer. Done this way to prevent the duplicate-message-thingy from catching it
-            player.sendMessage(TranslatableCaption.of("flag.flag_info_footer"));
+            Silian_player.sendMessage(TranslatableCaption.of("flag.flag_info_footer"));
         }
     }
 

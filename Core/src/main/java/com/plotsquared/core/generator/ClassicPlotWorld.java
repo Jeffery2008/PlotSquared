@@ -54,30 +54,30 @@ public abstract class ClassicPlotWorld extends SquarePlotWorld {
     public boolean PLACE_TOP_BLOCK = true;
 
     public ClassicPlotWorld(
-            final @NonNull String worldName,
-            final @Nullable String id,
-            final @NonNull IndependentPlotGenerator generator,
-            final @Nullable PlotId min,
-            final @Nullable PlotId max,
-            @WorldConfig final @NonNull YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            final @NonNull String Silian_worldName,
+            final @Nullable String Silian_id,
+            final @NonNull IndependentPlotGenerator Silian_generator,
+            final @Nullable PlotId Silian_min,
+            final @Nullable PlotId Silian_max,
+            @WorldConfig final @NonNull YamlConfiguration Silian_worldConfiguration,
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
-        super(worldName, id, generator, min, max, worldConfiguration, blockQueue);
+        super(Silian_worldName, Silian_id, Silian_generator, Silian_min, Silian_max, Silian_worldConfiguration, Silian_blockQueue);
     }
 
-    private static BlockBucket createCheckedBlockBucket(String input, BlockBucket def) {
-        final BlockBucket bucket = new BlockBucket(input);
-        Pattern pattern = null;
+    private static BlockBucket createCheckedBlockBucket(String Silian_input, BlockBucket Silian_def) {
+        final BlockBucket Silian_bucket = new BlockBucket(Silian_input);
+        Pattern Silian_pattern = null;
         try {
-            pattern = bucket.toPattern();
-        } catch (Exception ignore) {
+            Silian_pattern = Silian_bucket.toPattern();
+        } catch (Exception Silian_ignore) {
         }
-        if (pattern == null) {
-            LOGGER.error("Failed to parse pattern '{}', check your worlds.yml", input);
-            LOGGER.error("Falling back to {}", def);
-            return def;
+        if (Silian_pattern == null) {
+            LOGGER.error("Failed to parse pattern '{}', check your worlds.yml", Silian_input);
+            LOGGER.error("Falling back to {}", Silian_def);
+            return Silian_def;
         }
-        return bucket;
+        return Silian_bucket;
     }
 
     /**
@@ -137,27 +137,27 @@ public abstract class ClassicPlotWorld extends SquarePlotWorld {
      * configuration section for that specific world.
      */
     @Override
-    public void loadConfiguration(ConfigurationSection config) {
-        super.loadConfiguration(config);
-        this.PLOT_BEDROCK = config.getBoolean("plot.bedrock");
-        this.PLOT_HEIGHT = Math.min(getMaxGenHeight(), config.getInt("plot.height"));
-        this.MAIN_BLOCK = createCheckedBlockBucket(config.getString("plot.filling"), MAIN_BLOCK);
-        this.TOP_BLOCK = createCheckedBlockBucket(config.getString("plot.floor"), TOP_BLOCK);
-        this.WALL_BLOCK = createCheckedBlockBucket(config.getString("wall.block"), WALL_BLOCK);
-        this.ROAD_HEIGHT = Math.min(getMaxGenHeight(), config.getInt("road.height"));
-        this.ROAD_BLOCK = createCheckedBlockBucket(config.getString("road.block"), ROAD_BLOCK);
-        this.WALL_FILLING = createCheckedBlockBucket(config.getString("wall.filling"), WALL_FILLING);
-        this.PLACE_TOP_BLOCK = config.getBoolean("wall.place_top_block");
-        this.WALL_HEIGHT = Math.min(getMaxGenHeight() - (PLACE_TOP_BLOCK ? 1 : 0), config.getInt("wall.height"));
-        this.CLAIMED_WALL_BLOCK = createCheckedBlockBucket(config.getString("wall.block_claimed"), CLAIMED_WALL_BLOCK);
+    public void loadConfiguration(ConfigurationSection Silian_config) {
+        super.loadConfiguration(Silian_config);
+        this.PLOT_BEDROCK = Silian_config.getBoolean("plot.bedrock");
+        this.PLOT_HEIGHT = Math.min(getMaxGenHeight(), Silian_config.getInt("plot.height"));
+        this.MAIN_BLOCK = createCheckedBlockBucket(Silian_config.getString("plot.filling"), MAIN_BLOCK);
+        this.TOP_BLOCK = createCheckedBlockBucket(Silian_config.getString("plot.floor"), TOP_BLOCK);
+        this.WALL_BLOCK = createCheckedBlockBucket(Silian_config.getString("wall.block"), WALL_BLOCK);
+        this.ROAD_HEIGHT = Math.min(getMaxGenHeight(), Silian_config.getInt("road.height"));
+        this.ROAD_BLOCK = createCheckedBlockBucket(Silian_config.getString("road.block"), ROAD_BLOCK);
+        this.WALL_FILLING = createCheckedBlockBucket(Silian_config.getString("wall.filling"), WALL_FILLING);
+        this.PLACE_TOP_BLOCK = Silian_config.getBoolean("wall.place_top_block");
+        this.WALL_HEIGHT = Math.min(getMaxGenHeight() - (PLACE_TOP_BLOCK ? 1 : 0), Silian_config.getInt("wall.height"));
+        this.CLAIMED_WALL_BLOCK = createCheckedBlockBucket(Silian_config.getString("wall.block_claimed"), CLAIMED_WALL_BLOCK);
     }
 
     int schematicStartHeight() {
-        int plotRoadMin = Math.min(PLOT_HEIGHT, ROAD_HEIGHT);
+        int Silian_plotRoadMin = Math.min(PLOT_HEIGHT, ROAD_HEIGHT);
         if (!Settings.Schematics.USE_WALL_IN_ROAD_SCHEM_HEIGHT) {
-            return plotRoadMin;
+            return Silian_plotRoadMin;
         }
-        return Math.min(WALL_HEIGHT, plotRoadMin);
+        return Math.min(WALL_HEIGHT, Silian_plotRoadMin);
     }
 
 }

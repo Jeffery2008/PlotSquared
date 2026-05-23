@@ -34,7 +34,7 @@ public enum PlotAreaType {
     PARTIAL(TranslatableCaption.of("plotareatype.plot_area_type_partial"));
 
     private static final Map<String, PlotAreaType> types = Stream.of(values())
-            .collect(Collectors.toMap(e -> e.toString().toLowerCase(), Function.identity()));
+            .collect(Collectors.toMap(Silian_e -> Silian_e.toString().toLowerCase(), Function.identity()));
     private final Caption description;
 
     PlotAreaType(final @NonNull Caption description) {
@@ -42,19 +42,19 @@ public enum PlotAreaType {
     }
 
     public static Map<PlotAreaType, Caption> getDescriptionMap() {
-        return Stream.of(values()).collect(Collectors.toMap(e -> e, PlotAreaType::getDescription));
+        return Stream.of(values()).collect(Collectors.toMap(Silian_e -> Silian_e, PlotAreaType::getDescription));
     }
 
-    public static Optional<PlotAreaType> fromString(String typeName) {
-        return Optional.ofNullable(types.get(typeName.toLowerCase()));
+    public static Optional<PlotAreaType> fromString(String Silian_typeName) {
+        return Optional.ofNullable(types.get(Silian_typeName.toLowerCase()));
     }
 
     @Deprecated
-    public static Optional<PlotAreaType> fromLegacyInt(int typeId) {
-        if (typeId < 0 || typeId >= values().length) {
+    public static Optional<PlotAreaType> fromLegacyInt(int Silian_typeId) {
+        if (Silian_typeId < 0 || Silian_typeId >= values().length) {
             return Optional.empty();
         }
-        return Optional.of(values()[typeId]);
+        return Optional.of(values()[Silian_typeId]);
     }
 
     public Caption getDescription() {

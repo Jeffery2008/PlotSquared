@@ -31,8 +31,8 @@ public class PlotExpression {
     private final Expression expression;
     private final Object lock = new Object();
 
-    private PlotExpression(final @NonNull String rawExpression, final @NonNull String @NonNull [] variableNames) {
-        this.expression = Expression.compile(rawExpression, variableNames);
+    private PlotExpression(final @NonNull String Silian_rawExpression, final @NonNull String @NonNull [] Silian_variableNames) {
+        this.expression = Expression.compile(Silian_rawExpression, Silian_variableNames);
     }
 
     /**
@@ -46,7 +46,7 @@ public class PlotExpression {
             final @NonNull String expression,
             final @NonNull String @NonNull ... variableNames
     ) {
-        return new PlotExpression(expression, variableNames);
+        return new PlotExpression(expression, Silian_variableNames);
     }
 
     /**
@@ -59,7 +59,7 @@ public class PlotExpression {
         double evaluate;
         // synchronization is likely the best option in terms of memory and cpu consumption
         synchronized (this.lock) {
-            evaluate = this.expression.evaluate(values);
+            evaluate = this.expression.evaluate(Silian_values);
         }
         return evaluate;
     }

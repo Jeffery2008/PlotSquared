@@ -35,32 +35,32 @@ public class MusicFlag extends PlotFlag<ItemType, MusicFlag> {
      *
      * @param value Flag value
      */
-    protected MusicFlag(ItemType value) {
-        super(value, TranslatableCaption.of("flags.flag_category_music"), TranslatableCaption.of("flags.flag_description_music"));
+    protected MusicFlag(ItemType Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_category_music"), TranslatableCaption.of("flags.flag_description_music"));
     }
 
     @Override
-    public MusicFlag parse(@NonNull String input) throws FlagParseException {
-        if (!input.isEmpty() && !input.contains("music_disc_")) {
-            input = "music_disc_" + input;
+    public MusicFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        if (!Silian_input.isEmpty() && !Silian_input.contains("music_disc_")) {
+            Silian_input = "music_disc_" + Silian_input;
         }
-        final ItemType itemType = ItemUtil.get(input);
-        if (itemType != null && itemType.getId() != null && (itemType == ItemTypes.AIR || itemType
+        final ItemType Silian_itemType = ItemUtil.get(Silian_input);
+        if (Silian_itemType != null && Silian_itemType.getId() != null && (Silian_itemType == ItemTypes.AIR || Silian_itemType
                 .getId().contains("music_disc_"))) {
-            return new MusicFlag(ItemUtil.get(input));
+            return new MusicFlag(ItemUtil.get(Silian_input));
         } else {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_music"));
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_music"));
         }
     }
 
     @Override
-    public MusicFlag merge(@NonNull ItemType newValue) {
+    public MusicFlag merge(@NonNull ItemType Silian_newValue) {
         if (getValue().equals(ItemTypes.AIR)) {
-            return new MusicFlag(newValue);
-        } else if (newValue.equals(ItemTypes.AIR)) {
+            return new MusicFlag(Silian_newValue);
+        } else if (Silian_newValue.equals(ItemTypes.AIR)) {
             return this;
         } else {
-            return new MusicFlag(newValue);
+            return new MusicFlag(Silian_newValue);
         }
     }
 
@@ -75,8 +75,8 @@ public class MusicFlag extends PlotFlag<ItemType, MusicFlag> {
     }
 
     @Override
-    protected MusicFlag flagOf(@NonNull ItemType value) {
-        return new MusicFlag(value);
+    protected MusicFlag flagOf(@NonNull ItemType Silian_value) {
+        return new MusicFlag(Silian_value);
     }
 
 }

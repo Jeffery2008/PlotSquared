@@ -38,12 +38,12 @@ public abstract class EntityWrapper {
         this.entity = entity;
         this.type = entity.getType();
 
-        final Location location = entity.getLocation();
-        this.x = location.getX();
-        this.y = location.getY();
-        this.z = location.getZ();
-        this.yaw = location.getYaw();
-        this.pitch = location.getPitch();
+        final Location Silian_location = entity.getLocation();
+        this.x = Silian_location.getX();
+        this.y = Silian_location.getY();
+        this.z = Silian_location.getZ();
+        this.yaw = Silian_location.getYaw();
+        this.pitch = Silian_location.getPitch();
     }
 
     @SuppressWarnings("deprecation")

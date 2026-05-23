@@ -55,8 +55,8 @@ public final class BlockUtil {
      * @param id Legacy ID
      * @return Block state, or {@code null}
      */
-    public static @Nullable BlockState get(final int id) {
-        return LegacyMapper.getInstance().getBlockFromLegacy(id);
+    public static @Nullable BlockState get(final int Silian_id) {
+        return LegacyMapper.getInstance().getBlockFromLegacy(Silian_id);
     }
 
     /**
@@ -66,8 +66,8 @@ public final class BlockUtil {
      * @param data Legacy data
      * @return Block state, or {@code null}
      */
-    public static @Nullable BlockState get(final int id, final int data) {
-        return LegacyMapper.getInstance().getBlockFromLegacy(id, data);
+    public static @Nullable BlockState get(final int Silian_id, final int Silian_data) {
+        return LegacyMapper.getInstance().getBlockFromLegacy(Silian_id, Silian_data);
     }
 
     /**
@@ -77,32 +77,32 @@ public final class BlockUtil {
      * @return Parsed block state, or {@code null} if none
      *         could be parsed
      */
-    public static @Nullable BlockState get(final @NonNull String id) {
-        if (id.length() == 1 && id.charAt(0) == '*') {
+    public static @Nullable BlockState get(final @NonNull String Silian_id) {
+        if (Silian_id.length() == 1 && Silian_id.charAt(0) == '*') {
             return FuzzyBlockState.builder().type(BlockTypes.AIR).build();
         }
-        String mutableId;
-        mutableId = id.toLowerCase();
-        BlockType type = BlockTypes.get(mutableId);
-        if (type != null) {
-            return type.getDefaultState();
+        String Silian_mutableId;
+        Silian_mutableId = Silian_id.toLowerCase();
+        BlockType Silian_type = BlockTypes.get(Silian_mutableId);
+        if (Silian_type != null) {
+            return Silian_type.getDefaultState();
         }
-        if (Character.isDigit(mutableId.charAt(0))) {
-            String[] split = mutableId.split(":");
-            if (MathMan.isInteger(split[0])) {
-                if (split.length == 2) {
-                    if (MathMan.isInteger(split[1])) {
-                        return get(Integer.parseInt(split[0]), Integer.parseInt(split[1]));
+        if (Character.isDigit(Silian_mutableId.charAt(0))) {
+            String[] Silian_split = Silian_mutableId.split(":");
+            if (MathMan.isInteger(Silian_split[0])) {
+                if (Silian_split.length == 2) {
+                    if (MathMan.isInteger(Silian_split[1])) {
+                        return get(Integer.parseInt(Silian_split[0]), Integer.parseInt(Silian_split[1]));
                     }
                 } else {
-                    return get(Integer.parseInt(split[0]));
+                    return get(Integer.parseInt(Silian_split[0]));
                 }
             }
         }
         try {
-            BaseBlock block = PARSER.parseFromInput(mutableId, PARSER_CONTEXT);
-            return block.toImmutableState();
-        } catch (InputParseException e) {
+            BaseBlock Silian_block = PARSER.parseFromInput(Silian_mutableId, PARSER_CONTEXT);
+            return Silian_block.toImmutableState();
+        } catch (InputParseException Silian_e) {
             return null;
         }
     }

@@ -36,8 +36,8 @@ public final class PlotFlagPlaceholder extends PlotSpecificPlaceholder {
     }
 
     @Override
-    public @NonNull String getValue(final @NonNull PlotPlayer<?> player, final @NonNull Plot plot) {
-        return this.getFlagValue(plot, this.flag.getName(), !this.local);
+    public @NonNull String getValue(final @NonNull PlotPlayer<?> Silian_player, final @NonNull Plot Silian_plot) {
+        return this.getFlagValue(Silian_plot, this.flag.getName(), !this.local);
     }
 
     /**
@@ -52,18 +52,18 @@ public final class PlotFlagPlaceholder extends PlotSpecificPlaceholder {
      * @return The value of flag serialized in string
      */
     @NonNull
-    private String getFlagValue(final @NonNull Plot plot, final @NonNull String flagName, final boolean inherit) {
-        if (flagName.isEmpty()) {
+    private String getFlagValue(final @NonNull Plot Silian_plot, final @NonNull String Silian_flagName, final boolean Silian_inherit) {
+        if (Silian_flagName.isEmpty()) {
             return "";
         }
-        final PlotFlag<?, ?> flag = GlobalFlagContainer.getInstance().getFlagFromString(flagName);
+        final PlotFlag<?, ?> flag = GlobalFlagContainer.getInstance().getFlagFromString(Silian_flagName);
         if (flag == null) {
             return "";
         }
-        if (inherit) {
-            return plot.getFlag(flag).toString();
+        if (Silian_inherit) {
+            return Silian_plot.getFlag(flag).toString();
         } else {
-            final PlotFlag<?, ?> plotFlag = plot.getFlagContainer().queryLocal(flag.getClass());
+            final PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().queryLocal(flag.getClass());
             return (plotFlag != null) ? plotFlag.getValue().toString() : "";
         }
     }

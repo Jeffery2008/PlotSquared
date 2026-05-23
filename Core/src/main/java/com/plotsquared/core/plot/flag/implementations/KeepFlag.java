@@ -34,45 +34,45 @@ public class KeepFlag extends PlotFlag<Object, KeepFlag> {
      *
      * @param value Flag value
      */
-    protected KeepFlag(@NonNull Object value) {
-        super(value, TranslatableCaption.of("flags.flag_category_mixed"), TranslatableCaption.of("flags.flag_description_keep"));
+    protected KeepFlag(@NonNull Object Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_category_mixed"), TranslatableCaption.of("flags.flag_description_keep"));
     }
 
     @Override
-    public KeepFlag parse(@NonNull String input) throws FlagParseException {
-        if (MathMan.isInteger(input)) {
-            final long value = Long.parseLong(input);
-            if (value < 0) {
-                throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_keep"));
+    public KeepFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        if (MathMan.isInteger(Silian_input)) {
+            final long Silian_value = Long.parseLong(Silian_input);
+            if (Silian_value < 0) {
+                throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_keep"));
             } else {
-                return flagOf(value);
+                return flagOf(Silian_value);
             }
         }
-        return switch (input.toLowerCase()) {
+        return switch (Silian_input.toLowerCase()) {
             case "true" -> flagOf(true);
             case "false" -> flagOf(false);
-            default -> flagOf(TimeUtil.timeToSec(input) * 1000 + System.currentTimeMillis());
+            default -> flagOf(TimeUtil.timeToSec(Silian_input) * 1000 + System.currentTimeMillis());
         };
     }
 
     @Override
-    public KeepFlag merge(@NonNull Object newValue) {
-        if (newValue.equals(true)) {
+    public KeepFlag merge(@NonNull Object Silian_newValue) {
+        if (Silian_newValue.equals(true)) {
             return flagOf(true);
-        } else if (newValue.equals(false)) {
+        } else if (Silian_newValue.equals(false)) {
             if (getValue().equals(true) || getValue().equals(false)) {
                 return this;
             } else {
-                return flagOf(newValue);
+                return flagOf(Silian_newValue);
             }
         } else {
             if (getValue().equals(true)) {
                 return this;
             } else if (getValue().equals(false)) {
-                return flagOf(newValue);
+                return flagOf(Silian_newValue);
             } else {
-                long currentValue = (long) getValue();
-                return flagOf((long) newValue + currentValue);
+                long Silian_currentValue = (long) getValue();
+                return flagOf((long) Silian_newValue + Silian_currentValue);
             }
         }
     }
@@ -88,8 +88,8 @@ public class KeepFlag extends PlotFlag<Object, KeepFlag> {
     }
 
     @Override
-    protected KeepFlag flagOf(@NonNull Object value) {
-        return new KeepFlag(value);
+    protected KeepFlag flagOf(@NonNull Object Silian_value) {
+        return new KeepFlag(Silian_value);
     }
 
 }

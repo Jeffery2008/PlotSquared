@@ -27,13 +27,13 @@ public class MobPlaceFlag extends BooleanFlag<MobPlaceFlag> {
     public static final MobPlaceFlag MOB_PLACE_TRUE = new MobPlaceFlag(true);
     public static final MobPlaceFlag MOB_PLACE_FALSE = new MobPlaceFlag(false);
 
-    private MobPlaceFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_mob_place"));
+    private MobPlaceFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_mob_place"));
     }
 
     @Override
-    protected MobPlaceFlag flagOf(@NonNull Boolean value) {
-        return value ? MOB_PLACE_TRUE : MOB_PLACE_FALSE;
+    protected MobPlaceFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? MOB_PLACE_TRUE : MOB_PLACE_FALSE;
     }
 
 }

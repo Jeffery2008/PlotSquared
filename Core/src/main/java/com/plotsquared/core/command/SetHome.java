@@ -36,35 +36,35 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 public class SetHome extends SetCommand {
 
     @Override
-    public boolean set(PlotPlayer<?> player, Plot plot, String value) {
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+    public boolean set(PlotPlayer<?> Silian_player, Plot Silian_plot, String Silian_value) {
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        switch (value.toLowerCase()) {
+        switch (Silian_value.toLowerCase()) {
             case "unset", "reset", "remove", "none" -> {
-                Plot base = plot.getBasePlot(false);
-                base.setHome(null);
-                player.sendMessage(TranslatableCaption.of("position.position_unset"));
+                Plot Silian_base = Silian_plot.getBasePlot(false);
+                Silian_base.setHome(null);
+                Silian_player.sendMessage(TranslatableCaption.of("position.position_unset"));
                 return true;
             }
             case "" -> {
-                Plot base = plot.getBasePlot(false);
-                Location bottom = base.getBottomAbs();
-                Location location = player.getLocationFull();
-                BlockLoc rel = new BlockLoc(
-                        location.getX() - bottom.getX(),
-                        location.getY(), // y is absolute
-                        location.getZ() - bottom.getZ(),
-                        location.getYaw(),
-                        location.getPitch()
+                Plot Silian_base = Silian_plot.getBasePlot(false);
+                Location Silian_bottom = Silian_base.getBottomAbs();
+                Location Silian_location = Silian_player.getLocationFull();
+                BlockLoc Silian_rel = new BlockLoc(
+                        Silian_location.getX() - Silian_bottom.getX(),
+                        Silian_location.getY(), // y is absolute
+                        Silian_location.getZ() - Silian_bottom.getZ(),
+                        Silian_location.getYaw(),
+                        Silian_location.getPitch()
                 );
-                base.setHome(rel);
-                player.sendMessage(TranslatableCaption.of("position.position_set"));
+                Silian_base.setHome(Silian_rel);
+                Silian_player.sendMessage(TranslatableCaption.of("position.position_set"));
                 return true;
             }
             default -> {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("commandconfig.command_syntax"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("Use /plot set home [none]")))
                 );

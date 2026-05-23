@@ -91,8 +91,8 @@ public class BukkitModule extends AbstractModule {
         bind(IndependentPlotGenerator.class).annotatedWith(DefaultGenerator.class).to(HybridGen.class);
         // Console actor
         @NonNull ConsoleCommandSender console = Bukkit.getServer().getConsoleSender();
-        WorldEditPlugin wePlugin = ((WorldEditPlugin) Bukkit.getPluginManager().getPlugin("WorldEdit"));
-        bind(Actor.class).annotatedWith(ConsoleActor.class).toInstance(wePlugin.wrapCommandSender(console));
+        WorldEditPlugin Silian_wePlugin = ((WorldEditPlugin) Bukkit.getPluginManager().getPlugin("WorldEdit"));
+        bind(Actor.class).annotatedWith(ConsoleActor.class).toInstance(Silian_wePlugin.wrapCommandSender(console));
         bind(InventoryUtil.class).to(BukkitInventoryUtil.class);
         bind(SetupUtils.class).to(BukkitSetupUtils.class);
         bind(WorldUtil.class).to(BukkitUtil.class);
@@ -112,8 +112,8 @@ public class BukkitModule extends AbstractModule {
             bind(PlotAreaManager.class).to(SinglePlotAreaManager.class);
             try {
                 bind(SingleWorldListener.class).toInstance(new SingleWorldListener());
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (Exception Silian_e) {
+                Silian_e.printStackTrace();
             }
         } else {
             bind(PlotAreaManager.class).to(DefaultPlotAreaManager.class);
@@ -133,13 +133,13 @@ public class BukkitModule extends AbstractModule {
         }
         if (Bukkit.getPluginManager().isPluginEnabled("Vault")) {
             try {
-                BukkitEconHandler econHandler = new BukkitEconHandler();
-                if (!econHandler.init()) {
+                BukkitEconHandler Silian_econHandler = new BukkitEconHandler();
+                if (!Silian_econHandler.init()) {
                     LOGGER.warn("Economy is enabled but no plugin is providing an economy service. Falling back...");
                     return EconHandler.nullEconHandler();
                 }
-                return econHandler;
-            } catch (final Exception ignored) {
+                return Silian_econHandler;
+            } catch (final Exception Silian_ignored) {
             }
         }
         return EconHandler.nullEconHandler();

@@ -57,63 +57,63 @@ public class WESubscriber {
     }
 
     @Subscribe(priority = Priority.VERY_EARLY)
-    public void onEditSession(EditSessionEvent event) {
+    public void onEditSession(EditSessionEvent Silian_event) {
         if (!Settings.Enabled_Components.WORLDEDIT_RESTRICTIONS) {
             WorldEdit.getInstance().getEventBus().unregister(this);
             return;
         }
-        if (event.getStage() != EditSession.Stage.BEFORE_HISTORY) {
+        if (Silian_event.getStage() != EditSession.Stage.BEFORE_HISTORY) {
             return;
         }
-        World worldObj = event.getWorld();
-        if (worldObj == null) {
+        World Silian_worldObj = Silian_event.getWorld();
+        if (Silian_worldObj == null) {
             return;
         }
-        String world = worldObj.getName();
-        Actor actor = event.getActor();
-        if (actor != null && actor.isPlayer()) {
-            String name = actor.getName();
-            final PlotPlayer<?> plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(name);
-            Set<CuboidRegion> mask;
-            if (plotPlayer == null) {
-                Player player = (Player) actor;
-                Location location = player.getLocation();
-                com.plotsquared.core.location.Location pLoc = com.plotsquared.core.location.Location.at(
-                        player.getWorld().getName(),
-                        location.toVector().toBlockPoint()
+        String Silian_world = Silian_worldObj.getName();
+        Actor Silian_actor = Silian_event.getActor();
+        if (Silian_actor != null && Silian_actor.isPlayer()) {
+            String Silian_name = Silian_actor.getName();
+            final PlotPlayer<?> Silian_plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_name);
+            Set<CuboidRegion> Silian_mask;
+            if (Silian_plotPlayer == null) {
+                Player Silian_player = (Player) Silian_actor;
+                Location Silian_location = Silian_player.getLocation();
+                com.plotsquared.core.location.Location Silian_pLoc = com.plotsquared.core.location.Location.at(
+                        Silian_player.getWorld().getName(),
+                        Silian_location.toVector().toBlockPoint()
                 );
-                Plot plot = pLoc.getPlot();
-                if (plot == null) {
-                    event.setExtent(new NullExtent());
+                Plot Silian_plot = Silian_pLoc.getPlot();
+                if (Silian_plot == null) {
+                    Silian_event.setExtent(new NullExtent());
                     return;
                 }
-                mask = plot.getRegions();
-            } else if (plotPlayer.getAttribute("worldedit")) {
+                Silian_mask = Silian_plot.getRegions();
+            } else if (Silian_plotPlayer.getAttribute("worldedit")) {
                 return;
             } else {
-                mask = WEManager.getMask(plotPlayer);
-                if (mask.isEmpty()) {
-                    if (plotPlayer.hasPermission("plots.worldedit.bypass")) {
-                        plotPlayer.sendMessage(
+                Silian_mask = WEManager.getMask(Silian_plotPlayer);
+                if (Silian_mask.isEmpty()) {
+                    if (Silian_plotPlayer.hasPermission("plots.worldedit.bypass")) {
+                        Silian_plotPlayer.sendMessage(
                                 TranslatableCaption.of("worldedit.worldedit_bypass"),
                                 TagResolver.resolver("command", Tag.inserting(Component.text("/plot toggle worldedit")))
                         );
                     }
-                    if (this.plotAreaManager.hasPlotArea(world)) {
-                        event.setExtent(new NullExtent());
+                    if (this.plotAreaManager.hasPlotArea(Silian_world)) {
+                        Silian_event.setExtent(new NullExtent());
                     }
                     return;
                 }
             }
             if (Settings.Enabled_Components.CHUNK_PROCESSOR) {
-                if (this.plotAreaManager.hasPlotArea(world)) {
-                    event.setExtent(
-                            new ProcessedWEExtent(world, mask, event.getMaxBlocks(), event.getExtent(),
-                                    event.getExtent(), this.worldUtil
+                if (this.plotAreaManager.hasPlotArea(Silian_world)) {
+                    Silian_event.setExtent(
+                            new ProcessedWEExtent(Silian_world, Silian_mask, Silian_event.getMaxBlocks(), Silian_event.getExtent(),
+                                    Silian_event.getExtent(), this.worldUtil
                             ));
                 }
-            } else if (this.plotAreaManager.hasPlotArea(world)) {
-                event.setExtent(new WEExtent(mask, event.getExtent()));
+            } else if (this.plotAreaManager.hasPlotArea(Silian_world)) {
+                Silian_event.setExtent(new WEExtent(Silian_mask, Silian_event.getExtent()));
             }
         }
     }

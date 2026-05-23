@@ -27,13 +27,13 @@ public class InvincibleFlag extends BooleanFlag<InvincibleFlag> {
     public static final InvincibleFlag INVINCIBLE_TRUE = new InvincibleFlag(true);
     public static final InvincibleFlag INVINCIBLE_FALSE = new InvincibleFlag(false);
 
-    private InvincibleFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_invincible"));
+    private InvincibleFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_invincible"));
     }
 
     @Override
-    protected InvincibleFlag flagOf(@NonNull Boolean value) {
-        return value ? INVINCIBLE_TRUE : INVINCIBLE_FALSE;
+    protected InvincibleFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? INVINCIBLE_TRUE : INVINCIBLE_FALSE;
     }
 
 }

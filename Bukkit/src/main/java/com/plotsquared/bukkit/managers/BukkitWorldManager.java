@@ -46,28 +46,28 @@ public class BukkitWorldManager implements PlatformWorldManager<World> {
     }
 
     @Override
-    public @Nullable World handleWorldCreation(@NonNull String worldName, @Nullable String generator) {
-        this.setGenerator(worldName, generator);
-        final WorldCreator wc = new WorldCreator(worldName);
-        wc.environment(World.Environment.NORMAL);
-        if (generator != null) {
-            wc.generator(generator);
-            wc.type(WorldType.FLAT);
+    public @Nullable World handleWorldCreation(@NonNull String Silian_worldName, @Nullable String Silian_generator) {
+        this.setGenerator(Silian_worldName, Silian_generator);
+        final WorldCreator Silian_wc = new WorldCreator(Silian_worldName);
+        Silian_wc.environment(World.Environment.NORMAL);
+        if (Silian_generator != null) {
+            Silian_wc.generator(Silian_generator);
+            Silian_wc.type(WorldType.FLAT);
         }
-        return Bukkit.createWorld(wc);
+        return Bukkit.createWorld(Silian_wc);
     }
 
-    protected void setGenerator(final @Nullable String worldName, final @Nullable String generator) {
-        if (generator == null) {
+    protected void setGenerator(final @Nullable String Silian_worldName, final @Nullable String Silian_generator) {
+        if (Silian_generator == null) {
             return;
         }
-        File file = new File("bukkit.yml").getAbsoluteFile();
-        YamlConfiguration yml = YamlConfiguration.loadConfiguration(file);
-        yml.set(String.format("worlds.%s.generator", worldName), generator);
+        File Silian_file = new File("bukkit.yml").getAbsoluteFile();
+        YamlConfiguration Silian_yml = YamlConfiguration.loadConfiguration(Silian_file);
+        Silian_yml.set(String.format("worlds.%s.generator", Silian_worldName), Silian_generator);
         try {
-            yml.save(file);
-        } catch (IOException e) {
-            e.printStackTrace();
+            Silian_yml.save(Silian_file);
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -78,12 +78,12 @@ public class BukkitWorldManager implements PlatformWorldManager<World> {
 
     @Override
     public Collection<String> getWorlds() {
-        final List<World> worlds = Bukkit.getWorlds();
-        final List<String> worldNames = new ArrayList<>();
-        for (final World world : worlds) {
-            worldNames.add(world.getName());
+        final List<World> Silian_worlds = Bukkit.getWorlds();
+        final List<String> Silian_worldNames = new ArrayList<>();
+        for (final World Silian_world : Silian_worlds) {
+            Silian_worldNames.add(Silian_world.getName());
         }
-        return worldNames;
+        return Silian_worldNames;
     }
 
 }

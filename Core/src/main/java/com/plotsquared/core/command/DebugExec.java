@@ -73,8 +73,8 @@ public class DebugExec extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        List<String> allowedParams = Arrays
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        List<String> Silian_allowedParams = Arrays
                 .asList(
                         "analyze",
                         "calibrate-analysis",
@@ -84,28 +84,28 @@ public class DebugExec extends SubCommand {
                         "start-rgar",
                         "stop-rgar"
                 );
-        if (args.length > 0) {
-            String arg = args[0].toLowerCase();
-            switch (arg) {
+        if (Silian_args.length > 0) {
+            String Silian_arg = Silian_args[0].toLowerCase();
+            switch (Silian_arg) {
                 case "analyze" -> {
-                    Plot plot = player.getCurrentPlot();
-                    if (plot == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                    Plot Silian_plot = Silian_player.getCurrentPlot();
+                    if (Silian_plot == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                         return false;
                     }
-                    PlotAnalysis analysis = plot.getComplexity(null);
-                    if (analysis != null) {
-                        player.sendMessage(
+                    PlotAnalysis Silian_analysis = Silian_plot.getComplexity(null);
+                    if (Silian_analysis != null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("debugexec.changes_column"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(analysis.changes)))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_analysis.changes)))
                         );
                         return true;
                     }
-                    player.sendMessage(TranslatableCaption.of("debugexec.starting_task"));
-                    this.hybridUtils.analyzePlot(plot, new RunnableVal<>() {
+                    Silian_player.sendMessage(TranslatableCaption.of("debugexec.starting_task"));
+                    this.hybridUtils.analyzePlot(Silian_plot, new RunnableVal<>() {
                         @Override
-                        public void run(PlotAnalysis value) {
-                            player.sendMessage(
+                        public void run(PlotAnalysis Silian_value) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("debugexec.analyze_done"),
                                     TagResolver.resolver("command", Tag.inserting(Component.text("/plot debugexec analyze")))
                             );
@@ -114,79 +114,79 @@ public class DebugExec extends SubCommand {
                     return true;
                 }
                 case "calibrate-analysis" -> {
-                    if (args.length != 2) {
-                        player.sendMessage(
+                    if (Silian_args.length != 2) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver(
                                         "value",
                                         Tag.inserting(Component.text("/plot debugexec analyze <threshold>"))
                                 )
                         );
-                        player.sendMessage(TranslatableCaption.of("debugexec.threshold_default"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.threshold_default"));
                         return false;
                     }
-                    double threshold;
+                    double Silian_threshold;
                     try {
-                        threshold = Integer.parseInt(args[1]) / 100d;
-                    } catch (NumberFormatException ignored) {
-                        player.sendMessage(
+                        Silian_threshold = Integer.parseInt(Silian_args[1]) / 100d;
+                    } catch (NumberFormatException Silian_ignored) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("debugexec.invalid_threshold"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                         );
-                        player.sendMessage(TranslatableCaption.of("debugexec.threshold_default_double"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.threshold_default_double"));
                         return false;
                     }
                     PlotAnalysis.calcOptimalModifiers(
-                            () -> player.sendMessage(TranslatableCaption.of("debugexec.calibration_done")),
-                            threshold
+                            () -> Silian_player.sendMessage(TranslatableCaption.of("debugexec.calibration_done")),
+                            Silian_threshold
                     );
                     return true;
                 }
                 case "start-expire" -> {
                     if (PlotSquared.platform().expireManager().runAutomatedTask()) {
-                        player.sendMessage(TranslatableCaption.of("debugexec.expiry_started"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.expiry_started"));
                     } else {
-                        player.sendMessage(TranslatableCaption.of("debugexec.expiry_already_started"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.expiry_already_started"));
                     }
                     return true;
                 }
                 case "stop-expire" -> {
                     if (!PlotSquared.platform().expireManager().cancelTask()) {
-                        player.sendMessage(TranslatableCaption.of("debugexec.task_halted"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.task_halted"));
                     } else {
-                        player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
                     }
                     return true;
                 }
                 case "remove-flag" -> {
-                    if (args.length != 2) {
-                        player.sendMessage(
+                    if (Silian_args.length != 2) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver("value", Tag.inserting(Component.text("/plot debugexec remove-flag <flag>")))
                         );
                         return false;
                     }
-                    String flag = args[1];
+                    String Silian_flag = Silian_args[1];
                     final PlotFlag<?, ?> flagInstance =
-                            GlobalFlagContainer.getInstance().getFlagFromString(flag);
+                            GlobalFlagContainer.getInstance().getFlagFromString(Silian_flag);
                     if (flagInstance != null) {
-                        for (Plot plot : PlotQuery.newQuery().whereBasePlot()) {
-                            PlotFlagRemoveEvent event = this.eventDispatcher
-                                    .callFlagRemove(flagInstance, plot);
-                            if (event.getEventResult() != Result.DENY) {
-                                plot.removeFlag(event.getFlag());
+                        for (Plot Silian_plot : PlotQuery.newQuery().whereBasePlot()) {
+                            PlotFlagRemoveEvent Silian_event = this.eventDispatcher
+                                    .callFlagRemove(flagInstance, Silian_plot);
+                            if (Silian_event.getEventResult() != Result.DENY) {
+                                Silian_plot.removeFlag(Silian_event.getFlag());
                             }
                         }
                     }
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("debugexec.cleared_flag"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(flag)))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_flag)))
                     );
                     return true;
                 }
                 case "start-rgar" -> {
-                    if (args.length != 2) {
-                        player.sendMessage(
+                    if (Silian_args.length != 2) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver(
                                         "value",
@@ -195,47 +195,47 @@ public class DebugExec extends SubCommand {
                         );
                         return false;
                     }
-                    PlotArea area = this.plotAreaManager.getPlotAreaByString(args[1]);
-                    if (area == null) {
-                        player.sendMessage(
+                    PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_args[1]);
+                    if (Silian_area == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("errors.not_valid_plot_world"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                         );
                         return false;
                     }
-                    boolean result;
+                    boolean Silian_result;
                     if (HybridUtils.regions != null) {
-                        result = this.hybridUtils.scheduleRoadUpdate(area, HybridUtils.regions, 0, new LinkedHashSet<>());
+                        Silian_result = this.hybridUtils.scheduleRoadUpdate(Silian_area, HybridUtils.regions, 0, new LinkedHashSet<>());
                     } else {
-                        result = this.hybridUtils.scheduleRoadUpdate(area, 0);
+                        Silian_result = this.hybridUtils.scheduleRoadUpdate(Silian_area, 0);
                     }
-                    if (!result) {
-                        player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
+                    if (!Silian_result) {
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.mass_schematic_update_in_progress"));
                         return false;
                     }
                     return true;
                 }
                 case "stop-rgar" -> {
                     if (!HybridUtils.UPDATE) {
-                        player.sendMessage(TranslatableCaption.of("debugexec.task_not_running"));
+                        Silian_player.sendMessage(TranslatableCaption.of("debugexec.task_not_running"));
                         return false;
                     }
                     HybridUtils.UPDATE = false;
-                    player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
+                    Silian_player.sendMessage(TranslatableCaption.of("debugexec.task_cancelled"));
                     return true;
                 }
             }
         }
-        player.sendMessage(StaticCaption.of("<prefix><gold>Possible sub commands: </gold><gray>/plot debugexec <"
-                + StringMan.join(allowedParams, " | ") + "></gray>"));
+        Silian_player.sendMessage(StaticCaption.of("<prefix><gold>Possible sub commands: </gold><gray>/plot debugexec <"
+                + StringMan.join(Silian_allowedParams, " | ") + "></gray>"));
         return false;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, String[] args, boolean space) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
         return Stream.of("analyze", "calibrate-analysis", "start-expire", "stop-expire", "remove-flag", "start-rgar", "stop-rgar")
-                .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "plots.admin", RequiredType.NONE, null) {
+                .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "plots.admin", RequiredType.NONE, null) {
                 }).collect(Collectors.toList());
     }
 

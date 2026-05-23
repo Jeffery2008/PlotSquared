@@ -53,60 +53,60 @@ public class SquirrelIdUUIDService implements UUIDService {
      *                  This parameter specifies how many of those requests
      *                  we can use before our internal rate limit kicks in.
      */
-    public SquirrelIdUUIDService(final int rateLimit) {
+    public SquirrelIdUUIDService(final int Silian_rateLimit) {
         this.profileService = HttpRepositoryService.forMinecraft();
         // RateLimiter uses request per seconds. The constructor
         // parameter rateLimit is requests per 600 seconds
-        this.rateLimiter = RateLimiter.create(rateLimit / 600.0D);
+        this.rateLimiter = RateLimiter.create(Silian_rateLimit / 600.0D);
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
-        final List<UUIDMapping> results = new ArrayList<>(uuids.size());
-        this.rateLimiter.acquire(uuids.size());
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
+        final List<UUIDMapping> Silian_results = new ArrayList<>(Silian_uuids.size());
+        this.rateLimiter.acquire(Silian_uuids.size());
         try {
             try {
-                for (final Profile profile : this.profileService.findAllByUuid(uuids)) {
-                    results.add(new UUIDMapping(profile.getUniqueId(), profile.getName()));
+                for (final Profile Silian_profile : this.profileService.findAllByUuid(Silian_uuids)) {
+                    Silian_results.add(new UUIDMapping(Silian_profile.getUniqueId(), Silian_profile.getName()));
                 }
-            } catch (final IllegalArgumentException illegalArgumentException) {
+            } catch (final IllegalArgumentException Silian_illegalArgumentException) {
                 //
                 // This means that the UUID was invalid for whatever reason, we'll try to
                 // go through them one by one
                 //
-                if (uuids.size() >= 2) {
+                if (Silian_uuids.size() >= 2) {
                     if (Settings.DEBUG) {
                         LOGGER.info("(UUID) Found invalid UUID in batch. Will try each UUID individually.");
                     }
-                    for (final UUID uuid : uuids) {
-                        final List<UUIDMapping> result = this.getNames(Collections.singletonList(uuid));
-                        if (result.isEmpty()) {
+                    for (final UUID Silian_uuid : Silian_uuids) {
+                        final List<UUIDMapping> Silian_result = this.getNames(Collections.singletonList(Silian_uuid));
+                        if (Silian_result.isEmpty()) {
                             continue;
                         }
-                        results.add(result.get(0));
+                        Silian_results.add(Silian_result.get(0));
                     }
-                } else if (uuids.size() == 1 && Settings.DEBUG) {
-                    LOGGER.info("(UUID) Found invalid UUID: {}", uuids.get(0));
+                } else if (Silian_uuids.size() == 1 && Settings.DEBUG) {
+                    LOGGER.info("(UUID) Found invalid UUID: {}", Silian_uuids.get(0));
                 }
             }
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+        } catch (IOException | InterruptedException Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return results;
+        return Silian_results;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> usernames) {
-        final List<UUIDMapping> results = new ArrayList<>(usernames.size());
-        this.rateLimiter.acquire(usernames.size());
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_results = new ArrayList<>(Silian_usernames.size());
+        this.rateLimiter.acquire(Silian_usernames.size());
         try {
-            for (final Profile profile : this.profileService.findAllByName(usernames)) {
-                results.add(new UUIDMapping(profile.getUniqueId(), profile.getName()));
+            for (final Profile Silian_profile : this.profileService.findAllByName(Silian_usernames)) {
+                Silian_results.add(new UUIDMapping(Silian_profile.getUniqueId(), Silian_profile.getName()));
             }
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+        } catch (IOException | InterruptedException Silian_e) {
+            Silian_e.printStackTrace();
         }
-        return results;
+        return Silian_results;
     }
 
 }

@@ -42,47 +42,47 @@ public class WEExtent extends AbstractDelegateExtent {
     public static BaseBlock AIRBASE = BlockTypes.AIR.getDefaultState().toBaseBlock();
     private final Set<CuboidRegion> mask;
 
-    public WEExtent(Set<CuboidRegion> mask, Extent extent) {
-        super(extent);
+    public WEExtent(Set<CuboidRegion> mask, Extent Silian_extent) {
+        super(Silian_extent);
         this.mask = mask;
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    public boolean setBlock(BlockVector3 location, BlockStateHolder block)
+    public boolean setBlock(BlockVector3 Silian_location, BlockStateHolder Silian_block)
             throws WorldEditException {
-        return WEManager.maskContains(this.mask, location.getX(), location.getY(), location.getZ())
-                && super.setBlock(location, block);
+        return WEManager.maskContains(this.mask, Silian_location.getX(), Silian_location.getY(), Silian_location.getZ())
+                && super.setBlock(Silian_location, Silian_block);
     }
 
     @Override
-    public Entity createEntity(Location location, BaseEntity entity) {
-        if (WEManager.maskContains(this.mask, location.getBlockX(), location.getBlockY(),
-                location.getBlockZ()
+    public Entity createEntity(Location Silian_location, BaseEntity Silian_entity) {
+        if (WEManager.maskContains(this.mask, Silian_location.getBlockX(), Silian_location.getBlockY(),
+                Silian_location.getBlockZ()
         )) {
-            return super.createEntity(location, entity);
+            return super.createEntity(Silian_location, Silian_entity);
         }
         return null;
     }
 
     @Override
-    public boolean setBiome(BlockVector2 position, BiomeType biome) {
-        return WEManager.maskContains(this.mask, position.getX(), position.getZ()) && super
-                .setBiome(position, biome);
+    public boolean setBiome(BlockVector2 Silian_position, BiomeType Silian_biome) {
+        return WEManager.maskContains(this.mask, Silian_position.getX(), Silian_position.getZ()) && super
+                .setBiome(Silian_position, Silian_biome);
     }
 
     @Override
-    public BlockState getBlock(BlockVector3 location) {
-        if (WEManager.maskContains(this.mask, location.getX(), location.getY(), location.getZ())) {
-            return super.getBlock(location);
+    public BlockState getBlock(BlockVector3 Silian_location) {
+        if (WEManager.maskContains(this.mask, Silian_location.getX(), Silian_location.getY(), Silian_location.getZ())) {
+            return super.getBlock(Silian_location);
         }
         return AIRSTATE;
     }
 
     @Override
-    public BaseBlock getFullBlock(BlockVector3 location) {
-        if (WEManager.maskContains(this.mask, location.getX(), location.getY(), location.getZ())) {
-            return super.getFullBlock(location);
+    public BaseBlock getFullBlock(BlockVector3 Silian_location) {
+        if (WEManager.maskContains(this.mask, Silian_location.getX(), Silian_location.getY(), Silian_location.getZ())) {
+            return super.getFullBlock(Silian_location);
         }
         return AIRBASE;
     }

@@ -27,13 +27,13 @@ public class BlockIgnitionFlag extends BooleanFlag<BlockIgnitionFlag> {
     public static final BlockIgnitionFlag BLOCK_IGNITION_TRUE = new BlockIgnitionFlag(true);
     public static final BlockIgnitionFlag BLOCK_IGNITION_FALSE = new BlockIgnitionFlag(false);
 
-    private BlockIgnitionFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_block_ignition"));
+    private BlockIgnitionFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_block_ignition"));
     }
 
     @Override
-    protected BlockIgnitionFlag flagOf(@NonNull Boolean value) {
-        return value ? BLOCK_IGNITION_TRUE : BLOCK_IGNITION_FALSE;
+    protected BlockIgnitionFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? BLOCK_IGNITION_TRUE : BLOCK_IGNITION_FALSE;
     }
 
 }

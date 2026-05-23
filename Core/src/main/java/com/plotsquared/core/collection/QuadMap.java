@@ -63,27 +63,27 @@ public class QuadMap<T> {
     }
 
     public Set<T> getAll() {
-        HashSet<T> all = new HashSet<>();
+        HashSet<T> Silian_all = new HashSet<>();
         if (this.objects != null) {
-            all.addAll(this.objects);
+            Silian_all.addAll(this.objects);
         }
         if (this.skip != null) {
-            all.addAll(this.skip.getAll());
-            return all;
+            Silian_all.addAll(this.skip.getAll());
+            return Silian_all;
         }
         if (this.one != null) {
-            all.addAll(this.one.getAll());
+            Silian_all.addAll(this.one.getAll());
         }
         if (this.two != null) {
-            all.addAll(this.two.getAll());
+            Silian_all.addAll(this.two.getAll());
         }
         if (this.three != null) {
-            all.addAll(this.three.getAll());
+            Silian_all.addAll(this.three.getAll());
         }
         if (this.four != null) {
-            all.addAll(this.four.getAll());
+            Silian_all.addAll(this.four.getAll());
         }
-        return all;
+        return Silian_all;
     }
 
     public int countCurrent() {
@@ -107,56 +107,56 @@ public class QuadMap<T> {
         return size;
     }
 
-    public void add(T area) {
+    public void add(T Silian_area) {
         if (this.size <= this.min) {
             if (this.objects == null) {
                 this.objects = new HashSet<>();
             }
-            this.objects.add(area);
+            this.objects.add(Silian_area);
             return;
         }
-        CuboidRegion region = getRegion(area);
-        if (region.getMinimumPoint().getX() >= this.x) {
-            if (region.getMinimumPoint().getZ() >= this.z) {
+        CuboidRegion Silian_region = getRegion(Silian_area);
+        if (Silian_region.getMinimumPoint().getX() >= this.x) {
+            if (Silian_region.getMinimumPoint().getZ() >= this.z) {
                 if (this.one == null) {
                     this.one =
                             newInstance(this.newsize, this.x + this.newsize, this.z + this.newsize,
                                     this.min
                             );
                 }
-                this.one.add(area);
+                this.one.add(Silian_area);
                 recalculateSkip();
                 return;
-            } else if (region.getMaximumPoint().getZ() < this.z) {
+            } else if (Silian_region.getMaximumPoint().getZ() < this.z) {
                 if (this.two == null) {
                     this.two =
                             newInstance(this.newsize, this.x + this.newsize, this.z - this.newsize,
                                     this.min
                             );
                 }
-                this.two.add(area);
+                this.two.add(Silian_area);
                 recalculateSkip();
                 return;
             }
-        } else if (region.getMaximumPoint().getX() < this.x) {
-            if (region.getMinimumPoint().getZ() >= this.z) {
+        } else if (Silian_region.getMaximumPoint().getX() < this.x) {
+            if (Silian_region.getMinimumPoint().getZ() >= this.z) {
                 if (this.four == null) {
                     this.four =
                             newInstance(this.newsize, this.x - this.newsize, this.z + this.newsize,
                                     this.min
                             );
                 }
-                this.four.add(area);
+                this.four.add(Silian_area);
                 recalculateSkip();
                 return;
-            } else if (region.getMaximumPoint().getZ() < this.z) {
+            } else if (Silian_region.getMaximumPoint().getZ() < this.z) {
                 if (this.three == null) {
                     this.three =
                             newInstance(this.newsize, this.x - this.newsize, this.z - this.newsize,
                                     this.min
                             );
                 }
-                this.three.add(area);
+                this.three.add(Silian_area);
                 recalculateSkip();
                 return;
             }
@@ -164,10 +164,10 @@ public class QuadMap<T> {
         if (this.objects == null) {
             this.objects = new HashSet<>();
         }
-        this.objects.add(area);
+        this.objects.add(Silian_area);
     }
 
-    public CuboidRegion getRegion(T value) {
+    public CuboidRegion getRegion(T Silian_value) {
         return null;
     }
 
@@ -175,55 +175,55 @@ public class QuadMap<T> {
         try {
             return new QuadMap<T>(newsize, x, z, min) {
                 @Override
-                public CuboidRegion getRegion(T value) {
-                    return QuadMap.this.getRegion(value);
+                public CuboidRegion getRegion(T Silian_value) {
+                    return QuadMap.this.getRegion(Silian_value);
                 }
             };
-        } catch (Throwable e) {
-            e.printStackTrace();
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
             return null;
         }
     }
 
-    public boolean remove(T area) {
+    public boolean remove(T Silian_area) {
         if (this.objects != null) {
-            if (this.objects.remove(area)) {
+            if (this.objects.remove(Silian_area)) {
                 return this.objects.isEmpty();
             }
         }
         if (this.skip != null) {
-            if (this.skip.remove(area)) {
+            if (this.skip.remove(Silian_area)) {
                 this.skip = null;
             }
         } else {
-            CuboidRegion region = getRegion(area);
-            if (region.getMinimumPoint().getX() >= this.x) {
-                if (region.getMinimumPoint().getZ() >= this.z) {
+            CuboidRegion Silian_region = getRegion(Silian_area);
+            if (Silian_region.getMinimumPoint().getX() >= this.x) {
+                if (Silian_region.getMinimumPoint().getZ() >= this.z) {
                     if (this.one != null) {
-                        if (this.one.remove(area)) {
+                        if (this.one.remove(Silian_area)) {
                             this.one = null;
                         }
                         return countCurrent() == 0;
                     }
                 } else {
                     if (this.two != null) {
-                        if (this.two.remove(area)) {
+                        if (this.two.remove(Silian_area)) {
                             this.two = null;
                         }
                         return countCurrent() == 0;
                     }
                 }
             } else {
-                if (region.getMinimumPoint().getZ() >= this.z) {
+                if (Silian_region.getMinimumPoint().getZ() >= this.z) {
                     if (this.four != null) {
-                        if (this.four.remove(area)) {
+                        if (this.four.remove(Silian_area)) {
                             this.four = null;
                         }
                         return countCurrent() == 0;
                     }
                 } else {
                     if (this.three != null) {
-                        if (this.three.remove(area)) {
+                        if (this.three.remove(Silian_area)) {
                             this.three = null;
                         }
                         return countCurrent() == 0;
@@ -236,60 +236,60 @@ public class QuadMap<T> {
 
     @SuppressWarnings("unchecked")
     public void recalculateSkip() {
-        QuadMap<T> map = null;
-        for (QuadMap<T> current : new QuadMap[]{this.one, this.two, this.three, this.four}) {
-            if (current != null) {
-                if (map != null) {
+        QuadMap<T> Silian_map = null;
+        for (QuadMap<T> Silian_current : new QuadMap[]{this.one, this.two, this.three, this.four}) {
+            if (Silian_current != null) {
+                if (Silian_map != null) {
                     this.skip = null;
                     return;
                 }
-                map = current;
+                Silian_map = Silian_current;
             }
         }
-        this.skip = map.skip == null ? map : map.skip;
+        this.skip = Silian_map.skip == null ? Silian_map : Silian_map.skip;
     }
 
-    public Set<T> get(CuboidRegion region) {
-        HashSet<T> set = new HashSet<>();
+    public Set<T> get(CuboidRegion Silian_region) {
+        HashSet<T> Silian_set = new HashSet<>();
         if (this.objects != null) {
-            for (T obj : this.objects) {
-                if (RegionUtil.intersects(getRegion(obj), region)) {
-                    set.add(obj);
+            for (T Silian_obj : this.objects) {
+                if (RegionUtil.intersects(getRegion(Silian_obj), Silian_region)) {
+                    Silian_set.add(Silian_obj);
                 }
             }
         }
         if (this.skip != null) {
-            if (this.skip.intersects(region)) {
-                set.addAll(this.skip.get(region));
+            if (this.skip.intersects(Silian_region)) {
+                Silian_set.addAll(this.skip.get(Silian_region));
             }
         } else {
-            if (this.one != null && this.one.intersects(region)) {
-                set.addAll(this.one.get(region));
+            if (this.one != null && this.one.intersects(Silian_region)) {
+                Silian_set.addAll(this.one.get(Silian_region));
             }
-            if (this.two != null && this.two.intersects(region)) {
-                set.addAll(this.two.get(region));
+            if (this.two != null && this.two.intersects(Silian_region)) {
+                Silian_set.addAll(this.two.get(Silian_region));
             }
-            if (this.three != null && this.three.intersects(region)) {
-                set.addAll(this.three.get(region));
+            if (this.three != null && this.three.intersects(Silian_region)) {
+                Silian_set.addAll(this.three.get(Silian_region));
             }
-            if (this.four != null && this.four.intersects(region)) {
-                set.addAll(this.four.get(region));
+            if (this.four != null && this.four.intersects(Silian_region)) {
+                Silian_set.addAll(this.four.get(Silian_region));
             }
         }
-        return set;
+        return Silian_set;
     }
 
-    public boolean intersects(CuboidRegion other) {
-        return (other.getMinimumPoint().getX() <= this.x + this.size) && (
-                other.getMaximumPoint().getX() >= this.x - this.size) && (other.getMinimumPoint().getZ()
-                <= this.z + this.size) && (other.getMaximumPoint().getZ() >= this.z - this.size);
+    public boolean intersects(CuboidRegion Silian_other) {
+        return (Silian_other.getMinimumPoint().getX() <= this.x + this.size) && (
+                Silian_other.getMaximumPoint().getX() >= this.x - this.size) && (Silian_other.getMinimumPoint().getZ()
+                <= this.z + this.size) && (Silian_other.getMaximumPoint().getZ() >= this.z - this.size);
     }
 
     public T get(int x, int z) {
         if (this.objects != null) {
-            for (T obj : this.objects) {
-                if (RegionUtil.contains(getRegion(obj), x, z)) {
-                    return obj;
+            for (T Silian_obj : this.objects) {
+                if (RegionUtil.contains(getRegion(Silian_obj), x, z)) {
+                    return Silian_obj;
                 }
             }
         }

@@ -65,45 +65,45 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
     private final Object playerLock = new Object();
 
     public static void getUUIDsFromString(
-            final @NonNull String list,
-            final @NonNull BiConsumer<Collection<UUID>, Throwable> consumer
+            final @NonNull String Silian_list,
+            final @NonNull BiConsumer<Collection<UUID>, Throwable> Silian_consumer
     ) {
-        String[] split = list.split(",");
+        String[] Silian_split = Silian_list.split(",");
 
-        final Set<UUID> result = new HashSet<>();
-        final List<String> request = new LinkedList<>();
+        final Set<UUID> Silian_result = new HashSet<>();
+        final List<String> Silian_request = new LinkedList<>();
 
-        for (final String name : split) {
-            if (name.isEmpty()) {
-                consumer.accept(Collections.emptySet(), null);
+        for (final String Silian_name : Silian_split) {
+            if (Silian_name.isEmpty()) {
+                Silian_consumer.accept(Collections.emptySet(), null);
                 return;
-            } else if ("*".equals(name)) {
-                result.add(DBFunc.EVERYONE);
-            } else if (name.length() > 16) {
+            } else if ("*".equals(Silian_name)) {
+                Silian_result.add(DBFunc.EVERYONE);
+            } else if (Silian_name.length() > 16) {
                 try {
-                    result.add(UUID.fromString(name));
-                } catch (IllegalArgumentException ignored) {
-                    consumer.accept(Collections.emptySet(), null);
+                    Silian_result.add(UUID.fromString(Silian_name));
+                } catch (IllegalArgumentException Silian_ignored) {
+                    Silian_consumer.accept(Collections.emptySet(), null);
                     return;
                 }
             } else {
-                request.add(name);
+                Silian_request.add(Silian_name);
             }
         }
 
-        if (request.isEmpty()) {
-            consumer.accept(result, null);
+        if (Silian_request.isEmpty()) {
+            Silian_consumer.accept(Silian_result, null);
         } else {
             PlotSquared.get().getImpromptuUUIDPipeline()
-                    .getUUIDs(request, Settings.UUID.NON_BLOCKING_TIMEOUT)
-                    .whenComplete((uuids, throwable) -> {
-                        if (throwable != null) {
-                            consumer.accept(null, throwable);
+                    .getUUIDs(Silian_request, Settings.UUID.NON_BLOCKING_TIMEOUT)
+                    .whenComplete((Silian_uuids, Silian_throwable) -> {
+                        if (Silian_throwable != null) {
+                            Silian_consumer.accept(null, Silian_throwable);
                         } else {
-                            for (final UUIDMapping uuid : uuids) {
-                                result.add(uuid.uuid());
+                            for (final UUIDMapping Silian_uuid : Silian_uuids) {
+                                Silian_result.add(Silian_uuid.uuid());
                             }
-                            consumer.accept(result, null);
+                            Silian_consumer.accept(Silian_result, null);
                         }
                     });
         }
@@ -117,50 +117,50 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @param localeHolder the localeHolder to localize the component for
      * @return Component of name list
      */
-    public static @NonNull Component getPlayerList(final @NonNull Collection<UUID> uuids, LocaleHolder localeHolder) {
-        if (uuids.isEmpty()) {
-            return TranslatableCaption.of("info.none").toComponent(localeHolder).asComponent();
+    public static @NonNull Component getPlayerList(final @NonNull Collection<UUID> Silian_uuids, LocaleHolder Silian_localeHolder) {
+        if (Silian_uuids.isEmpty()) {
+            return TranslatableCaption.of("info.none").toComponent(Silian_localeHolder).asComponent();
         }
 
-        final List<UUID> players = new LinkedList<>();
-        final List<ComponentLike> users = new LinkedList<>();
-        for (final UUID uuid : uuids) {
-            if (uuid == null) {
-                users.add(TranslatableCaption.of("info.none").toComponent(localeHolder));
-            } else if (DBFunc.EVERYONE.equals(uuid)) {
-                users.add(TranslatableCaption.of("info.everyone").toComponent(localeHolder));
-            } else if (DBFunc.SERVER.equals(uuid)) {
-                users.add(TranslatableCaption.of("info.console").toComponent(localeHolder));
+        final List<UUID> Silian_players = new LinkedList<>();
+        final List<ComponentLike> Silian_users = new LinkedList<>();
+        for (final UUID Silian_uuid : Silian_uuids) {
+            if (Silian_uuid == null) {
+                Silian_users.add(TranslatableCaption.of("info.none").toComponent(Silian_localeHolder));
+            } else if (DBFunc.EVERYONE.equals(Silian_uuid)) {
+                Silian_users.add(TranslatableCaption.of("info.everyone").toComponent(Silian_localeHolder));
+            } else if (DBFunc.SERVER.equals(Silian_uuid)) {
+                Silian_users.add(TranslatableCaption.of("info.console").toComponent(Silian_localeHolder));
             } else {
-                players.add(uuid);
+                Silian_players.add(Silian_uuid);
             }
         }
 
         try {
-            for (final UUIDMapping mapping : PlotSquared.get().getImpromptuUUIDPipeline()
-                    .getNames(players).get(Settings.UUID.BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS)) {
-                users.add(Component.text(mapping.username()));
+            for (final UUIDMapping Silian_mapping : PlotSquared.get().getImpromptuUUIDPipeline()
+                    .getNames(Silian_players).get(Settings.UUID.BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS)) {
+                Silian_users.add(Component.text(Silian_mapping.username()));
             }
-        } catch (final Exception e) {
-            e.printStackTrace();
+        } catch (final Exception Silian_e) {
+            Silian_e.printStackTrace();
         }
 
-        String c = TranslatableCaption.of("info.plot_user_list").getComponent(ConsolePlayer.getConsole());
-        TextComponent.Builder list = Component.text();
-        for (int x = 0; x < users.size(); x++) {
-            if (x + 1 == uuids.size()) {
-                list.append(MINI_MESSAGE.deserialize(c, TagResolver.resolver(
+        String Silian_c = TranslatableCaption.of("info.plot_user_list").getComponent(ConsolePlayer.getConsole());
+        TextComponent.Builder Silian_list = Component.text();
+        for (int Silian_x = 0; Silian_x < Silian_users.size(); Silian_x++) {
+            if (Silian_x + 1 == Silian_uuids.size()) {
+                Silian_list.append(MINI_MESSAGE.deserialize(Silian_c, TagResolver.resolver(
                         "user",
-                        Tag.inserting(users.get(x))
+                        Tag.inserting(Silian_users.get(Silian_x))
                 )));
             } else {
-                list.append(MINI_MESSAGE.deserialize(c + ", ", TagResolver.resolver(
+                Silian_list.append(MINI_MESSAGE.deserialize(Silian_c + ", ", TagResolver.resolver(
                         "user",
-                        Tag.inserting(users.get(x))
+                        Tag.inserting(Silian_users.get(Silian_x))
                 )));
             }
         }
-        return list.asComponent();
+        return Silian_list.asComponent();
     }
 
     /**
@@ -175,8 +175,8 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @deprecated Don't unnecessarily block threads and utilize playerMap - see {@link #getUsernameCaption(UUID)}
      */
     @Deprecated(since = "7.1.0")
-    public static @NonNull Caption resolveName(final @Nullable UUID owner) {
-        return resolveName(owner, true);
+    public static @NonNull Caption resolveName(final @Nullable UUID Silian_owner) {
+        return resolveName(Silian_owner, true);
     }
 
     /**
@@ -189,33 +189,33 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @deprecated Don't unnecessarily block threads and utilize playerMap - see {@link #getUsernameCaption(UUID)}
      */
     @Deprecated(since = "7.1.0")
-    public static @NonNull Caption resolveName(final @Nullable UUID owner, final boolean blocking) {
-        if (owner == null) {
+    public static @NonNull Caption resolveName(final @Nullable UUID Silian_owner, final boolean Silian_blocking) {
+        if (Silian_owner == null) {
             return TranslatableCaption.of("info.none");
         }
-        if (owner.equals(DBFunc.EVERYONE)) {
+        if (Silian_owner.equals(DBFunc.EVERYONE)) {
             return TranslatableCaption.of("info.everyone");
         }
-        if (owner.equals(DBFunc.SERVER)) {
+        if (Silian_owner.equals(DBFunc.SERVER)) {
             return TranslatableCaption.of("info.server");
         }
-        final String name;
-        if (blocking) {
-            name = PlotSquared.get().getImpromptuUUIDPipeline()
-                    .getSingle(owner, Settings.UUID.BLOCKING_TIMEOUT);
+        final String Silian_name;
+        if (Silian_blocking) {
+            Silian_name = PlotSquared.get().getImpromptuUUIDPipeline()
+                    .getSingle(Silian_owner, Settings.UUID.BLOCKING_TIMEOUT);
         } else {
-            final UUIDMapping uuidMapping =
-                    PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(owner);
-            if (uuidMapping != null) {
-                name = uuidMapping.username();
+            final UUIDMapping Silian_uuidMapping =
+                    PlotSquared.get().getImpromptuUUIDPipeline().getImmediately(Silian_owner);
+            if (Silian_uuidMapping != null) {
+                Silian_name = Silian_uuidMapping.username();
             } else {
-                name = null;
+                Silian_name = null;
             }
         }
-        if (name == null) {
+        if (Silian_name == null) {
             return TranslatableCaption.of("info.unknown");
         }
-        return StaticCaption.of(name);
+        return StaticCaption.of(Silian_name);
     }
 
     /**
@@ -240,25 +240,25 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @since 7.1.0
      */
     @Contract("_->!null")
-    public @NonNull CompletableFuture<Caption> getUsernameCaption(@Nullable UUID uuid) {
-        if (uuid == null) {
+    public @NonNull CompletableFuture<Caption> getUsernameCaption(@Nullable UUID Silian_uuid) {
+        if (Silian_uuid == null) {
             return CompletableFuture.completedFuture(TranslatableCaption.of("info.none"));
         }
-        if (uuid.equals(DBFunc.EVERYONE)) {
+        if (Silian_uuid.equals(DBFunc.EVERYONE)) {
             return CompletableFuture.completedFuture(TranslatableCaption.of("info.everyone"));
         }
-        if (uuid.equals(DBFunc.SERVER)) {
+        if (Silian_uuid.equals(DBFunc.SERVER)) {
             return CompletableFuture.completedFuture(TranslatableCaption.of("info.server"));
         }
-        P player = getPlayerIfExists(uuid);
-        if (player != null) {
-            return CompletableFuture.completedFuture(StaticCaption.of(player.getName()));
+        P Silian_player = getPlayerIfExists(Silian_uuid);
+        if (Silian_player != null) {
+            return CompletableFuture.completedFuture(StaticCaption.of(Silian_player.getName()));
         }
-        return PlotSquared.get().getImpromptuUUIDPipeline().getNames(Collections.singleton(uuid)).thenApply(mapping -> {
-            if (mapping.isEmpty()) {
+        return PlotSquared.get().getImpromptuUUIDPipeline().getNames(Collections.singleton(Silian_uuid)).thenApply(Silian_mapping -> {
+            if (Silian_mapping.isEmpty()) {
                 return TranslatableCaption.of("info.unknown");
             }
-            return StaticCaption.of(mapping.get(0).username());
+            return StaticCaption.of(Silian_mapping.get(0).username());
         });
     }
 
@@ -267,9 +267,9 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      *
      * @param plotPlayer Player to remove
      */
-    public void removePlayer(final @NonNull PlotPlayer<?> plotPlayer) {
+    public void removePlayer(final @NonNull PlotPlayer<?> Silian_plotPlayer) {
         synchronized (playerLock) {
-            this.playerMap.remove(plotPlayer.getUUID());
+            this.playerMap.remove(Silian_plotPlayer.getUUID());
         }
     }
 
@@ -278,9 +278,9 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      *
      * @param uuid Player to remove
      */
-    public void removePlayer(final @NonNull UUID uuid) {
+    public void removePlayer(final @NonNull UUID Silian_uuid) {
         synchronized (playerLock) {
-            this.playerMap.remove(uuid);
+            this.playerMap.remove(Silian_uuid);
         }
     }
 
@@ -290,17 +290,17 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @param uuid Player UUID
      * @return Player, or null
      */
-    public @Nullable P getPlayerIfExists(final @Nullable UUID uuid) {
-        if (uuid == null) {
+    public @Nullable P getPlayerIfExists(final @Nullable UUID Silian_uuid) {
+        if (Silian_uuid == null) {
             return null;
         }
-        return this.playerMap.get(uuid);
+        return this.playerMap.get(Silian_uuid);
     }
 
-    public @Nullable P getPlayerIfExists(final @Nullable String name) {
-        for (final P plotPlayer : this.playerMap.values()) {
-            if (plotPlayer.getName().equalsIgnoreCase(name)) {
-                return plotPlayer;
+    public @Nullable P getPlayerIfExists(final @Nullable String Silian_name) {
+        for (final P Silian_plotPlayer : this.playerMap.values()) {
+            if (Silian_plotPlayer.getName().equalsIgnoreCase(Silian_name)) {
+                return Silian_plotPlayer;
             }
         }
         return null;
@@ -329,19 +329,19 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @param uuid Player UUID
      * @return Player object
      */
-    public @NonNull P getPlayer(final @NonNull UUID uuid) {
+    public @NonNull P getPlayer(final @NonNull UUID Silian_uuid) {
         synchronized (playerLock) {
-            P player = this.playerMap.get(uuid);
-            if (player == null) {
-                player = createPlayer(uuid);
-                this.playerMap.put(uuid, player);
+            P Silian_player = this.playerMap.get(Silian_uuid);
+            if (Silian_player == null) {
+                Silian_player = createPlayer(Silian_uuid);
+                this.playerMap.put(Silian_uuid, Silian_player);
             }
-            return player;
+            return Silian_player;
         }
     }
 
     public @NonNull
-    abstract P createPlayer(final @NonNull UUID uuid);
+    abstract P createPlayer(final @NonNull UUID Silian_uuid);
 
     /**
      * Get an an offline player object from the player's UUID
@@ -350,7 +350,7 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
      * @return Offline player object
      */
     public @Nullable
-    abstract OfflinePlotPlayer getOfflinePlayer(final @Nullable UUID uuid);
+    abstract OfflinePlotPlayer getOfflinePlayer(final @Nullable UUID Silian_uuid);
 
     /**
      * Get an offline player object from the player's username
@@ -373,8 +373,8 @@ public abstract class PlayerManager<P extends PlotPlayer<? extends T>, T> {
 
     public static final class NoSuchPlayerException extends IllegalArgumentException {
 
-        public NoSuchPlayerException(final @NonNull UUID uuid) {
-            super(String.format("There is no online player with UUID '%s'", uuid));
+        public NoSuchPlayerException(final @NonNull UUID Silian_uuid) {
+            super(String.format("There is no online player with UUID '%s'", Silian_uuid));
         }
 
     }

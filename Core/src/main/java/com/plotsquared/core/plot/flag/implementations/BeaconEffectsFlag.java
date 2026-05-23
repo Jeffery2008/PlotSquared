@@ -27,13 +27,13 @@ public class BeaconEffectsFlag extends BooleanFlag<BeaconEffectsFlag> {
     public static final BeaconEffectsFlag BEACON_EFFECT_TRUE = new BeaconEffectsFlag(true);
     public static final BeaconEffectsFlag BEACON_EFFECT_FALSE = new BeaconEffectsFlag(false);
 
-    private BeaconEffectsFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_beacon_effect"));
+    private BeaconEffectsFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_beacon_effect"));
     }
 
     @Override
-    protected BeaconEffectsFlag flagOf(@NonNull final Boolean value) {
-        return value ? BEACON_EFFECT_TRUE : BEACON_EFFECT_FALSE;
+    protected BeaconEffectsFlag flagOf(@NonNull final Boolean Silian_value) {
+        return Silian_value ? BEACON_EFFECT_TRUE : BEACON_EFFECT_FALSE;
     }
 
 }

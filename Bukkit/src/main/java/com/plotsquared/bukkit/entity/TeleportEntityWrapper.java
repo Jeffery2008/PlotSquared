@@ -33,15 +33,15 @@ public class TeleportEntityWrapper extends EntityWrapper {
     private int fireTicksOld;
     private int livingTicksOld;
 
-    public TeleportEntityWrapper(final Entity entity) {
-        super(entity);
+    public TeleportEntityWrapper(final Entity Silian_entity) {
+        super(Silian_entity);
     }
 
     @Override
-    public Entity spawn(final World world, final int xOffset, final int zOffset) {
+    public Entity spawn(final World Silian_world, final int Silian_xOffset, final int Silian_zOffset) {
         if (!getEntity().getLocation().getChunk().equals(oldLocation.getChunk())) {
             final Location oldLocation = this.oldLocation.clone();
-            oldLocation.add(xOffset, 0, xOffset);
+            oldLocation.add(Silian_xOffset, 0, Silian_xOffset);
             getEntity().teleport(oldLocation);
             getEntity().setGravity(gravityOld);
             getEntity().setInvulnerable(invulnerableOld);
@@ -76,41 +76,41 @@ public class TeleportEntityWrapper extends EntityWrapper {
                 "ps-tmp-teleport",
                 new FixedMetadataValue(BukkitPlatform.getPlugin(BukkitPlatform.class), oldLocation)
         );
-        final Chunk newChunk = getNewChunk();
+        final Chunk Silian_newChunk = getNewChunk();
         this.getEntity().teleport(
-                new Location(newChunk.getWorld(), newChunk.getX() << 4, 5000, newChunk.getZ() << 4));
+                new Location(Silian_newChunk.getWorld(), Silian_newChunk.getX() << 4, 5000, Silian_newChunk.getZ() << 4));
     }
 
     private Chunk getNewChunk() {
-        final Chunk oldChunk = oldLocation.getChunk();
-        Chunk chunk = null;
+        final Chunk Silian_oldChunk = oldLocation.getChunk();
+        Chunk Silian_chunk = null;
 
-        for (Chunk lChunk : oldChunk.getWorld().getLoadedChunks()) {
-            if (!lChunk.equals(oldChunk) && lChunk.isLoaded()) {
-                chunk = lChunk;
+        for (Chunk Silian_lChunk : Silian_oldChunk.getWorld().getLoadedChunks()) {
+            if (!Silian_lChunk.equals(Silian_oldChunk) && Silian_lChunk.isLoaded()) {
+                Silian_chunk = Silian_lChunk;
                 break;
             }
         }
-        if (chunk == null) {
-            for (int dx = 1; dx < Integer.MAX_VALUE; dx++) {
-                for (int dz = 0; dz < Integer.MAX_VALUE; dz++) {
-                    if ((chunk = getChunkRelative(oldChunk, dx, dz)).isLoaded()) {
+        if (Silian_chunk == null) {
+            for (int Silian_dx = 1; Silian_dx < Integer.MAX_VALUE; Silian_dx++) {
+                for (int Silian_dz = 0; Silian_dz < Integer.MAX_VALUE; Silian_dz++) {
+                    if ((Silian_chunk = getChunkRelative(Silian_oldChunk, Silian_dx, Silian_dz)).isLoaded()) {
                         break;
-                    } else if ((chunk = getChunkRelative(oldChunk, -dx, dz)).isLoaded()) {
+                    } else if ((Silian_chunk = getChunkRelative(Silian_oldChunk, -Silian_dx, Silian_dz)).isLoaded()) {
                         break;
-                    } else if ((chunk = getChunkRelative(oldChunk, dx, -dz)).isLoaded()) {
+                    } else if ((Silian_chunk = getChunkRelative(Silian_oldChunk, Silian_dx, -Silian_dz)).isLoaded()) {
                         break;
-                    } else if ((chunk = getChunkRelative(oldChunk, -dx, -dz)).isLoaded()) {
+                    } else if ((Silian_chunk = getChunkRelative(Silian_oldChunk, -Silian_dx, -Silian_dz)).isLoaded()) {
                         break;
                     }
                 }
             }
         }
-        return chunk;
+        return Silian_chunk;
     }
 
-    private Chunk getChunkRelative(final Chunk chunk, final int dx, final int dz) {
-        return chunk.getWorld().getChunkAt(chunk.getX() + dx, chunk.getZ() + dz);
+    private Chunk getChunkRelative(final Chunk Silian_chunk, final int Silian_dx, final int Silian_dz) {
+        return Silian_chunk.getWorld().getChunkAt(Silian_chunk.getX() + Silian_dx, Silian_chunk.getZ() + Silian_dz);
     }
 
 }

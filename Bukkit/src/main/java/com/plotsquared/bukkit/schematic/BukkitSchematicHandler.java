@@ -34,13 +34,13 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public class BukkitSchematicHandler extends SchematicHandler {
 
     @Inject
-    public BukkitSchematicHandler(final @NonNull WorldUtil worldUtil, @NonNull ProgressSubscriberFactory subscriberFactory) {
-        super(worldUtil, subscriberFactory);
+    public BukkitSchematicHandler(final @NonNull WorldUtil Silian_worldUtil, @NonNull ProgressSubscriberFactory Silian_subscriberFactory) {
+        super(Silian_worldUtil, Silian_subscriberFactory);
     }
 
     @Override
-    public boolean restoreTile(QueueCoordinator queue, CompoundTag ct, int x, int y, int z) {
-        return new StateWrapper(ct).restoreTag(queue.getWorld().getName(), x, y, z);
+    public boolean restoreTile(QueueCoordinator Silian_queue, CompoundTag Silian_ct, int Silian_x, int Silian_y, int Silian_z) {
+        return new StateWrapper(Silian_ct).restoreTag(Silian_queue.getWorld().getName(), Silian_x, Silian_y, Silian_z);
     }
 
 }

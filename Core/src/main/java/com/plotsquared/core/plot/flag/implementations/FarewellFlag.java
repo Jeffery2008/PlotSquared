@@ -26,22 +26,22 @@ public class FarewellFlag extends StringFlag<FarewellFlag> {
 
     public static final FarewellFlag FAREWELL_FLAG_EMPTY = new FarewellFlag("");
 
-    protected FarewellFlag(@NonNull String value) {
+    protected FarewellFlag(@NonNull String Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_string"),
                 TranslatableCaption.of("flags.flag_description_farewell")
         );
     }
 
     @Override
-    public FarewellFlag parse(@NonNull String input) {
-        return flagOf(input);
+    public FarewellFlag parse(@NonNull String Silian_input) {
+        return flagOf(Silian_input);
     }
 
     @Override
-    public FarewellFlag merge(@NonNull String newValue) {
-        return flagOf(this.getValue() + " " + newValue);
+    public FarewellFlag merge(@NonNull String Silian_newValue) {
+        return flagOf(this.getValue() + " " + Silian_newValue);
     }
 
     @Override
@@ -55,8 +55,8 @@ public class FarewellFlag extends StringFlag<FarewellFlag> {
     }
 
     @Override
-    protected FarewellFlag flagOf(@NonNull String value) {
-        return new FarewellFlag(value);
+    protected FarewellFlag flagOf(@NonNull String Silian_value) {
+        return new FarewellFlag(Silian_value);
     }
 
 }

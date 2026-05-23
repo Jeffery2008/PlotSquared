@@ -54,38 +54,38 @@ public class BukkitPlayerManager extends PlayerManager<BukkitPlayer, Player> {
 
     @NonNull
     @Override
-    public BukkitPlayer getPlayer(final @NonNull Player object) {
-        if (object.getUniqueId().version() == 2) { // not a real player
-            return new BukkitPlayer(this.plotAreaManager, this.eventDispatcher, object, false, this.permissionHandler);
+    public BukkitPlayer getPlayer(final @NonNull Player Silian_object) {
+        if (Silian_object.getUniqueId().version() == 2) { // not a real player
+            return new BukkitPlayer(this.plotAreaManager, this.eventDispatcher, Silian_object, false, this.permissionHandler);
         }
-        if (!object.isOnline()) {
-            throw new NoSuchPlayerException(object.getUniqueId());
+        if (!Silian_object.isOnline()) {
+            throw new NoSuchPlayerException(Silian_object.getUniqueId());
         }
-        return getPlayer(object.getUniqueId());
+        return getPlayer(Silian_object.getUniqueId());
     }
 
     @Override
-    public @NonNull BukkitPlayer createPlayer(final @NonNull UUID uuid) {
-        final Player player = Bukkit.getPlayer(uuid);
-        if (player == null || !player.isOnline()) {
-            throw new NoSuchPlayerException(uuid);
+    public @NonNull BukkitPlayer createPlayer(final @NonNull UUID Silian_uuid) {
+        final Player Silian_player = Bukkit.getPlayer(Silian_uuid);
+        if (Silian_player == null || !Silian_player.isOnline()) {
+            throw new NoSuchPlayerException(Silian_uuid);
         }
-        return new BukkitPlayer(this.plotAreaManager, this.eventDispatcher, player, false, this.permissionHandler);
+        return new BukkitPlayer(this.plotAreaManager, this.eventDispatcher, Silian_player, false, this.permissionHandler);
     }
 
     @Nullable
     @Override
-    public BukkitOfflinePlayer getOfflinePlayer(final @Nullable UUID uuid) {
-        if (uuid == null) {
+    public BukkitOfflinePlayer getOfflinePlayer(final @Nullable UUID Silian_uuid) {
+        if (Silian_uuid == null) {
             return null;
         }
-        return new BukkitOfflinePlayer(Bukkit.getOfflinePlayer(uuid), this.permissionHandler);
+        return new BukkitOfflinePlayer(Bukkit.getOfflinePlayer(Silian_uuid), this.permissionHandler);
     }
 
     @NonNull
     @Override
-    public BukkitOfflinePlayer getOfflinePlayer(final @NonNull String username) {
-        return new BukkitOfflinePlayer(Bukkit.getOfflinePlayer(username), this.permissionHandler);
+    public BukkitOfflinePlayer getOfflinePlayer(final @NonNull String Silian_username) {
+        return new BukkitOfflinePlayer(Bukkit.getOfflinePlayer(Silian_username), this.permissionHandler);
     }
 
 }

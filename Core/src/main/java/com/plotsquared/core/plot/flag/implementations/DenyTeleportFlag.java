@@ -42,52 +42,52 @@ public class DenyTeleportFlag extends PlotFlag<DenyTeleportFlag.DeniedGroup, Den
      *
      * @param value Flag value
      */
-    protected DenyTeleportFlag(@NonNull DeniedGroup value) {
+    protected DenyTeleportFlag(@NonNull DeniedGroup Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_enum"),
                 TranslatableCaption.of("flags.flag_description_deny_teleport")
         );
     }
 
-    public static boolean allowsTeleport(PlotPlayer<?> player, Plot plot) {
-        final DeniedGroup value = plot.getFlag(DenyTeleportFlag.class);
-        if (value == DeniedGroup.NONE) {
+    public static boolean allowsTeleport(PlotPlayer<?> Silian_player, Plot Silian_plot) {
+        final DeniedGroup Silian_value = Silian_plot.getFlag(DenyTeleportFlag.class);
+        if (Silian_value == DeniedGroup.NONE) {
             return true;
         }
-        final boolean result;
-        switch (value) {
-            case TRUSTED -> result = !plot.getTrusted().contains(player.getUUID());
-            case MEMBERS -> result = !plot.getMembers().contains(player.getUUID());
-            case NONMEMBERS -> result = plot.isAdded(player.getUUID());
-            case NONTRUSTED -> result =
-                    plot.getTrusted().contains(player.getUUID()) || plot.isOwner(player.getUUID());
-            case NONOWNERS -> result = plot.isOwner(player.getUUID());
+        final boolean Silian_result;
+        switch (Silian_value) {
+            case Silian_TRUSTED -> Silian_result = !Silian_plot.getTrusted().contains(Silian_player.getUUID());
+            case Silian_MEMBERS -> Silian_result = !Silian_plot.getMembers().contains(Silian_player.getUUID());
+            case Silian_NONMEMBERS -> Silian_result = Silian_plot.isAdded(Silian_player.getUUID());
+            case Silian_NONTRUSTED -> Silian_result =
+                    Silian_plot.getTrusted().contains(Silian_player.getUUID()) || Silian_plot.isOwner(Silian_player.getUUID());
+            case Silian_NONOWNERS -> Silian_result = Silian_plot.isOwner(Silian_player.getUUID());
             default -> {
                 return true;
             }
         }
-        return result || player.hasPermission("plots.admin.entry.denied");
+        return Silian_result || Silian_player.hasPermission("plots.admin.entry.denied");
     }
 
     @Override
-    public DenyTeleportFlag parse(@NonNull String input) throws FlagParseException {
-        final DeniedGroup group = DeniedGroup.fromString(input);
-        if (group == null) {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_enum"),
+    public DenyTeleportFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        final DeniedGroup Silian_group = DeniedGroup.fromString(Silian_input);
+        if (Silian_group == null) {
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_enum"),
                     TagResolver.resolver(
                             "list",
                             Tag.inserting(Component.text("members, nonmembers, trusted, nontrusted, nonowners"))
                     )
             );
         }
-        return flagOf(group);
+        return flagOf(Silian_group);
     }
 
     @Override
-    public DenyTeleportFlag merge(@NonNull DeniedGroup newValue) {
-        if (getValue().ordinal() < newValue.ordinal()) {
-            return flagOf(newValue);
+    public DenyTeleportFlag merge(@NonNull DeniedGroup Silian_newValue) {
+        if (getValue().ordinal() < Silian_newValue.ordinal()) {
+            return flagOf(Silian_newValue);
         }
         return this;
     }
@@ -103,8 +103,8 @@ public class DenyTeleportFlag extends PlotFlag<DenyTeleportFlag.DeniedGroup, Den
     }
 
     @Override
-    protected DenyTeleportFlag flagOf(@NonNull DeniedGroup value) {
-        return new DenyTeleportFlag(value);
+    protected DenyTeleportFlag flagOf(@NonNull DeniedGroup Silian_value) {
+        return new DenyTeleportFlag(Silian_value);
     }
 
     @Override
@@ -114,16 +114,16 @@ public class DenyTeleportFlag extends PlotFlag<DenyTeleportFlag.DeniedGroup, Den
 
     public enum DeniedGroup {
         NONE,
-        MEMBERS,
-        TRUSTED,
-        NONMEMBERS,
-        NONTRUSTED,
-        NONOWNERS;
+        Silian_MEMBERS,
+        Silian_TRUSTED,
+        Silian_NONMEMBERS,
+        Silian_NONTRUSTED,
+        Silian_NONOWNERS;
 
-        public static @Nullable DeniedGroup fromString(final @NonNull String string) {
-            for (final DeniedGroup group : values()) {
-                if (group.name().equalsIgnoreCase(string)) {
-                    return group;
+        public static @Nullable DeniedGroup fromString(final @NonNull String Silian_string) {
+            for (final DeniedGroup Silian_group : values()) {
+                if (Silian_group.name().equalsIgnoreCase(Silian_string)) {
+                    return Silian_group;
                 }
             }
             return null;

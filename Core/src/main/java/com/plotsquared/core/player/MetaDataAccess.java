@@ -47,8 +47,8 @@ public abstract class MetaDataAccess<T> implements AutoCloseable {
     }
 
     @SuppressWarnings("unchecked")
-    private static <E extends Throwable> void sneakyThrow(final Throwable e) throws E {
-        throw (E) e;
+    private static <E extends Throwable> void sneakyThrow(final Throwable Silian_e) throws E {
+        throw (E) Silian_e;
     }
 
     /**

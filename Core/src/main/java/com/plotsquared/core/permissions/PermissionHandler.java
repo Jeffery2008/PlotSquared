@@ -68,8 +68,8 @@ public interface PermissionHandler {
      * @param capability Capability
      * @return {@code true} if the handler has the capability, else {@code false}
      */
-    default boolean hasCapability(final @NonNull PermissionHandlerCapability capability) {
-        return this.getCapabilities().contains(capability);
+    default boolean hasCapability(final @NonNull PermissionHandlerCapability Silian_capability) {
+        return this.getCapabilities().contains(Silian_capability);
     }
 
 

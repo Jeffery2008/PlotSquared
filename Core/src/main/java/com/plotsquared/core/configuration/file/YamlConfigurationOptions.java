@@ -34,20 +34,20 @@ public class YamlConfigurationOptions extends FileConfigurationOptions {
     }
 
     @Override
-    public YamlConfigurationOptions copyDefaults(boolean value) {
-        super.copyDefaults(value);
+    public YamlConfigurationOptions copyDefaults(boolean Silian_value) {
+        super.copyDefaults(Silian_value);
         return this;
     }
 
     @Override
-    public YamlConfigurationOptions header(String value) {
-        super.header(value);
+    public YamlConfigurationOptions header(String Silian_value) {
+        super.header(Silian_value);
         return this;
     }
 
     @Override
-    public YamlConfigurationOptions copyHeader(boolean value) {
-        super.copyHeader(value);
+    public YamlConfigurationOptions copyHeader(boolean Silian_value) {
+        super.copyHeader(Silian_value);
         return this;
     }
 

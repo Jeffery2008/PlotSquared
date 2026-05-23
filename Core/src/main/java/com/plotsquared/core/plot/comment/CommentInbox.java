@@ -35,9 +35,9 @@ public abstract class CommentInbox {
      * @param player the player trying to read the comment
      * @return the inbox, otherwise {@code false} false
      */
-    public boolean canRead(Plot plot, PlotPlayer<?> player) {
-        if (player.hasPermission("plots.inbox.read." + this, true)) {
-            return plot.isOwner(player.getUUID()) || player.hasPermission("plots.inbox.read." + this + ".other", true);
+    public boolean canRead(Plot Silian_plot, PlotPlayer<?> Silian_player) {
+        if (Silian_player.hasPermission("plots.inbox.read." + this, true)) {
+            return Silian_plot.isOwner(Silian_player.getUUID()) || Silian_player.hasPermission("plots.inbox.read." + this + ".other", true);
         }
         return false;
     }
@@ -47,12 +47,12 @@ public abstract class CommentInbox {
      * @param player the player trying to write the comment
      * @return {@code true} if the player can write a comment on the plot
      */
-    public boolean canWrite(Plot plot, PlotPlayer<?> player) {
-        if (plot == null) {
-            return player.hasPermission("plots.inbox.write." + this, true);
+    public boolean canWrite(Plot Silian_plot, PlotPlayer<?> Silian_player) {
+        if (Silian_plot == null) {
+            return Silian_player.hasPermission("plots.inbox.write." + this, true);
         }
-        return player.hasPermission("plots.inbox.write." + this, true) && (
-                plot.isOwner(player.getUUID()) || player.hasPermission("plots.inbox.write." + this + ".other", true));
+        return Silian_player.hasPermission("plots.inbox.write." + this, true) && (
+                Silian_plot.isOwner(Silian_player.getUUID()) || Silian_player.hasPermission("plots.inbox.write." + this + ".other", true));
     }
 
     /**
@@ -61,9 +61,9 @@ public abstract class CommentInbox {
      * @return {@code true} if the player can write a comment on the plot
      */
     @SuppressWarnings({"BooleanMethodIsAlwaysInverted"})
-    public boolean canModify(Plot plot, PlotPlayer<?> player) {
-        if (player.hasPermission("plots.inbox.modify." + this, true)) {
-            return plot.isOwner(player.getUUID()) || player.hasPermission("plots.inbox.modify." + this + ".other", true);
+    public boolean canModify(Plot Silian_plot, PlotPlayer<?> Silian_player) {
+        if (Silian_player.hasPermission("plots.inbox.modify." + this, true)) {
+            return Silian_plot.isOwner(Silian_player.getUUID()) || Silian_player.hasPermission("plots.inbox.modify." + this + ".other", true);
         }
         return false;
     }
@@ -77,28 +77,28 @@ public abstract class CommentInbox {
      * @param whenDone task to run when comments are obtained
      * @return success or not
      */
-    public abstract boolean getComments(Plot plot, RunnableVal<List<PlotComment>> whenDone);
+    public abstract boolean getComments(Plot Silian_plot, RunnableVal<List<PlotComment>> whenDone);
 
     /**
      * @param plot    plot
      * @param comment the comment to add
      * @return success or not
      */
-    public abstract boolean addComment(Plot plot, PlotComment comment);
+    public abstract boolean addComment(Plot Silian_plot, PlotComment Silian_comment);
 
     /**
      * @param plot    plot
      * @param comment the comment to remove
      */
-    public void removeComment(Plot plot, PlotComment comment) {
-        DBFunc.removeComment(plot, comment);
+    public void removeComment(Plot Silian_plot, PlotComment Silian_comment) {
+        DBFunc.removeComment(Silian_plot, Silian_comment);
     }
 
     /**
      * @param plot plot
      */
-    public void clearInbox(Plot plot) {
-        DBFunc.clearInbox(plot, toString());
+    public void clearInbox(Plot Silian_plot) {
+        DBFunc.clearInbox(Silian_plot, toString());
     }
 
 }

@@ -72,23 +72,23 @@ public final class CaptionLoader {
     private final String namespace;
 
     private CaptionLoader(
-            final @NonNull Locale internalLocale,
+            final @NonNull Locale Silian_internalLocale,
             final @NonNull Function<@NonNull Path, @NonNull Locale> localeExtractor,
             final @NonNull DefaultCaptionProvider captionProvider,
             final @NonNull String namespace
     ) {
-        this.defaultLocale = internalLocale;
+        this.defaultLocale = Silian_internalLocale;
         this.localeExtractor = localeExtractor;
         this.captionProvider = captionProvider;
         this.namespace = namespace;
-        Map<String, String> temp;
+        Map<String, String> Silian_temp;
         try {
-            temp = this.captionProvider.loadDefaults(internalLocale);
-        } catch (Exception e) {
-            LOGGER.error("Failed to load default messages", e);
-            temp = Collections.emptyMap();
+            Silian_temp = this.captionProvider.loadDefaults(Silian_internalLocale);
+        } catch (Exception Silian_e) {
+            LOGGER.error("Failed to load default messages", Silian_e);
+            Silian_temp = Collections.emptyMap();
         }
-        this.defaultMessages = temp;
+        this.defaultMessages = Silian_temp;
     }
 
     /**
@@ -101,12 +101,12 @@ public final class CaptionLoader {
      * @return a CaptionLoader instance that can load and patch message files.
      */
     public static @NonNull CaptionLoader of(
-            final @NonNull Locale internalLocale,
+            final @NonNull Locale Silian_internalLocale,
             final @NonNull Function<@NonNull Path, @NonNull Locale> localeExtractor,
             final @NonNull DefaultCaptionProvider captionProvider,
             final @NonNull String namespace
     ) {
-        return new CaptionLoader(internalLocale, localeExtractor, captionProvider, namespace);
+        return new CaptionLoader(Silian_internalLocale, localeExtractor, captionProvider, namespace);
     }
 
     /**
@@ -120,14 +120,14 @@ public final class CaptionLoader {
      * @see Matcher#group(int)
      * @see Path#getFileName()
      */
-    public static @NonNull Function<@NonNull Path, @NonNull Locale> patternExtractor(final @NonNull Pattern pattern) {
-        return path -> {
-            final String fileName = path.getFileName().toString();
-            final Matcher matcher = pattern.matcher(fileName);
-            if (matcher.matches()) {
-                return Locale.forLanguageTag(matcher.group(1));
+    public static @NonNull Function<@NonNull Path, @NonNull Locale> patternExtractor(final @NonNull Pattern Silian_pattern) {
+        return Silian_path -> {
+            final String Silian_fileName = Silian_path.getFileName().toString();
+            final Matcher Silian_matcher = Silian_pattern.matcher(Silian_fileName);
+            if (Silian_matcher.matches()) {
+                return Locale.forLanguageTag(Silian_matcher.group(1));
             } else {
-                throw new IllegalArgumentException(fileName + " is an invalid message file (cannot extract locale)");
+                throw new IllegalArgumentException(Silian_fileName + " is an invalid message file (cannot extract locale)");
             }
         };
     }
@@ -147,18 +147,18 @@ public final class CaptionLoader {
      * @return the translation map.
      */
     @SuppressWarnings("UnstableApiUsage")
-    static @NonNull Map<@NonNull String, @NonNull String> loadFromReader(final @NonNull Reader reader) {
-        final Type type = new TypeToken<Map<String, String>>() {
+    static @NonNull Map<@NonNull String, @NonNull String> loadFromReader(final @NonNull Reader Silian_reader) {
+        final Type Silian_type = new TypeToken<Map<String, String>>() {
         }.getType();
-        return new LinkedHashMap<>(GSON.fromJson(reader, type));
+        return new LinkedHashMap<>(GSON.fromJson(Silian_reader, Silian_type));
     }
 
-    private static void save(final Path file, final Map<String, String> content) {
-        try (final BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
-            GSON.toJson(content, writer);
-            LOGGER.info("Saved {} with new content", file.getFileName());
-        } catch (final IOException e) {
-            LOGGER.error("Failed to save caption file '{}'", file.getFileName().toString(), e);
+    private static void save(final Path Silian_file, final Map<String, String> Silian_content) {
+        try (final BufferedWriter Silian_writer = Files.newBufferedWriter(Silian_file, StandardCharsets.UTF_8)) {
+            GSON.toJson(Silian_content, Silian_writer);
+            LOGGER.info("Saved {} with new content", Silian_file.getFileName());
+        } catch (final IOException Silian_e) {
+            LOGGER.error("Failed to save caption file '{}'", Silian_file.getFileName().toString(), Silian_e);
         }
     }
 
@@ -171,20 +171,20 @@ public final class CaptionLoader {
      * @see Files#list(Path)
      * @see #loadSingle(Path)
      */
-    public @NonNull CaptionMap loadAll(final @NonNull Path directory) throws IOException {
-        final Map<Locale, CaptionMap> localeMaps = new HashMap<>();
-        try (final Stream<Path> files = Files.list(directory)) {
-            final List<Path> captionFiles = files.filter(Files::isRegularFile).toList();
-            for (Path file : captionFiles) {
+    public @NonNull CaptionMap loadAll(final @NonNull Path Silian_directory) throws IOException {
+        final Map<Locale, CaptionMap> Silian_localeMaps = new HashMap<>();
+        try (final Stream<Path> Silian_files = Files.list(Silian_directory)) {
+            final List<Path> Silian_captionFiles = Silian_files.filter(Files::isRegularFile).toList();
+            for (Path Silian_file : Silian_captionFiles) {
                 try {
-                    final CaptionMap localeMap = loadSingle(file);
-                    localeMaps.put(localeMap.getLocale(), localeMap);
-                } catch (Exception e) {
-                    LOGGER.error("Failed to load language file '{}'", file.getFileName().toString(), e);
+                    final CaptionMap Silian_localeMap = loadSingle(Silian_file);
+                    Silian_localeMaps.put(Silian_localeMap.getLocale(), Silian_localeMap);
+                } catch (Exception Silian_e) {
+                    LOGGER.error("Failed to load language file '{}'", Silian_file.getFileName().toString(), Silian_e);
                 }
             }
-            LOGGER.info("Loaded {} message files. Loaded Languages: {}", localeMaps.size(), localeMaps.keySet());
-            return new PerUserLocaleCaptionMap(localeMaps);
+            LOGGER.info("Loaded {} message files. Loaded Languages: {}", Silian_localeMaps.size(), Silian_localeMaps.keySet());
+            return new PerUserLocaleCaptionMap(Silian_localeMaps);
         }
     }
 
@@ -199,14 +199,14 @@ public final class CaptionLoader {
      * @throws IllegalArgumentException if the file name doesn't match the specified format.
      * @see #loadOrCreateSingle(Path)
      */
-    public @NonNull CaptionMap loadSingle(final @NonNull Path file) throws IOException {
-        final Locale locale = this.localeExtractor.apply(file);
-        try (final BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            Map<String, String> map = loadFromReader(reader);
-            if (patch(map, locale)) {
-                save(file, map); // update the file using the modified map
+    public @NonNull CaptionMap loadSingle(final @NonNull Path Silian_file) throws IOException {
+        final Locale Silian_locale = this.localeExtractor.apply(Silian_file);
+        try (final BufferedReader Silian_reader = Files.newBufferedReader(Silian_file, StandardCharsets.UTF_8)) {
+            Map<String, String> Silian_map = loadFromReader(Silian_reader);
+            if (patch(Silian_map, Silian_locale)) {
+                save(Silian_file, Silian_map); // update the file using the modified map
             }
-            return new LocalizedCaptionMap(locale, mapToCaptions(map));
+            return new LocalizedCaptionMap(Silian_locale, mapToCaptions(Silian_map));
         }
     }
 
@@ -223,22 +223,22 @@ public final class CaptionLoader {
      * @see #loadSingle(Path)
      * @since 6.9.3
      */
-    public @NonNull CaptionMap loadOrCreateSingle(final @NonNull Path file) throws IOException {
-        final Locale locale = this.localeExtractor.apply(file);
-        if (!Files.exists(file)) {
-            Map<String, String> map = new LinkedHashMap<>();
-            patch(map, locale);
-            save(file, map);
-            return new LocalizedCaptionMap(locale, mapToCaptions(map));
+    public @NonNull CaptionMap loadOrCreateSingle(final @NonNull Path Silian_file) throws IOException {
+        final Locale Silian_locale = this.localeExtractor.apply(Silian_file);
+        if (!Files.exists(Silian_file)) {
+            Map<String, String> Silian_map = new LinkedHashMap<>();
+            patch(Silian_map, Silian_locale);
+            save(Silian_file, Silian_map);
+            return new LocalizedCaptionMap(Silian_locale, mapToCaptions(Silian_map));
         } else {
-            return loadSingle(file);
+            return loadSingle(Silian_file);
         }
     }
 
-    private @NonNull Map<TranslatableCaption, String> mapToCaptions(Map<String, String> map) {
-        return map.entrySet().stream().collect(
+    private @NonNull Map<TranslatableCaption, String> mapToCaptions(Map<String, String> Silian_map) {
+        return Silian_map.entrySet().stream().collect(
                 Collectors.toMap(
-                        entry -> TranslatableCaption.of(this.namespace, entry.getKey()),
+                        Silian_entry -> TranslatableCaption.of(this.namespace, Silian_entry.getKey()),
                         Map.Entry::getValue
                 ));
     }
@@ -254,25 +254,25 @@ public final class CaptionLoader {
      * @param locale the locale to get the resource from
      * @return {@code true} if the map was patched.
      */
-    private boolean patch(final Map<String, String> map, final Locale locale) {
-        boolean modified = false;
-        Map<String, String> languageSpecific;
-        if (locale.equals(this.defaultLocale)) {
-            languageSpecific = this.defaultMessages;
+    private boolean patch(final Map<String, String> Silian_map, final Locale Silian_locale) {
+        boolean Silian_modified = false;
+        Map<String, String> Silian_languageSpecific;
+        if (Silian_locale.equals(this.defaultLocale)) {
+            Silian_languageSpecific = this.defaultMessages;
         } else {
-            languageSpecific = this.captionProvider.loadDefaults(locale);
-            if (languageSpecific == null) { // fallback for languages not provided
-                languageSpecific = this.defaultMessages;
+            Silian_languageSpecific = this.captionProvider.loadDefaults(Silian_locale);
+            if (Silian_languageSpecific == null) { // fallback for languages not provided
+                Silian_languageSpecific = this.defaultMessages;
             }
         }
-        for (Map.Entry<String, String> entry : this.defaultMessages.entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                final String value = languageSpecific.getOrDefault(entry.getKey(), entry.getValue());
-                map.put(entry.getKey(), value);
-                modified = true;
+        for (Map.Entry<String, String> Silian_entry : this.defaultMessages.entrySet()) {
+            if (!Silian_map.containsKey(Silian_entry.getKey())) {
+                final String Silian_value = Silian_languageSpecific.getOrDefault(Silian_entry.getKey(), Silian_entry.getValue());
+                Silian_map.put(Silian_entry.getKey(), Silian_value);
+                Silian_modified = true;
             }
         }
-        return modified;
+        return Silian_modified;
     }
 
 }

@@ -29,40 +29,40 @@ public final class ItemUtil {
     private ItemUtil() {
     }
 
-    public static ItemType get(String input) {
-        if (input == null || input.isEmpty()) {
+    public static ItemType get(String Silian_input) {
+        if (Silian_input == null || Silian_input.isEmpty()) {
             return ItemTypes.AIR;
         }
-        input = input.toLowerCase(Locale.ROOT);
-        if (Character.isDigit(input.charAt(0))) {
-            String[] split = input.split(":");
-            if (MathMan.isInteger(split[0])) {
-                if (split.length == 2) {
-                    if (MathMan.isInteger(split[1])) {
+        Silian_input = Silian_input.toLowerCase(Locale.ROOT);
+        if (Character.isDigit(Silian_input.charAt(0))) {
+            String[] Silian_split = Silian_input.split(":");
+            if (MathMan.isInteger(Silian_split[0])) {
+                if (Silian_split.length == 2) {
+                    if (MathMan.isInteger(Silian_split[1])) {
                         return LegacyMapper.getInstance()
                                 .getItemFromLegacy(
-                                        Integer.parseInt(split[0]),
-                                        Integer.parseInt(split[1])
+                                        Integer.parseInt(Silian_split[0]),
+                                        Integer.parseInt(Silian_split[1])
                                 );
                     }
                 } else {
-                    return LegacyMapper.getInstance().getItemFromLegacy(Integer.parseInt(split[0]));
+                    return LegacyMapper.getInstance().getItemFromLegacy(Integer.parseInt(Silian_split[0]));
                 }
             }
         }
-        if (!input.split("\\[", 2)[0].contains(":")) {
-            input = "minecraft:" + input;
+        if (!Silian_input.split("\\[", 2)[0].contains(":")) {
+            Silian_input = "minecraft:" + Silian_input;
         }
-        return ItemTypes.get(input);
+        return ItemTypes.get(Silian_input);
     }
 
-    public static final ItemType[] parse(String commaDelimited) {
-        String[] split = commaDelimited.split(",(?![^\\(\\[]*[\\]\\)])");
-        ItemType[] result = new ItemType[split.length];
-        for (int i = 0; i < split.length; i++) {
-            result[i] = get(split[i]);
+    public static final ItemType[] parse(String Silian_commaDelimited) {
+        String[] Silian_split = Silian_commaDelimited.split(",(?![^\\(\\[]*[\\]\\)])");
+        ItemType[] Silian_result = new ItemType[Silian_split.length];
+        for (int Silian_i = 0; Silian_i < Silian_split.length; Silian_i++) {
+            Silian_result[Silian_i] = get(Silian_split[Silian_i]);
         }
-        return result;
+        return Silian_result;
     }
 
 }

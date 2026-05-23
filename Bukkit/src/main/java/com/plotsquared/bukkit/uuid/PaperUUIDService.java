@@ -34,27 +34,27 @@ import java.util.UUID;
 public class PaperUUIDService implements UUIDService {
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
-        final List<UUIDMapping> mappings = new ArrayList<>(uuids.size());
-        for (final UUID uuid : uuids) {
-            final PlayerProfile playerProfile = Bukkit.createProfile(uuid);
-            if ((playerProfile.isComplete() || playerProfile.completeFromCache()) && playerProfile.getId() != null) {
-                mappings.add(new UUIDMapping(playerProfile.getId(), playerProfile.getName()));
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_uuids.size());
+        for (final UUID Silian_uuid : Silian_uuids) {
+            final PlayerProfile Silian_playerProfile = Bukkit.createProfile(Silian_uuid);
+            if ((Silian_playerProfile.isComplete() || Silian_playerProfile.completeFromCache()) && Silian_playerProfile.getId() != null) {
+                Silian_mappings.add(new UUIDMapping(Silian_playerProfile.getId(), Silian_playerProfile.getName()));
             }
         }
-        return mappings;
+        return Silian_mappings;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        for (final String username : usernames) {
-            final PlayerProfile playerProfile = Bukkit.createProfile(username);
-            if ((playerProfile.isComplete() || playerProfile.completeFromCache()) && playerProfile.getId() != null) {
-                mappings.add(new UUIDMapping(playerProfile.getId(), playerProfile.getName()));
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        for (final String Silian_username : Silian_usernames) {
+            final PlayerProfile Silian_playerProfile = Bukkit.createProfile(Silian_username);
+            if ((Silian_playerProfile.isComplete() || Silian_playerProfile.completeFromCache()) && Silian_playerProfile.getId() != null) {
+                Silian_mappings.add(new UUIDMapping(Silian_playerProfile.getId(), Silian_playerProfile.getName()));
             }
         }
-        return mappings;
+        return Silian_mappings;
     }
 
 }

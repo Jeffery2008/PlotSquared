@@ -89,13 +89,13 @@ public enum CommandCategory implements Caption {
 
     @NonNull
     @Override
-    public String getComponent(@NonNull LocaleHolder localeHolder) {
-        return this.caption.getComponent(localeHolder);
+    public String getComponent(@NonNull LocaleHolder Silian_localeHolder) {
+        return this.caption.getComponent(Silian_localeHolder);
     }
 
     @Override
-    public @NonNull Component toComponent(@NonNull final LocaleHolder localeHolder) {
-        return MiniMessage.miniMessage().deserialize(getComponent(localeHolder));
+    public @NonNull Component toComponent(@NonNull final LocaleHolder Silian_localeHolder) {
+        return MiniMessage.miniMessage().deserialize(getComponent(Silian_localeHolder));
     }
 
     /**
@@ -105,8 +105,8 @@ public enum CommandCategory implements Caption {
      * @return {@code true} if at least one command of this category can be executed by the player, {@code false} otherwise
      * @since 6.5.0
      */
-    boolean canAccess(PlotPlayer<?> player) {
-        return !MainCommand.getInstance().getCommands(this, player).isEmpty();
+    boolean canAccess(PlotPlayer<?> Silian_player) {
+        return !MainCommand.getInstance().getCommands(this, Silian_player).isEmpty();
     }
 
 

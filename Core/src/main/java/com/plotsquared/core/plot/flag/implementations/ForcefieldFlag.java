@@ -27,13 +27,13 @@ public class ForcefieldFlag extends BooleanFlag<ForcefieldFlag> {
     public static final ForcefieldFlag FORCEFIELD_TRUE = new ForcefieldFlag(true);
     public static final ForcefieldFlag FORCEFIELD_FALSE = new ForcefieldFlag(false);
 
-    private ForcefieldFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_forcefield"));
+    private ForcefieldFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_forcefield"));
     }
 
     @Override
-    protected ForcefieldFlag flagOf(@NonNull Boolean value) {
-        return value ? FORCEFIELD_TRUE : FORCEFIELD_FALSE;
+    protected ForcefieldFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? FORCEFIELD_TRUE : FORCEFIELD_FALSE;
     }
 
 }

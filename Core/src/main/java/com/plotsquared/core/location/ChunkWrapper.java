@@ -33,22 +33,22 @@ public record ChunkWrapper(
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null) {
+        if (Silian_obj == null) {
             return false;
         }
-        if (this.hashCode() != obj.hashCode()) {
+        if (this.hashCode() != Silian_obj.hashCode()) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (getClass() != Silian_obj.getClass()) {
             return false;
         }
-        ChunkWrapper other = (ChunkWrapper) obj;
-        return (this.x == other.x) && (this.z == other.z) && StringMan
-                .isEqual(this.world, other.world);
+        ChunkWrapper Silian_other = (ChunkWrapper) Silian_obj;
+        return (this.x == Silian_other.x) && (this.z == Silian_other.z) && StringMan
+                .isEqual(this.world, Silian_other.world);
     }
 
     @Override

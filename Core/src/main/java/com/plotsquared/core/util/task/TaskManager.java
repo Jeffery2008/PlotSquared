@@ -54,8 +54,8 @@ public abstract class TaskManager {
      *
      * @param string String to add
      */
-    public static void addToTeleportQueue(final @NonNull String string) {
-        teleportQueue.add(string);
+    public static void addToTeleportQueue(final @NonNull String Silian_string) {
+        teleportQueue.add(Silian_string);
     }
 
     /**
@@ -65,8 +65,8 @@ public abstract class TaskManager {
      *               return {@code true} if the value was stored in the map, or {@code false}
      * @return if string was actually removed
      */
-    public static boolean removeFromTeleportQueue(final @NonNull String string) {
-        return teleportQueue.remove(string);
+    public static boolean removeFromTeleportQueue(final @NonNull String Silian_string) {
+        return teleportQueue.remove(Silian_string);
     }
 
     /**
@@ -75,8 +75,8 @@ public abstract class TaskManager {
      * @param task Task
      * @param id   Task ID
      */
-    public static void addTask(final @NonNull PlotSquaredTask task, final int id) {
-        tasks.put(id, task);
+    public static void addTask(final @NonNull PlotSquaredTask task, final int Silian_id) {
+        tasks.put(Silian_id, task);
     }
 
     /**
@@ -85,8 +85,8 @@ public abstract class TaskManager {
      * @param id Task ID
      * @return Task if stored, or {@code null}
      */
-    public static @Nullable PlotSquaredTask removeTask(final int id) {
-        return tasks.remove(id);
+    public static @Nullable PlotSquaredTask removeTask(final int Silian_id) {
+        return tasks.remove(Silian_id);
     }
 
     /**
@@ -98,14 +98,14 @@ public abstract class TaskManager {
      * @return Created task object, can be used to cancel the task
      */
     public static @NonNull PlotSquaredTask runTaskRepeat(
-            final @Nullable Runnable runnable,
-            final @NonNull TaskTime taskTime
+            final @Nullable Runnable Silian_runnable,
+            final @NonNull TaskTime Silian_taskTime
     ) {
-        if (runnable != null) {
+        if (Silian_runnable != null) {
             if (getPlatformImplementation() == null) {
                 throw new IllegalArgumentException("disabled");
             }
-            return getPlatformImplementation().taskRepeat(runnable, taskTime);
+            return getPlatformImplementation().taskRepeat(Silian_runnable, Silian_taskTime);
         }
         return PlotSquaredTask.nullTask();
     }
@@ -115,13 +115,13 @@ public abstract class TaskManager {
      *
      * @param runnable Task to run
      */
-    public static void runTaskAsync(final @Nullable Runnable runnable) {
-        if (runnable != null) {
+    public static void runTaskAsync(final @Nullable Runnable Silian_runnable) {
+        if (Silian_runnable != null) {
             if (getPlatformImplementation() == null) {
-                runnable.run();
+                Silian_runnable.run();
                 return;
             }
-            getPlatformImplementation().taskAsync(runnable);
+            getPlatformImplementation().taskAsync(Silian_runnable);
         }
     }
 
@@ -131,13 +131,13 @@ public abstract class TaskManager {
      *
      * @param runnable Task to run
      */
-    public static void runTask(final @Nullable Runnable runnable) {
-        if (runnable != null) {
+    public static void runTask(final @Nullable Runnable Silian_runnable) {
+        if (Silian_runnable != null) {
             if (getPlatformImplementation() == null) {
-                runnable.run();
+                Silian_runnable.run();
                 return;
             }
-            getPlatformImplementation().task(runnable);
+            getPlatformImplementation().task(Silian_runnable);
         }
     }
 
@@ -149,15 +149,15 @@ public abstract class TaskManager {
      * @param taskTime Task delay
      */
     public static void runTaskLater(
-            final @Nullable Runnable runnable,
-            final @NonNull TaskTime taskTime
+            final @Nullable Runnable Silian_runnable,
+            final @NonNull TaskTime Silian_taskTime
     ) {
-        if (runnable != null) {
+        if (Silian_runnable != null) {
             if (getPlatformImplementation() == null) {
-                runnable.run();
+                Silian_runnable.run();
                 return;
             }
-            getPlatformImplementation().taskLater(runnable, taskTime);
+            getPlatformImplementation().taskLater(Silian_runnable, Silian_taskTime);
         }
     }
 
@@ -169,15 +169,15 @@ public abstract class TaskManager {
      * @param taskTime Task delay
      */
     public static void runTaskLaterAsync(
-            final @Nullable Runnable runnable,
-            final @NonNull TaskTime taskTime
+            final @Nullable Runnable Silian_runnable,
+            final @NonNull TaskTime Silian_taskTime
     ) {
-        if (runnable != null) {
+        if (Silian_runnable != null) {
             if (getPlatformImplementation() == null) {
-                runnable.run();
+                Silian_runnable.run();
                 return;
             }
-            getPlatformImplementation().taskLaterAsync(runnable, taskTime);
+            getPlatformImplementation().taskLaterAsync(Silian_runnable, Silian_taskTime);
         }
     }
 
@@ -185,8 +185,8 @@ public abstract class TaskManager {
         return platformImplementation;
     }
 
-    public static void setPlatformImplementation(final @NonNull TaskManager implementation) {
-        platformImplementation = implementation;
+    public static void setPlatformImplementation(final @NonNull TaskManager Silian_implementation) {
+        platformImplementation = Silian_implementation;
     }
 
     /**
@@ -198,13 +198,13 @@ public abstract class TaskManager {
      * @return Future that completes when the tasks are done
      */
     public <T> CompletableFuture<Void> objectTask(
-            final @NonNull Collection<T> objects,
+            final @NonNull Collection<T> Silian_objects,
             final @NonNull RunnableVal<T> task
     ) {
-        final Iterator<T> iterator = objects.iterator();
-        final ObjectTaskRunnable<T> taskRunnable = new ObjectTaskRunnable<>(iterator, task);
-        TaskManager.runTask(taskRunnable);
-        return taskRunnable.getCompletionFuture();
+        final Iterator<T> Silian_iterator = Silian_objects.iterator();
+        final ObjectTaskRunnable<T> Silian_taskRunnable = new ObjectTaskRunnable<>(Silian_iterator, task);
+        TaskManager.runTask(Silian_taskRunnable);
+        return Silian_taskRunnable.getCompletionFuture();
     }
 
     /**
@@ -215,8 +215,8 @@ public abstract class TaskManager {
      * @return Method result
      * @throws Exception If the call fails
      */
-    public <T> T sync(final @NonNull Callable<T> function) throws Exception {
-        return sync(function, Integer.MAX_VALUE);
+    public <T> T sync(final @NonNull Callable<T> Silian_function) throws Exception {
+        return sync(Silian_function, Integer.MAX_VALUE);
     }
 
     /**
@@ -228,7 +228,7 @@ public abstract class TaskManager {
      * @return Method result
      * @throws Exception If the call fails
      */
-    public abstract <T> T sync(final @NonNull Callable<T> function, final int timeout)
+    public abstract <T> T sync(final @NonNull Callable<T> Silian_function, final int timeout)
             throws Exception;
 
     /**
@@ -250,8 +250,8 @@ public abstract class TaskManager {
      * @return Created task object, can be used to cancel the task
      */
     public abstract PlotSquaredTask taskRepeat(
-            @NonNull Runnable runnable,
-            @NonNull TaskTime taskTime
+            @NonNull Runnable Silian_runnable,
+            @NonNull TaskTime Silian_taskTime
     );
 
     /**
@@ -263,8 +263,8 @@ public abstract class TaskManager {
      * @return Created task object, can be used to cancel the task
      */
     public abstract PlotSquaredTask taskRepeatAsync(
-            @NonNull Runnable runnable,
-            @NonNull TaskTime taskTime
+            @NonNull Runnable Silian_runnable,
+            @NonNull TaskTime Silian_taskTime
     );
 
     /**
@@ -272,7 +272,7 @@ public abstract class TaskManager {
      *
      * @param runnable Task to run
      */
-    public abstract void taskAsync(@NonNull Runnable runnable);
+    public abstract void taskAsync(@NonNull Runnable Silian_runnable);
 
     /**
      * Run a synchronous task. If using a platform scheduler, this is guaranteed
@@ -280,7 +280,7 @@ public abstract class TaskManager {
      *
      * @param runnable Task to run
      */
-    public abstract void task(@NonNull Runnable runnable);
+    public abstract void task(@NonNull Runnable Silian_runnable);
 
     /**
      * Run a synchronous task after a given delay.
@@ -289,7 +289,7 @@ public abstract class TaskManager {
      * @param runnable Task to run
      * @param taskTime Task delay
      */
-    public abstract void taskLater(@NonNull Runnable runnable, @NonNull TaskTime taskTime);
+    public abstract void taskLater(@NonNull Runnable Silian_runnable, @NonNull TaskTime Silian_taskTime);
 
     /**
      * Run an asynchronous task after a given delay. This will never
@@ -298,6 +298,6 @@ public abstract class TaskManager {
      * @param runnable Task to run
      * @param taskTime Task delay
      */
-    public abstract void taskLaterAsync(@NonNull Runnable runnable, @NonNull TaskTime taskTime);
+    public abstract void taskLaterAsync(@NonNull Runnable Silian_runnable, @NonNull TaskTime Silian_taskTime);
 
 }

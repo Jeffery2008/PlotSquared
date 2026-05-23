@@ -77,11 +77,11 @@ public final class TabCompletions {
      * @since 6.1.3
      */
     public static @NonNull List<Command> completePlayers(
-            final @NonNull PlotPlayer<?> issuer,
-            final @NonNull String input,
-            final @NonNull List<String> existing
+            final @NonNull PlotPlayer<?> Silian_issuer,
+            final @NonNull String Silian_input,
+            final @NonNull List<String> Silian_existing
     ) {
-        return completePlayers("players", issuer, input, existing, uuid -> true);
+        return completePlayers("players", Silian_issuer, Silian_input, Silian_existing, Silian_uuid -> true);
     }
 
     /**
@@ -95,31 +95,31 @@ public final class TabCompletions {
      * @since 6.1.3
      */
     public static @NonNull List<Command> completeAddedPlayers(
-            final @NonNull PlotPlayer<?> issuer,
-            final @NonNull Plot plot,
-            final @NonNull String input, final @NonNull List<String> existing
+            final @NonNull PlotPlayer<?> Silian_issuer,
+            final @NonNull Plot Silian_plot,
+            final @NonNull String Silian_input, final @NonNull List<String> Silian_existing
     ) {
-        return completePlayers("added" + plot, issuer, input, existing,
-                uuid -> plot.getMembers().contains(uuid)
-                        || plot.getTrusted().contains(uuid)
-                        || plot.getDenied().contains(uuid)
+        return completePlayers("added" + Silian_plot, Silian_issuer, Silian_input, Silian_existing,
+                Silian_uuid -> Silian_plot.getMembers().contains(Silian_uuid)
+                        || Silian_plot.getTrusted().contains(Silian_uuid)
+                        || Silian_plot.getDenied().contains(Silian_uuid)
         );
     }
 
     public static @NonNull List<Command> completePlayersInPlot(
-            final @NonNull Plot plot,
-            final @NonNull String input, final @NonNull List<String> existing
+            final @NonNull Plot Silian_plot,
+            final @NonNull String Silian_input, final @NonNull List<String> Silian_existing
     ) {
-        List<String> players = cachedCompletionValues.getIfPresent("inPlot" + plot);
-        if (players == null) {
-            final List<PlotPlayer<?>> inPlot = plot.getPlayersInPlot();
-            players = new ArrayList<>(inPlot.size());
-            for (PlotPlayer<?> player : inPlot) {
-                players.add(player.getName());
+        List<String> Silian_players = cachedCompletionValues.getIfPresent("inPlot" + Silian_plot);
+        if (Silian_players == null) {
+            final List<PlotPlayer<?>> Silian_inPlot = Silian_plot.getPlayersInPlot();
+            Silian_players = new ArrayList<>(Silian_inPlot.size());
+            for (PlotPlayer<?> Silian_player : Silian_inPlot) {
+                Silian_players.add(Silian_player.getName());
             }
-            cachedCompletionValues.put("inPlot" + plot, players);
+            cachedCompletionValues.put("inPlot" + Silian_plot, Silian_players);
         }
-        return filterCached(players, input, existing);
+        return filterCached(Silian_players, Silian_input, Silian_existing);
     }
 
     /**
@@ -129,22 +129,22 @@ public final class TabCompletions {
      * @param input Command input
      * @return List of completions
      */
-    public static @NonNull List<Command> completePatterns(final @NonNull String input) {
-        return PatternUtil.getSuggestions(input.trim()).stream()
-                .map(value -> value.toLowerCase(Locale.ENGLISH).replace("minecraft:", ""))
-                .filter(value -> value.startsWith(input.toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "", RequiredType.NONE, null) {
+    public static @NonNull List<Command> completePatterns(final @NonNull String Silian_input) {
+        return PatternUtil.getSuggestions(Silian_input.trim()).stream()
+                .map(Silian_value -> Silian_value.toLowerCase(Locale.ENGLISH).replace("minecraft:", ""))
+                .filter(Silian_value -> Silian_value.startsWith(Silian_input.toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "", RequiredType.NONE, null) {
                 }).collect(Collectors.toList());
     }
 
-    public static @NonNull List<Command> completeBoolean(final @NonNull String input) {
-        if (input.isEmpty()) {
+    public static @NonNull List<Command> completeBoolean(final @NonNull String Silian_input) {
+        if (Silian_input.isEmpty()) {
             return Arrays.asList(booleanTrueCompletion, booleanFalseCompletion);
         }
-        if ("true".startsWith(input)) {
+        if ("true".startsWith(Silian_input)) {
             return Collections.singletonList(booleanTrueCompletion);
         }
-        if ("false".startsWith(input)) {
+        if ("false".startsWith(Silian_input)) {
             return Collections.singletonList(booleanFalseCompletion);
         }
         return Collections.emptyList();
@@ -160,23 +160,23 @@ public final class TabCompletions {
      * @return Unmodifiable list of number completions
      */
     public static @NonNull List<Command> completeNumbers(
-            final @NonNull String input,
-            final int amountLimit, final int highestLimit
+            final @NonNull String Silian_input,
+            final int Silian_amountLimit, final int Silian_highestLimit
     ) {
-        if (input.isEmpty() || input.length() > highestLimit || !MathMan.isInteger(input)) {
+        if (Silian_input.isEmpty() || Silian_input.length() > Silian_highestLimit || !MathMan.isInteger(Silian_input)) {
             return Collections.emptyList();
         }
-        int offset;
+        int Silian_offset;
         try {
-            offset = Integer.parseInt(input) * 10;
-        } catch (NumberFormatException ignored) {
+            Silian_offset = Integer.parseInt(Silian_input) * 10;
+        } catch (NumberFormatException Silian_ignored) {
             return Collections.emptyList();
         }
-        final List<String> commands = new ArrayList<>();
-        for (int i = offset; i < highestLimit && (offset - i + amountLimit) > 0; i++) {
-            commands.add(String.valueOf(i));
+        final List<String> Silian_commands = new ArrayList<>();
+        for (int Silian_i = Silian_offset; Silian_i < Silian_highestLimit && (Silian_offset - Silian_i + Silian_amountLimit) > 0; Silian_i++) {
+            Silian_commands.add(String.valueOf(Silian_i));
         }
-        return asCompletions(commands.toArray(new String[0]));
+        return asCompletions(Silian_commands.toArray(new String[0]));
     }
 
     /**
@@ -186,33 +186,33 @@ public final class TabCompletions {
      * @param input Input to filter with
      * @return Unmodifiable list of area completions
      */
-    public static @NonNull List<Command> completeAreas(final @NonNull String input) {
-        final List<Command> completions = new ArrayList<>();
-        for (final PlotArea area : PlotSquared.get().getPlotAreaManager().getAllPlotAreas()) {
-            String areaName = area.getWorldName();
-            if (area.getId() != null) {
-                areaName += ";" + area.getId();
+    public static @NonNull List<Command> completeAreas(final @NonNull String Silian_input) {
+        final List<Command> Silian_completions = new ArrayList<>();
+        for (final PlotArea Silian_area : PlotSquared.get().getPlotAreaManager().getAllPlotAreas()) {
+            String Silian_areaName = Silian_area.getWorldName();
+            if (Silian_area.getId() != null) {
+                Silian_areaName += ";" + Silian_area.getId();
             }
-            if (!areaName.toLowerCase().startsWith(input.toLowerCase())) {
+            if (!Silian_areaName.toLowerCase().startsWith(Silian_input.toLowerCase())) {
                 continue;
             }
-            completions.add(new Command(null, false, areaName, "",
+            Silian_completions.add(new Command(null, false, Silian_areaName, "",
                     RequiredType.NONE, null
             ) {
             });
         }
-        return Collections.unmodifiableList(completions);
+        return Collections.unmodifiableList(Silian_completions);
     }
 
     public static @NonNull List<Command> asCompletions(String... toFilter) {
-        final List<Command> completions = new ArrayList<>();
-        for (String completion : toFilter) {
-            completions.add(new Command(null, false, completion, "",
+        final List<Command> Silian_completions = new ArrayList<>();
+        for (String Silian_completion : Silian_toFilter) {
+            Silian_completions.add(new Command(null, false, Silian_completion, "",
                     RequiredType.NONE, null
             ) {
             });
         }
-        return Collections.unmodifiableList(completions);
+        return Collections.unmodifiableList(Silian_completions);
     }
 
     /**
@@ -225,49 +225,49 @@ public final class TabCompletions {
      * @since 6.1.3
      */
     private static List<Command> completePlayers(
-            final @NonNull String cacheIdentifier,
-            final @NonNull PlotPlayer<?> issuer,
-            final @NonNull String input, final @NonNull List<String> existing,
-            final @NonNull Predicate<UUID> uuidFilter
+            final @NonNull String Silian_cacheIdentifier,
+            final @NonNull PlotPlayer<?> Silian_issuer,
+            final @NonNull String Silian_input, final @NonNull List<String> Silian_existing,
+            final @NonNull Predicate<UUID> Silian_uuidFilter
     ) {
-        List<String> players;
+        List<String> Silian_players;
         if (Settings.Enabled_Components.EXTENDED_USERNAME_COMPLETION) {
-            players = cachedCompletionValues.getIfPresent(cacheIdentifier);
-            if (players == null) {
-                final Collection<UUIDMapping> mappings =
+            Silian_players = cachedCompletionValues.getIfPresent(Silian_cacheIdentifier);
+            if (Silian_players == null) {
+                final Collection<UUIDMapping> Silian_mappings =
                         PlotSquared.get().getImpromptuUUIDPipeline().getAllImmediately();
-                players = new ArrayList<>(mappings.size());
-                for (final UUIDMapping mapping : mappings) {
-                    if (uuidFilter.test(mapping.uuid())) {
-                        players.add(mapping.username());
+                Silian_players = new ArrayList<>(Silian_mappings.size());
+                for (final UUIDMapping Silian_mapping : Silian_mappings) {
+                    if (Silian_uuidFilter.test(Silian_mapping.uuid())) {
+                        Silian_players.add(Silian_mapping.username());
                     }
                 }
-                cachedCompletionValues.put(cacheIdentifier, players);
+                cachedCompletionValues.put(Silian_cacheIdentifier, Silian_players);
             }
         } else {
-            final Collection<? extends PlotPlayer<?>> onlinePlayers = PlotSquared.platform().playerManager().getPlayers();
-            players = new ArrayList<>(onlinePlayers.size());
-            for (final PlotPlayer<?> player : onlinePlayers) {
-                if (!uuidFilter.test(player.getUUID())) {
+            final Collection<? extends PlotPlayer<?>> Silian_onlinePlayers = PlotSquared.platform().playerManager().getPlayers();
+            Silian_players = new ArrayList<>(Silian_onlinePlayers.size());
+            for (final PlotPlayer<?> Silian_player : Silian_onlinePlayers) {
+                if (!Silian_uuidFilter.test(Silian_player.getUUID())) {
                     continue;
                 }
-                if (issuer != null && !issuer.canSee(player)) {
+                if (Silian_issuer != null && !Silian_issuer.canSee(Silian_player)) {
                     continue;
                 }
-                players.add(player.getName());
+                Silian_players.add(Silian_player.getName());
             }
         }
-        return filterCached(players, input, existing);
+        return filterCached(Silian_players, Silian_input, Silian_existing);
     }
 
     private static List<Command> filterCached(
-            Collection<String> playerNames, String input,
-            List<String> existing
+            Collection<String> Silian_playerNames, String Silian_input,
+            List<String> Silian_existing
     ) {
-        final String processedInput = input.toLowerCase(Locale.ENGLISH);
-        return playerNames.stream().filter(player -> player.toLowerCase(Locale.ENGLISH).startsWith(processedInput))
-                .filter(player -> !existing.contains(player)).map(
-                        player -> new Command(null, false, player, "", RequiredType.NONE,
+        final String Silian_processedInput = Silian_input.toLowerCase(Locale.ENGLISH);
+        return Silian_playerNames.stream().filter(Silian_player -> Silian_player.toLowerCase(Locale.ENGLISH).startsWith(Silian_processedInput))
+                .filter(Silian_player -> !Silian_existing.contains(Silian_player)).map(
+                        Silian_player -> new Command(null, false, Silian_player, "", RequiredType.NONE,
                                 CommandCategory.INFO
                         ) {
                         })

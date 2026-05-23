@@ -56,7 +56,7 @@ public abstract class QueueCoordinator {
      *
      * @param world world as all queues should have this constructor
      */
-    public QueueCoordinator(@Nullable World world) {
+    public QueueCoordinator(@Nullable World Silian_world) {
         PlotSquared.platform().injector().injectMembers(this);
     }
 
@@ -68,11 +68,11 @@ public abstract class QueueCoordinator {
      * @return a new {@link ZeroedDelegateScopedQueueCoordinator}
      * @since 7.0.0
      */
-    public ZeroedDelegateScopedQueueCoordinator getForChunk(int x, int z, int minY, int maxY) {
-        int bx = x << 4;
-        int bz = z << 4;
-        return new ZeroedDelegateScopedQueueCoordinator(this, Location.at(getWorld().getName(), bx, minY, bz),
-                Location.at(getWorld().getName(), bx + 15, maxY, bz + 15)
+    public ZeroedDelegateScopedQueueCoordinator getForChunk(int Silian_x, int Silian_z, int Silian_minY, int Silian_maxY) {
+        int Silian_bx = Silian_x << 4;
+        int Silian_bz = Silian_z << 4;
+        return new ZeroedDelegateScopedQueueCoordinator(this, Location.at(getWorld().getName(), Silian_bx, Silian_minY, Silian_bz),
+                Location.at(getWorld().getName(), Silian_bx + 15, Silian_maxY, Silian_bz + 15)
         );
     }
 
@@ -138,7 +138,7 @@ public abstract class QueueCoordinator {
      * @param id the BlockState to set the block to
      * @return success or not
      */
-    public abstract boolean setBlock(final int x, final int y, final int z, final @NonNull BlockState id);
+    public abstract boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, final @NonNull BlockState id);
 
     /**
      * Sets the block at the coordinates provided to the given id.
@@ -149,7 +149,7 @@ public abstract class QueueCoordinator {
      * @param id the BaseBlock to set the block to
      * @return success or not
      */
-    public abstract boolean setBlock(final int x, final int y, final int z, final @NonNull BaseBlock id);
+    public abstract boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, final @NonNull BaseBlock id);
 
     /**
      * Sets the block at the coordinates provided to the given id.
@@ -160,8 +160,8 @@ public abstract class QueueCoordinator {
      * @param pattern the pattern to set the block to
      * @return success or not
      */
-    public boolean setBlock(final int x, final int y, final int z, final @NonNull Pattern pattern) {
-        return setBlock(x, y, z, PatternUtil.apply(pattern, x, y, z));
+    public boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, final @NonNull Pattern Silian_pattern) {
+        return setBlock(Silian_x, Silian_y, Silian_z, PatternUtil.apply(Silian_pattern, Silian_x, Silian_y, Silian_z));
     }
 
     /**
@@ -173,7 +173,7 @@ public abstract class QueueCoordinator {
      * @param tag the CompoundTag to set the tile to
      * @return success or not
      */
-    public abstract boolean setTile(int x, int y, int z, @NonNull CompoundTag tag);
+    public abstract boolean setTile(int Silian_x, int Silian_y, int Silian_z, @NonNull CompoundTag tag);
 
     /**
      * Whether the queue has any tiles being set
@@ -191,7 +191,7 @@ public abstract class QueueCoordinator {
      * @return WorldEdit BlockState
      */
     public @Nullable
-    abstract BlockState getBlock(int x, int y, int z);
+    abstract BlockState getBlock(int Silian_x, int Silian_y, int Silian_z);
 
     /**
      * Set a biome in XZ. This will likely set to the whole column
@@ -205,7 +205,7 @@ public abstract class QueueCoordinator {
      *         Scheduled for removal once we drop the support for versions not supporting 3D biomes, 1.18 and earlier.
      */
     @Deprecated(forRemoval = true, since = "6.0.0")
-    public abstract boolean setBiome(int x, int z, @NonNull BiomeType biome);
+    public abstract boolean setBiome(int Silian_x, int Silian_z, @NonNull BiomeType Silian_biome);
 
     /**
      * Set a biome in XYZ
@@ -216,7 +216,7 @@ public abstract class QueueCoordinator {
      * @param biome biome
      * @return success or not
      */
-    public abstract boolean setBiome(int x, int y, int z, @NonNull BiomeType biome);
+    public abstract boolean setBiome(int Silian_x, int Silian_y, int Silian_z, @NonNull BiomeType Silian_biome);
 
     /**
      * Whether the queue has any biomes to be set
@@ -238,9 +238,9 @@ public abstract class QueueCoordinator {
      *
      * @param entities list of entities to add to queue
      */
-    public void addEntities(@NonNull List<? extends Entity> entities) {
-        for (Entity e : entities) {
-            this.setEntity(e);
+    public void addEntities(@NonNull List<? extends Entity> Silian_entities) {
+        for (Entity Silian_e : Silian_entities) {
+            this.setEntity(Silian_e);
         }
     }
 
@@ -309,7 +309,7 @@ public abstract class QueueCoordinator {
      * @param x chunk x
      * @param z chunk z
      */
-    public abstract void regenChunk(int x, int z);
+    public abstract void regenChunk(int Silian_x, int Silian_z);
 
     /**
      * Get the world the queue is writing to
@@ -333,12 +333,12 @@ public abstract class QueueCoordinator {
      * @since 6.0.10
      */
     public boolean enqueue() {
-        boolean success = false;
+        boolean Silian_success = false;
         if (enqueued.compareAndSet(false, true)) {
-            success = true;
+            Silian_success = true;
             start();
         }
-        return success;
+        return Silian_success;
     }
 
     /**
@@ -419,17 +419,17 @@ public abstract class QueueCoordinator {
      * @param pos2  2nd cuboid position
      * @param block block to fill
      */
-    public void setCuboid(@NonNull Location pos1, @NonNull Location pos2, @NonNull BlockState block) {
-        int yMin = Math.min(pos1.getY(), pos2.getY());
-        int yMax = Math.max(pos1.getY(), pos2.getY());
-        int xMin = Math.min(pos1.getX(), pos2.getX());
-        int xMax = Math.max(pos1.getX(), pos2.getX());
-        int zMin = Math.min(pos1.getZ(), pos2.getZ());
-        int zMax = Math.max(pos1.getZ(), pos2.getZ());
-        for (int y = yMin; y <= yMax; y++) {
-            for (int x = xMin; x <= xMax; x++) {
-                for (int z = zMin; z <= zMax; z++) {
-                    setBlock(x, y, z, block);
+    public void setCuboid(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2, @NonNull BlockState Silian_block) {
+        int Silian_yMin = Math.min(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_yMax = Math.max(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_xMin = Math.min(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_xMax = Math.max(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_zMin = Math.min(Silian_pos1.getZ(), Silian_pos2.getZ());
+        int Silian_zMax = Math.max(Silian_pos1.getZ(), Silian_pos2.getZ());
+        for (int Silian_y = Silian_yMin; Silian_y <= Silian_yMax; Silian_y++) {
+            for (int Silian_x = Silian_xMin; Silian_x <= Silian_xMax; Silian_x++) {
+                for (int Silian_z = Silian_zMin; Silian_z <= Silian_zMax; Silian_z++) {
+                    setBlock(Silian_x, Silian_y, Silian_z, Silian_block);
                 }
             }
         }
@@ -442,17 +442,17 @@ public abstract class QueueCoordinator {
      * @param pos2   2nd cuboid position
      * @param blocks pattern to fill
      */
-    public void setCuboid(@NonNull Location pos1, @NonNull Location pos2, @NonNull Pattern blocks) {
-        int yMin = Math.min(pos1.getY(), pos2.getY());
-        int yMax = Math.max(pos1.getY(), pos2.getY());
-        int xMin = Math.min(pos1.getX(), pos2.getX());
-        int xMax = Math.max(pos1.getX(), pos2.getX());
-        int zMin = Math.min(pos1.getZ(), pos2.getZ());
-        int zMax = Math.max(pos1.getZ(), pos2.getZ());
-        for (int y = yMin; y <= yMax; y++) {
-            for (int x = xMin; x <= xMax; x++) {
-                for (int z = zMin; z <= zMax; z++) {
-                    setBlock(x, y, z, blocks);
+    public void setCuboid(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2, @NonNull Pattern Silian_blocks) {
+        int Silian_yMin = Math.min(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_yMax = Math.max(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_xMin = Math.min(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_xMax = Math.max(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_zMin = Math.min(Silian_pos1.getZ(), Silian_pos2.getZ());
+        int Silian_zMax = Math.max(Silian_pos1.getZ(), Silian_pos2.getZ());
+        for (int Silian_y = Silian_yMin; Silian_y <= Silian_yMax; Silian_y++) {
+            for (int Silian_x = Silian_xMin; Silian_x <= Silian_xMax; Silian_x++) {
+                for (int Silian_z = Silian_zMin; Silian_z <= Silian_zMax; Silian_z++) {
+                    setBlock(Silian_x, Silian_y, Silian_z, Silian_blocks);
                 }
             }
         }
@@ -465,17 +465,17 @@ public abstract class QueueCoordinator {
      * @param pos2  2nd cuboid position
      * @param biome biome to fill
      */
-    public void setBiomeCuboid(@NonNull Location pos1, @NonNull Location pos2, @NonNull BiomeType biome) {
-        int yMin = Math.min(pos1.getY(), pos2.getY());
-        int yMax = Math.max(pos1.getY(), pos2.getY());
-        int xMin = Math.min(pos1.getX(), pos2.getX());
-        int xMax = Math.max(pos1.getX(), pos2.getX());
-        int zMin = Math.min(pos1.getZ(), pos2.getZ());
-        int zMax = Math.max(pos1.getZ(), pos2.getZ());
-        for (int y = yMin; y <= yMax; y++) {
-            for (int x = xMin; x <= xMax; x++) {
-                for (int z = zMin; z <= zMax; z++) {
-                    setBiome(x, y, z, biome);
+    public void setBiomeCuboid(@NonNull Location Silian_pos1, @NonNull Location Silian_pos2, @NonNull BiomeType Silian_biome) {
+        int Silian_yMin = Math.min(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_yMax = Math.max(Silian_pos1.getY(), Silian_pos2.getY());
+        int Silian_xMin = Math.min(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_xMax = Math.max(Silian_pos1.getX(), Silian_pos2.getX());
+        int Silian_zMin = Math.min(Silian_pos1.getZ(), Silian_pos2.getZ());
+        int Silian_zMax = Math.max(Silian_pos1.getZ(), Silian_pos2.getZ());
+        for (int Silian_y = Silian_yMin; Silian_y <= Silian_yMax; Silian_y++) {
+            for (int Silian_x = Silian_xMin; Silian_x <= Silian_xMax; Silian_x++) {
+                for (int Silian_z = Silian_zMin; Silian_z <= Silian_zMax; Silian_z++) {
+                    setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
                 }
             }
         }

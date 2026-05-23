@@ -27,13 +27,13 @@ public class VehicleUseFlag extends BooleanFlag<VehicleUseFlag> {
     public static final VehicleUseFlag VEHICLE_USE_TRUE = new VehicleUseFlag(true);
     public static final VehicleUseFlag VEHICLE_USE_FALSE = new VehicleUseFlag(false);
 
-    private VehicleUseFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_vehicle_use"));
+    private VehicleUseFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_vehicle_use"));
     }
 
     @Override
-    protected VehicleUseFlag flagOf(@NonNull Boolean value) {
-        return value ? VEHICLE_USE_TRUE : VEHICLE_USE_FALSE;
+    protected VehicleUseFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? VEHICLE_USE_TRUE : VEHICLE_USE_FALSE;
     }
 
 }

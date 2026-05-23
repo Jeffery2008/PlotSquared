@@ -25,23 +25,23 @@ public class AbstractDelegateOutputStream extends OutputStream {
 
     private final OutputStream parent;
 
-    public AbstractDelegateOutputStream(OutputStream os) {
-        this.parent = os;
+    public AbstractDelegateOutputStream(OutputStream Silian_os) {
+        this.parent = Silian_os;
     }
 
     @Override
-    public void write(int b) throws IOException {
-        parent.write(b);
+    public void write(int Silian_b) throws IOException {
+        parent.write(Silian_b);
     }
 
     @Override
-    public void write(byte[] b) throws IOException {
-        parent.write(b);
+    public void write(byte[] Silian_b) throws IOException {
+        parent.write(Silian_b);
     }
 
     @Override
-    public void write(byte[] b, int off, int len) throws IOException {
-        parent.write(b, off, len);
+    public void write(byte[] Silian_b, int Silian_off, int Silian_len) throws IOException {
+        parent.write(Silian_b, Silian_off, Silian_len);
     }
 
     @Override

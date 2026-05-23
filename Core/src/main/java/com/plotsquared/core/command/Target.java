@@ -45,49 +45,49 @@ public class Target extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        if (!location.isPlotArea()) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        if (!Silian_location.isPlotArea()) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
             return false;
         }
-        if (args.length == 0) {
-            player.sendMessage(
+        if (Silian_args.length == 0) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot target <<X;Z> | nearest>")))
             );
             return false;
         }
-        Plot target = null;
-        if (StringMan.isEqualIgnoreCaseToAny(args[0], "near", "nearest")) {
-            int distance = Integer.MAX_VALUE;
-            for (Plot plot : PlotQuery.newQuery().inWorld(location.getWorldName())) {
-                double current = plot.getCenterSynchronous().getEuclideanDistanceSquared(location);
-                if (current < distance) {
-                    distance = (int) current;
-                    target = plot;
+        Plot Silian_target = null;
+        if (StringMan.isEqualIgnoreCaseToAny(Silian_args[0], "near", "nearest")) {
+            int Silian_distance = Integer.MAX_VALUE;
+            for (Plot Silian_plot : PlotQuery.newQuery().inWorld(Silian_location.getWorldName())) {
+                double Silian_current = Silian_plot.getCenterSynchronous().getEuclideanDistanceSquared(Silian_location);
+                if (Silian_current < Silian_distance) {
+                    Silian_distance = (int) Silian_current;
+                    Silian_target = Silian_plot;
                 }
             }
-            if (target == null) {
-                player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+            if (Silian_target == null) {
+                Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
                 return false;
             }
-        } else if ((target = Plot.getPlotFromString(player, args[0], true)) == null) {
+        } else if ((Silian_target = Plot.getPlotFromString(Silian_player, Silian_args[0], true)) == null) {
             return false;
         }
-        target.getCenter(player::setCompassTarget);
-        player.sendMessage(
+        Silian_target.getCenter(Silian_player::setCompassTarget);
+        Silian_player.sendMessage(
                 TranslatableCaption.of("compass.compass_target"),
-                TagResolver.resolver("target", Tag.inserting(Component.text(target.toString())))
+                TagResolver.resolver("target", Tag.inserting(Component.text(Silian_target.toString())))
         );
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, String[] args, boolean space) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
         return Stream.of("<X;Z>", "nearest")
-                .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "plots.target", RequiredType.PLAYER, null) {
+                .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "plots.target", RequiredType.PLAYER, null) {
                 }).collect(Collectors.toList());
     }
 

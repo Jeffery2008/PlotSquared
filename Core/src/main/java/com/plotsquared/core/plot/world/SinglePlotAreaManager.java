@@ -43,13 +43,13 @@ public class SinglePlotAreaManager extends DefaultPlotAreaManager {
 
     @Inject
     public SinglePlotAreaManager(
-            final @NonNull EventDispatcher eventDispatcher,
-            final @NonNull PlotListener plotListener,
-            @WorldConfig final @NonNull YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            final @NonNull EventDispatcher Silian_eventDispatcher,
+            final @NonNull PlotListener Silian_plotListener,
+            @WorldConfig final @NonNull YamlConfiguration Silian_worldConfiguration,
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
-        this.area = new SinglePlotArea(this, eventDispatcher, plotListener,
-                worldConfiguration, blockQueue
+        this.area = new SinglePlotArea(this, Silian_eventDispatcher, Silian_plotListener,
+                Silian_worldConfiguration, Silian_blockQueue
         );
         this.array = new SinglePlotArea[]{area};
         this.all = new PlotArea[]{area};
@@ -69,23 +69,23 @@ public class SinglePlotAreaManager extends DefaultPlotAreaManager {
         all = ArrayUtil.concatAll(super.getAllPlotAreas(), array);
     }
 
-    public boolean isWorld(final @NonNull String id) {
-        char[] chars = id.toCharArray();
-        if (chars.length == 1 && chars[0] == '*') {
+    public boolean isWorld(final @NonNull String Silian_id) {
+        char[] Silian_chars = Silian_id.toCharArray();
+        if (Silian_chars.length == 1 && Silian_chars[0] == '*') {
             return true;
         }
-        int mode = 0;
-        for (char c : chars) {
-            switch (mode) {
+        int Silian_mode = 0;
+        for (char Silian_c : Silian_chars) {
+            switch (Silian_mode) {
                 case 0:
-                    mode = 1;
-                    if (c == '-') {
+                    Silian_mode = 1;
+                    if (Silian_c == '-') {
                         continue;
                     }
                 case 1:
-                    if ((c <= '/') || (c >= ':')) {
-                        if (c == '_') {
-                            mode = 2;
+                    if ((Silian_c <= '/') || (Silian_c >= ':')) {
+                        if (Silian_c == '_') {
+                            Silian_mode = 2;
                             continue;
                         }
                         return false;
@@ -93,55 +93,55 @@ public class SinglePlotAreaManager extends DefaultPlotAreaManager {
                         continue;
                     }
                 case 2:
-                    mode = 3;
-                    if (c == '-') {
+                    Silian_mode = 3;
+                    if (Silian_c == '-') {
                         continue;
                     }
                 case 3:
-                    if ((c <= '/') || (c >= ':')) {
+                    if ((Silian_c <= '/') || (Silian_c >= ':')) {
                         return false;
                     }
             }
         }
-        return mode == 3;
+        return Silian_mode == 3;
     }
 
     @Override
-    public @Nullable PlotArea getApplicablePlotArea(final @Nullable Location location) {
-        if (location == null) {
+    public @Nullable PlotArea getApplicablePlotArea(final @Nullable Location Silian_location) {
+        if (Silian_location == null) {
             return null;
         }
-        String world = location.getWorldName();
-        return isWorld(world) || world.equals("*") || super.getAllPlotAreas().length == 0 ?
+        String Silian_world = Silian_location.getWorldName();
+        return isWorld(Silian_world) || Silian_world.equals("*") || super.getAllPlotAreas().length == 0 ?
                 area :
-                super.getApplicablePlotArea(location);
+                super.getApplicablePlotArea(Silian_location);
     }
 
     @Override
-    public @Nullable PlotArea getPlotArea(final @NonNull String world, final @NonNull String id) {
-        PlotArea found = super.getPlotArea(world, id);
-        if (found != null) {
-            return found;
+    public @Nullable PlotArea getPlotArea(final @NonNull String Silian_world, final @NonNull String Silian_id) {
+        PlotArea Silian_found = super.getPlotArea(Silian_world, Silian_id);
+        if (Silian_found != null) {
+            return Silian_found;
         }
-        return isWorld(world) || world.equals("*") ? area : super.getPlotArea(world, id);
+        return isWorld(Silian_world) || Silian_world.equals("*") ? area : super.getPlotArea(Silian_world, Silian_id);
     }
 
     @Override
-    public @Nullable PlotArea getPlotArea(final @NonNull Location location) {
-        PlotArea found = super.getPlotArea(location);
-        if (found != null) {
-            return found;
+    public @Nullable PlotArea getPlotArea(final @NonNull Location Silian_location) {
+        PlotArea Silian_found = super.getPlotArea(Silian_location);
+        if (Silian_found != null) {
+            return Silian_found;
         }
-        return isWorld(location.getWorldName()) || location.getWorldName().equals("*") ? area : null;
+        return isWorld(Silian_location.getWorldName()) || Silian_location.getWorldName().equals("*") ? area : null;
     }
 
     @Override
-    public @NonNull PlotArea[] getPlotAreas(final @NonNull String world, final @NonNull CuboidRegion region) {
-        PlotArea[] found = super.getPlotAreas(world, region);
-        if (found != null && found.length != 0) {
-            return found;
+    public @NonNull PlotArea[] getPlotAreas(final @NonNull String Silian_world, final @NonNull CuboidRegion Silian_region) {
+        PlotArea[] Silian_found = super.getPlotAreas(Silian_world, Silian_region);
+        if (Silian_found != null && Silian_found.length != 0) {
+            return Silian_found;
         }
-        return isWorld(world) || world.equals("*") ? array : all.length == 0 ? noPlotAreas : found;
+        return isWorld(Silian_world) || Silian_world.equals("*") ? array : all.length == 0 ? noPlotAreas : Silian_found;
     }
 
     @Override
@@ -172,13 +172,13 @@ public class SinglePlotAreaManager extends DefaultPlotAreaManager {
     }
 
     @Override
-    public boolean addWorld(final @NonNull String worldName) {
-        return super.addWorld(worldName);
+    public boolean addWorld(final @NonNull String Silian_worldName) {
+        return super.addWorld(Silian_worldName);
     }
 
     @Override
-    public void removeWorld(final @NonNull String worldName) {
-        super.removeWorld(worldName);
+    public void removeWorld(final @NonNull String Silian_worldName) {
+        super.removeWorld(Silian_worldName);
     }
 
 }

@@ -59,7 +59,7 @@ public final class MetaDataKey<T> {
     public static @NonNull <T> MetaDataKey<T> of(final @NonNull String key, final @NonNull TypeLiteral<T> type) {
         synchronized (keyMetaData) {
             return (MetaDataKey<T>)
-                    keyMap.computeIfAbsent(key, missingKey -> new MetaDataKey<>(missingKey, type));
+                    keyMap.computeIfAbsent(key, Silian_missingKey -> new MetaDataKey<>(Silian_missingKey, type));
         }
     }
 
@@ -69,14 +69,14 @@ public final class MetaDataKey<T> {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final MetaDataKey<?> lockKey = (MetaDataKey<?>) o;
+        final MetaDataKey<?> lockKey = (MetaDataKey<?>) Silian_o;
         return Objects.equal(this.key, lockKey.key);
     }
 

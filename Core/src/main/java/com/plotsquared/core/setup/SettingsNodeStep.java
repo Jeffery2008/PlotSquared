@@ -44,21 +44,21 @@ public class SettingsNodeStep implements SetupStep {
 
     public SettingsNodeStep(
             final ConfigurationNode configurationNode, final int id,
-            final SettingsNodesWrapper wrapper
+            final SettingsNodesWrapper Silian_wrapper
     ) {
         this.configurationNode = configurationNode;
         this.id = id;
-        if (wrapper.settingsNodes().length > id + 1) {
-            this.next = new SettingsNodeStep(wrapper.settingsNodes()[id + 1], id + 1, wrapper);
+        if (Silian_wrapper.settingsNodes().length > id + 1) {
+            this.next = new SettingsNodeStep(Silian_wrapper.settingsNodes()[id + 1], id + 1, Silian_wrapper);
         } else {
-            this.next = wrapper.afterwards();
+            this.next = Silian_wrapper.afterwards();
         }
     }
 
     @Override
-    public SetupStep handleInput(PlotPlayer<?> plotPlayer, PlotAreaBuilder builder, String argument) {
-        if (this.configurationNode.isValid(argument)) {
-            this.configurationNode.setValue(argument);
+    public SetupStep handleInput(PlotPlayer<?> Silian_plotPlayer, PlotAreaBuilder Silian_builder, String Silian_argument) {
+        if (this.configurationNode.isValid(Silian_argument)) {
+            this.configurationNode.setValue(Silian_argument);
         }
         return this.next;
     }
@@ -76,14 +76,14 @@ public class SettingsNodeStep implements SetupStep {
     }
 
     @Override
-    public void announce(PlotPlayer<?> plotPlayer) {
-        plotPlayer.sendMessage(
+    public void announce(PlotPlayer<?> Silian_plotPlayer) {
+        Silian_plotPlayer.sendMessage(
                 TranslatableCaption.of("setup.setup_step"),
                 TagResolver.builder()
                         .tag("step", Tag.inserting(Component.text(this.getId() + 1)))
                         .tag(
                                 "description",
-                                Tag.inserting(this.configurationNode.getDescription().toComponent(plotPlayer))
+                                Tag.inserting(this.configurationNode.getDescription().toComponent(Silian_plotPlayer))
                         )
                         .tag("type", Tag.inserting(Component.text(this.configurationNode.getType().getType())))
                         .tag("value", Tag.inserting(Component.text(this.configurationNode.getDefaultValue().toString())))
@@ -92,19 +92,19 @@ public class SettingsNodeStep implements SetupStep {
     }
 
     @Override
-    public Collection<Command> createSuggestions(PlotPlayer<?> plotPlayer, String argument) {
+    public Collection<Command> createSuggestions(PlotPlayer<?> Silian_plotPlayer, String Silian_argument) {
         switch (this.configurationNode.getType().getType()) {
             case "BLOCK_BUCKET":
-                return TabCompletions.completePatterns(argument);
+                return TabCompletions.completePatterns(Silian_argument);
             case "INTEGER":
-                if (getDefaultValue() != null && getDefaultValue().startsWith(argument)) {
+                if (getDefaultValue() != null && getDefaultValue().startsWith(Silian_argument)) {
                     return Collections.singletonList(new Command(null, false,
                             getDefaultValue(), "", RequiredType.NONE, null
                     ) {
                     });
                 }
             case "BOOLEAN":
-                return TabCompletions.completeBoolean(argument);
+                return TabCompletions.completeBoolean(Silian_argument);
         }
         return Collections.emptyList();
     }

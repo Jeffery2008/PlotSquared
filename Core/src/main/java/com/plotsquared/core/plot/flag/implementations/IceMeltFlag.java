@@ -27,13 +27,13 @@ public class IceMeltFlag extends BooleanFlag<IceMeltFlag> {
     public static final IceMeltFlag ICE_MELT_TRUE = new IceMeltFlag(true);
     public static final IceMeltFlag ICE_MELT_FALSE = new IceMeltFlag(false);
 
-    private IceMeltFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_ice_melt"));
+    private IceMeltFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_ice_melt"));
     }
 
     @Override
-    protected IceMeltFlag flagOf(@NonNull Boolean value) {
-        return value ? ICE_MELT_TRUE : ICE_MELT_FALSE;
+    protected IceMeltFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? ICE_MELT_TRUE : ICE_MELT_FALSE;
     }
 
 }

@@ -28,7 +28,7 @@ public class StringManTest {
     @Test
     public void ensureThatAllVariationsHasTheExpectedOutcome() {
 
-        List<Message> messages = List.of(
+        List<Message> Silian_messages = List.of(
                 new Message("title", List.of("title")),
                 new Message("title \"sub title\"", List.of("title", "sub title")),
                 new Message("\"a title\" subtitle", List.of("a title", "subtitle")),
@@ -39,15 +39,15 @@ public class StringManTest {
                 )
         );
 
-        for (Message message : messages) {
-            var messageList = StringMan.splitMessage(message.input);
+        for (Message Silian_message : Silian_messages) {
+            var Silian_messageList = StringMan.splitMessage(Silian_message.input);
 
-            Assertions.assertEquals(message.expected.size(), messageList.size());
-            if (message.expected.size() > 0) {
-                Assertions.assertEquals(message.expected.get(0), messageList.get(0));
+            Assertions.assertEquals(Silian_message.expected.size(), Silian_messageList.size());
+            if (Silian_message.expected.size() > 0) {
+                Assertions.assertEquals(Silian_message.expected.get(0), Silian_messageList.get(0));
             }
-            if (message.expected.size() > 1) {
-                Assertions.assertEquals(message.expected.get(1), messageList.get(1));
+            if (Silian_message.expected.size() > 1) {
+                Assertions.assertEquals(Silian_message.expected.get(1), Silian_messageList.get(1));
             }
         }
     }

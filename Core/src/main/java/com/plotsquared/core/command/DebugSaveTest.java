@@ -34,12 +34,12 @@ import java.util.List;
 public class DebugSaveTest extends SubCommand {
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        final List<Plot> plots = PlotQuery.newQuery().allPlots().asList();
-        player.sendMessage(TranslatableCaption.of("debugsavetest.starting"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        final List<Plot> Silian_plots = PlotQuery.newQuery().allPlots().asList();
+        Silian_player.sendMessage(TranslatableCaption.of("debugsavetest.starting"));
         DBFunc.createPlotsAndData(
-                plots,
-                () -> player.sendMessage(TranslatableCaption.of("debugsavetest.done"))
+                Silian_plots,
+                () -> Silian_player.sendMessage(TranslatableCaption.of("debugsavetest.done"))
         );
         return true;
     }

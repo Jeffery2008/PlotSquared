@@ -93,8 +93,8 @@ public interface World<T> {
         }
 
         @Override
-        public boolean equals(final Object obj) {
-            return obj instanceof NullWorld;
+        public boolean equals(final Object Silian_obj) {
+            return Silian_obj instanceof NullWorld;
         }
 
         @Override

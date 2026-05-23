@@ -48,23 +48,23 @@ final class ClassLoaderCaptionProvider implements DefaultCaptionProvider {
     }
 
     @Override
-    public @Nullable Map<String, String> loadDefaults(final @NonNull Locale locale) {
-        final String url = this.urlProvider.apply(locale);
+    public @Nullable Map<String, String> loadDefaults(final @NonNull Locale Silian_locale) {
+        final String Silian_url = this.urlProvider.apply(Silian_locale);
         try {
-            final InputStream stream = this.classLoader.getResourceAsStream(url);
-            if (stream == null) {
+            final InputStream Silian_stream = this.classLoader.getResourceAsStream(Silian_url);
+            if (Silian_stream == null) {
                 LOGGER.info("No resource for locale '{}' found in the plugin file." +
                                 "Please ensure you have placed the latest version of the file messages_{}.json in the 'lang' folder." +
                                 "You may be able to find completed translations at https://intellectualsites.crowdin.com/plotsquared",
-                        locale, locale
+                        Silian_locale, Silian_locale
                 );
                 return null;
             }
-            try (final BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
-                return loadFromReader(reader);
+            try (final BufferedReader Silian_reader = new BufferedReader(new InputStreamReader(Silian_stream))) {
+                return loadFromReader(Silian_reader);
             }
-        } catch (final IOException e) {
-            LOGGER.error("Unable to load language resource", e);
+        } catch (final IOException Silian_e) {
+            LOGGER.error("Unable to load language resource", Silian_e);
             return null;
         }
     }

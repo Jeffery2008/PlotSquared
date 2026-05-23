@@ -45,30 +45,30 @@ public class CacheUUIDService implements UUIDService, Consumer<List<UUIDMapping>
      *
      * @param size Maximum number of entries
      */
-    public CacheUUIDService(final int size) {
-        this.usernameCache = CacheBuilder.newBuilder().maximumSize(size).build();
-        this.uuidCache = CacheBuilder.newBuilder().maximumSize(size).build();
+    public CacheUUIDService(final int Silian_size) {
+        this.usernameCache = CacheBuilder.newBuilder().maximumSize(Silian_size).build();
+        this.uuidCache = CacheBuilder.newBuilder().maximumSize(Silian_size).build();
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<@NonNull UUID> uuids) {
-        final List<UUIDMapping> mappings = new ArrayList<>(uuids.size());
-        mappings.addAll(this.uuidCache.getAllPresent(uuids).values());
-        return mappings;
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<@NonNull UUID> Silian_uuids) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_uuids.size());
+        Silian_mappings.addAll(this.uuidCache.getAllPresent(Silian_uuids).values());
+        return Silian_mappings;
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<@NonNull String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        mappings.addAll(this.usernameCache.getAllPresent(usernames).values());
-        return mappings;
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<@NonNull String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        Silian_mappings.addAll(this.usernameCache.getAllPresent(Silian_usernames).values());
+        return Silian_mappings;
     }
 
     @Override
-    public void accept(final @NonNull List<@NonNull UUIDMapping> uuidMappings) {
-        for (final UUIDMapping mapping : uuidMappings) {
-            this.uuidCache.put(mapping.uuid(), mapping);
-            this.usernameCache.put(mapping.username(), mapping);
+    public void accept(final @NonNull List<@NonNull UUIDMapping> Silian_uuidMappings) {
+        for (final UUIDMapping Silian_mapping : Silian_uuidMappings) {
+            this.uuidCache.put(Silian_mapping.uuid(), Silian_mapping);
+            this.usernameCache.put(Silian_mapping.username(), Silian_mapping);
         }
     }
 
@@ -83,19 +83,19 @@ public class CacheUUIDService implements UUIDService, Consumer<List<UUIDMapping>
     }
 
     @Override
-    public @Nullable UUIDMapping getImmediately(final @NonNull Object object) {
-        final List<UUIDMapping> list;
-        if (object instanceof String) {
-            list = getUUIDs(Collections.singletonList((String) object));
-        } else if (object instanceof UUID) {
-            list = getNames(Collections.singletonList((UUID) object));
+    public @Nullable UUIDMapping getImmediately(final @NonNull Object Silian_object) {
+        final List<UUIDMapping> Silian_list;
+        if (Silian_object instanceof String) {
+            Silian_list = getUUIDs(Collections.singletonList((String) Silian_object));
+        } else if (Silian_object instanceof UUID) {
+            Silian_list = getNames(Collections.singletonList((UUID) Silian_object));
         } else {
-            list = Collections.emptyList();
+            Silian_list = Collections.emptyList();
         }
-        if (list.isEmpty()) {
+        if (Silian_list.isEmpty()) {
             return null;
         }
-        return list.get(0);
+        return Silian_list.get(0);
     }
 
 }

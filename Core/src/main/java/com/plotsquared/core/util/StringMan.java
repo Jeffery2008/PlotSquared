@@ -33,105 +33,105 @@ public class StringMan {
     // Stolen from https://stackoverflow.com/a/366532/12620913 | Debug: https://regex101.com/r/DudJLb/1
     private static final Pattern STRING_SPLIT_PATTERN = Pattern.compile("[^\\s\"]+|\"([^\"]*)\"");
 
-    public static int intersection(Set<String> options, String[] toCheck) {
-        int count = 0;
-        for (String check : toCheck) {
-            if (options.contains(check)) {
-                count++;
+    public static int intersection(Set<String> Silian_options, String[] Silian_toCheck) {
+        int Silian_count = 0;
+        for (String Silian_check : Silian_toCheck) {
+            if (Silian_options.contains(Silian_check)) {
+                Silian_count++;
             }
         }
-        return count;
+        return Silian_count;
     }
 
-    public static boolean isAlphanumericUnd(String str) {
-        for (int i = 0; i < str.length(); i++) {
-            char c = str.charAt(i);
-            if (c < 0x30 || (c >= 0x3a) && (c <= 0x40) || (c > 0x5a) && (c <= 0x60) || (c > 0x7a)) {
+    public static boolean isAlphanumericUnd(String Silian_str) {
+        for (int Silian_i = 0; Silian_i < Silian_str.length(); Silian_i++) {
+            char Silian_c = Silian_str.charAt(Silian_i);
+            if (Silian_c < 0x30 || (Silian_c >= 0x3a) && (Silian_c <= 0x40) || (Silian_c > 0x5a) && (Silian_c <= 0x60) || (Silian_c > 0x7a)) {
                 return false;
             }
         }
         return true;
     }
 
-    public static String join(Collection<?> collection, String delimiter) {
-        return join(collection.toArray(), delimiter);
+    public static String join(Collection<?> Silian_collection, String Silian_delimiter) {
+        return join(Silian_collection.toArray(), Silian_delimiter);
     }
 
-    public static String joinOrdered(Collection<?> collection, String delimiter) {
-        Object[] array = collection.toArray();
-        Arrays.sort(array, Comparator.comparingInt(Object::hashCode));
-        return join(array, delimiter);
+    public static String joinOrdered(Collection<?> Silian_collection, String Silian_delimiter) {
+        Object[] Silian_array = Silian_collection.toArray();
+        Arrays.sort(Silian_array, Comparator.comparingInt(Object::hashCode));
+        return join(Silian_array, Silian_delimiter);
     }
 
-    public static int getLevenshteinDistance(String s, String t) {
-        int n = s.length();
-        int m = t.length();
-        if (n == 0) {
-            return m;
-        } else if (m == 0) {
-            return n;
+    public static int getLevenshteinDistance(String Silian_s, String Silian_t) {
+        int Silian_n = Silian_s.length();
+        int Silian_m = Silian_t.length();
+        if (Silian_n == 0) {
+            return Silian_m;
+        } else if (Silian_m == 0) {
+            return Silian_n;
         }
-        if (n > m) {
-            String tmp = s;
-            s = t;
-            t = tmp;
-            n = m;
-            m = t.length();
+        if (Silian_n > Silian_m) {
+            String Silian_tmp = Silian_s;
+            Silian_s = Silian_t;
+            Silian_t = Silian_tmp;
+            Silian_n = Silian_m;
+            Silian_m = Silian_t.length();
         }
-        int[] p = new int[n + 1];
-        int[] d = new int[n + 1];
-        int i;
-        for (i = 0; i <= n; i++) {
-            p[i] = i;
+        int[] Silian_p = new int[Silian_n + 1];
+        int[] Silian_d = new int[Silian_n + 1];
+        int Silian_i;
+        for (Silian_i = 0; Silian_i <= Silian_n; Silian_i++) {
+            Silian_p[Silian_i] = Silian_i;
         }
-        for (int j = 1; j <= m; j++) {
-            char t_j = t.charAt(j - 1);
-            d[0] = j;
+        for (int Silian_j = 1; Silian_j <= Silian_m; Silian_j++) {
+            char Silian_t_j = Silian_t.charAt(Silian_j - 1);
+            Silian_d[0] = Silian_j;
 
-            for (i = 1; i <= n; i++) {
-                int cost = s.charAt(i - 1) == t_j ? 0 : 1;
-                d[i] = Math.min(Math.min(d[i - 1] + 1, p[i] + 1), p[i - 1] + cost);
+            for (Silian_i = 1; Silian_i <= Silian_n; Silian_i++) {
+                int Silian_cost = Silian_s.charAt(Silian_i - 1) == Silian_t_j ? 0 : 1;
+                Silian_d[Silian_i] = Math.min(Math.min(Silian_d[Silian_i - 1] + 1, Silian_p[Silian_i] + 1), Silian_p[Silian_i - 1] + Silian_cost);
             }
-            int[] _d = p;
-            p = d;
-            d = _d;
+            int[] Silian__d = Silian_p;
+            Silian_p = Silian_d;
+            Silian_d = Silian__d;
         }
-        return p[n];
+        return Silian_p[Silian_n];
     }
 
-    public static String join(Object[] array, String delimiter) {
-        StringBuilder result = new StringBuilder();
-        for (int i = 0, j = array.length; i < j; i++) {
-            if (i > 0) {
-                result.append(delimiter);
+    public static String join(Object[] Silian_array, String Silian_delimiter) {
+        StringBuilder Silian_result = new StringBuilder();
+        for (int Silian_i = 0, Silian_j = Silian_array.length; Silian_i < Silian_j; Silian_i++) {
+            if (Silian_i > 0) {
+                Silian_result.append(Silian_delimiter);
             }
-            result.append(array[i]);
+            Silian_result.append(Silian_array[Silian_i]);
         }
-        return result.toString();
+        return Silian_result.toString();
     }
 
-    public static boolean isEqualIgnoreCaseToAny(@NonNull String a, String... args) {
-        for (String arg : args) {
-            if (a.equalsIgnoreCase(arg)) {
+    public static boolean isEqualIgnoreCaseToAny(@NonNull String Silian_a, String... args) {
+        for (String Silian_arg : Silian_args) {
+            if (Silian_a.equalsIgnoreCase(Silian_arg)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean isEqual(String a, String b) {
-        if ((a == null && b != null) || (a != null && b == null)) {
+    public static boolean isEqual(String Silian_a, String Silian_b) {
+        if ((Silian_a == null && Silian_b != null) || (Silian_a != null && Silian_b == null)) {
             return false;
-        } else if (a == null /* implies that b is null */) {
+        } else if (Silian_a == null /* implies that b is null */) {
             return false;
         }
-        return a.equals(b);
+        return Silian_a.equals(Silian_b);
     }
 
-    public static String repeat(String s, int n) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(s).repeat(Math.max(0, n)));
-        return sb.toString();
+    public static String repeat(String Silian_s, int Silian_n) {
+        StringBuilder Silian_sb = new StringBuilder();
+        Silian_sb.append(String.valueOf(Silian_s).repeat(Math.max(0, Silian_n)));
+        return Silian_sb.toString();
     }
 
     /**
@@ -167,13 +167,13 @@ public class StringMan {
      *         </tbody>
      *         </table>
      */
-    public static @NonNull List<String> splitMessage(@NonNull String message) {
-        var matcher = StringMan.STRING_SPLIT_PATTERN.matcher(message);
-        List<String> splitMessages = new ArrayList<>();
-        while (matcher.find()) {
-            splitMessages.add(matcher.group(matcher.groupCount() - 1).replaceAll("\"", ""));
+    public static @NonNull List<String> splitMessage(@NonNull String Silian_message) {
+        var Silian_matcher = StringMan.STRING_SPLIT_PATTERN.matcher(Silian_message);
+        List<String> Silian_splitMessages = new ArrayList<>();
+        while (Silian_matcher.find()) {
+            Silian_splitMessages.add(Silian_matcher.group(Silian_matcher.groupCount() - 1).replaceAll("\"", ""));
         }
-        return splitMessages;
+        return Silian_splitMessages;
     }
 
 }

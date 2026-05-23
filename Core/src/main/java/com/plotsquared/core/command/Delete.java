@@ -60,84 +60,84 @@ public class Delete extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return false;
         }
-        Result eventResult = this.eventDispatcher.callDelete(plot).getEventResult();
-        if (eventResult == Result.DENY) {
-            player.sendMessage(
+        Result Silian_eventResult = this.eventDispatcher.callDelete(Silian_plot).getEventResult();
+        if (Silian_eventResult == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Delete")))
             );
             return true;
         }
-        boolean force = eventResult == Result.FORCE;
-        if (!force && !plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DELETE)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        boolean Silian_force = Silian_eventResult == Result.FORCE;
+        if (!Silian_force && !Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DELETE)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return false;
         }
-        final PlotArea plotArea = plot.getArea();
-        final java.util.Set<Plot> plots = plot.getConnectedPlots();
-        final int currentPlots = Settings.Limit.GLOBAL ?
-                player.getPlotCount() :
-                player.getPlotCount(location.getWorldName());
-        Runnable run = () -> {
-            if (plot.getRunning() > 0) {
-                player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+        final PlotArea Silian_plotArea = Silian_plot.getArea();
+        final java.util.Set<Plot> Silian_plots = Silian_plot.getConnectedPlots();
+        final int Silian_currentPlots = Settings.Limit.GLOBAL ?
+                Silian_player.getPlotCount() :
+                Silian_player.getPlotCount(Silian_location.getWorldName());
+        Runnable Silian_run = () -> {
+            if (Silian_plot.getRunning() > 0) {
+                Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
                 return;
             }
-            final long start = System.currentTimeMillis();
+            final long Silian_start = System.currentTimeMillis();
             if (Settings.Teleport.ON_DELETE) {
-                plot.getPlayersInPlot().forEach(playerInPlot -> plot.teleportPlayer(playerInPlot, TeleportCause.COMMAND_DELETE,
-                        result -> {
+                Silian_plot.getPlayersInPlot().forEach(Silian_playerInPlot -> Silian_plot.teleportPlayer(Silian_playerInPlot, TeleportCause.COMMAND_DELETE,
+                        Silian_result -> {
                         }
                 ));
             }
-            boolean result = plot.getPlotModificationManager().deletePlot(player, () -> {
-                plot.removeRunning();
-                if (this.econHandler.isEnabled(plotArea)) {
-                    PlotExpression valueExr = plotArea.getPrices().get("sell");
-                    double value = plots.size() * valueExr.evaluate(currentPlots);
-                    if (value > 0d) {
-                        this.econHandler.depositMoney(player, value);
-                        player.sendMessage(
+            boolean Silian_result = Silian_plot.getPlotModificationManager().deletePlot(Silian_player, () -> {
+                Silian_plot.removeRunning();
+                if (this.econHandler.isEnabled(Silian_plotArea)) {
+                    PlotExpression Silian_valueExr = Silian_plotArea.getPrices().get("sell");
+                    double Silian_value = Silian_plots.size() * Silian_valueExr.evaluate(Silian_currentPlots);
+                    if (Silian_value > 0d) {
+                        this.econHandler.depositMoney(Silian_player, Silian_value);
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("economy.added_balance"),
-                                TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(value))))
+                                TagResolver.resolver("money", Tag.inserting(Component.text(this.econHandler.format(Silian_value))))
                         );
                     }
                 }
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("working.deleting_done"),
                         TagResolver.resolver(
                                 "amount",
-                                Tag.inserting(Component.text(String.valueOf(System.currentTimeMillis() - start)))
+                                Tag.inserting(Component.text(String.valueOf(System.currentTimeMillis() - Silian_start)))
                         ),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                 );
-                eventDispatcher.callPostDelete(plot);
+                eventDispatcher.callPostDelete(Silian_plot);
             });
-            if (result) {
-                plot.addRunning();
+            if (Silian_result) {
+                Silian_plot.addRunning();
             } else {
-                player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+                Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
             }
         };
-        if (hasConfirmation(player)) {
-            CmdConfirm.addPending(player, getCommandString() + ' ' + plot.getId(), run);
+        if (hasConfirmation(Silian_player)) {
+            CmdConfirm.addPending(Silian_player, getCommandString() + ' ' + Silian_plot.getId(), Silian_run);
         } else {
-            TaskManager.runTask(run);
+            TaskManager.runTask(Silian_run);
         }
         return true;
     }

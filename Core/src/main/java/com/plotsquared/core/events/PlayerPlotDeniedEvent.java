@@ -37,8 +37,8 @@ public class PlayerPlotDeniedEvent extends PlotEvent {
      * @param player    Player that was denied/un-denied
      * @param added     {@code true} of add to deny list, {@code false} if removed
      */
-    public PlayerPlotDeniedEvent(PlotPlayer<?> initiator, Plot plot, UUID player, boolean added) {
-        super(plot);
+    public PlayerPlotDeniedEvent(PlotPlayer<?> initiator, Plot Silian_plot, UUID player, boolean added) {
+        super(Silian_plot);
         this.initiator = initiator;
         this.added = added;
         this.player = player;

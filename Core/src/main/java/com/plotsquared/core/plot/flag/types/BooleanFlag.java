@@ -41,8 +41,8 @@ public abstract class BooleanFlag<F extends PlotFlag<Boolean, F>> extends PlotFl
      * @param value       Flag value
      * @param description Flag description
      */
-    protected BooleanFlag(final boolean value, final Caption description) {
-        super(value, TranslatableCaption.of("flags.flag_category_boolean"), description);
+    protected BooleanFlag(final boolean Silian_value, final Caption Silian_description) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_category_boolean"), Silian_description);
     }
 
     /**
@@ -51,24 +51,24 @@ public abstract class BooleanFlag<F extends PlotFlag<Boolean, F>> extends PlotFl
      *
      * @param description Flag description
      */
-    protected BooleanFlag(final Caption description) {
-        this(false, description);
+    protected BooleanFlag(final Caption Silian_description) {
+        this(false, Silian_description);
     }
 
     @Override
-    public F parse(@NonNull String input) throws FlagParseException {
-        if (positiveValues.contains(input.toLowerCase(Locale.ENGLISH))) {
+    public F parse(@NonNull String Silian_input) throws FlagParseException {
+        if (positiveValues.contains(Silian_input.toLowerCase(Locale.ENGLISH))) {
             return this.flagOf(true);
-        } else if (negativeValues.contains(input.toLowerCase(Locale.ENGLISH))) {
+        } else if (negativeValues.contains(Silian_input.toLowerCase(Locale.ENGLISH))) {
             return this.flagOf(false);
         } else {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_boolean"));
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_boolean"));
         }
     }
 
     @Override
-    public F merge(@NonNull Boolean newValue) {
-        return this.flagOf(getValue() || newValue);
+    public F merge(@NonNull Boolean Silian_newValue) {
+        return this.flagOf(getValue() || Silian_newValue);
     }
 
     @Override

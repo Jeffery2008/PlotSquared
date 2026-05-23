@@ -27,10 +27,10 @@ import java.util.function.Predicate;
 interface PlotFilter extends Predicate<Plot> {
 
     @Override
-    default boolean test(final @NonNull Plot plot) {
-        return this.accepts(plot);
+    default boolean test(final @NonNull Plot Silian_plot) {
+        return this.accepts(Silian_plot);
     }
 
-    boolean accepts(final @NonNull Plot plot);
+    boolean accepts(final @NonNull Plot Silian_plot);
 
 }

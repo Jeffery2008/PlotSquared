@@ -35,22 +35,22 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public class SpigotListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
-    public void onEffect(@NonNull EntityPotionEffectEvent event) {
-        if (event.getCause() != EntityPotionEffectEvent.Cause.BEACON) {
+    public void onEffect(@NonNull EntityPotionEffectEvent Silian_event) {
+        if (Silian_event.getCause() != EntityPotionEffectEvent.Cause.BEACON) {
             return;
         }
 
-        Entity entity = event.getEntity();
-        Location location = BukkitUtil.adapt(entity.getLocation());
-        Plot plot = location.getPlot();
-        if (plot == null) {
+        Entity Silian_entity = Silian_event.getEntity();
+        Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+        Plot Silian_plot = Silian_location.getPlot();
+        if (Silian_plot == null) {
             return;
         }
 
-        FlagContainer container = plot.getFlagContainer();
-        BeaconEffectsFlag effectsEnabled = container.getFlag(BeaconEffectsFlag.class);
-        if (effectsEnabled != null && !effectsEnabled.getValue()) {
-            event.setCancelled(true);
+        FlagContainer Silian_container = Silian_plot.getFlagContainer();
+        BeaconEffectsFlag Silian_effectsEnabled = Silian_container.getFlag(BeaconEffectsFlag.class);
+        if (Silian_effectsEnabled != null && !Silian_effectsEnabled.getValue()) {
+            Silian_event.setCancelled(true);
         }
     }
 

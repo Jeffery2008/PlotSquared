@@ -36,18 +36,18 @@ public enum ClassicPlotManagerComponent {
     BORDER;
 
     public static String[] stringValues() {
-        final ClassicPlotManagerComponent[] classicPlotManagerComponents = values();
-        final String[] stringValues = new String[classicPlotManagerComponents.length];
-        for (int i = 0; i < classicPlotManagerComponents.length; i++) {
-            stringValues[i] = classicPlotManagerComponents[i].name().toLowerCase();
+        final ClassicPlotManagerComponent[] Silian_classicPlotManagerComponents = values();
+        final String[] Silian_stringValues = new String[Silian_classicPlotManagerComponents.length];
+        for (int Silian_i = 0; Silian_i < Silian_classicPlotManagerComponents.length; Silian_i++) {
+            Silian_stringValues[Silian_i] = Silian_classicPlotManagerComponents[Silian_i].name().toLowerCase();
         }
-        return stringValues;
+        return Silian_stringValues;
     }
 
-    public static Optional<ClassicPlotManagerComponent> fromString(final @NonNull String string) {
-        for (final ClassicPlotManagerComponent classicPlotManagerComponent : values()) {
-            if (classicPlotManagerComponent.name().equalsIgnoreCase(string)) {
-                return Optional.of(classicPlotManagerComponent);
+    public static Optional<ClassicPlotManagerComponent> fromString(final @NonNull String Silian_string) {
+        for (final ClassicPlotManagerComponent Silian_classicPlotManagerComponent : values()) {
+            if (Silian_classicPlotManagerComponent.name().equalsIgnoreCase(Silian_string)) {
+                return Optional.of(Silian_classicPlotManagerComponent);
             }
         }
         return Optional.empty();

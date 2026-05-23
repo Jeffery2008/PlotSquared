@@ -26,19 +26,19 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public abstract class DoubleFlag<F extends NumberFlag<Double, F>> extends NumberFlag<Double, F> {
 
     protected DoubleFlag(
-            @NonNull Double value, Double minimum, Double maximum,
-            @NonNull Caption flagDescription
+            @NonNull Double Silian_value, Double Silian_minimum, Double Silian_maximum,
+            @NonNull Caption Silian_flagDescription
     ) {
-        super(value, minimum, maximum, TranslatableCaption.of("flags.flag_category_doubles"), flagDescription);
+        super(Silian_value, Silian_minimum, Silian_maximum, TranslatableCaption.of("flags.flag_category_doubles"), Silian_flagDescription);
     }
 
-    protected DoubleFlag(@NonNull Double value, @NonNull Caption flagDescription) {
-        this(value, Double.MIN_VALUE, Double.MAX_VALUE, flagDescription);
+    protected DoubleFlag(@NonNull Double Silian_value, @NonNull Caption Silian_flagDescription) {
+        this(Silian_value, Double.MIN_VALUE, Double.MAX_VALUE, Silian_flagDescription);
     }
 
     @Override
-    public F merge(@NonNull Double newValue) {
-        return flagOf(getValue() + newValue);
+    public F merge(@NonNull Double Silian_newValue) {
+        return flagOf(getValue() + Silian_newValue);
     }
 
     @Override
@@ -53,11 +53,11 @@ public abstract class DoubleFlag<F extends NumberFlag<Double, F>> extends Number
 
     @NonNull
     @Override
-    protected Double parseNumber(String input) throws FlagParseException {
+    protected Double parseNumber(String Silian_input) throws FlagParseException {
         try {
-            return Double.parseDouble(input);
-        } catch (Throwable throwable) {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_double"));
+            return Double.parseDouble(Silian_input);
+        } catch (Throwable Silian_throwable) {
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_double"));
         }
     }
 

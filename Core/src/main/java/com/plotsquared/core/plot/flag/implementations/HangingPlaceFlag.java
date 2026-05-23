@@ -27,13 +27,13 @@ public class HangingPlaceFlag extends BooleanFlag<HangingPlaceFlag> {
     public static final HangingPlaceFlag HANGING_PLACE_TRUE = new HangingPlaceFlag(true);
     public static final HangingPlaceFlag HANGING_PLACE_FALSE = new HangingPlaceFlag(false);
 
-    private HangingPlaceFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_hanging_place"));
+    private HangingPlaceFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_hanging_place"));
     }
 
     @Override
-    protected HangingPlaceFlag flagOf(@NonNull Boolean value) {
-        return value ? HANGING_PLACE_TRUE : HANGING_PLACE_FALSE;
+    protected HangingPlaceFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? HANGING_PLACE_TRUE : HANGING_PLACE_FALSE;
     }
 
 }

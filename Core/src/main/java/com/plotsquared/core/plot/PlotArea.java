@@ -160,13 +160,13 @@ public abstract class PlotArea implements ComponentLike {
             @NonNull IndependentPlotGenerator generator, final @Nullable PlotId min,
             final @Nullable PlotId max,
             @WorldConfig final @Nullable YamlConfiguration worldConfiguration,
-            final @NonNull GlobalBlockQueue blockQueue
+            final @NonNull GlobalBlockQueue Silian_blockQueue
     ) {
         this.worldName = worldName;
         this.id = id;
         this.plotManager = createManager();
         this.generator = generator;
-        this.globalBlockQueue = blockQueue;
+        this.globalBlockQueue = Silian_blockQueue;
         if (min == null || max == null) {
             if (min != max) {
                 throw new IllegalArgumentException(
@@ -182,31 +182,31 @@ public abstract class PlotArea implements ComponentLike {
         this.worldConfiguration = worldConfiguration;
     }
 
-    private static void parseFlags(FlagContainer flagContainer, List<String> flagStrings) {
-        for (final String key : flagStrings) {
-            final String[] split;
-            if (key.contains(";")) {
-                split = key.split(";");
+    private static void parseFlags(FlagContainer flagContainer, List<String> Silian_flagStrings) {
+        for (final String Silian_key : Silian_flagStrings) {
+            final String[] Silian_split;
+            if (Silian_key.contains(";")) {
+                Silian_split = Silian_key.split(";");
             } else {
-                split = key.split(":");
+                Silian_split = Silian_key.split(":");
             }
             final PlotFlag<?, ?> flagInstance =
-                    GlobalFlagContainer.getInstance().getFlagFromString(split[0]);
+                    GlobalFlagContainer.getInstance().getFlagFromString(Silian_split[0]);
             if (flagInstance != null) {
                 try {
-                    flagContainer.addFlag(flagInstance.parse(split[1]));
-                } catch (final FlagParseException e) {
+                    flagContainer.addFlag(flagInstance.parse(Silian_split[1]));
+                } catch (final FlagParseException Silian_e) {
                     LOGGER.warn(
                             "Failed to parse default flag with key '{}' and value '{}'. "
                                     + "Reason: {}. This flag will not be added as a default flag.",
-                            e.getFlag().getName(),
-                            e.getValue(),
-                            e.getErrorMessage()
+                            Silian_e.getFlag().getName(),
+                            Silian_e.getValue(),
+                            Silian_e.getErrorMessage()
                     );
-                    e.printStackTrace();
+                    Silian_e.printStackTrace();
                 }
             } else {
-                flagContainer.addUnknownFlag(split[0], split[1]);
+                flagContainer.addUnknownFlag(Silian_split[0], Silian_split[1]);
             }
         }
     }
@@ -243,11 +243,11 @@ public abstract class PlotArea implements ComponentLike {
     private CuboidRegion getRegionAbs() {
         if (this.region == null) {
             if (this.min != null) {
-                Location bot = getPlotManager().getPlotBottomLocAbs(this.min);
-                Location top = getPlotManager().getPlotTopLocAbs(this.max);
-                BlockVector3 pos1 = bot.getBlockVector3().subtract(BlockVector3.ONE);
-                BlockVector3 pos2 = top.getBlockVector3().add(BlockVector3.ONE);
-                this.region = new CuboidRegion(pos1, pos2);
+                Location Silian_bot = getPlotManager().getPlotBottomLocAbs(this.min);
+                Location Silian_top = getPlotManager().getPlotTopLocAbs(this.max);
+                BlockVector3 Silian_pos1 = Silian_bot.getBlockVector3().subtract(BlockVector3.ONE);
+                BlockVector3 Silian_pos2 = Silian_top.getBlockVector3().add(BlockVector3.ONE);
+                this.region = new CuboidRegion(Silian_pos1, Silian_pos2);
             }
         }
         return this.region;
@@ -272,16 +272,16 @@ public abstract class PlotArea implements ComponentLike {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null || getClass() != obj.getClass()) {
+        if (Silian_obj == null || getClass() != Silian_obj.getClass()) {
             return false;
         }
-        PlotArea plotarea = (PlotArea) obj;
-        return this.getWorldHash() == plotarea.getWorldHash() && this.getWorldName()
-                .equals(plotarea.getWorldName()) && StringMan.isEqual(this.getId(), plotarea.getId());
+        PlotArea Silian_plotarea = (PlotArea) Silian_obj;
+        return this.getWorldHash() == Silian_plotarea.getWorldHash() && this.getWorldName()
+                .equals(Silian_plotarea.getWorldName()) && StringMan.isEqual(this.getId(), Silian_plotarea.getId());
     }
 
     public Set<PlotCluster> getClusters() {
@@ -294,12 +294,12 @@ public abstract class PlotArea implements ComponentLike {
      * @param plotArea the {@link PlotArea} to compare
      * @return {@code true} if both areas are compatible
      */
-    public boolean isCompatible(final @NonNull PlotArea plotArea) {
-        final ConfigurationSection section = this.worldConfiguration.getConfigurationSection("worlds");
-        for (ConfigurationNode setting : plotArea.getSettingNodes()) {
-            Object constant = section.get(plotArea.worldName + '.' + setting.getConstant());
-            if (constant == null || !constant
-                    .equals(section.get(this.worldName + '.' + setting.getConstant()))) {
+    public boolean isCompatible(final @NonNull PlotArea Silian_plotArea) {
+        final ConfigurationSection Silian_section = this.worldConfiguration.getConfigurationSection("worlds");
+        for (ConfigurationNode Silian_setting : Silian_plotArea.getSettingNodes()) {
+            Object Silian_constant = Silian_section.get(Silian_plotArea.worldName + '.' + Silian_setting.getConstant());
+            if (Silian_constant == null || !Silian_constant
+                    .equals(Silian_section.get(this.worldName + '.' + Silian_setting.getConstant()))) {
                 return false;
             }
         }
@@ -311,223 +311,223 @@ public abstract class PlotArea implements ComponentLike {
      *
      * @param config Configuration Section
      */
-    public void loadDefaultConfiguration(ConfigurationSection config) {
+    public void loadDefaultConfiguration(ConfigurationSection Silian_config) {
         if ((this.min != null || this.max != null) && !(this instanceof GridPlotWorld)) {
             throw new IllegalArgumentException("Must extend GridPlotWorld to provide");
         }
-        if (config.contains("generator.terrain")) {
-            this.terrain = ConfigurationUtil.getTerrain(config);
-            this.type = ConfigurationUtil.getType(config);
+        if (Silian_config.contains("generator.terrain")) {
+            this.terrain = ConfigurationUtil.getTerrain(Silian_config);
+            this.type = ConfigurationUtil.getType(Silian_config);
         }
-        this.mobSpawning = config.getBoolean("natural_mob_spawning");
-        this.miscSpawnUnowned = config.getBoolean("misc_spawn_unowned");
-        this.mobSpawnerSpawning = config.getBoolean("mob_spawner_spawning");
-        this.autoMerge = config.getBoolean("plot.auto_merge");
-        this.allowSigns = config.getBoolean("plot.create_signs");
+        this.mobSpawning = Silian_config.getBoolean("natural_mob_spawning");
+        this.miscSpawnUnowned = Silian_config.getBoolean("misc_spawn_unowned");
+        this.mobSpawnerSpawning = Silian_config.getBoolean("mob_spawner_spawning");
+        this.autoMerge = Silian_config.getBoolean("plot.auto_merge");
+        this.allowSigns = Silian_config.getBoolean("plot.create_signs");
         if (PlotSquared.platform().serverVersion()[1] == 13) {
-            this.legacySignMaterial = config.getString("plot.legacy_sign_material");
+            this.legacySignMaterial = Silian_config.getString("plot.legacy_sign_material");
         } else {
-            this.signMaterial = config.getString("plot.sign_material");
+            this.signMaterial = Silian_config.getString("plot.sign_material");
         }
-        String biomeString = config.getString("plot.biome");
-        if (!biomeString.startsWith("minecraft:")) {
-            biomeString = "minecraft:" + biomeString;
-            config.set("plot.biome", biomeString.toLowerCase());
+        String Silian_biomeString = Silian_config.getString("plot.biome");
+        if (!Silian_biomeString.startsWith("minecraft:")) {
+            Silian_biomeString = "minecraft:" + Silian_biomeString;
+            Silian_config.set("plot.biome", Silian_biomeString.toLowerCase());
         }
-        this.plotBiome = ConfigurationUtil.BIOME.parseString(biomeString.toLowerCase());
-        this.schematicOnClaim = config.getBoolean("schematic.on_claim");
-        this.schematicFile = config.getString("schematic.file");
-        this.schematicClaimSpecify = config.getBoolean("schematic.specify_on_claim");
-        this.schematics = new ArrayList<>(config.getStringList("schematic.schematics"));
+        this.plotBiome = ConfigurationUtil.BIOME.parseString(Silian_biomeString.toLowerCase());
+        this.schematicOnClaim = Silian_config.getBoolean("schematic.on_claim");
+        this.schematicFile = Silian_config.getString("schematic.file");
+        this.schematicClaimSpecify = Silian_config.getBoolean("schematic.specify_on_claim");
+        this.schematics = new ArrayList<>(Silian_config.getStringList("schematic.schematics"));
         this.schematics.replaceAll(String::toLowerCase);
-        this.useEconomy = config.getBoolean("economy.use");
-        ConfigurationSection priceSection = config.getConfigurationSection("economy.prices");
+        this.useEconomy = Silian_config.getBoolean("economy.use");
+        ConfigurationSection Silian_priceSection = Silian_config.getConfigurationSection("economy.prices");
         if (this.useEconomy) {
             this.prices = new HashMap<>();
-            for (String key : priceSection.getKeys(false)) {
-                String raw = priceSection.getString(key);
-                if (raw.contains("{arg}")) {
-                    raw = raw.replace("{arg}", "plots");
-                    priceSection.set(key, raw); // update if replaced
+            for (String Silian_key : Silian_priceSection.getKeys(false)) {
+                String Silian_raw = Silian_priceSection.getString(Silian_key);
+                if (Silian_raw.contains("{arg}")) {
+                    Silian_raw = Silian_raw.replace("{arg}", "plots");
+                    Silian_priceSection.set(Silian_key, Silian_raw); // update if replaced
                 }
-                this.prices.put(key, PlotExpression.compile(raw, "plots"));
+                this.prices.put(Silian_key, PlotExpression.compile(Silian_raw, "plots"));
             }
         }
-        this.plotChat = config.getBoolean("chat.enabled");
-        this.forcingPlotChat = config.getBoolean("chat.forced");
-        this.worldBorder = config.getBoolean("world.border");
-        this.maxBuildHeight = config.getInt("world.max_height");
-        this.minBuildHeight = config.getInt("world.min_height");
-        this.minGenHeight = config.getInt("world.min_gen_height");
-        this.maxGenHeight = config.getInt("world.max_gen_height");
+        this.plotChat = Silian_config.getBoolean("chat.enabled");
+        this.forcingPlotChat = Silian_config.getBoolean("chat.forced");
+        this.worldBorder = Silian_config.getBoolean("world.border");
+        this.maxBuildHeight = Silian_config.getInt("world.max_height");
+        this.minBuildHeight = Silian_config.getInt("world.min_height");
+        this.minGenHeight = Silian_config.getInt("world.min_gen_height");
+        this.maxGenHeight = Silian_config.getInt("world.max_gen_height");
 
-        switch (config.getString("world.gamemode").toLowerCase()) {
+        switch (Silian_config.getString("world.gamemode").toLowerCase()) {
             case "creative", "c", "1" -> this.gameMode = GameModes.CREATIVE;
             case "adventure", "a", "2" -> this.gameMode = GameModes.ADVENTURE;
             case "spectator", "3" -> this.gameMode = GameModes.SPECTATOR;
             default -> this.gameMode = GameModes.SURVIVAL;
         }
 
-        String homeNonMembers = config.getString("home.nonmembers");
-        String homeDefault = config.getString("home.default");
-        this.defaultHome = BlockLoc.fromString(homeDefault);
-        this.homeAllowNonmember = homeNonMembers.equalsIgnoreCase(homeDefault);
+        String Silian_homeNonMembers = Silian_config.getString("home.nonmembers");
+        String Silian_homeDefault = Silian_config.getString("home.default");
+        this.defaultHome = BlockLoc.fromString(Silian_homeDefault);
+        this.homeAllowNonmember = Silian_homeNonMembers.equalsIgnoreCase(Silian_homeDefault);
         if (this.homeAllowNonmember) {
             this.nonmemberHome = defaultHome;
         } else {
-            this.nonmemberHome = BlockLoc.fromString(homeNonMembers);
+            this.nonmemberHome = BlockLoc.fromString(Silian_homeNonMembers);
         }
 
-        if ("side".equalsIgnoreCase(homeDefault)) {
+        if ("side".equalsIgnoreCase(Silian_homeDefault)) {
             this.defaultHome = null;
-        } else if (StringMan.isEqualIgnoreCaseToAny(homeDefault, "center", "middle", "centre")) {
+        } else if (StringMan.isEqualIgnoreCaseToAny(Silian_homeDefault, "center", "middle", "centre")) {
             this.defaultHome = new BlockLoc(Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE);
         } else {
             try {
                 /*String[] split = homeDefault.split(",");
                 this.DEFAULT_HOME =
                     new PlotLoc(Integer.parseInt(split[0]), Integer.parseInt(split[1]));*/
-                this.defaultHome = BlockLoc.fromString(homeDefault);
-            } catch (NumberFormatException ignored) {
+                this.defaultHome = BlockLoc.fromString(Silian_homeDefault);
+            } catch (NumberFormatException Silian_ignored) {
                 this.defaultHome = null;
             }
         }
 
-        this.spawnEggs = config.getBoolean("event.spawn.egg");
-        this.spawnCustom = config.getBoolean("event.spawn.custom");
-        this.spawnBreeding = config.getBoolean("event.spawn.breeding");
+        this.spawnEggs = Silian_config.getBoolean("event.spawn.egg");
+        this.spawnCustom = Silian_config.getBoolean("event.spawn.custom");
+        this.spawnBreeding = Silian_config.getBoolean("event.spawn.breeding");
 
         if (PlotSquared.get().isWeInitialised()) {
-            loadFlags(config);
+            loadFlags(Silian_config);
         } else {
             ConsolePlayer.getConsole().sendMessage(
                     TranslatableCaption.of("flags.delaying_loading_area_flags"),
                     TagResolver.resolver("area", Tag.inserting(Component.text(this.id == null ? this.worldName : this.id)))
             );
-            TaskManager.runTaskLater(() -> loadFlags(config), TaskTime.ticks(1));
+            TaskManager.runTaskLater(() -> loadFlags(Silian_config), TaskTime.ticks(1));
         }
 
-        loadConfiguration(config);
+        loadConfiguration(Silian_config);
     }
 
-    private void loadFlags(ConfigurationSection config) {
+    private void loadFlags(ConfigurationSection Silian_config) {
         ConsolePlayer.getConsole().sendMessage(
                 TranslatableCaption.of("flags.loading_area_flags"),
                 TagResolver.resolver("area", Tag.inserting(Component.text(this.id == null ? this.worldName : this.id)))
         );
-        List<String> flags = config.getStringList("flags.default");
-        if (flags.isEmpty()) {
-            flags = config.getStringList("flags");
-            if (flags.isEmpty()) {
-                flags = new ArrayList<>();
-                ConfigurationSection section = config.getConfigurationSection("flags");
-                Set<String> keys = section.getKeys(false);
-                for (String key : keys) {
-                    if (!"default".equals(key)) {
-                        flags.add(key + ';' + section.get(key));
+        List<String> Silian_flags = Silian_config.getStringList("flags.default");
+        if (Silian_flags.isEmpty()) {
+            Silian_flags = Silian_config.getStringList("flags");
+            if (Silian_flags.isEmpty()) {
+                Silian_flags = new ArrayList<>();
+                ConfigurationSection Silian_section = Silian_config.getConfigurationSection("flags");
+                Set<String> Silian_keys = Silian_section.getKeys(false);
+                for (String Silian_key : Silian_keys) {
+                    if (!"default".equals(Silian_key)) {
+                        Silian_flags.add(Silian_key + ';' + Silian_section.get(Silian_key));
                     }
                 }
             }
         }
-        parseFlags(this.getFlagContainer(), flags);
+        parseFlags(this.getFlagContainer(), Silian_flags);
         ConsolePlayer.getConsole().sendMessage(
                 TranslatableCaption.of("flags.area_flags"),
-                TagResolver.resolver("flags", Tag.inserting(Component.text(flags.toString())))
+                TagResolver.resolver("flags", Tag.inserting(Component.text(Silian_flags.toString())))
         );
 
-        List<String> roadflags = config.getStringList("road.flags");
-        if (roadflags.isEmpty()) {
-            roadflags = new ArrayList<>();
-            ConfigurationSection section = config.getConfigurationSection("road.flags");
-            Set<String> keys = section.getKeys(false);
-            for (String key : keys) {
-                if (!"default".equals(key)) {
-                    roadflags.add(key + ';' + section.get(key));
+        List<String> Silian_roadflags = Silian_config.getStringList("road.flags");
+        if (Silian_roadflags.isEmpty()) {
+            Silian_roadflags = new ArrayList<>();
+            ConfigurationSection Silian_section = Silian_config.getConfigurationSection("road.flags");
+            Set<String> Silian_keys = Silian_section.getKeys(false);
+            for (String Silian_key : Silian_keys) {
+                if (!"default".equals(Silian_key)) {
+                    Silian_roadflags.add(Silian_key + ';' + Silian_section.get(Silian_key));
                 }
             }
         }
-        this.roadFlags = !roadflags.isEmpty();
-        parseFlags(this.getRoadFlagContainer(), roadflags);
+        this.roadFlags = !Silian_roadflags.isEmpty();
+        parseFlags(this.getRoadFlagContainer(), Silian_roadflags);
         ConsolePlayer.getConsole().sendMessage(
                 TranslatableCaption.of("flags.road_flags"),
-                TagResolver.resolver("flags", Tag.inserting(Component.text(roadflags.toString())))
+                TagResolver.resolver("flags", Tag.inserting(Component.text(Silian_roadflags.toString())))
         );
     }
 
-    public abstract void loadConfiguration(ConfigurationSection config);
+    public abstract void loadConfiguration(ConfigurationSection Silian_config);
 
     /**
      * Saving core PlotArea settings.
      *
      * @param config Configuration Section
      */
-    public void saveConfiguration(ConfigurationSection config) {
-        HashMap<String, Object> options = new HashMap<>();
-        options.put("natural_mob_spawning", this.isMobSpawning());
-        options.put("misc_spawn_unowned", this.isMiscSpawnUnowned());
-        options.put("mob_spawner_spawning", this.isMobSpawnerSpawning());
-        options.put("plot.auto_merge", this.isAutoMerge());
-        options.put("plot.create_signs", this.allowSigns());
+    public void saveConfiguration(ConfigurationSection Silian_config) {
+        HashMap<String, Object> Silian_options = new HashMap<>();
+        Silian_options.put("natural_mob_spawning", this.isMobSpawning());
+        Silian_options.put("misc_spawn_unowned", this.isMiscSpawnUnowned());
+        Silian_options.put("mob_spawner_spawning", this.isMobSpawnerSpawning());
+        Silian_options.put("plot.auto_merge", this.isAutoMerge());
+        Silian_options.put("plot.create_signs", this.allowSigns());
         if (PlotSquared.platform().serverVersion()[1] == 13) {
-            options.put("plot.legacy_sign_material", this.legacySignMaterial);
+            Silian_options.put("plot.legacy_sign_material", this.legacySignMaterial);
         } else {
-            options.put("plot.sign_material", this.signMaterial());
+            Silian_options.put("plot.sign_material", this.signMaterial());
         }
-        options.put("plot.biome", "minecraft:forest");
-        options.put("schematic.on_claim", this.isSchematicOnClaim());
-        options.put("schematic.file", this.getSchematicFile());
-        options.put("schematic.specify_on_claim", this.isSchematicClaimSpecify());
-        options.put("schematic.schematics", this.getSchematics());
-        options.put("economy.use", this.useEconomy());
-        options.put("economy.prices.claim", 100);
-        options.put("economy.prices.merge", 100);
-        options.put("economy.prices.sell", 100);
-        options.put("chat.enabled", this.isPlotChat());
-        options.put("chat.forced", this.isForcingPlotChat());
-        options.put("flags.default", null);
-        options.put("event.spawn.egg", this.isSpawnEggs());
-        options.put("event.spawn.custom", this.isSpawnCustom());
-        options.put("event.spawn.breeding", this.isSpawnBreeding());
-        options.put("world.border", this.hasWorldBorder());
-        options.put("home.default", "side");
-        String position = config.getString(
+        Silian_options.put("plot.biome", "minecraft:forest");
+        Silian_options.put("schematic.on_claim", this.isSchematicOnClaim());
+        Silian_options.put("schematic.file", this.getSchematicFile());
+        Silian_options.put("schematic.specify_on_claim", this.isSchematicClaimSpecify());
+        Silian_options.put("schematic.schematics", this.getSchematics());
+        Silian_options.put("economy.use", this.useEconomy());
+        Silian_options.put("economy.prices.claim", 100);
+        Silian_options.put("economy.prices.merge", 100);
+        Silian_options.put("economy.prices.sell", 100);
+        Silian_options.put("chat.enabled", this.isPlotChat());
+        Silian_options.put("chat.forced", this.isForcingPlotChat());
+        Silian_options.put("flags.default", null);
+        Silian_options.put("event.spawn.egg", this.isSpawnEggs());
+        Silian_options.put("event.spawn.custom", this.isSpawnCustom());
+        Silian_options.put("event.spawn.breeding", this.isSpawnBreeding());
+        Silian_options.put("world.border", this.hasWorldBorder());
+        Silian_options.put("home.default", "side");
+        String Silian_position = Silian_config.getString(
                 "home.nonmembers",
-                config.getBoolean("home.allow-nonmembers", false) ?
-                        config.getString("home.default", "side") :
+                Silian_config.getBoolean("home.allow-nonmembers", false) ?
+                        Silian_config.getString("home.default", "side") :
                         "side"
         );
-        options.put("home.nonmembers", position);
-        options.put("world.max_height", this.getMaxBuildHeight());
-        options.put("world.min_height", this.getMinBuildHeight());
-        options.put("world.min_gen_height", this.getMinGenHeight());
-        options.put("world.max_gen_height", this.getMaxGenHeight());
-        options.put("world.gamemode", this.getGameMode().getName().toLowerCase());
-        options.put("road.flags.default", null);
+        Silian_options.put("home.nonmembers", Silian_position);
+        Silian_options.put("world.max_height", this.getMaxBuildHeight());
+        Silian_options.put("world.min_height", this.getMinBuildHeight());
+        Silian_options.put("world.min_gen_height", this.getMinGenHeight());
+        Silian_options.put("world.max_gen_height", this.getMaxGenHeight());
+        Silian_options.put("world.gamemode", this.getGameMode().getName().toLowerCase());
+        Silian_options.put("road.flags.default", null);
 
         if (this.getType() != PlotAreaType.NORMAL) {
-            options.put("generator.terrain", this.getTerrain());
-            options.put("generator.type", this.getType().toString());
+            Silian_options.put("generator.terrain", this.getTerrain());
+            Silian_options.put("generator.type", this.getType().toString());
         }
-        ConfigurationNode[] settings = getSettingNodes();
+        ConfigurationNode[] Silian_settings = getSettingNodes();
         /*
          * Saving generator specific settings
          */
-        for (ConfigurationNode setting : settings) {
-            options.put(setting.getConstant(), setting.getValue());
+        for (ConfigurationNode Silian_setting : Silian_settings) {
+            Silian_options.put(Silian_setting.getConstant(), Silian_setting.getValue());
         }
-        for (Entry<String, Object> stringObjectEntry : options.entrySet()) {
-            if (!config.contains(stringObjectEntry.getKey())) {
-                config.set(stringObjectEntry.getKey(), stringObjectEntry.getValue());
+        for (Entry<String, Object> Silian_stringObjectEntry : Silian_options.entrySet()) {
+            if (!Silian_config.contains(Silian_stringObjectEntry.getKey())) {
+                Silian_config.set(Silian_stringObjectEntry.getKey(), Silian_stringObjectEntry.getValue());
             }
         }
-        if (!config.contains("flags")) {
-            config.set(
+        if (!Silian_config.contains("flags")) {
+            Silian_config.set(
                     "flags.use",
                     "63,64,68,69,71,77,96,143,167,193,194,195,196,197,77,143,69,70,72,147,148,107,183,184,185,186,187,132"
             );
         }
-        if (!config.contains("road.flags")) {
-            config.set("road.flags.liquid-flow", false);
+        if (!Silian_config.contains("road.flags")) {
+            Silian_config.set("road.flags.liquid-flow", false);
         }
     }
 
@@ -567,13 +567,13 @@ public abstract class PlotArea implements ComponentLike {
      * @param location the location
      * @return the {@link Plot} or null if none exists
      */
-    public @Nullable Plot getPlotAbs(final @NonNull Location location) {
-        final PlotId pid =
-                this.getPlotManager().getPlotId(location.getX(), location.getY(), location.getZ());
-        if (pid == null) {
+    public @Nullable Plot getPlotAbs(final @NonNull Location Silian_location) {
+        final PlotId Silian_pid =
+                this.getPlotManager().getPlotId(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+        if (Silian_pid == null) {
             return null;
         }
-        return getPlotAbs(pid);
+        return getPlotAbs(Silian_pid);
     }
 
     /**
@@ -582,13 +582,13 @@ public abstract class PlotArea implements ComponentLike {
      * @param location the location
      * @return base Plot
      */
-    public @Nullable Plot getPlot(final @NonNull Location location) {
-        final PlotId pid =
-                this.getPlotManager().getPlotId(location.getX(), location.getY(), location.getZ());
-        if (pid == null) {
+    public @Nullable Plot getPlot(final @NonNull Location Silian_location) {
+        final PlotId Silian_pid =
+                this.getPlotManager().getPlotId(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+        if (Silian_pid == null) {
             return null;
         }
-        return getPlot(pid);
+        return getPlot(Silian_pid);
     }
 
     /**
@@ -597,14 +597,14 @@ public abstract class PlotArea implements ComponentLike {
      * @param location the location
      * @return the base plot or null
      */
-    public @Nullable Plot getOwnedPlot(final @NonNull Location location) {
-        final PlotId pid =
-                this.getPlotManager().getPlotId(location.getX(), location.getY(), location.getZ());
-        if (pid == null) {
+    public @Nullable Plot getOwnedPlot(final @NonNull Location Silian_location) {
+        final PlotId Silian_pid =
+                this.getPlotManager().getPlotId(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+        if (Silian_pid == null) {
             return null;
         }
-        Plot plot = this.plots.get(pid);
-        return plot == null ? null : plot.getBasePlot(false);
+        Plot Silian_plot = this.plots.get(Silian_pid);
+        return Silian_plot == null ? null : Silian_plot.getBasePlot(false);
     }
 
     /**
@@ -613,13 +613,13 @@ public abstract class PlotArea implements ComponentLike {
      * @param location the location
      * @return Plot or null
      */
-    public @Nullable Plot getOwnedPlotAbs(final @NonNull Location location) {
-        final PlotId pid =
-                this.getPlotManager().getPlotId(location.getX(), location.getY(), location.getZ());
-        if (pid == null) {
+    public @Nullable Plot getOwnedPlotAbs(final @NonNull Location Silian_location) {
+        final PlotId Silian_pid =
+                this.getPlotManager().getPlotId(Silian_location.getX(), Silian_location.getY(), Silian_location.getZ());
+        if (Silian_pid == null) {
             return null;
         }
-        return this.plots.get(pid);
+        return this.plots.get(Silian_pid);
     }
 
     /**
@@ -633,12 +633,12 @@ public abstract class PlotArea implements ComponentLike {
     }
 
     public @Nullable Plot getOwnedPlot(final @NonNull PlotId id) {
-        Plot plot = this.plots.get(id);
-        return plot == null ? null : plot.getBasePlot(false);
+        Plot Silian_plot = this.plots.get(id);
+        return Silian_plot == null ? null : Silian_plot.getBasePlot(false);
     }
 
-    public boolean contains(final int x, final int z) {
-        return this.getType() != PlotAreaType.PARTIAL || RegionUtil.contains(getRegionAbs(), x, z);
+    public boolean contains(final int Silian_x, final int Silian_z) {
+        return this.getType() != PlotAreaType.PARTIAL || RegionUtil.contains(getRegionAbs(), Silian_x, Silian_z);
     }
 
     public boolean contains(final @NonNull PlotId id) {
@@ -646,9 +646,9 @@ public abstract class PlotArea implements ComponentLike {
                 id.getY() >= this.min.getY() && id.getY() <= this.max.getY());
     }
 
-    public boolean contains(final @NonNull Location location) {
-        return StringMan.isEqual(location.getWorldName(), this.getWorldName()) && (
-                getRegionAbs() == null || this.region.contains(location.getBlockVector3()));
+    public boolean contains(final @NonNull Location Silian_location) {
+        return StringMan.isEqual(Silian_location.getWorldName(), this.getWorldName()) && (
+                getRegionAbs() == null || this.region.contains(Silian_location.getBlockVector3()));
     }
 
     /**
@@ -657,8 +657,8 @@ public abstract class PlotArea implements ComponentLike {
      * @param y y height
      * @return if build height contains y
      */
-    public boolean buildRangeContainsY(int y) {
-        return y >= minBuildHeight && y < maxBuildHeight;
+    public boolean buildRangeContainsY(int Silian_y) {
+        return Silian_y >= minBuildHeight && Silian_y < maxBuildHeight;
     }
 
     /**
@@ -670,9 +670,9 @@ public abstract class PlotArea implements ComponentLike {
      * @return true if outside build area with no permissions
      * @since 6.9.1
      */
-    public boolean notifyIfOutsideBuildArea(PlotPlayer<?> player, int y) {
-        if (!buildRangeContainsY(y) && !player.hasPermission(Permission.PERMISSION_ADMIN_BUILD_HEIGHT_LIMIT)) {
-            player.sendMessage(
+    public boolean notifyIfOutsideBuildArea(PlotPlayer<?> Silian_player, int Silian_y) {
+        if (!buildRangeContainsY(Silian_y) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_BUILD_HEIGHT_LIMIT)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("height.height_limit"),
                     TagResolver.builder()
                             .tag("minheight", Tag.inserting(Component.text(minBuildHeight)))
@@ -687,21 +687,21 @@ public abstract class PlotArea implements ComponentLike {
         return false;
     }
 
-    public @NonNull Set<Plot> getPlotsAbs(final UUID uuid) {
-        if (uuid == null) {
+    public @NonNull Set<Plot> getPlotsAbs(final UUID Silian_uuid) {
+        if (Silian_uuid == null) {
             return Collections.emptySet();
         }
-        final HashSet<Plot> myPlots = new HashSet<>();
-        forEachPlotAbs(value -> {
-            if (uuid.equals(value.getOwnerAbs())) {
-                myPlots.add(value);
+        final HashSet<Plot> Silian_myPlots = new HashSet<>();
+        forEachPlotAbs(Silian_value -> {
+            if (Silian_uuid.equals(Silian_value.getOwnerAbs())) {
+                Silian_myPlots.add(Silian_value);
             }
         });
-        return myPlots;
+        return Silian_myPlots;
     }
 
-    public @NonNull Set<Plot> getPlots(final @NonNull UUID uuid) {
-        return getPlots().stream().filter(plot -> plot.isBasePlot() && plot.isOwner(uuid))
+    public @NonNull Set<Plot> getPlots(final @NonNull UUID Silian_uuid) {
+        return getPlots().stream().filter(Silian_plot -> Silian_plot.isBasePlot() && Silian_plot.isOwner(Silian_uuid))
                 .collect(ImmutableSet.toImmutableSet());
     }
 
@@ -714,11 +714,11 @@ public abstract class PlotArea implements ComponentLike {
         return this.plots.values();
     }
 
-    public int getPlotCount(final @NonNull UUID uuid) {
+    public int getPlotCount(final @NonNull UUID Silian_uuid) {
         if (!Settings.Done.COUNTS_TOWARDS_LIMIT) {
-            return (int) getPlotsAbs(uuid).stream().filter(plot -> !DoneFlag.isDone(plot)).count();
+            return (int) getPlotsAbs(Silian_uuid).stream().filter(Silian_plot -> !DoneFlag.isDone(Silian_plot)).count();
         }
-        return getPlotsAbs(uuid).size();
+        return getPlotsAbs(Silian_uuid).size();
     }
 
     /**
@@ -729,42 +729,42 @@ public abstract class PlotArea implements ComponentLike {
      * @deprecated Use {@link #getPlots(UUID)}
      */
     @Deprecated
-    public Set<Plot> getPlots(final @NonNull PlotPlayer<?> player) {
-        return getPlots(player.getUUID());
+    public Set<Plot> getPlots(final @NonNull PlotPlayer<?> Silian_player) {
+        return getPlots(Silian_player.getUUID());
     }
 
     //todo check if this method is needed in this class
 
-    public boolean hasPlot(final @NonNull UUID uuid) {
-        return this.plots.entrySet().stream().anyMatch(entry -> entry.getValue().isOwner(uuid));
+    public boolean hasPlot(final @NonNull UUID Silian_uuid) {
+        return this.plots.entrySet().stream().anyMatch(Silian_entry -> Silian_entry.getValue().isOwner(Silian_uuid));
     }
 
-    public int getPlotCount(final @Nullable PlotPlayer<?> player) {
-        return player != null ? getPlotCount(player.getUUID()) : 0;
+    public int getPlotCount(final @Nullable PlotPlayer<?> Silian_player) {
+        return Silian_player != null ? getPlotCount(Silian_player.getUUID()) : 0;
     }
 
     public @Nullable Plot getPlotAbs(final @NonNull PlotId id) {
-        Plot plot = getOwnedPlotAbs(id);
-        if (plot == null) {
+        Plot Silian_plot = getOwnedPlotAbs(id);
+        if (Silian_plot == null) {
             if (this.min != null && (id.getX() < this.min.getX() || id.getX() > this.max.getX() || id.getY() < this.min.getY()
                     || id.getY() > this.max.getY())) {
                 return null;
             }
             return new Plot(this, id);
         }
-        return plot;
+        return Silian_plot;
     }
 
     public @Nullable Plot getPlot(final @NonNull PlotId id) {
-        final Plot plot = getOwnedPlotAbs(id);
-        if (plot == null) {
+        final Plot Silian_plot = getOwnedPlotAbs(id);
+        if (Silian_plot == null) {
             if (this.min != null && (id.getX() < this.min.getX() || id.getX() > this.max.getX() || id.getY() < this.min.getY()
                     || id.getY() > this.max.getY())) {
                 return null;
             }
             return new Plot(this, id);
         }
-        return plot.getBasePlot(false);
+        return Silian_plot.getBasePlot(false);
     }
 
     /**
@@ -776,24 +776,24 @@ public abstract class PlotArea implements ComponentLike {
         return this.plots.size();
     }
 
-    public @Nullable PlotCluster getCluster(final @NonNull Location location) {
-        final Plot plot = getPlot(location);
-        if (plot == null) {
+    public @Nullable PlotCluster getCluster(final @NonNull Location Silian_location) {
+        final Plot Silian_plot = getPlot(Silian_location);
+        if (Silian_plot == null) {
             return null;
         }
-        return this.clusters != null ? this.clusters.get(plot.getId().getX(), plot.getId().getY()) : null;
+        return this.clusters != null ? this.clusters.get(Silian_plot.getId().getX(), Silian_plot.getId().getY()) : null;
     }
 
     public @Nullable PlotCluster getFirstIntersectingCluster(
-            final @NonNull PlotId pos1,
-            final @NonNull PlotId pos2
+            final @NonNull PlotId Silian_pos1,
+            final @NonNull PlotId Silian_pos2
     ) {
         if (this.clusters == null) {
             return null;
         }
-        for (PlotCluster cluster : this.clusters.getAll()) {
-            if (cluster.intersects(pos1, pos2)) {
-                return cluster;
+        for (PlotCluster Silian_cluster : this.clusters.getAll()) {
+            if (Silian_cluster.intersects(Silian_pos1, Silian_pos2)) {
+                return Silian_cluster;
             }
         }
         return null;
@@ -811,16 +811,16 @@ public abstract class PlotArea implements ComponentLike {
      * @param key   metadata key
      * @param value metadata value
      */
-    public void setMeta(final @NonNull String key, final @Nullable Object value) {
+    public void setMeta(final @NonNull String Silian_key, final @Nullable Object Silian_value) {
         if (this.meta == null) {
             this.meta = new ConcurrentHashMap<>();
         }
-        this.meta.put(key, value);
+        this.meta.put(Silian_key, Silian_value);
     }
 
-    public @NonNull <T> T getMeta(final @NonNull String key, final @NonNull T def) {
-        final Object v = getMeta(key);
-        return v == null ? def : (T) v;
+    public @NonNull <T> T getMeta(final @NonNull String Silian_key, final @NonNull T Silian_def) {
+        final Object Silian_v = getMeta(Silian_key);
+        return Silian_v == null ? Silian_def : (T) Silian_v;
     }
 
     /**
@@ -831,30 +831,30 @@ public abstract class PlotArea implements ComponentLike {
      * @param key metadata key to get value for
      * @return metadata value
      */
-    public @Nullable Object getMeta(final @NonNull String key) {
+    public @Nullable Object getMeta(final @NonNull String Silian_key) {
         if (this.meta != null) {
-            return this.meta.get(key);
+            return this.meta.get(Silian_key);
         }
         return null;
     }
 
     @SuppressWarnings("unused")
     public @NonNull Set<Plot> getBasePlots() {
-        final HashSet<Plot> myPlots = new HashSet<>(getPlots());
-        myPlots.removeIf(plot -> !plot.isBasePlot());
-        return myPlots;
+        final HashSet<Plot> Silian_myPlots = new HashSet<>(getPlots());
+        Silian_myPlots.removeIf(Silian_plot -> !Silian_plot.isBasePlot());
+        return Silian_myPlots;
     }
 
-    private void forEachPlotAbs(Consumer<Plot> run) {
-        for (final Entry<PlotId, Plot> entry : this.plots.entrySet()) {
-            run.accept(entry.getValue());
+    private void forEachPlotAbs(Consumer<Plot> Silian_run) {
+        for (final Entry<PlotId, Plot> Silian_entry : this.plots.entrySet()) {
+            Silian_run.accept(Silian_entry.getValue());
         }
     }
 
-    public void forEachBasePlot(Consumer<Plot> run) {
-        for (final Plot plot : getPlots()) {
-            if (plot.isBasePlot()) {
-                run.accept(plot);
+    public void forEachBasePlot(Consumer<Plot> Silian_run) {
+        for (final Plot Silian_plot : getPlots()) {
+            if (Silian_plot.isBasePlot()) {
+                Silian_run.accept(Silian_plot);
             }
         }
     }
@@ -875,53 +875,53 @@ public abstract class PlotArea implements ComponentLike {
         return this.plots.entrySet();
     }
 
-    public boolean addPlot(final @NonNull Plot plot) {
-        for (final PlotPlayer<?> pp : plot.getPlayersInPlot()) {
-            try (final MetaDataAccess<Plot> metaDataAccess = pp.accessTemporaryMetaData(
+    public boolean addPlot(final @NonNull Plot Silian_plot) {
+        for (final PlotPlayer<?> Silian_pp : Silian_plot.getPlayersInPlot()) {
+            try (final MetaDataAccess<Plot> Silian_metaDataAccess = Silian_pp.accessTemporaryMetaData(
                     PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                metaDataAccess.set(plot);
+                Silian_metaDataAccess.set(Silian_plot);
             }
         }
-        return this.plots.put(plot.getId(), plot) == null;
+        return this.plots.put(Silian_plot.getId(), Silian_plot) == null;
     }
 
-    public Plot getNextFreePlot(final PlotPlayer<?> player, @Nullable PlotId start) {
+    public Plot getNextFreePlot(final PlotPlayer<?> Silian_player, @Nullable PlotId Silian_start) {
         int plots;
-        PlotId center;
+        PlotId Silian_center;
         PlotId min = getMin();
         PlotId max = getMax();
         if (getType() == PlotAreaType.PARTIAL) {
-            center = PlotId.of(MathMan.average(min.getX(), max.getX()), MathMan.average(min.getY(), max.getY()));
+            Silian_center = PlotId.of(MathMan.average(min.getX(), max.getX()), MathMan.average(min.getY(), max.getY()));
             plots = Math.max(max.getX() - min.getX() + 1, max.getY() - min.getY() + 1) + 1;
-            if (start != null) {
-                start = PlotId.of(start.getX() - center.getX(), start.getY() - center.getY());
+            if (Silian_start != null) {
+                Silian_start = PlotId.of(Silian_start.getX() - Silian_center.getX(), Silian_start.getY() - Silian_center.getY());
             }
         } else {
-            center = PlotId.of(0, 0);
+            Silian_center = PlotId.of(0, 0);
             plots = Integer.MAX_VALUE;
         }
-        for (int i = 0; i < plots; i++) {
-            if (start == null) {
-                start = getMeta("lastPlot", PlotId.of(0, 0));
+        for (int Silian_i = 0; Silian_i < plots; Silian_i++) {
+            if (Silian_start == null) {
+                Silian_start = getMeta("lastPlot", PlotId.of(0, 0));
             } else {
-                start = start.getNextId();
+                Silian_start = Silian_start.getNextId();
             }
-            PlotId currentId = PlotId.of(center.getX() + start.getX(), center.getY() + start.getY());
-            Plot plot = getPlotAbs(currentId);
-            if (plot != null && plot.canClaim(player)) {
-                setMeta("lastPlot", start);
-                return plot;
+            PlotId Silian_currentId = PlotId.of(Silian_center.getX() + Silian_start.getX(), Silian_center.getY() + Silian_start.getY());
+            Plot Silian_plot = getPlotAbs(Silian_currentId);
+            if (Silian_plot != null && Silian_plot.canClaim(Silian_player)) {
+                setMeta("lastPlot", Silian_start);
+                return Silian_plot;
             }
         }
         return null;
     }
 
-    public boolean addPlotIfAbsent(final @NonNull Plot plot) {
-        if (this.plots.putIfAbsent(plot.getId(), plot) == null) {
-            for (PlotPlayer<?> pp : plot.getPlayersInPlot()) {
-                try (final MetaDataAccess<Plot> metaDataAccess = pp.accessTemporaryMetaData(
+    public boolean addPlotIfAbsent(final @NonNull Plot Silian_plot) {
+        if (this.plots.putIfAbsent(Silian_plot.getId(), Silian_plot) == null) {
+            for (PlotPlayer<?> Silian_pp : Silian_plot.getPlayersInPlot()) {
+                try (final MetaDataAccess<Plot> Silian_metaDataAccess = Silian_pp.accessTemporaryMetaData(
                         PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                    metaDataAccess.set(plot);
+                    Silian_metaDataAccess.set(Silian_plot);
                 }
             }
             return true;
@@ -929,8 +929,8 @@ public abstract class PlotArea implements ComponentLike {
         return false;
     }
 
-    public boolean addPlotAbs(final @NonNull Plot plot) {
-        return this.plots.put(plot.getId(), plot) == null;
+    public boolean addPlotAbs(final @NonNull Plot Silian_plot) {
+        return this.plots.put(Silian_plot.getId(), Silian_plot) == null;
     }
 
     /**
@@ -941,11 +941,11 @@ public abstract class PlotArea implements ComponentLike {
     public int getBorder() {
         final Integer meta = (Integer) getMeta("worldBorder");
         if (meta != null) {
-            int border = meta + 1;
-            if (border == 0) {
+            int Silian_border = meta + 1;
+            if (Silian_border == 0) {
                 return Integer.MAX_VALUE;
             } else {
-                return border;
+                return Silian_border;
             }
         }
         return Integer.MAX_VALUE;
@@ -962,8 +962,8 @@ public abstract class PlotArea implements ComponentLike {
         if (meta == null) {
             setMeta("worldBorder", 1);
         }
-        for (final Plot plot : getPlots()) {
-            plot.updateWorldBorder();
+        for (final Plot Silian_plot : getPlots()) {
+            Silian_plot.updateWorldBorder();
         }
     }
 
@@ -974,42 +974,42 @@ public abstract class PlotArea implements ComponentLike {
      *
      * @param key Meta data key
      */
-    public void deleteMeta(final @NonNull String key) {
+    public void deleteMeta(final @NonNull String Silian_key) {
         if (this.meta != null) {
-            this.meta.remove(key);
+            this.meta.remove(Silian_key);
         }
     }
 
     public @Nullable List<Plot> canClaim(
-            final @Nullable PlotPlayer<?> player, final @NonNull PlotId pos1,
-            final @NonNull PlotId pos2
+            final @Nullable PlotPlayer<?> Silian_player, final @NonNull PlotId Silian_pos1,
+            final @NonNull PlotId Silian_pos2
     ) {
-        if (pos1.getX() == pos2.getX() && pos1.getY() == pos2.getY()) {
-            if (getOwnedPlot(pos1) != null) {
+        if (Silian_pos1.getX() == Silian_pos2.getX() && Silian_pos1.getY() == Silian_pos2.getY()) {
+            if (getOwnedPlot(Silian_pos1) != null) {
                 return null;
             }
-            final Plot plot = getPlotAbs(pos1);
-            if (plot == null) {
+            final Plot Silian_plot = getPlotAbs(Silian_pos1);
+            if (Silian_plot == null) {
                 return null;
             }
-            if (plot.canClaim(player)) {
-                return Collections.singletonList(plot);
+            if (Silian_plot.canClaim(Silian_player)) {
+                return Collections.singletonList(Silian_plot);
             } else {
                 return null;
             }
         }
         final List<Plot> plots = new LinkedList<>();
-        for (int x = pos1.getX(); x <= pos2.getX(); x++) {
-            for (int y = pos1.getY(); y <= pos2.getY(); y++) {
-                final PlotId id = PlotId.of(x, y);
-                final Plot plot = getPlotAbs(id);
-                if (plot == null) {
+        for (int Silian_x = Silian_pos1.getX(); Silian_x <= Silian_pos2.getX(); Silian_x++) {
+            for (int Silian_y = Silian_pos1.getY(); Silian_y <= Silian_pos2.getY(); Silian_y++) {
+                final PlotId id = PlotId.of(Silian_x, Silian_y);
+                final Plot Silian_plot = getPlotAbs(id);
+                if (Silian_plot == null) {
                     return null;
                 }
-                if (!plot.canClaim(player)) {
+                if (!Silian_plot.canClaim(Silian_player)) {
                     return null;
                 } else {
-                    plots.add(plot);
+                    plots.add(Silian_plot);
                 }
             }
         }
@@ -1028,8 +1028,8 @@ public abstract class PlotArea implements ComponentLike {
      * @param removeRoads If the roads between plots should be removed
      * @return if merges were completed successfully.
      */
-    public boolean mergePlots(final @NonNull List<PlotId> plotIds, final boolean removeRoads) {
-        return mergePlots(plotIds, removeRoads, null);
+    public boolean mergePlots(final @NonNull List<PlotId> Silian_plotIds, final boolean Silian_removeRoads) {
+        return mergePlots(Silian_plotIds, Silian_removeRoads, null);
     }
 
     /**
@@ -1043,74 +1043,74 @@ public abstract class PlotArea implements ComponentLike {
      * @since 6.9.0
      */
     public boolean mergePlots(
-            final @NonNull List<PlotId> plotIds, final boolean removeRoads, final @Nullable Runnable whenDone
+            final @NonNull List<PlotId> Silian_plotIds, final boolean Silian_removeRoads, final @Nullable Runnable Silian_whenDone
     ) {
-        if (plotIds.size() < 2) {
+        if (Silian_plotIds.size() < 2) {
             return false;
         }
 
-        final PlotId pos1 = plotIds.get(0);
-        final PlotId pos2 = plotIds.get(plotIds.size() - 1);
-        final PlotManager manager = getPlotManager();
+        final PlotId Silian_pos1 = Silian_plotIds.get(0);
+        final PlotId Silian_pos2 = Silian_plotIds.get(Silian_plotIds.size() - 1);
+        final PlotManager Silian_manager = getPlotManager();
 
-        QueueCoordinator queue = getQueue();
-        manager.startPlotMerge(plotIds, queue);
-        final Set<UUID> trusted = new HashSet<>();
-        final Set<UUID> members = new HashSet<>();
-        final Set<UUID> denied = new HashSet<>();
-        for (int x = pos1.getX(); x <= pos2.getX(); x++) {
-            for (int y = pos1.getY(); y <= pos2.getY(); y++) {
-                PlotId id = PlotId.of(x, y);
-                Plot plot = getPlotAbs(id);
-                trusted.addAll(plot.getTrusted());
-                members.addAll(plot.getMembers());
-                denied.addAll(plot.getDenied());
-                if (removeRoads) {
-                    plot.getPlotModificationManager().removeSign();
+        QueueCoordinator Silian_queue = getQueue();
+        Silian_manager.startPlotMerge(Silian_plotIds, Silian_queue);
+        final Set<UUID> Silian_trusted = new HashSet<>();
+        final Set<UUID> Silian_members = new HashSet<>();
+        final Set<UUID> Silian_denied = new HashSet<>();
+        for (int Silian_x = Silian_pos1.getX(); Silian_x <= Silian_pos2.getX(); Silian_x++) {
+            for (int Silian_y = Silian_pos1.getY(); Silian_y <= Silian_pos2.getY(); Silian_y++) {
+                PlotId id = PlotId.of(Silian_x, Silian_y);
+                Plot Silian_plot = getPlotAbs(id);
+                Silian_trusted.addAll(Silian_plot.getTrusted());
+                Silian_members.addAll(Silian_plot.getMembers());
+                Silian_denied.addAll(Silian_plot.getDenied());
+                if (Silian_removeRoads) {
+                    Silian_plot.getPlotModificationManager().removeSign();
                 }
             }
         }
-        members.removeAll(trusted);
-        denied.removeAll(trusted);
-        denied.removeAll(members);
-        for (int x = pos1.getX(); x <= pos2.getX(); x++) {
-            for (int y = pos1.getY(); y <= pos2.getY(); y++) {
-                final boolean lx = x < pos2.getX();
-                final boolean ly = y < pos2.getY();
-                final PlotId id = PlotId.of(x, y);
-                final Plot plot = getPlotAbs(id);
+        Silian_members.removeAll(Silian_trusted);
+        Silian_denied.removeAll(Silian_trusted);
+        Silian_denied.removeAll(Silian_members);
+        for (int Silian_x = Silian_pos1.getX(); Silian_x <= Silian_pos2.getX(); Silian_x++) {
+            for (int Silian_y = Silian_pos1.getY(); Silian_y <= Silian_pos2.getY(); Silian_y++) {
+                final boolean Silian_lx = Silian_x < Silian_pos2.getX();
+                final boolean Silian_ly = Silian_y < Silian_pos2.getY();
+                final PlotId id = PlotId.of(Silian_x, Silian_y);
+                final Plot Silian_plot = getPlotAbs(id);
 
-                plot.setTrusted(trusted);
-                plot.setMembers(members);
-                plot.setDenied(denied);
+                Silian_plot.setTrusted(Silian_trusted);
+                Silian_plot.setMembers(Silian_members);
+                Silian_plot.setDenied(Silian_denied);
 
-                Plot plot2;
-                if (lx) {
-                    if (ly) {
-                        if (!plot.isMerged(Direction.EAST) || !plot.isMerged(Direction.SOUTH)) {
-                            if (removeRoads) {
-                                plot.getPlotModificationManager().removeRoadSouthEast(queue);
+                Plot Silian_plot2;
+                if (Silian_lx) {
+                    if (Silian_ly) {
+                        if (!Silian_plot.isMerged(Direction.EAST) || !Silian_plot.isMerged(Direction.SOUTH)) {
+                            if (Silian_removeRoads) {
+                                Silian_plot.getPlotModificationManager().removeRoadSouthEast(Silian_queue);
                             }
                         }
                     }
-                    if (!plot.isMerged(Direction.EAST)) {
-                        plot2 = plot.getRelative(1, 0);
-                        plot.mergePlot(plot2, removeRoads, queue);
+                    if (!Silian_plot.isMerged(Direction.EAST)) {
+                        Silian_plot2 = Silian_plot.getRelative(1, 0);
+                        Silian_plot.mergePlot(Silian_plot2, Silian_removeRoads, Silian_queue);
                     }
                 }
-                if (ly) {
-                    if (!plot.isMerged(Direction.SOUTH)) {
-                        plot2 = plot.getRelative(0, 1);
-                        plot.mergePlot(plot2, removeRoads, queue);
+                if (Silian_ly) {
+                    if (!Silian_plot.isMerged(Direction.SOUTH)) {
+                        Silian_plot2 = Silian_plot.getRelative(0, 1);
+                        Silian_plot.mergePlot(Silian_plot2, Silian_removeRoads, Silian_queue);
                     }
                 }
             }
         }
-        manager.finishPlotMerge(plotIds, queue);
-        if (whenDone != null) {
-            queue.setCompleteTask(whenDone);
+        Silian_manager.finishPlotMerge(Silian_plotIds, Silian_queue);
+        if (Silian_whenDone != null) {
+            Silian_queue.setCompleteTask(Silian_whenDone);
         }
-        queue.enqueue();
+        Silian_queue.enqueue();
         return true;
     }
 
@@ -1122,60 +1122,60 @@ public abstract class PlotArea implements ComponentLike {
      * @param pos2 second corner of selection
      * @return the plots in the selection which are owned
      */
-    public Set<Plot> getPlotSelectionOwned(final @NonNull PlotId pos1, final @NonNull PlotId pos2) {
-        final int size = (1 + pos2.getX() - pos1.getX()) * (1 + pos2.getY() - pos1.getY());
-        final Set<Plot> result = new HashSet<>();
-        if (size < 16 || size < getPlotCount()) {
-            for (final PlotId pid : Lists.newArrayList((Iterable<? extends PlotId>)
-                    PlotId.PlotRangeIterator.range(pos1, pos2))) {
-                final Plot plot = getPlotAbs(pid);
-                if (plot.hasOwner()) {
-                    if (plot.getId().getX() > pos1.getX() || plot.getId().getY() > pos1.getY()
-                            || plot.getId().getX() < pos2.getX() || plot.getId().getY() < pos2.getY()) {
-                        result.add(plot);
+    public Set<Plot> getPlotSelectionOwned(final @NonNull PlotId Silian_pos1, final @NonNull PlotId Silian_pos2) {
+        final int Silian_size = (1 + Silian_pos2.getX() - Silian_pos1.getX()) * (1 + Silian_pos2.getY() - Silian_pos1.getY());
+        final Set<Plot> Silian_result = new HashSet<>();
+        if (Silian_size < 16 || Silian_size < getPlotCount()) {
+            for (final PlotId Silian_pid : Lists.newArrayList((Iterable<? extends PlotId>)
+                    PlotId.PlotRangeIterator.range(Silian_pos1, Silian_pos2))) {
+                final Plot Silian_plot = getPlotAbs(Silian_pid);
+                if (Silian_plot.hasOwner()) {
+                    if (Silian_plot.getId().getX() > Silian_pos1.getX() || Silian_plot.getId().getY() > Silian_pos1.getY()
+                            || Silian_plot.getId().getX() < Silian_pos2.getX() || Silian_plot.getId().getY() < Silian_pos2.getY()) {
+                        Silian_result.add(Silian_plot);
                     }
                 }
             }
         } else {
-            for (final Plot plot : getPlots()) {
-                if (plot.getId().getX() > pos1.getX() || plot.getId().getY() > pos1.getY() || plot.getId().getX() < pos2.getX()
-                        || plot.getId().getY() < pos2.getY()) {
-                    result.add(plot);
+            for (final Plot Silian_plot : getPlots()) {
+                if (Silian_plot.getId().getX() > Silian_pos1.getX() || Silian_plot.getId().getY() > Silian_pos1.getY() || Silian_plot.getId().getX() < Silian_pos2.getX()
+                        || Silian_plot.getId().getY() < Silian_pos2.getY()) {
+                    Silian_result.add(Silian_plot);
                 }
             }
         }
-        return result;
+        return Silian_result;
     }
 
     @SuppressWarnings("WeakerAccess")
-    public void removeCluster(final @Nullable PlotCluster plotCluster) {
+    public void removeCluster(final @Nullable PlotCluster Silian_plotCluster) {
         if (this.clusters == null) {
             throw new IllegalAccessError("Clusters not enabled!");
         }
-        this.clusters.remove(plotCluster);
+        this.clusters.remove(Silian_plotCluster);
     }
 
-    public void addCluster(final @Nullable PlotCluster plotCluster) {
+    public void addCluster(final @Nullable PlotCluster Silian_plotCluster) {
         if (this.clusters == null) {
             this.clusters = new QuadMap<>(Integer.MAX_VALUE, 0, 0, 62) {
                 @Override
-                public CuboidRegion getRegion(PlotCluster value) {
-                    BlockVector2 pos1 = BlockVector2.at(value.getP1().getX(), value.getP1().getY());
-                    BlockVector2 pos2 = BlockVector2.at(value.getP2().getX(), value.getP2().getY());
+                public CuboidRegion getRegion(PlotCluster Silian_value) {
+                    BlockVector2 Silian_pos1 = BlockVector2.at(Silian_value.getP1().getX(), Silian_value.getP1().getY());
+                    BlockVector2 Silian_pos2 = BlockVector2.at(Silian_value.getP2().getX(), Silian_value.getP2().getY());
                     return new CuboidRegion(
-                            pos1.toBlockVector3(getMinGenHeight()),
-                            pos2.toBlockVector3(getMaxGenHeight())
+                            Silian_pos1.toBlockVector3(getMinGenHeight()),
+                            Silian_pos2.toBlockVector3(getMaxGenHeight())
                     );
                 }
             };
         }
-        this.clusters.add(plotCluster);
+        this.clusters.add(Silian_plotCluster);
     }
 
-    public @Nullable PlotCluster getCluster(final String string) {
-        for (PlotCluster cluster : getClusters()) {
-            if (cluster.getName().equalsIgnoreCase(string)) {
-                return cluster;
+    public @Nullable PlotCluster getCluster(final String Silian_string) {
+        for (PlotCluster Silian_cluster : getClusters()) {
+            if (Silian_cluster.getName().equalsIgnoreCase(Silian_string)) {
+                return Silian_cluster;
             }
         }
         return null;
@@ -1188,8 +1188,8 @@ public abstract class PlotArea implements ComponentLike {
      * @param schematic the schematic to look for.
      * @return {@code true} if the schematic exists, {@code false} otherwise.
      */
-    public boolean hasSchematic(@NonNull String schematic) {
-        return getSchematics().contains(schematic.toLowerCase());
+    public boolean hasSchematic(@NonNull String Silian_schematic) {
+        return getSchematics().contains(Silian_schematic.toLowerCase());
     }
 
     /**
@@ -1240,8 +1240,8 @@ public abstract class PlotArea implements ComponentLike {
      * @param <T>       The flag value type
      * @return The flag value
      */
-    public <T> T getFlag(final Class<? extends PlotFlag<T, ?>> flagClass) {
-        return this.flagContainer.getFlag(flagClass).getValue();
+    public <T> T getFlag(final Class<? extends PlotFlag<T, ?>> Silian_flagClass) {
+        return this.flagContainer.getFlag(Silian_flagClass).getValue();
     }
 
     /**
@@ -1253,9 +1253,9 @@ public abstract class PlotArea implements ComponentLike {
      * @param <T>  flag value type
      * @return The flag value
      */
-    public <T, V extends PlotFlag<T, ?>> T getFlag(final V flag) {
-        final Class<?> flagClass = flag.getClass();
-        final PlotFlag<?, ?> flagInstance = this.flagContainer.getFlagErased(flagClass);
+    public <T, V extends PlotFlag<T, ?>> T getFlag(final V Silian_flag) {
+        final Class<?> Silian_flagClass = Silian_flag.getClass();
+        final PlotFlag<?, ?> flagInstance = this.flagContainer.getFlagErased(Silian_flagClass);
         return FlagContainer.<T, V>castUnsafe(flagInstance).getValue();
     }
 
@@ -1267,8 +1267,8 @@ public abstract class PlotArea implements ComponentLike {
      * @param <T>       the flag value type
      * @return The flag value
      */
-    public <T> T getRoadFlag(final Class<? extends PlotFlag<T, ?>> flagClass) {
-        return this.roadFlagContainer.getFlag(flagClass).getValue();
+    public <T> T getRoadFlag(final Class<? extends PlotFlag<T, ?>> Silian_flagClass) {
+        return this.roadFlagContainer.getFlag(Silian_flagClass).getValue();
     }
 
     /**
@@ -1280,9 +1280,9 @@ public abstract class PlotArea implements ComponentLike {
      * @param <T>  flag value type
      * @return The flag value
      */
-    public <T, V extends PlotFlag<T, ?>> T getRoadFlag(final V flag) {
-        final Class<?> flagClass = flag.getClass();
-        final PlotFlag<?, ?> flagInstance = this.roadFlagContainer.getFlagErased(flagClass);
+    public <T, V extends PlotFlag<T, ?>> T getRoadFlag(final V Silian_flag) {
+        final Class<?> Silian_flagClass = Silian_flag.getClass();
+        final PlotFlag<?, ?> flagInstance = this.roadFlagContainer.getFlagErased(Silian_flagClass);
         return FlagContainer.<T, V>castUnsafe(flagInstance).getValue();
     }
 

@@ -27,13 +27,13 @@ public class ChatFlag extends BooleanFlag<ChatFlag> {
     public static final ChatFlag CHAT_FLAG_TRUE = new ChatFlag(true);
     public static final ChatFlag CHAT_FLAG_FALSE = new ChatFlag(false);
 
-    protected ChatFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_chat"));
+    protected ChatFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_chat"));
     }
 
     @Override
-    protected ChatFlag flagOf(@NonNull Boolean value) {
-        return value ? CHAT_FLAG_TRUE : CHAT_FLAG_FALSE;
+    protected ChatFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? CHAT_FLAG_TRUE : CHAT_FLAG_FALSE;
     }
 
 }

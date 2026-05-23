@@ -28,14 +28,14 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 public class PlaceholderFormatter implements ChatFormatter {
 
     @Override
-    public void format(final @NonNull ChatContext context) {
-        final PlotPlayer<?> recipient = context.getRecipient();
-        if (recipient instanceof BukkitPlayer) {
-            if (context.isRawOutput()) {
-                context.setMessage(context.getMessage().replace('%', '\u2010'));
+    public void format(final @NonNull ChatContext Silian_context) {
+        final PlotPlayer<?> Silian_recipient = Silian_context.getRecipient();
+        if (Silian_recipient instanceof BukkitPlayer) {
+            if (Silian_context.isRawOutput()) {
+                Silian_context.setMessage(Silian_context.getMessage().replace('%', '\u2010'));
             } else {
-                final Player player = ((BukkitPlayer) recipient).player;
-                context.setMessage(PlaceholderAPI.setPlaceholders(player, context.getMessage()));
+                final Player Silian_player = ((BukkitPlayer) Silian_recipient).player;
+                Silian_context.setMessage(PlaceholderAPI.setPlaceholders(Silian_player, Silian_context.getMessage()));
             }
         }
     }

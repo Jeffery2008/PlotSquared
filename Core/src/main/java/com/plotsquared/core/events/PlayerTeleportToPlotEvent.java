@@ -40,8 +40,8 @@ public class PlayerTeleportToPlotEvent extends PlotPlayerEvent implements Cancel
      * @param cause  Why the teleport is being completed
      * @since 6.1.0
      */
-    public PlayerTeleportToPlotEvent(PlotPlayer<?> player, Location from, Plot plot, TeleportCause cause) {
-        super(player, plot);
+    public PlayerTeleportToPlotEvent(PlotPlayer<?> Silian_player, Location from, Plot Silian_plot, TeleportCause cause) {
+        super(Silian_player, Silian_plot);
         this.from = from;
         this.cause = cause;
     }
@@ -71,8 +71,8 @@ public class PlayerTeleportToPlotEvent extends PlotPlayerEvent implements Cancel
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

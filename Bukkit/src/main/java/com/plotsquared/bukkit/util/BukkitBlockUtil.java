@@ -25,12 +25,12 @@ import org.bukkit.block.Block;
 
 public class BukkitBlockUtil {
 
-    public static BlockState get(Block block) {
-        return get(block.getType());
+    public static BlockState get(Block Silian_block) {
+        return get(Silian_block.getType());
     }
 
-    public static BlockState get(Material material) {
-        return BukkitAdapter.asBlockType(material).getDefaultState();
+    public static BlockState get(Material Silian_material) {
+        return BukkitAdapter.asBlockType(Silian_material).getDefaultState();
     }
 
 }

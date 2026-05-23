@@ -68,8 +68,8 @@ public class StateWrapper {
         this.tag = tag;
     }
 
-    public static String jsonToColourCode(String str) {
-        str = str.replace("{\"extra\":", "").replace("],\"text\":\"\"}", "]")
+    public static String jsonToColourCode(String Silian_str) {
+        Silian_str = Silian_str.replace("{\"extra\":", "").replace("],\"text\":\"\"}", "]")
                 .replace("[{\"color\":\"black\",\"text\":\"", "&0")
                 .replace("[{\"color\":\"dark_blue\",\"text\":\"", "&1")
                 .replace("[{\"color\":\"dark_green\",\"text\":\"", "&2")
@@ -166,8 +166,8 @@ public class StateWrapper {
                 .replace("\"underlined\":true,", "&n").replace("\"italic\":true,", "&o")
                 .replace("[{\"text\":\"", "&0").replace("{\"text\":\"", "&0").replace("\"},", "")
                 .replace("\"}]", "").replace("\"}", "");
-        str = ChatColor.translateAlternateColorCodes('&', str);
-        return str;
+        Silian_str = ChatColor.translateAlternateColorCodes('&', Silian_str);
+        return Silian_str;
     }
 
     /**
@@ -179,12 +179,12 @@ public class StateWrapper {
      * @param z         z position
      * @return true if successful
      */
-    public boolean restoreTag(String worldName, int x, int y, int z) {
-        World world = BukkitUtil.getWorld(worldName);
-        if (world == null) {
+    public boolean restoreTag(String Silian_worldName, int Silian_x, int Silian_y, int Silian_z) {
+        World Silian_world = BukkitUtil.getWorld(Silian_worldName);
+        if (Silian_world == null) {
             return false;
         }
-        return restoreTag(world.getBlockAt(x, y, z));
+        return restoreTag(Silian_world.getBlockAt(Silian_x, Silian_y, Silian_z));
     }
 
     /**
@@ -194,77 +194,77 @@ public class StateWrapper {
      * @return true if successful
      */
     @SuppressWarnings("deprecation") // #setLine is needed for Spigot compatibility
-    public boolean restoreTag(@NonNull Block block) {
+    public boolean restoreTag(@NonNull Block Silian_block) {
         if (this.tag == null) {
             return false;
         }
-        org.bukkit.block.BlockState state = block.getState();
+        org.bukkit.block.BlockState Silian_state = Silian_block.getState();
         switch (getId()) {
             case "chest", "beacon", "brewingstand", "dispenser", "dropper", "furnace", "hopper", "shulkerbox" -> {
-                if (!(state instanceof Container container)) {
+                if (!(Silian_state instanceof Container container)) {
                     return false;
                 }
-                List<Tag> itemsTag = this.tag.getListTag("Items").getValue();
-                Inventory inv = container.getSnapshotInventory();
-                for (Tag itemTag : itemsTag) {
-                    CompoundTag itemComp = (CompoundTag) itemTag;
-                    ItemType type = ItemType.REGISTRY.get(itemComp.getString("id").toLowerCase());
-                    if (type == null) {
+                List<Tag> Silian_itemsTag = this.tag.getListTag("Items").getValue();
+                Inventory Silian_inv = container.getSnapshotInventory();
+                for (Tag Silian_itemTag : Silian_itemsTag) {
+                    CompoundTag Silian_itemComp = (CompoundTag) Silian_itemTag;
+                    ItemType Silian_type = ItemType.REGISTRY.get(Silian_itemComp.getString("id").toLowerCase());
+                    if (Silian_type == null) {
                         continue;
                     }
-                    int count = itemComp.getByte("Count");
-                    int slot = itemComp.getByte("Slot");
-                    CompoundTag tag = (CompoundTag) itemComp.getValue().get("tag");
-                    BaseItemStack baseItemStack = new BaseItemStack(type, tag, count);
-                    ItemStack itemStack = BukkitAdapter.adapt(baseItemStack);
-                    inv.setItem(slot, itemStack);
+                    int Silian_count = Silian_itemComp.getByte("Count");
+                    int Silian_slot = Silian_itemComp.getByte("Slot");
+                    CompoundTag tag = (CompoundTag) Silian_itemComp.getValue().get("tag");
+                    BaseItemStack Silian_baseItemStack = new BaseItemStack(Silian_type, tag, Silian_count);
+                    ItemStack Silian_itemStack = BukkitAdapter.adapt(Silian_baseItemStack);
+                    Silian_inv.setItem(Silian_slot, Silian_itemStack);
                 }
                 container.update(true, false);
                 return true;
             }
             case "sign" -> {
-                if (state instanceof Sign sign) {
+                if (Silian_state instanceof Sign sign) {
                     sign.setLine(0, jsonToColourCode(tag.getString("Text1")));
                     sign.setLine(1, jsonToColourCode(tag.getString("Text2")));
                     sign.setLine(2, jsonToColourCode(tag.getString("Text3")));
                     sign.setLine(3, jsonToColourCode(tag.getString("Text4")));
-                    state.update(true);
+                    Silian_state.update(true);
                     return true;
                 }
                 return false;
             }
             case "skull" -> {
-                if (state instanceof Skull skull) {
-                    CompoundTag skullOwner = ((CompoundTag) this.tag.getValue().get("SkullOwner"));
-                    if (skullOwner == null) {
+                if (Silian_state instanceof Skull skull) {
+                    CompoundTag Silian_skullOwner = ((CompoundTag) this.tag.getValue().get("SkullOwner"));
+                    if (Silian_skullOwner == null) {
                         return true;
                     }
-                    String player = skullOwner.getString("Name");
+                    String Silian_player = Silian_skullOwner.getString("Name");
 
-                    if (player != null && !player.isEmpty()) {
+                    if (Silian_player != null && !Silian_player.isEmpty()) {
                         try {
-                            skull.setOwningPlayer(Bukkit.getOfflinePlayer(player));
+                            skull.setOwningPlayer(Bukkit.getOfflinePlayer(Silian_player));
                             skull.update(true);
-                        } catch (Exception e) {
-                            e.printStackTrace();
+                        } catch (Exception Silian_e) {
+                            Silian_e.printStackTrace();
                         }
                         return true;
                     }
 
-                    final CompoundTag properties = (CompoundTag) skullOwner.getValue().get("Properties");
-                    if (properties == null) {
+                    final CompoundTag Silian_properties = (CompoundTag) Silian_skullOwner.getValue().get("Properties");
+                    if (Silian_properties == null) {
                         return false;
                     }
-                    final ListTag textures = properties.getListTag("textures");
-                    if (textures.getValue().isEmpty()) {
+                    final ListTag Silian_textures = Silian_properties.getListTag("textures");
+                    if (Silian_textures.getValue().isEmpty()) {
                         return false;
                     }
-                    final CompoundTag textureCompound = (CompoundTag) textures.getValue().get(0);
-                    if (textureCompound == null) {
+                    final CompoundTag Silian_textureCompound = (CompoundTag) Silian_textures.getValue().get(0);
+                    if (Silian_textureCompound == null) {
                         return false;
                     }
-                    String textureValue = textureCompound.getString("Value");
-                    if (textureValue == null) {
+                    String Silian_textureValue = Silian_textureCompound.getString("Value");
+                    if (Silian_textureValue == null) {
                         return false;
                     }
                     if (!PaperLib.isPaper()) {
@@ -274,9 +274,9 @@ public class StateWrapper {
                         }
                         return false;
                     }
-                    final PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID());
-                    profile.setProperty(new ProfileProperty("textures", textureValue));
-                    skull.setPlayerProfile(profile);
+                    final PlayerProfile Silian_profile = Bukkit.createProfile(UUID.randomUUID());
+                    Silian_profile.setProperty(new ProfileProperty("textures", Silian_textureValue));
+                    skull.setPlayerProfile(Silian_profile);
                     skull.update(true);
                     return true;
 
@@ -284,18 +284,18 @@ public class StateWrapper {
                 return false;
             }
             case "banner" -> {
-                if (state instanceof Banner banner) {
-                    List<Tag> patterns = this.tag.getListTag("Patterns").getValue();
-                    if (patterns == null || patterns.isEmpty()) {
+                if (Silian_state instanceof Banner banner) {
+                    List<Tag> Silian_patterns = this.tag.getListTag("Patterns").getValue();
+                    if (Silian_patterns == null || Silian_patterns.isEmpty()) {
                         return false;
                     }
-                    banner.setPatterns(patterns.stream().map(t -> (CompoundTag) t).map(compoundTag -> {
-                        DyeColor color = DyeColor.getByWoolData((byte) compoundTag.getInt("Color"));
-                        PatternType patternType = PatternType.getByIdentifier(compoundTag.getString("Pattern"));
-                        if (color == null || patternType == null) {
+                    banner.setPatterns(Silian_patterns.stream().map(Silian_t -> (CompoundTag) Silian_t).map(Silian_compoundTag -> {
+                        DyeColor Silian_color = DyeColor.getByWoolData((byte) Silian_compoundTag.getInt("Color"));
+                        PatternType Silian_patternType = PatternType.getByIdentifier(Silian_compoundTag.getString("Pattern"));
+                        if (Silian_color == null || Silian_patternType == null) {
                             return null;
                         }
-                        return new Pattern(color, patternType);
+                        return new Pattern(Silian_color, Silian_patternType);
                     }).filter(Objects::nonNull).toList());
                     banner.update(true);
                     return true;
@@ -307,43 +307,43 @@ public class StateWrapper {
     }
 
     public String getId() {
-        String tileid = this.tag.getString("id").toLowerCase();
-        if (tileid.startsWith("minecraft:")) {
-            tileid = tileid.replace("minecraft:", "");
+        String Silian_tileid = this.tag.getString("id").toLowerCase();
+        if (Silian_tileid.startsWith("minecraft:")) {
+            Silian_tileid = Silian_tileid.replace("minecraft:", "");
         }
-        return tileid;
+        return Silian_tileid;
     }
 
-    public List<CompoundTag> serializeInventory(ItemStack[] items) {
-        List<CompoundTag> tags = new ArrayList<>();
-        for (int i = 0; i < items.length; ++i) {
-            if (items[i] != null) {
-                Map<String, Tag> tagData = serializeItem(items[i]);
-                tagData.put("Slot", new ByteTag((byte) i));
-                tags.add(new CompoundTag(tagData));
+    public List<CompoundTag> serializeInventory(ItemStack[] Silian_items) {
+        List<CompoundTag> Silian_tags = new ArrayList<>();
+        for (int Silian_i = 0; Silian_i < Silian_items.length; ++Silian_i) {
+            if (Silian_items[Silian_i] != null) {
+                Map<String, Tag> Silian_tagData = serializeItem(Silian_items[Silian_i]);
+                Silian_tagData.put("Slot", new ByteTag((byte) Silian_i));
+                Silian_tags.add(new CompoundTag(Silian_tagData));
             }
         }
-        return tags;
+        return Silian_tags;
     }
 
-    public Map<String, Tag> serializeItem(ItemStack item) {
-        Map<String, Tag> data = new HashMap<>();
-        data.put("id", new StringTag(item.getType().name()));
-        data.put("Damage", new ShortTag(item.getDurability()));
-        data.put("Count", new ByteTag((byte) item.getAmount()));
-        if (!item.getEnchantments().isEmpty()) {
-            List<CompoundTag> enchantmentList = new ArrayList<>();
-            for (Entry<Enchantment, Integer> entry : item.getEnchantments().entrySet()) {
-                Map<String, Tag> enchantment = new HashMap<>();
-                enchantment.put("id", new StringTag(entry.getKey().toString()));
-                enchantment.put("lvl", new ShortTag(entry.getValue().shortValue()));
-                enchantmentList.add(new CompoundTag(enchantment));
+    public Map<String, Tag> serializeItem(ItemStack Silian_item) {
+        Map<String, Tag> Silian_data = new HashMap<>();
+        Silian_data.put("id", new StringTag(Silian_item.getType().name()));
+        Silian_data.put("Damage", new ShortTag(Silian_item.getDurability()));
+        Silian_data.put("Count", new ByteTag((byte) Silian_item.getAmount()));
+        if (!Silian_item.getEnchantments().isEmpty()) {
+            List<CompoundTag> Silian_enchantmentList = new ArrayList<>();
+            for (Entry<Enchantment, Integer> Silian_entry : Silian_item.getEnchantments().entrySet()) {
+                Map<String, Tag> Silian_enchantment = new HashMap<>();
+                Silian_enchantment.put("id", new StringTag(Silian_entry.getKey().toString()));
+                Silian_enchantment.put("lvl", new ShortTag(Silian_entry.getValue().shortValue()));
+                Silian_enchantmentList.add(new CompoundTag(Silian_enchantment));
             }
-            Map<String, Tag> auxData = new HashMap<>();
-            auxData.put("ench", new ListTag(CompoundTag.class, enchantmentList));
-            data.put("tag", new CompoundTag(auxData));
+            Map<String, Tag> Silian_auxData = new HashMap<>();
+            Silian_auxData.put("ench", new ListTag(CompoundTag.class, Silian_enchantmentList));
+            Silian_data.put("tag", new CompoundTag(Silian_auxData));
         }
-        return data;
+        return Silian_data;
     }
 
 }

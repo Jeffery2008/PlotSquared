@@ -67,79 +67,79 @@ public class Clear extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            final PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            final PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
-        if (args.length != 0) {
-            sendUsage(player);
+        if (Silian_args.length != 0) {
+            sendUsage(Silian_player);
             return CompletableFuture.completedFuture(false);
         }
-        final Plot plot = check(player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
-        Result eventResult = this.eventDispatcher.callClear(plot).getEventResult();
-        if (eventResult == Result.DENY) {
-            player.sendMessage(
+        final Plot Silian_plot = check(Silian_player.getCurrentPlot(), TranslatableCaption.of("errors.not_in_plot"));
+        Result Silian_eventResult = this.eventDispatcher.callClear(Silian_plot).getEventResult();
+        if (Silian_eventResult == Result.DENY) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("events.event_denied"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("Clear")))
             );
             return CompletableFuture.completedFuture(true);
         }
-        if (plot.getVolume() > Integer.MAX_VALUE) {
-            player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
             return CompletableFuture.completedFuture(true);
         }
-        boolean force = eventResult == Result.FORCE;
+        boolean Silian_force = Silian_eventResult == Result.FORCE;
         checkTrue(
-                force || plot.isOwner(player.getUUID()) || player.hasPermission("plots.admin.command.clear"),
+                Silian_force || Silian_plot.isOwner(Silian_player.getUUID()) || Silian_player.hasPermission("plots.admin.command.clear"),
                 TranslatableCaption.of("permission.no_plot_perms")
         );
-        checkTrue(plot.getRunning() == 0, TranslatableCaption.of("errors.wait_for_timer"));
+        checkTrue(Silian_plot.getRunning() == 0, TranslatableCaption.of("errors.wait_for_timer"));
         checkTrue(
-                force || !Settings.Done.RESTRICT_BUILDING || !DoneFlag.isDone(plot) || player.hasPermission("plots.continue"),
+                Silian_force || !Settings.Done.RESTRICT_BUILDING || !DoneFlag.isDone(Silian_plot) || Silian_player.hasPermission("plots.continue"),
                 TranslatableCaption.of("done.done_already_done")
         );
-        confirm.run(this, () -> {
+        Silian_confirm.run(this, () -> {
             if (Settings.Teleport.ON_CLEAR) {
-                plot.getPlayersInPlot().forEach(playerInPlot -> plot.teleportPlayer(playerInPlot, TeleportCause.COMMAND_CLEAR,
-                        result -> {
+                Silian_plot.getPlayersInPlot().forEach(Silian_playerInPlot -> Silian_plot.teleportPlayer(Silian_playerInPlot, TeleportCause.COMMAND_CLEAR,
+                        Silian_result -> {
                         }
                 ));
             }
-            BackupManager.backup(player, plot, () -> {
-                final long start = System.currentTimeMillis();
-                boolean result = plot.getPlotModificationManager().clear(true, false, player, () -> TaskManager.runTask(() -> {
-                    plot.removeRunning();
+            BackupManager.backup(Silian_player, Silian_plot, () -> {
+                final long Silian_start = System.currentTimeMillis();
+                boolean Silian_result = Silian_plot.getPlotModificationManager().clear(true, false, Silian_player, () -> TaskManager.runTask(() -> {
+                    Silian_plot.removeRunning();
                     // If the state changes, then mark it as no longer done
-                    if (DoneFlag.isDone(plot)) {
+                    if (DoneFlag.isDone(Silian_plot)) {
                         PlotFlag<?, ?> plotFlag =
-                                plot.getFlagContainer().getFlag(DoneFlag.class);
-                        PlotFlagRemoveEvent event = this.eventDispatcher
-                                .callFlagRemove(plotFlag, plot);
-                        if (event.getEventResult() != Result.DENY) {
-                            plot.removeFlag(event.getFlag());
+                                Silian_plot.getFlagContainer().getFlag(DoneFlag.class);
+                        PlotFlagRemoveEvent Silian_event = this.eventDispatcher
+                                .callFlagRemove(plotFlag, Silian_plot);
+                        if (Silian_event.getEventResult() != Result.DENY) {
+                            Silian_plot.removeFlag(Silian_event.getFlag());
                         }
                     }
-                    if (!plot.getFlag(AnalysisFlag.class).isEmpty()) {
+                    if (!Silian_plot.getFlag(AnalysisFlag.class).isEmpty()) {
                         PlotFlag<?, ?> plotFlag =
-                                plot.getFlagContainer().getFlag(AnalysisFlag.class);
-                        PlotFlagRemoveEvent event = this.eventDispatcher
-                                .callFlagRemove(plotFlag, plot);
-                        if (event.getEventResult() != Result.DENY) {
-                            plot.removeFlag(event.getFlag());
+                                Silian_plot.getFlagContainer().getFlag(AnalysisFlag.class);
+                        PlotFlagRemoveEvent Silian_event = this.eventDispatcher
+                                .callFlagRemove(plotFlag, Silian_plot);
+                        if (Silian_event.getEventResult() != Result.DENY) {
+                            Silian_plot.removeFlag(Silian_event.getFlag());
                         }
                     }
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("working.clearing_done"),
                             TagResolver.builder()
-                                    .tag("amount", Tag.inserting(Component.text(System.currentTimeMillis() - start)))
-                                    .tag("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                    .tag("amount", Tag.inserting(Component.text(System.currentTimeMillis() - Silian_start)))
+                                    .tag("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                                     .build()
                     );
                 }));
-                if (!result) {
-                    player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+                if (!Silian_result) {
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
                 } else {
-                    plot.addRunning();
+                    Silian_plot.addRunning();
                 }
             });
         }, null);

@@ -75,7 +75,7 @@ public abstract class PlotWorld {
      *
      * @param area Plot area
      */
-    public void addArea(final @NonNull PlotArea area) {
+    public void addArea(final @NonNull PlotArea Silian_area) {
         throw new UnsupportedOperationException("This world type does not allow adding new areas");
     }
 
@@ -84,7 +84,7 @@ public abstract class PlotWorld {
      *
      * @param area Plot area
      */
-    public void removeArea(final @NonNull PlotArea area) {
+    public void removeArea(final @NonNull PlotArea Silian_area) {
         throw new UnsupportedOperationException("This world type does not allow removing areas");
     }
 
@@ -98,15 +98,15 @@ public abstract class PlotWorld {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final PlotWorld plotWorld = (PlotWorld) o;
-        return world.equals(plotWorld.world);
+        final PlotWorld Silian_plotWorld = (PlotWorld) Silian_o;
+        return world.equals(Silian_plotWorld.world);
     }
 
     @Override

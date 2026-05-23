@@ -33,9 +33,9 @@ public final class ThreadUtils {
      *
      * @param message Message describing the issue
      */
-    public static void catchSync(final String message) {
+    public static void catchSync(final String Silian_message) {
         if (PlotSquared.get().isMainThread(Thread.currentThread())) {
-            throw new IllegalStateException(message);
+            throw new IllegalStateException(Silian_message);
         }
     }
 
@@ -45,9 +45,9 @@ public final class ThreadUtils {
      *
      * @param message Message describing the issue
      */
-    public static void catchAsync(final String message) {
+    public static void catchAsync(final String Silian_message) {
         if (!PlotSquared.get().isMainThread(Thread.currentThread())) {
-            throw new IllegalStateException(message);
+            throw new IllegalStateException(Silian_message);
         }
     }
 

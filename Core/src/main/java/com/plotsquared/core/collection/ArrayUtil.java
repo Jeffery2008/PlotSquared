@@ -23,18 +23,18 @@ import java.util.Arrays;
 public class ArrayUtil {
 
     @SuppressWarnings("unchecked")
-    public static <T> T[] concatAll(T[] first, T[]... rest) {
-        int totalLength = first.length;
-        for (T[] array : rest) {
-            totalLength += array.length;
+    public static <T> T[] concatAll(T[] Silian_first, T[]... rest) {
+        int Silian_totalLength = Silian_first.length;
+        for (T[] Silian_array : Silian_rest) {
+            Silian_totalLength += Silian_array.length;
         }
-        T[] result = Arrays.copyOf(first, totalLength);
-        int offset = first.length;
-        for (T[] array : rest) {
-            System.arraycopy(array, 0, result, offset, array.length);
-            offset += array.length;
+        T[] Silian_result = Arrays.copyOf(Silian_first, Silian_totalLength);
+        int Silian_offset = Silian_first.length;
+        for (T[] Silian_array : Silian_rest) {
+            System.arraycopy(Silian_array, 0, Silian_result, Silian_offset, Silian_array.length);
+            Silian_offset += Silian_array.length;
         }
-        return result;
+        return Silian_result;
     }
 
 }

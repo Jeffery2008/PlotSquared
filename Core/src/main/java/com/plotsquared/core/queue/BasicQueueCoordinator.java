@@ -74,7 +74,7 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public abstract BlockState getBlock(int x, int y, int z);
+    public abstract BlockState getBlock(int Silian_x, int Silian_y, int Silian_z);
 
     @Override
     public final @NonNull World getWorld() {
@@ -87,53 +87,53 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public final void setModified(long modified) {
+    public final void setModified(long Silian_modified) {
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull Pattern pattern) {
-        return setBlock(x, y, z, PatternUtil.apply(pattern, x, y, z));
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull Pattern Silian_pattern) {
+        return setBlock(Silian_x, Silian_y, Silian_z, PatternUtil.apply(Silian_pattern, Silian_x, Silian_y, Silian_z));
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BaseBlock id) {
-        if ((y > world.getMaxY()) || (y < world.getMinY())) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BaseBlock Silian_id) {
+        if ((Silian_y > world.getMaxY()) || (Silian_y < world.getMinY())) {
             return false;
         }
-        LocalChunk chunk = getChunk(x >> 4, z >> 4);
-        chunk.setBlock(x & 15, y, z & 15, id);
+        LocalChunk Silian_chunk = getChunk(Silian_x >> 4, Silian_z >> 4);
+        Silian_chunk.setBlock(Silian_x & 15, Silian_y, Silian_z & 15, Silian_id);
         return true;
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BlockState id) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BlockState Silian_id) {
         // Trying to mix BlockState and BaseBlock leads to all kinds of issues.
         // Since BaseBlock has more features than BlockState, simply convert
         // all BlockStates to BaseBlocks
-        return setBlock(x, y, z, id.toBaseBlock());
+        return setBlock(Silian_x, Silian_y, Silian_z, Silian_id.toBaseBlock());
     }
 
     @SuppressWarnings("removal")
     @Override
-    public boolean setBiome(int x, int z, @NonNull BiomeType biomeType) {
+    public boolean setBiome(int Silian_x, int Silian_z, @NonNull BiomeType Silian_biomeType) {
         if (disableBiomes) {
             return false;
         }
-        LocalChunk chunk = getChunk(x >> 4, z >> 4);
-        for (int y = world.getMinY(); y <= world.getMaxY(); y++) {
-            chunk.setBiome(x & 15, y, z & 15, biomeType);
+        LocalChunk Silian_chunk = getChunk(Silian_x >> 4, Silian_z >> 4);
+        for (int Silian_y = world.getMinY(); Silian_y <= world.getMaxY(); Silian_y++) {
+            Silian_chunk.setBiome(Silian_x & 15, Silian_y, Silian_z & 15, Silian_biomeType);
         }
         settingBiomes = true;
         return true;
     }
 
     @Override
-    public final boolean setBiome(int x, int y, int z, @NonNull BiomeType biomeType) {
+    public final boolean setBiome(int Silian_x, int Silian_y, int Silian_z, @NonNull BiomeType Silian_biomeType) {
         if (disableBiomes) {
             return false;
         }
-        LocalChunk chunk = getChunk(x >> 4, z >> 4);
-        chunk.setBiome(x & 15, y, z & 15, biomeType);
+        LocalChunk Silian_chunk = getChunk(Silian_x >> 4, Silian_z >> 4);
+        Silian_chunk.setBiome(Silian_x & 15, Silian_y, Silian_z & 15, Silian_biomeType);
         settingBiomes = true;
         return true;
     }
@@ -150,9 +150,9 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public boolean setTile(int x, int y, int z, @NonNull CompoundTag tag) {
-        LocalChunk chunk = getChunk(x >> 4, z >> 4);
-        chunk.setTile(x, y, z, tag);
+    public boolean setTile(int Silian_x, int Silian_y, int Silian_z, @NonNull CompoundTag Silian_tag) {
+        LocalChunk Silian_chunk = getChunk(Silian_x >> 4, Silian_z >> 4);
+        Silian_chunk.setTile(Silian_x, Silian_y, Silian_z, Silian_tag);
         settingTiles = true;
         return true;
     }
@@ -163,13 +163,13 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public boolean setEntity(@NonNull Entity entity) {
-        if (entity.getState() == null || entity.getState().getType() == EntityTypes.PLAYER) {
+    public boolean setEntity(@NonNull Entity Silian_entity) {
+        if (Silian_entity.getState() == null || Silian_entity.getState().getType() == EntityTypes.PLAYER) {
             return false;
         }
-        Location location = entity.getLocation();
-        LocalChunk chunk = getChunk(location.getBlockX() >> 4, location.getBlockZ() >> 4);
-        chunk.setEntity(location, entity.getState());
+        Location Silian_location = Silian_entity.getLocation();
+        LocalChunk Silian_chunk = getChunk(Silian_location.getBlockX() >> 4, Silian_location.getBlockZ() >> 4);
+        Silian_chunk.setEntity(Silian_location, Silian_entity.getState());
         return true;
     }
 
@@ -179,8 +179,8 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void addReadChunk(@NonNull BlockVector2 chunk) {
-        this.readRegion.add(chunk);
+    public void addReadChunk(@NonNull BlockVector2 Silian_chunk) {
+        this.readRegion.add(Silian_chunk);
     }
 
     @Override
@@ -199,25 +199,25 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void regenChunk(int x, int z) {
+    public void regenChunk(int Silian_x, int Silian_z) {
         regen = true;
         // There will never only be one nullified coordinate pair
         if (regenStart == null) {
-            regenStart = new int[]{x, z};
-            regenEnd = new int[]{x, z};
+            regenStart = new int[]{Silian_x, Silian_z};
+            regenEnd = new int[]{Silian_x, Silian_z};
             return;
         }
-        if (x < regenStart[0]) {
-            regenStart[0] = x;
+        if (Silian_x < regenStart[0]) {
+            regenStart[0] = Silian_x;
         }
-        if (z < regenStart[1]) {
-            regenStart[1] = z;
+        if (Silian_z < regenStart[1]) {
+            regenStart[1] = Silian_z;
         }
-        if (x > regenEnd[0]) {
-            regenEnd[0] = x;
+        if (Silian_x > regenEnd[0]) {
+            regenEnd[0] = Silian_x;
         }
-        if (z > regenEnd[1]) {
-            regenEnd[1] = z;
+        if (Silian_z > regenEnd[1]) {
+            regenEnd[1] = Silian_z;
         }
     }
 
@@ -272,8 +272,8 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
      *
      * @param chunk add a LocalChunk to be written to by the queue
      */
-    public final void setChunk(@NonNull LocalChunk chunk) {
-        this.blockChunks.put(BlockVector2.at(chunk.getX(), chunk.getZ()), chunk);
+    public final void setChunk(@NonNull LocalChunk Silian_chunk) {
+        this.blockChunks.put(BlockVector2.at(Silian_chunk.getX(), Silian_chunk.getZ()), Silian_chunk);
     }
 
     @Override
@@ -295,8 +295,8 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public final void addProgressSubscriber(@NonNull ProgressSubscriber progressSubscriber) {
-        this.progressSubscribers.add(progressSubscriber);
+    public final void addProgressSubscriber(@NonNull ProgressSubscriber Silian_progressSubscriber) {
+        this.progressSubscribers.add(Silian_progressSubscriber);
     }
 
     @Override
@@ -309,8 +309,8 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public final void setLightingMode(@Nullable LightingMode mode) {
-        this.lightingMode = mode;
+    public final void setLightingMode(@Nullable LightingMode Silian_mode) {
+        this.lightingMode = Silian_mode;
     }
 
     @Override
@@ -336,33 +336,33 @@ public abstract class BasicQueueCoordinator extends QueueCoordinator {
     // Don't ask about the @NonNull placement. That's how it needs to be else it errors.
     @Override
     public void setBiomeCuboid(
-            final com.plotsquared.core.location.@NonNull Location pos1,
-            final com.plotsquared.core.location.@NonNull Location pos2,
-            @NonNull final BiomeType biome
+            final com.plotsquared.core.location.@NonNull Location Silian_pos1,
+            final com.plotsquared.core.location.@NonNull Location Silian_pos2,
+            @NonNull final BiomeType Silian_biome
     ) {
         if (disableBiomes) {
             return;
         }
-        super.setBiomeCuboid(pos1, pos2, biome);
+        super.setBiomeCuboid(Silian_pos1, Silian_pos2, Silian_biome);
     }
 
     /**
      * Get the {@link LocalChunk} from the queue at the given chunk coordinates. Returns a new instance if one doesn't exist
      */
     @NonNull
-    private LocalChunk getChunk(final int chunkX, final int chunkZ) {
-        if (chunkX != lastX || chunkZ != lastZ) {
-            lastX = chunkX;
-            lastZ = chunkZ;
-            BlockVector2 pair = BlockVector2.at(chunkX, chunkZ);
-            lastWrappedChunk = this.blockChunks.get(pair);
+    private LocalChunk getChunk(final int Silian_chunkX, final int Silian_chunkZ) {
+        if (Silian_chunkX != lastX || Silian_chunkZ != lastZ) {
+            lastX = Silian_chunkX;
+            lastZ = Silian_chunkZ;
+            BlockVector2 Silian_pair = BlockVector2.at(Silian_chunkX, Silian_chunkZ);
+            lastWrappedChunk = this.blockChunks.get(Silian_pair);
             if (lastWrappedChunk == null) {
-                lastWrappedChunk = new LocalChunk(this, chunkX, chunkZ);
-                LocalChunk previous = this.blockChunks.put(pair, lastWrappedChunk);
-                if (previous == null) {
+                lastWrappedChunk = new LocalChunk(this, Silian_chunkX, Silian_chunkZ);
+                LocalChunk Silian_previous = this.blockChunks.put(Silian_pair, lastWrappedChunk);
+                if (Silian_previous == null) {
                     return lastWrappedChunk;
                 }
-                lastWrappedChunk = previous;
+                lastWrappedChunk = Silian_previous;
             }
         }
         return lastWrappedChunk;

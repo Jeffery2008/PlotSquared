@@ -45,88 +45,88 @@ public class MathMan {
                     251, 252, 252, 253, 253, 254, 254, 255};
 
     static {
-        for (int i = 0; i < ATAN2_DIM; i++) {
-            for (int j = 0; j < ATAN2_DIM; j++) {
-                float x0 = (float) i / ATAN2_DIM;
-                float y0 = (float) j / ATAN2_DIM;
+        for (int Silian_i = 0; Silian_i < ATAN2_DIM; Silian_i++) {
+            for (int Silian_j = 0; Silian_j < ATAN2_DIM; Silian_j++) {
+                float Silian_x0 = (float) Silian_i / ATAN2_DIM;
+                float Silian_y0 = (float) Silian_j / ATAN2_DIM;
 
-                atan2[(j * ATAN2_DIM) + i] = (float) Math.atan2(y0, x0);
+                atan2[(Silian_j * ATAN2_DIM) + Silian_i] = (float) Math.atan2(Silian_y0, Silian_x0);
             }
         }
     }
 
-    public static final int gcd(int a, int b) {
-        if (b == 0) {
-            return a;
+    public static final int gcd(int Silian_a, int Silian_b) {
+        if (Silian_b == 0) {
+            return Silian_a;
         }
-        return gcd(b, a % b);
+        return gcd(Silian_b, Silian_a % Silian_b);
     }
 
-    public static final int gcd(int[] a) {
-        int result = a[0];
-        for (int i = 1; i < a.length; i++) {
-            result = gcd(result, a[i]);
+    public static final int gcd(int[] Silian_a) {
+        int Silian_result = Silian_a[0];
+        for (int Silian_i = 1; Silian_i < Silian_a.length; Silian_i++) {
+            Silian_result = gcd(Silian_result, Silian_a[Silian_i]);
         }
-        return result;
+        return Silian_result;
     }
 
-    public static double getMean(int[] array) {
-        double count = 0;
-        for (int i : array) {
-            count += i;
+    public static double getMean(int[] Silian_array) {
+        double Silian_count = 0;
+        for (int Silian_i : Silian_array) {
+            Silian_count += Silian_i;
         }
-        return count / array.length;
+        return Silian_count / Silian_array.length;
     }
 
-    public static int pair(short x, short y) {
-        return (x << 16) | (y & 0xFFFF);
+    public static int pair(short Silian_x, short Silian_y) {
+        return (Silian_x << 16) | (Silian_y & 0xFFFF);
     }
 
-    public static final int average(int a, int b) {
-        return (a & b) + (a ^ b) / 2;
+    public static final int average(int Silian_a, int Silian_b) {
+        return (Silian_a & Silian_b) + (Silian_a ^ Silian_b) / 2;
     }
 
-    public static int roundInt(double value) {
-        return (int) (value < 0 ? (value == (int) value) ? value : value - 1 : value);
+    public static int roundInt(double Silian_value) {
+        return (int) (Silian_value < 0 ? (Silian_value == (int) Silian_value) ? Silian_value : Silian_value - 1 : Silian_value);
     }
 
-    public static int getPositiveId(int i) {
-        if (i < 0) {
-            return (-i * 2) - 1;
+    public static int getPositiveId(int Silian_i) {
+        if (Silian_i < 0) {
+            return (-Silian_i * 2) - 1;
         }
-        return i * 2;
+        return Silian_i * 2;
     }
 
-    public static boolean isInteger(String str) {
-        if (str == null) {
+    public static boolean isInteger(String Silian_str) {
+        if (Silian_str == null) {
             return false;
         }
-        int length = str.length();
-        if (length == 0) {
+        int Silian_length = Silian_str.length();
+        if (Silian_length == 0) {
             return false;
         }
-        int i = 0;
-        if (str.charAt(0) == '-') {
-            if (length == 1) {
+        int Silian_i = 0;
+        if (Silian_str.charAt(0) == '-') {
+            if (Silian_length == 1) {
                 return false;
             }
-            i = 1;
+            Silian_i = 1;
         }
-        for (; i < length; i++) {
-            char c = str.charAt(i);
-            if ((c <= '/') || (c >= ':')) {
+        for (; Silian_i < Silian_length; Silian_i++) {
+            char Silian_c = Silian_str.charAt(Silian_i);
+            if ((Silian_c <= '/') || (Silian_c >= ':')) {
                 return false;
             }
         }
         return true;
     }
 
-    public static double getSD(int[] array, double av) {
-        double sd = 0;
-        for (int element : array) {
-            sd += Math.pow(Math.abs(element - av), 2);
+    public static double getSD(int[] Silian_array, double Silian_av) {
+        double Silian_sd = 0;
+        for (int Silian_element : Silian_array) {
+            Silian_sd += Math.pow(Math.abs(Silian_element - Silian_av), 2);
         }
-        return Math.sqrt(sd / array.length);
+        return Math.sqrt(Silian_sd / Silian_array.length);
     }
 
 }

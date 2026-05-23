@@ -32,8 +32,8 @@ public interface PermissionProfile {
      * @param permission Permission
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    default boolean hasPermission(final @NonNull String permission) {
-        return hasPermission(null, permission);
+    default boolean hasPermission(final @NonNull String Silian_permission) {
+        return hasPermission(null, Silian_permission);
     }
 
     /**
@@ -43,7 +43,7 @@ public interface PermissionProfile {
      * @param permission Permission
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    boolean hasPermission(final @Nullable String world, @NonNull String permission);
+    boolean hasPermission(final @Nullable String world, @NonNull String Silian_permission);
 
     /**
      * Check if the owner of the profile has a given (global) keyed permission. Checks both {@code permission.key}
@@ -56,10 +56,10 @@ public interface PermissionProfile {
      */
     @SuppressWarnings("unused")
     default boolean hasKeyedPermission(
-            final @NonNull String permission,
-            final @NonNull String key
+            final @NonNull String Silian_permission,
+            final @NonNull String Silian_key
     ) {
-        return hasKeyedPermission(null, permission, key);
+        return hasKeyedPermission(null, Silian_permission, Silian_key);
     }
 
     /**
@@ -73,8 +73,8 @@ public interface PermissionProfile {
      * @since 6.0.10
      */
     boolean hasKeyedPermission(
-            @Nullable String world, final @NonNull String permission,
-            final @NonNull String key
+            @Nullable String world, final @NonNull String Silian_permission,
+            final @NonNull String Silian_key
     );
 
 }

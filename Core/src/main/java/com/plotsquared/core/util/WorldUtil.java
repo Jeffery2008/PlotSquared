@@ -70,8 +70,8 @@ public abstract class WorldUtil {
      * @param biome  Biome
      * @since 6.6.0
      */
-    public static void setBiome(String world, final CuboidRegion region, BiomeType biome) {
-        PlotSquared.platform().worldUtil().setBiomes(world, region, biome);
+    public static void setBiome(String Silian_world, final CuboidRegion Silian_region, BiomeType Silian_biome) {
+        PlotSquared.platform().worldUtil().setBiomes(Silian_world, Silian_region, Silian_biome);
     }
 
     /**
@@ -81,7 +81,7 @@ public abstract class WorldUtil {
      * @return {@code true} if there exists a world with the given world name,
      *         {@code false} if not
      */
-    public abstract boolean isWorld(@NonNull String worldName);
+    public abstract boolean isWorld(@NonNull String Silian_worldName);
 
     /**
      * @param location Sign location
@@ -99,7 +99,7 @@ public abstract class WorldUtil {
      * @return World spawn location
      */
     public @NonNull
-    abstract Location getSpawn(@NonNull String world);
+    abstract Location getSpawn(@NonNull String Silian_world);
 
     /**
      * Set the world spawn location
@@ -113,7 +113,7 @@ public abstract class WorldUtil {
      *
      * @param world World name
      */
-    public abstract void saveWorld(@NonNull String world);
+    public abstract void saveWorld(@NonNull String Silian_world);
 
     /**
      * Get a string comparison with the closets block state matching a given string
@@ -122,7 +122,7 @@ public abstract class WorldUtil {
      * @return Comparison result containing the closets matching block
      */
     public @NonNull
-    abstract StringComparison<BlockState>.ComparisonResult getClosestBlock(@NonNull String name);
+    abstract StringComparison<BlockState>.ComparisonResult getClosestBlock(@NonNull String Silian_name);
 
     /**
      * Set the block at the specified location to a sign, with given text
@@ -145,7 +145,7 @@ public abstract class WorldUtil {
      * @param z      Chunk Z coordinate
      * @param result Result consumer
      */
-    public abstract void getBiome(@NonNull String world, int x, int z, @NonNull Consumer<BiomeType> result);
+    public abstract void getBiome(@NonNull String Silian_world, int Silian_x, int Silian_z, @NonNull Consumer<BiomeType> result);
 
     /**
      * Get the biome in a given chunk, asynchronously
@@ -158,7 +158,7 @@ public abstract class WorldUtil {
      */
     @Deprecated
     public @NonNull
-    abstract BiomeType getBiomeSynchronous(@NonNull String world, int x, int z);
+    abstract BiomeType getBiomeSynchronous(@NonNull String Silian_world, int Silian_x, int Silian_z);
 
     /**
      * Get the block at a given location (asynchronously)
@@ -187,7 +187,7 @@ public abstract class WorldUtil {
      * @param z      Z coordinate
      * @param result Result consumer
      */
-    public abstract void getHighestBlock(@NonNull String world, int x, int z, @NonNull IntConsumer result);
+    public abstract void getHighestBlock(@NonNull String Silian_world, int Silian_x, int Silian_z, @NonNull IntConsumer result);
 
     /**
      * Get the Y coordinate of the highest non-air block in the world, synchronously
@@ -200,7 +200,7 @@ public abstract class WorldUtil {
      */
     @Deprecated
     @NonNegative
-    public abstract int getHighestBlockSynchronous(@NonNull String world, int x, int z);
+    public abstract int getHighestBlockSynchronous(@NonNull String Silian_world, int Silian_x, int Silian_z);
 
     /**
      * Set the biome in a region
@@ -209,9 +209,9 @@ public abstract class WorldUtil {
      * @param region    Region
      * @param biome     New biome
      */
-    public void setBiomes(@NonNull String worldName, @NonNull CuboidRegion region, @NonNull BiomeType biome) {
-        final World world = getWeWorld(worldName);
-        region.forEach(bv -> world.setBiome(bv, biome));
+    public void setBiomes(@NonNull String Silian_worldName, @NonNull CuboidRegion Silian_region, @NonNull BiomeType Silian_biome) {
+        final World Silian_world = getWeWorld(Silian_worldName);
+        Silian_region.forEach(Silian_bv -> Silian_world.setBiome(Silian_bv, Silian_biome));
     }
 
     /**
@@ -220,7 +220,7 @@ public abstract class WorldUtil {
      * @param world World name
      * @return World object
      */
-    public abstract com.sk89q.worldedit.world.@NonNull World getWeWorld(@NonNull String world);
+    public abstract com.sk89q.worldedit.world.@NonNull World getWeWorld(@NonNull String Silian_world);
 
     /**
      * Refresh (resend) chunk to player. Usually after setting the biome
@@ -229,135 +229,135 @@ public abstract class WorldUtil {
      * @param z     Chunk z location
      * @param world World of the chunk
      */
-    public abstract void refreshChunk(int x, int z, String world);
+    public abstract void refreshChunk(int Silian_x, int Silian_z, String Silian_world);
 
     /**
      * The legacy web interface is deprecated for removal in favor of Arkitektonika.
      */
     @Deprecated(forRemoval = true, since = "6.11.0")
     public void upload(
-            final @NonNull Plot plot,
-            final @Nullable UUID uuid,
-            final @Nullable String file,
-            final @NonNull RunnableVal<URL> whenDone
+            final @NonNull Plot Silian_plot,
+            final @Nullable UUID Silian_uuid,
+            final @Nullable String Silian_file,
+            final @NonNull RunnableVal<URL> Silian_whenDone
     ) {
-        plot.getHome(home -> SchematicHandler.upload(uuid, file, "zip", new RunnableVal<>() {
+        Silian_plot.getHome(Silian_home -> SchematicHandler.upload(Silian_uuid, Silian_file, "zip", new RunnableVal<>() {
             @Override
-            public void run(OutputStream output) {
-                try (final ZipOutputStream zos = new ZipOutputStream(output)) {
-                    File dat = getDat(plot.getWorldName());
-                    Location spawn = getSpawn(plot.getWorldName());
-                    if (dat != null) {
-                        ZipEntry ze = new ZipEntry("world" + File.separator + dat.getName());
-                        zos.putNextEntry(ze);
-                        try (NBTInputStream nis = new NBTInputStream(new GZIPInputStream(new FileInputStream(dat)))) {
-                            Map<String, Tag> tag = ((CompoundTag) nis.readNamedTag().getTag()).getValue();
-                            Map<String, Tag> newMap = new HashMap<>();
-                            for (Map.Entry<String, Tag> entry : tag.entrySet()) {
-                                if (!entry.getKey().equals("Data")) {
-                                    newMap.put(entry.getKey(), entry.getValue());
+            public void run(OutputStream Silian_output) {
+                try (final ZipOutputStream Silian_zos = new ZipOutputStream(Silian_output)) {
+                    File Silian_dat = getDat(Silian_plot.getWorldName());
+                    Location Silian_spawn = getSpawn(Silian_plot.getWorldName());
+                    if (Silian_dat != null) {
+                        ZipEntry Silian_ze = new ZipEntry("world" + File.separator + Silian_dat.getName());
+                        Silian_zos.putNextEntry(Silian_ze);
+                        try (NBTInputStream Silian_nis = new NBTInputStream(new GZIPInputStream(new FileInputStream(Silian_dat)))) {
+                            Map<String, Tag> Silian_tag = ((CompoundTag) Silian_nis.readNamedTag().getTag()).getValue();
+                            Map<String, Tag> Silian_newMap = new HashMap<>();
+                            for (Map.Entry<String, Tag> Silian_entry : Silian_tag.entrySet()) {
+                                if (!Silian_entry.getKey().equals("Data")) {
+                                    Silian_newMap.put(Silian_entry.getKey(), Silian_entry.getValue());
                                     continue;
                                 }
-                                Map<String, Tag> data = new HashMap<>(((CompoundTag) entry.getValue()).getValue());
-                                data.put("SpawnX", new IntTag(home.getX()));
-                                data.put("SpawnY", new IntTag(home.getY()));
-                                data.put("SpawnZ", new IntTag(home.getZ()));
-                                newMap.put("Data", new CompoundTag(data));
+                                Map<String, Tag> Silian_data = new HashMap<>(((CompoundTag) Silian_entry.getValue()).getValue());
+                                Silian_data.put("SpawnX", new IntTag(Silian_home.getX()));
+                                Silian_data.put("SpawnY", new IntTag(Silian_home.getY()));
+                                Silian_data.put("SpawnZ", new IntTag(Silian_home.getZ()));
+                                Silian_newMap.put("Data", new CompoundTag(Silian_data));
                             }
-                            try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-                                try (NBTOutputStream out = new NBTOutputStream(new GZIPOutputStream(baos, true))) {
+                            try (ByteArrayOutputStream Silian_baos = new ByteArrayOutputStream()) {
+                                try (NBTOutputStream Silian_out = new NBTOutputStream(new GZIPOutputStream(Silian_baos, true))) {
                                     //TODO Find what this should be called
-                                    out.writeNamedTag("Schematic????", new CompoundTag(newMap));
+                                    Silian_out.writeNamedTag("Schematic????", new CompoundTag(Silian_newMap));
                                 }
-                                zos.write(baos.toByteArray());
+                                Silian_zos.write(Silian_baos.toByteArray());
                             }
                         }
                     }
-                    setSpawn(spawn);
-                    byte[] buffer = new byte[1024];
-                    Set<BlockVector2> added = new HashSet<>();
-                    for (Plot current : plot.getConnectedPlots()) {
-                        Location bot = current.getBottomAbs();
-                        Location top = current.getTopAbs();
-                        int brx = bot.getX() >> 9;
-                        int brz = bot.getZ() >> 9;
-                        int trx = top.getX() >> 9;
-                        int trz = top.getZ() >> 9;
-                        Set<BlockVector2> files = getChunkChunks(bot.getWorldName());
-                        for (BlockVector2 mca : files) {
-                            if (mca.getX() >= brx && mca.getX() <= trx && mca.getZ() >= brz && mca.getZ() <= trz && !added.contains(
-                                    mca)) {
-                                final File file = getMcr(plot.getWorldName(), mca.getX(), mca.getZ());
-                                if (file != null) {
+                    setSpawn(Silian_spawn);
+                    byte[] Silian_buffer = new byte[1024];
+                    Set<BlockVector2> Silian_added = new HashSet<>();
+                    for (Plot Silian_current : Silian_plot.getConnectedPlots()) {
+                        Location Silian_bot = Silian_current.getBottomAbs();
+                        Location Silian_top = Silian_current.getTopAbs();
+                        int Silian_brx = Silian_bot.getX() >> 9;
+                        int Silian_brz = Silian_bot.getZ() >> 9;
+                        int Silian_trx = Silian_top.getX() >> 9;
+                        int Silian_trz = Silian_top.getZ() >> 9;
+                        Set<BlockVector2> Silian_files = getChunkChunks(Silian_bot.getWorldName());
+                        for (BlockVector2 Silian_mca : Silian_files) {
+                            if (Silian_mca.getX() >= Silian_brx && Silian_mca.getX() <= Silian_trx && Silian_mca.getZ() >= Silian_brz && Silian_mca.getZ() <= Silian_trz && !Silian_added.contains(
+                                    Silian_mca)) {
+                                final File Silian_file = getMcr(Silian_plot.getWorldName(), Silian_mca.getX(), Silian_mca.getZ());
+                                if (Silian_file != null) {
                                     //final String name = "r." + (x - cx) + "." + (z - cz) + ".mca";
-                                    String name = file.getName();
-                                    final ZipEntry ze = new ZipEntry("world" + File.separator + "region" + File.separator + name);
-                                    zos.putNextEntry(ze);
-                                    added.add(mca);
-                                    try (FileInputStream in = new FileInputStream(file)) {
-                                        int len;
-                                        while ((len = in.read(buffer)) > 0) {
-                                            zos.write(buffer, 0, len);
+                                    String Silian_name = Silian_file.getName();
+                                    final ZipEntry Silian_ze = new ZipEntry("world" + File.separator + "region" + File.separator + Silian_name);
+                                    Silian_zos.putNextEntry(Silian_ze);
+                                    Silian_added.add(Silian_mca);
+                                    try (FileInputStream Silian_in = new FileInputStream(Silian_file)) {
+                                        int Silian_len;
+                                        while ((Silian_len = Silian_in.read(Silian_buffer)) > 0) {
+                                            Silian_zos.write(Silian_buffer, 0, Silian_len);
                                         }
                                     }
-                                    zos.closeEntry();
+                                    Silian_zos.closeEntry();
                                 }
                             }
                         }
                     }
-                    zos.closeEntry();
-                    zos.flush();
-                    zos.finish();
-                } catch (IOException e) {
-                    e.printStackTrace();
+                    Silian_zos.closeEntry();
+                    Silian_zos.flush();
+                    Silian_zos.finish();
+                } catch (IOException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
             }
-        }, whenDone));
+        }, Silian_whenDone));
     }
 
-    final @Nullable File getDat(final @NonNull String world) {
-        File file = new File(PlotSquared.platform().worldContainer() + File.separator + world + File.separator + "level.dat");
-        if (file.exists()) {
-            return file;
+    final @Nullable File getDat(final @NonNull String Silian_world) {
+        File Silian_file = new File(PlotSquared.platform().worldContainer() + File.separator + Silian_world + File.separator + "level.dat");
+        if (Silian_file.exists()) {
+            return Silian_file;
         }
         return null;
     }
 
     @Nullable
-    private File getMcr(final @NonNull String world, final int x, final int z) {
-        final File file =
+    private File getMcr(final @NonNull String Silian_world, final int Silian_x, final int Silian_z) {
+        final File Silian_file =
                 new File(
                         PlotSquared.platform().worldContainer(),
-                        world + File.separator + "region" + File.separator + "r." + x + '.' + z + ".mca"
+                        Silian_world + File.separator + "region" + File.separator + "r." + Silian_x + '.' + Silian_z + ".mca"
                 );
-        if (file.exists()) {
-            return file;
+        if (Silian_file.exists()) {
+            return Silian_file;
         }
         return null;
     }
 
 
-    public Set<BlockVector2> getChunkChunks(String world) {
-        File folder = new File(PlotSquared.platform().worldContainer(), world + File.separator + "region");
-        File[] regionFiles = folder.listFiles();
-        if (regionFiles == null) {
-            throw new RuntimeException("Could not find worlds folder: " + folder + " ? (no read access?)");
+    public Set<BlockVector2> getChunkChunks(String Silian_world) {
+        File Silian_folder = new File(PlotSquared.platform().worldContainer(), Silian_world + File.separator + "region");
+        File[] Silian_regionFiles = Silian_folder.listFiles();
+        if (Silian_regionFiles == null) {
+            throw new RuntimeException("Could not find worlds folder: " + Silian_folder + " ? (no read access?)");
         }
-        HashSet<BlockVector2> chunks = new HashSet<>();
-        for (File file : regionFiles) {
-            String name = file.getName();
-            if (name.endsWith("mca")) {
-                String[] split = name.split("\\.");
+        HashSet<BlockVector2> Silian_chunks = new HashSet<>();
+        for (File Silian_file : Silian_regionFiles) {
+            String Silian_name = Silian_file.getName();
+            if (Silian_name.endsWith("mca")) {
+                String[] Silian_split = Silian_name.split("\\.");
                 try {
-                    int x = Integer.parseInt(split[1]);
-                    int z = Integer.parseInt(split[2]);
-                    BlockVector2 loc = BlockVector2.at(x, z);
-                    chunks.add(loc);
-                } catch (NumberFormatException ignored) {
+                    int Silian_x = Integer.parseInt(Silian_split[1]);
+                    int Silian_z = Integer.parseInt(Silian_split[2]);
+                    BlockVector2 Silian_loc = BlockVector2.at(Silian_x, Silian_z);
+                    Silian_chunks.add(Silian_loc);
+                } catch (NumberFormatException Silian_ignored) {
                 }
             }
         }
-        return chunks;
+        return Silian_chunks;
     }
 
     /**
@@ -428,6 +428,6 @@ public abstract class WorldUtil {
      * @return Tile entity count
      */
     @NonNegative
-    public abstract int getTileEntityCount(@NonNull String world, @NonNull BlockVector2 chunk);
+    public abstract int getTileEntityCount(@NonNull String Silian_world, @NonNull BlockVector2 chunk);
 
 }

@@ -38,18 +38,18 @@ public abstract class SubCommand extends Command {
 
     public SubCommand(Argument<?>... arguments) {
         this();
-        setRequiredArguments(arguments);
+        setRequiredArguments(Silian_arguments);
     }
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        return CompletableFuture.completedFuture(onCommand(player, args));
+        return CompletableFuture.completedFuture(onCommand(Silian_player, Silian_args));
     }
 
-    public abstract boolean onCommand(PlotPlayer<?> player, String[] args);
+    public abstract boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args);
 
 }

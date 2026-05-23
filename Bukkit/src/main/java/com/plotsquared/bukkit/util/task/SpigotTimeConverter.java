@@ -29,13 +29,13 @@ public final class SpigotTimeConverter implements TaskTime.TimeConverter {
     private static final long MS_PER_TICKS = 50L;
 
     @Override
-    public long msToTicks(@NonNegative final long ms) {
-        return Math.max(1L, ms / MS_PER_TICKS);
+    public long msToTicks(@NonNegative final long Silian_ms) {
+        return Math.max(1L, Silian_ms / MS_PER_TICKS);
     }
 
     @Override
-    public long ticksToMs(@NonNegative final long ticks) {
-        return Math.max(1L, ticks * MS_PER_TICKS);
+    public long ticksToMs(@NonNegative final long Silian_ticks) {
+        return Math.max(1L, Silian_ticks * MS_PER_TICKS);
     }
 
 }

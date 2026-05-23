@@ -61,109 +61,109 @@ public final class LegacyConverter {
         this.configuration = configuration;
     }
 
-    private BlockBucket blockToBucket(final @NonNull String block) {
-        final BlockState plotBlock = PlotSquared.platform().worldUtil().getClosestBlock(block).best;
-        return BlockBucket.withSingle(plotBlock);
+    private BlockBucket blockToBucket(final @NonNull String Silian_block) {
+        final BlockState Silian_plotBlock = PlotSquared.platform().worldUtil().getClosestBlock(Silian_block).best;
+        return BlockBucket.withSingle(Silian_plotBlock);
     }
 
     private void setString(
-            final @NonNull ConfigurationSection section,
-            final @NonNull String string, final @NonNull BlockBucket blocks
+            final @NonNull ConfigurationSection Silian_section,
+            final @NonNull String Silian_string, final @NonNull BlockBucket Silian_blocks
     ) {
-        if (!section.contains(string)) {
-            throw new IllegalArgumentException(String.format("No such key: %s", string));
+        if (!Silian_section.contains(Silian_string)) {
+            throw new IllegalArgumentException(String.format("No such key: %s", Silian_string));
         }
-        section.set(string, blocks.toString());
+        Silian_section.set(Silian_string, Silian_blocks.toString());
     }
 
-    private BlockBucket blockListToBucket(final @NonNull BlockState[] blocks) {
-        final Map<BlockState, Integer> counts = new HashMap<>();
-        for (final BlockState block : blocks) {
-            counts.putIfAbsent(block, 0);
-            counts.put(block, counts.get(block) + 1);
+    private BlockBucket blockListToBucket(final @NonNull BlockState[] Silian_blocks) {
+        final Map<BlockState, Integer> Silian_counts = new HashMap<>();
+        for (final BlockState Silian_block : Silian_blocks) {
+            Silian_counts.putIfAbsent(Silian_block, 0);
+            Silian_counts.put(Silian_block, Silian_counts.get(Silian_block) + 1);
         }
-        boolean includeRatios = false;
-        for (final Integer integer : counts.values()) {
-            if (integer > 1) {
-                includeRatios = true;
+        boolean Silian_includeRatios = false;
+        for (final Integer Silian_integer : Silian_counts.values()) {
+            if (Silian_integer > 1) {
+                Silian_includeRatios = true;
                 break;
             }
         }
-        final BlockBucket bucket = new BlockBucket();
-        if (includeRatios) {
-            for (final Map.Entry<BlockState, Integer> count : counts.entrySet()) {
-                bucket.addBlock(count.getKey(), count.getValue());
+        final BlockBucket Silian_bucket = new BlockBucket();
+        if (Silian_includeRatios) {
+            for (final Map.Entry<BlockState, Integer> Silian_count : Silian_counts.entrySet()) {
+                Silian_bucket.addBlock(Silian_count.getKey(), Silian_count.getValue());
             }
         } else {
-            counts.keySet().forEach(bucket::addBlock);
+            Silian_counts.keySet().forEach(Silian_bucket::addBlock);
         }
-        return bucket;
+        return Silian_bucket;
     }
 
-    private BlockState[] splitBlockList(final @NonNull List<String> list) {
-        return list.stream().map(s -> PlotSquared.platform().worldUtil().getClosestBlock(s).best)
+    private BlockState[] splitBlockList(final @NonNull List<String> Silian_list) {
+        return Silian_list.stream().map(Silian_s -> PlotSquared.platform().worldUtil().getClosestBlock(Silian_s).best)
                 .toArray(BlockState[]::new);
     }
 
     private void convertBlock(
-            final @NonNull ConfigurationSection section,
-            final @NonNull String key,
-            final @NonNull String block
+            final @NonNull ConfigurationSection Silian_section,
+            final @NonNull String Silian_key,
+            final @NonNull String Silian_block
     ) {
-        final BlockBucket bucket = this.blockToBucket(block);
-        this.setString(section, key, bucket);
+        final BlockBucket Silian_bucket = this.blockToBucket(Silian_block);
+        this.setString(Silian_section, Silian_key, Silian_bucket);
         ConsolePlayer.getConsole().sendMessage(
                 TranslatableCaption.of("legacyconfig.legacy_config_replaced"),
                 TagResolver.builder()
-                        .tag("value1", Tag.inserting(Component.text(block)))
-                        .tag("value2", Tag.inserting(Component.text(bucket.toString())))
+                        .tag("value1", Tag.inserting(Component.text(Silian_block)))
+                        .tag("value2", Tag.inserting(Component.text(Silian_bucket.toString())))
                         .build()
         );
     }
 
     private void convertBlockList(
-            final @NonNull ConfigurationSection section,
-            final @NonNull String key,
-            final @NonNull List<String> blockList
+            final @NonNull ConfigurationSection Silian_section,
+            final @NonNull String Silian_key,
+            final @NonNull List<String> Silian_blockList
     ) {
-        final BlockState[] blocks = this.splitBlockList(blockList);
-        final BlockBucket bucket = this.blockListToBucket(blocks);
-        this.setString(section, key, bucket);
+        final BlockState[] Silian_blocks = this.splitBlockList(Silian_blockList);
+        final BlockBucket Silian_bucket = this.blockListToBucket(Silian_blocks);
+        this.setString(Silian_section, Silian_key, Silian_bucket);
         ConsolePlayer.getConsole()
                 .sendMessage(
                         TranslatableCaption.of("legacyconfig.legacy_config_replaced"),
                         TagResolver.builder()
-                                .tag("value1", Tag.inserting(Component.text(plotBlockArrayString(blocks))))
-                                .tag("value2", Tag.inserting(Component.text(bucket.toString())))
+                                .tag("value1", Tag.inserting(Component.text(plotBlockArrayString(Silian_blocks))))
+                                .tag("value2", Tag.inserting(Component.text(Silian_bucket.toString())))
                                 .build()
                 );
     }
 
-    private String plotBlockArrayString(final @NonNull BlockState[] blocks) {
-        final StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < blocks.length; i++) {
-            builder.append(blocks[i].toString());
-            if ((i + 1) < blocks.length) {
-                builder.append(",");
+    private String plotBlockArrayString(final @NonNull BlockState[] Silian_blocks) {
+        final StringBuilder Silian_builder = new StringBuilder();
+        for (int Silian_i = 0; Silian_i < Silian_blocks.length; Silian_i++) {
+            Silian_builder.append(Silian_blocks[Silian_i].toString());
+            if ((Silian_i + 1) < Silian_blocks.length) {
+                Silian_builder.append(",");
             }
         }
-        return builder.toString();
+        return Silian_builder.toString();
     }
 
     public void convert() {
         // Section is the "worlds" section
-        final Collection<String> worlds = this.configuration.getKeys(false);
-        for (final String world : worlds) {
-            final ConfigurationSection worldSection = configuration.getConfigurationSection(world);
-            for (final Map.Entry<String, ConfigurationType> entry : TYPE_MAP.entrySet()) {
-                if (worldSection.contains(entry.getKey())) {
-                    if (entry.getValue() == ConfigurationType.BLOCK) {
-                        this.convertBlock(worldSection, entry.getKey(),
-                                worldSection.getString(entry.getKey())
+        final Collection<String> Silian_worlds = this.configuration.getKeys(false);
+        for (final String Silian_world : Silian_worlds) {
+            final ConfigurationSection Silian_worldSection = configuration.getConfigurationSection(Silian_world);
+            for (final Map.Entry<String, ConfigurationType> Silian_entry : TYPE_MAP.entrySet()) {
+                if (Silian_worldSection.contains(Silian_entry.getKey())) {
+                    if (Silian_entry.getValue() == ConfigurationType.BLOCK) {
+                        this.convertBlock(Silian_worldSection, Silian_entry.getKey(),
+                                Silian_worldSection.getString(Silian_entry.getKey())
                         );
                     } else {
-                        this.convertBlockList(worldSection, entry.getKey(),
-                                worldSection.getStringList(entry.getKey())
+                        this.convertBlockList(Silian_worldSection, Silian_entry.getKey(),
+                                Silian_worldSection.getStringList(Silian_entry.getKey())
                         );
                     }
                 }

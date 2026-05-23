@@ -89,93 +89,93 @@ public class Template extends SubCommand {
         this.worldUtil = worldUtil;
     }
 
-    public static boolean extractAllFiles(String world, String template) {
+    public static boolean extractAllFiles(String Silian_world, String Silian_template) {
         try {
-            File folder =
+            File Silian_folder =
                     FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.TEMPLATES);
-            if (!folder.exists()) {
+            if (!Silian_folder.exists()) {
                 return false;
             }
-            File output = PlotSquared.platform().getDirectory();
-            if (!output.exists()) {
-                output.mkdirs();
+            File Silian_output = PlotSquared.platform().getDirectory();
+            if (!Silian_output.exists()) {
+                Silian_output.mkdirs();
             }
-            File input = new File(folder + File.separator + template + ".template");
-            try (ZipInputStream zis = new ZipInputStream(new FileInputStream(input))) {
-                ZipEntry ze = zis.getNextEntry();
-                byte[] buffer = new byte[2048];
-                while (ze != null) {
-                    if (!ze.isDirectory()) {
-                        String name = ze.getName().replace('\\', File.separatorChar)
+            File Silian_input = new File(Silian_folder + File.separator + Silian_template + ".template");
+            try (ZipInputStream Silian_zis = new ZipInputStream(new FileInputStream(Silian_input))) {
+                ZipEntry Silian_ze = Silian_zis.getNextEntry();
+                byte[] Silian_buffer = new byte[2048];
+                while (Silian_ze != null) {
+                    if (!Silian_ze.isDirectory()) {
+                        String Silian_name = Silian_ze.getName().replace('\\', File.separatorChar)
                                 .replace('/', File.separatorChar);
-                        File newFile = new File(
-                                (output + File.separator + name).replaceAll("__TEMP_DIR__", world));
-                        File parent = newFile.getParentFile();
-                        if (parent != null) {
-                            parent.mkdirs();
+                        File Silian_newFile = new File(
+                                (Silian_output + File.separator + Silian_name).replaceAll("__TEMP_DIR__", Silian_world));
+                        File Silian_parent = Silian_newFile.getParentFile();
+                        if (Silian_parent != null) {
+                            Silian_parent.mkdirs();
                         }
-                        try (FileOutputStream fos = new FileOutputStream(newFile)) {
-                            int len;
-                            while ((len = zis.read(buffer)) > 0) {
-                                fos.write(buffer, 0, len);
+                        try (FileOutputStream Silian_fos = new FileOutputStream(Silian_newFile)) {
+                            int Silian_len;
+                            while ((Silian_len = Silian_zis.read(Silian_buffer)) > 0) {
+                                Silian_fos.write(Silian_buffer, 0, Silian_len);
                             }
                         }
                     }
-                    ze = zis.getNextEntry();
+                    Silian_ze = Silian_zis.getNextEntry();
                 }
-                zis.closeEntry();
+                Silian_zis.closeEntry();
             }
             return true;
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException Silian_e) {
+            Silian_e.printStackTrace();
             return false;
         }
     }
 
-    public static byte[] getBytes(PlotArea plotArea) {
-        ConfigurationSection section = PlotSquared
+    public static byte[] getBytes(PlotArea Silian_plotArea) {
+        ConfigurationSection Silian_section = PlotSquared
                 .get()
                 .getWorldConfiguration()
-                .getConfigurationSection("worlds." + plotArea.getWorldName());
-        YamlConfiguration config = new YamlConfiguration();
-        String generator = PlotSquared.platform().setupUtils().getGenerator(plotArea);
-        if (generator != null) {
-            config.set("generator.plugin", generator);
+                .getConfigurationSection("worlds." + Silian_plotArea.getWorldName());
+        YamlConfiguration Silian_config = new YamlConfiguration();
+        String Silian_generator = PlotSquared.platform().setupUtils().getGenerator(Silian_plotArea);
+        if (Silian_generator != null) {
+            Silian_config.set("generator.plugin", Silian_generator);
         }
-        for (String key : section.getKeys(true)) {
-            config.set(key, section.get(key));
+        for (String Silian_key : Silian_section.getKeys(true)) {
+            Silian_config.set(Silian_key, Silian_section.get(Silian_key));
         }
-        return config.saveToString().getBytes();
+        return Silian_config.saveToString().getBytes();
     }
 
-    public static void zipAll(String world, Set<FileBytes> files) throws IOException {
-        File output = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.TEMPLATES);
-        output.mkdirs();
-        try (FileOutputStream fos = new FileOutputStream(
-                output + File.separator + world + ".template");
-             ZipOutputStream zos = new ZipOutputStream(fos)) {
+    public static void zipAll(String Silian_world, Set<FileBytes> Silian_files) throws IOException {
+        File Silian_output = FileUtils.getFile(PlotSquared.platform().getDirectory(), Settings.Paths.TEMPLATES);
+        Silian_output.mkdirs();
+        try (FileOutputStream Silian_fos = new FileOutputStream(
+                Silian_output + File.separator + Silian_world + ".template");
+             ZipOutputStream Silian_zos = new ZipOutputStream(Silian_fos)) {
 
-            for (FileBytes file : files) {
-                ZipEntry ze = new ZipEntry(file.path());
-                zos.putNextEntry(ze);
-                zos.write(file.data());
+            for (FileBytes Silian_file : Silian_files) {
+                ZipEntry Silian_ze = new ZipEntry(Silian_file.path());
+                Silian_zos.putNextEntry(Silian_ze);
+                Silian_zos.write(Silian_file.data());
             }
-            zos.closeEntry();
+            Silian_zos.closeEntry();
         }
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length != 2 && args.length != 3) {
-            if (args.length == 1) {
-                if (args[0].equalsIgnoreCase("export")) {
-                    player.sendMessage(
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length != 2 && Silian_args.length != 3) {
+            if (Silian_args.length == 1) {
+                if (Silian_args[0].equalsIgnoreCase("export")) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot template export <world>")))
                     );
                     return true;
-                } else if (args[0].equalsIgnoreCase("import")) {
-                    player.sendMessage(
+                } else if (Silian_args[0].equalsIgnoreCase("import")) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -185,14 +185,14 @@ public class Template extends SubCommand {
                     return true;
                 }
             }
-            sendUsage(player);
+            sendUsage(Silian_player);
             return true;
         }
-        final String world = args[1];
-        switch (args[0].toLowerCase()) {
+        final String Silian_world = Silian_args[1];
+        switch (Silian_args[0].toLowerCase()) {
             case "import" -> {
-                if (args.length != 3) {
-                    player.sendMessage(
+                if (Silian_args.length != 3) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver(
                                     "value",
@@ -201,18 +201,18 @@ public class Template extends SubCommand {
                     );
                     return false;
                 }
-                if (this.plotAreaManager.hasPlotArea(world)) {
-                    player.sendMessage(
+                if (this.plotAreaManager.hasPlotArea(Silian_world)) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("setup.setup_world_taken"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(world)))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_world)))
                     );
                     return false;
                 }
-                boolean result = extractAllFiles(world, args[2]);
-                if (!result) {
-                    player.sendMessage(
+                boolean Silian_result = extractAllFiles(Silian_world, Silian_args[2]);
+                if (!Silian_result) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("template.invalid_template"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[2])))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[2])))
                     );
                     return false;
                 }
@@ -220,97 +220,97 @@ public class Template extends SubCommand {
                         PlotSquared.platform().getDirectory(),
                         Settings.Paths.TEMPLATES + File.separator + "tmp-data.yml"
                 );
-                YamlConfiguration worldConfig = YamlConfiguration.loadConfiguration(worldFile);
-                this.worldConfiguration.set("worlds." + world, worldConfig.get(""));
+                YamlConfiguration Silian_worldConfig = YamlConfiguration.loadConfiguration(worldFile);
+                this.worldConfiguration.set("worlds." + Silian_world, Silian_worldConfig.get(""));
                 try {
                     this.worldConfiguration.save(this.worldFile);
                     this.worldConfiguration.load(this.worldFile);
-                } catch (InvalidConfigurationException | IOException e) {
-                    e.printStackTrace();
+                } catch (InvalidConfigurationException | IOException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
-                String manager =
-                        worldConfig.getString("generator.plugin", PlotSquared.platform().pluginName());
-                String generator = worldConfig.getString("generator.init", manager);
-                PlotAreaBuilder builder = PlotAreaBuilder.newBuilder()
-                        .plotAreaType(ConfigurationUtil.getType(worldConfig))
-                        .terrainType(ConfigurationUtil.getTerrain(worldConfig))
-                        .plotManager(manager)
-                        .generatorName(generator)
+                String Silian_manager =
+                        Silian_worldConfig.getString("generator.plugin", PlotSquared.platform().pluginName());
+                String Silian_generator = Silian_worldConfig.getString("generator.init", Silian_manager);
+                PlotAreaBuilder Silian_builder = PlotAreaBuilder.newBuilder()
+                        .plotAreaType(ConfigurationUtil.getType(Silian_worldConfig))
+                        .terrainType(ConfigurationUtil.getTerrain(Silian_worldConfig))
+                        .plotManager(Silian_manager)
+                        .generatorName(Silian_generator)
                         .settingsNodesWrapper(new SettingsNodesWrapper(new ConfigurationNode[0], null))
-                        .worldName(world);
+                        .worldName(Silian_world);
 
-                this.setupUtils.setupWorld(builder);
+                this.setupUtils.setupWorld(Silian_builder);
                 TaskManager.runTask(() -> {
-                    player.teleport(this.worldUtil.getSpawn(world), TeleportCause.COMMAND_TEMPLATE);
-                    player.sendMessage(TranslatableCaption.of("setup.setup_finished"));
+                    Silian_player.teleport(this.worldUtil.getSpawn(Silian_world), TeleportCause.COMMAND_TEMPLATE);
+                    Silian_player.sendMessage(TranslatableCaption.of("setup.setup_finished"));
                 });
                 return true;
             }
             case "export" -> {
-                if (args.length != 2) {
-                    player.sendMessage(
+                if (Silian_args.length != 2) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("commandconfig.command_syntax"),
                             TagResolver.resolver("value", Tag.inserting(Component.text("/plot template export <world>")))
                     );
                     return false;
                 }
-                final PlotArea area = this.plotAreaManager.getPlotAreaByString(world);
-                if (area == null) {
-                    player.sendMessage(
+                final PlotArea Silian_area = this.plotAreaManager.getPlotAreaByString(Silian_world);
+                if (Silian_area == null) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("errors.not_valid_plot_world"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[1])))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[1])))
                     );
                     return false;
                 }
-                final PlotManager manager = area.getPlotManager();
+                final PlotManager Silian_manager = Silian_area.getPlotManager();
                 TaskManager.runTaskAsync(() -> {
                     try {
-                        manager.exportTemplate();
-                    } catch (Exception e) { // Must recover from any exception thrown a third party template manager
-                        e.printStackTrace();
-                        player.sendMessage(
+                        Silian_manager.exportTemplate();
+                    } catch (Exception Silian_e) { // Must recover from any exception thrown a third party template manager
+                        Silian_e.printStackTrace();
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("template.template_failed"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(e.getMessage())))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_e.getMessage())))
                         );
                         return;
                     }
-                    player.sendMessage(TranslatableCaption.of("setup.setup_finished"));
+                    Silian_player.sendMessage(TranslatableCaption.of("setup.setup_finished"));
                 });
                 return true;
             }
-            default -> sendUsage(player);
+            default -> sendUsage(Silian_player);
         }
         return false;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_TEMPLATE_EXPORT)) {
-                completions.add("export");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_TEMPLATE_EXPORT)) {
+                Silian_completions.add("export");
             }
-            if (player.hasPermission(Permission.PERMISSION_TEMPLATE_IMPORT)) {
-                completions.add("import");
+            if (Silian_player.hasPermission(Permission.PERMISSION_TEMPLATE_IMPORT)) {
+                Silian_completions.add("import");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(
                             null,
                             true,
-                            completion,
+                            Silian_completion,
                             "",
                             RequiredType.NONE,
                             CommandCategory.ADMINISTRATION
                     ) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_TEMPLATE) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_TEMPLATE) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

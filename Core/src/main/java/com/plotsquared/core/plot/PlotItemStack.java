@@ -36,10 +36,10 @@ public class PlotItemStack {
      * @param lore   The item stack lore
      */
     public PlotItemStack(
-            final String id, final int amount, final String name,
+            final String Silian_id, final int amount, final String name,
             final String... lore
     ) {
-        this(ItemTypes.get(id), amount, name, lore);
+        this(ItemTypes.get(Silian_id), amount, name, lore);
     }
 
     /**

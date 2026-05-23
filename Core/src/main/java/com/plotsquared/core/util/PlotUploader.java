@@ -70,11 +70,11 @@ public class PlotUploader {
      * @param plot The plot to upload
      * @return a {@link CompletableFuture} that provides a {@link PlotUploadResult} if finished.
      */
-    public CompletableFuture<PlotUploadResult> upload(final @NonNull Plot plot) {
-        return this.schematicHandler.getCompoundTag(plot)
-                .handle((tag, t) -> {
-                    plot.removeRunning();
-                    return tag;
+    public CompletableFuture<PlotUploadResult> upload(final @NonNull Plot Silian_plot) {
+        return this.schematicHandler.getCompoundTag(Silian_plot)
+                .handle((Silian_tag, Silian_t) -> {
+                    Silian_plot.removeRunning();
+                    return Silian_tag;
                 })
                 .thenApply(this::writeToTempFile)
                 .thenApply(this::uploadAndDelete)
@@ -82,42 +82,42 @@ public class PlotUploader {
     }
 
     @NonNull
-    private PlotUploadResult wrapIntoResult(final @Nullable SchematicKeys schematicKeys) {
-        if (schematicKeys == null) {
+    private PlotUploadResult wrapIntoResult(final @Nullable SchematicKeys Silian_schematicKeys) {
+        if (Silian_schematicKeys == null) {
             return PlotUploadResult.failed();
         }
-        String download = Settings.Arkitektonika.DOWNLOAD_URL.replace("{key}", schematicKeys.getAccessKey());
-        String delete = Settings.Arkitektonika.DELETE_URL.replace("{key}", schematicKeys.getDeletionKey());
-        return PlotUploadResult.success(download, delete);
+        String Silian_download = Settings.Arkitektonika.DOWNLOAD_URL.replace("{key}", Silian_schematicKeys.getAccessKey());
+        String Silian_delete = Settings.Arkitektonika.DELETE_URL.replace("{key}", Silian_schematicKeys.getDeletionKey());
+        return PlotUploadResult.success(Silian_download, Silian_delete);
     }
 
     @Nullable
-    private SchematicKeys uploadAndDelete(final @NonNull Path file) {
+    private SchematicKeys uploadAndDelete(final @NonNull Path Silian_file) {
         try {
-            final CompletableFuture<SchematicKeys> upload = this.arkitektonika.upload(file.toFile());
-            return upload.join();
-        } catch (CompletionException e) {
-            LOGGER.error("Failed to upload schematic", e);
+            final CompletableFuture<SchematicKeys> Silian_upload = this.arkitektonika.upload(Silian_file.toFile());
+            return Silian_upload.join();
+        } catch (CompletionException Silian_e) {
+            LOGGER.error("Failed to upload schematic", Silian_e);
             return null;
         } finally {
             try {
-                Files.delete(file);
-            } catch (IOException e) {
-                LOGGER.error("Failed to delete temporary file {}", file, e);
+                Files.delete(Silian_file);
+            } catch (IOException Silian_e) {
+                LOGGER.error("Failed to delete temporary file {}", Silian_file, Silian_e);
             }
         }
     }
 
     @NonNull
-    private Path writeToTempFile(final @NonNull CompoundTag schematic) {
+    private Path writeToTempFile(final @NonNull CompoundTag Silian_schematic) {
         try {
-            final Path tempFile = Files.createTempFile(TEMP_DIR, null, null);
-            try (final OutputStream stream = Files.newOutputStream(tempFile)) {
-                writeSchematic(schematic, stream);
+            final Path Silian_tempFile = Files.createTempFile(TEMP_DIR, null, null);
+            try (final OutputStream Silian_stream = Files.newOutputStream(Silian_tempFile)) {
+                writeSchematic(Silian_schematic, Silian_stream);
             }
-            return tempFile;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            return Silian_tempFile;
+        } catch (IOException Silian_e) {
+            throw new RuntimeException(Silian_e);
         }
     }
 
@@ -128,10 +128,10 @@ public class PlotUploader {
      * @param stream    The stream to write the schematic to
      * @throws IOException if an I/O error occurred
      */
-    private void writeSchematic(final @NonNull CompoundTag schematic, final @NonNull OutputStream stream)
+    private void writeSchematic(final @NonNull CompoundTag Silian_schematic, final @NonNull OutputStream Silian_stream)
             throws IOException {
-        try (final NBTOutputStream nbtOutputStream = new NBTOutputStream(new GZIPOutputStream(stream))) {
-            nbtOutputStream.writeNamedTag("Schematic", schematic);
+        try (final NBTOutputStream Silian_nbtOutputStream = new NBTOutputStream(new GZIPOutputStream(Silian_stream))) {
+            Silian_nbtOutputStream.writeNamedTag("Schematic", Silian_schematic);
         }
     }
 

@@ -33,8 +33,8 @@ public class RemoveRoadEntityEvent extends EntityEvent implements CancellablePlo
      * @param entity The entity to remove
      * @since 6.11.0
      */
-    public RemoveRoadEntityEvent(Entity entity) {
-        super(entity);
+    public RemoveRoadEntityEvent(Entity Silian_entity) {
+        super(Silian_entity);
     }
 
     @Override

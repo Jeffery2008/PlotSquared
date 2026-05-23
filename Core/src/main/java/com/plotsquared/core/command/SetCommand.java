@@ -31,45 +31,45 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 public abstract class SetCommand extends SubCommand {
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            if (!player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId()))) {
-                player.sendMessage(
+        if (!Silian_plot.hasOwner()) {
+            if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId()))) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId())))
                         )
                 );
-                player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
+                Silian_player.sendMessage(TranslatableCaption.of("working.plot_not_claimed"));
                 return false;
             }
         }
-        if (!plot.isOwner(player.getUUID())) {
-            if (!player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId()))) {
-                player.sendMessage(
+        if (!Silian_plot.isOwner(Silian_player.getUUID())) {
+            if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId()))) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Component.text(Permission.PERMISSION_ADMIN_COMMAND.format(getFullId())))
                         )
                 );
-                player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+                Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
                 return false;
             }
         }
-        if (args.length == 0) {
-            return set(player, plot, "");
+        if (Silian_args.length == 0) {
+            return set(Silian_player, Silian_plot, "");
         }
-        return set(player, plot, StringMan.join(args, " "));
+        return set(Silian_player, Silian_plot, StringMan.join(Silian_args, " "));
     }
 
-    public abstract boolean set(PlotPlayer<?> player, Plot plot, String value);
+    public abstract boolean set(PlotPlayer<?> Silian_player, Plot Silian_plot, String value);
 
 }

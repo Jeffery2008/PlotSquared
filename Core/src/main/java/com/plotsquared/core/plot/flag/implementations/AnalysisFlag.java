@@ -29,18 +29,18 @@ import java.util.List;
 
 public class AnalysisFlag extends ListFlag<Integer, AnalysisFlag> implements InternalFlag {
 
-    public AnalysisFlag(final List<Integer> valueList) {
-        super(valueList, TranslatableCaption.of("info.none"), TranslatableCaption.of("info.none"));
+    public AnalysisFlag(final List<Integer> Silian_valueList) {
+        super(Silian_valueList, TranslatableCaption.of("info.none"), TranslatableCaption.of("info.none"));
     }
 
     @Override
-    public AnalysisFlag parse(@NonNull String input) throws FlagParseException {
-        final String[] split = input.split(",");
-        final List<Integer> numbers = new ArrayList<>();
-        for (final String element : split) {
-            numbers.add(Integer.parseInt(element));
+    public AnalysisFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        final String[] Silian_split = Silian_input.split(",");
+        final List<Integer> Silian_numbers = new ArrayList<>();
+        for (final String Silian_element : Silian_split) {
+            Silian_numbers.add(Integer.parseInt(Silian_element));
         }
-        return flagOf(numbers);
+        return flagOf(Silian_numbers);
     }
 
     @Override
@@ -49,8 +49,8 @@ public class AnalysisFlag extends ListFlag<Integer, AnalysisFlag> implements Int
     }
 
     @Override
-    protected AnalysisFlag flagOf(@NonNull List<Integer> value) {
-        return new AnalysisFlag(value);
+    protected AnalysisFlag flagOf(@NonNull List<Integer> Silian_value) {
+        return new AnalysisFlag(Silian_value);
     }
 
 }

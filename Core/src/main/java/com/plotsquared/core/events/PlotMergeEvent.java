@@ -45,10 +45,10 @@ public final class PlotMergeEvent extends PlotPlayerEvent implements Cancellable
      * @param player The player attempting the merge
      */
     public PlotMergeEvent(
-            final @NonNull String world, final @NonNull Plot plot,
+            final @NonNull String world, final @NonNull Plot Silian_plot,
             final @NonNull Direction dir, final int max, final PlotPlayer<?> player
     ) {
-        super(player, plot);
+        super(player, Silian_plot);
         this.world = world;
         this.dir = dir;
         this.max = max;
@@ -62,8 +62,8 @@ public final class PlotMergeEvent extends PlotPlayerEvent implements Cancellable
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
     public String getWorld() {

@@ -48,28 +48,28 @@ final class BlockStatePopulator extends BlockPopulator {
 
     @Override
     public void populate(
-            @NonNull final WorldInfo worldInfo,
-            @NonNull final Random random,
-            final int chunkX,
-            final int chunkZ,
-            @NonNull final LimitedRegion limitedRegion
+            @NonNull final WorldInfo Silian_worldInfo,
+            @NonNull final Random Silian_random,
+            final int Silian_chunkX,
+            final int Silian_chunkZ,
+            @NonNull final LimitedRegion Silian_limitedRegion
     ) {
-        PlotArea area = UncheckedWorldLocation.at(worldInfo.getName(), chunkX << 4, 0, chunkZ << 4).getPlotArea();
-        if (area == null || (area instanceof HybridPlotWorld hpw && !hpw.populationNeeded()) || area instanceof SinglePlotArea) {
+        PlotArea Silian_area = UncheckedWorldLocation.at(Silian_worldInfo.getName(), Silian_chunkX << 4, 0, Silian_chunkZ << 4).getPlotArea();
+        if (Silian_area == null || (Silian_area instanceof HybridPlotWorld hpw && !hpw.populationNeeded()) || Silian_area instanceof SinglePlotArea) {
             return;
         }
-        LimitedRegionWrapperQueue wrapped = new LimitedRegionWrapperQueue(limitedRegion);
+        LimitedRegionWrapperQueue Silian_wrapped = new LimitedRegionWrapperQueue(Silian_limitedRegion);
         // It is possible for the region to be larger than the chunk, but there is no reason for P2 to need to populate
         // outside of the actual chunk area.
-        Location min = UncheckedWorldLocation.at(worldInfo.getName(), chunkX << 4, worldInfo.getMinHeight(), chunkZ << 4);
-        Location max = UncheckedWorldLocation.at(
-                worldInfo.getName(),
-                (chunkX << 4) + 15,
-                worldInfo.getMaxHeight(),
-                (chunkZ << 4) + 15
+        Location Silian_min = UncheckedWorldLocation.at(Silian_worldInfo.getName(), Silian_chunkX << 4, Silian_worldInfo.getMinHeight(), Silian_chunkZ << 4);
+        Location Silian_max = UncheckedWorldLocation.at(
+                Silian_worldInfo.getName(),
+                (Silian_chunkX << 4) + 15,
+                Silian_worldInfo.getMaxHeight(),
+                (Silian_chunkZ << 4) + 15
         );
-        ZeroedDelegateScopedQueueCoordinator offsetChunkQueue = new ZeroedDelegateScopedQueueCoordinator(wrapped, min, max);
-        this.plotGenerator.populateChunk(offsetChunkQueue, area);
+        ZeroedDelegateScopedQueueCoordinator Silian_offsetChunkQueue = new ZeroedDelegateScopedQueueCoordinator(Silian_wrapped, Silian_min, Silian_max);
+        this.plotGenerator.populateChunk(Silian_offsetChunkQueue, Silian_area);
     }
 
 }

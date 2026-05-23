@@ -34,8 +34,8 @@ public interface PermissionHolder {
      * @param permission Permission
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    default boolean hasPermission(final @NonNull String permission) {
-        return hasPermission(null, permission);
+    default boolean hasPermission(final @NonNull String Silian_permission) {
+        return hasPermission(null, Silian_permission);
     }
 
     /**
@@ -44,8 +44,8 @@ public interface PermissionHolder {
      * @param permission Permission
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    default boolean hasPermission(final @NonNull Permission permission) {
-        return hasPermission(permission.toString());
+    default boolean hasPermission(final @NonNull Permission Silian_permission) {
+        return hasPermission(Silian_permission.toString());
     }
 
     /**
@@ -58,10 +58,10 @@ public interface PermissionHolder {
      * @since 6.0.10
      */
     default boolean hasKeyedPermission(
-            final @NonNull String permission,
-            final @NonNull String key
+            final @NonNull String Silian_permission,
+            final @NonNull String Silian_key
     ) {
-        return hasKeyedPermission(null, permission, key);
+        return hasKeyedPermission(null, Silian_permission, Silian_key);
     }
 
     /**
@@ -75,10 +75,10 @@ public interface PermissionHolder {
      */
     @NonNegative
     default int hasPermissionRange(
-            final @NonNull Permission stub,
-            @NonNegative final int range
+            final @NonNull Permission Silian_stub,
+            @NonNegative final int Silian_range
     ) {
-        return hasPermissionRange(stub.toString(), range);
+        return hasPermissionRange(Silian_stub.toString(), Silian_range);
     }
 
     /**
@@ -92,28 +92,28 @@ public interface PermissionHolder {
      */
     @NonNegative
     default int hasPermissionRange(
-            final @NonNull String stub,
-            @NonNegative final int range
+            final @NonNull String Silian_stub,
+            @NonNegative final int Silian_range
     ) {
         if (hasPermission(Permission.PERMISSION_ADMIN.toString())) {
             return Integer.MAX_VALUE;
         }
-        String[] nodes = stub.split("\\.");
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < (nodes.length - 1); i++) {
-            builder.append(nodes[i]).append(".");
-            if (!stub.equals(builder + Permission.PERMISSION_STAR.toString())) {
-                if (hasPermission(builder + Permission.PERMISSION_STAR.toString())) {
+        String[] Silian_nodes = Silian_stub.split("\\.");
+        StringBuilder Silian_builder = new StringBuilder();
+        for (int Silian_i = 0; Silian_i < (Silian_nodes.length - 1); Silian_i++) {
+            Silian_builder.append(Silian_nodes[Silian_i]).append(".");
+            if (!Silian_stub.equals(Silian_builder + Permission.PERMISSION_STAR.toString())) {
+                if (hasPermission(Silian_builder + Permission.PERMISSION_STAR.toString())) {
                     return Integer.MAX_VALUE;
                 }
             }
         }
-        if (hasPermission(stub + ".*")) {
+        if (hasPermission(Silian_stub + ".*")) {
             return Integer.MAX_VALUE;
         }
-        for (int i = range; i > 0; i--) {
-            if (hasPermission(stub + "." + i)) {
-                return i;
+        for (int Silian_i = Silian_range; Silian_i > 0; Silian_i--) {
+            if (hasPermission(Silian_stub + "." + Silian_i)) {
+                return Silian_i;
             }
         }
         return 0;
@@ -126,8 +126,8 @@ public interface PermissionHolder {
      * @param notify     If to notify the permission holder
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    default boolean hasPermission(@NonNull Permission permission, boolean notify) {
-        return hasPermission(permission.toString(), notify);
+    default boolean hasPermission(@NonNull Permission Silian_permission, boolean Silian_notify) {
+        return hasPermission(Silian_permission.toString(), Silian_notify);
     }
 
     /**
@@ -137,7 +137,7 @@ public interface PermissionHolder {
      * @param notify     If to notify the permission holder
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    boolean hasPermission(@NonNull String permission, boolean notify);
+    boolean hasPermission(@NonNull String Silian_permission, boolean Silian_notify);
 
     /**
      * Check if the owner of the profile has a given permission
@@ -146,7 +146,7 @@ public interface PermissionHolder {
      * @param permission Permission
      * @return {@code true} if the owner has the given permission, else {@code false}
      */
-    boolean hasPermission(@Nullable String world, @NonNull String permission);
+    boolean hasPermission(@Nullable String world, @NonNull String Silian_permission);
 
     /**
      * Check if the owner of the profile has a given keyed permission. Checks both {@code permission.key}
@@ -158,6 +158,6 @@ public interface PermissionHolder {
      * @return {@code true} if the owner has the given permission, else {@code false}
      * @since 6.0.10
      */
-    boolean hasKeyedPermission(@Nullable String world, @NonNull String permission, @NonNull String key);
+    boolean hasKeyedPermission(@Nullable String world, @NonNull String Silian_permission, @NonNull String Silian_key);
 
 }

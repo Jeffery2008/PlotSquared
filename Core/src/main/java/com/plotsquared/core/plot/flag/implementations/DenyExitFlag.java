@@ -27,13 +27,13 @@ public class DenyExitFlag extends BooleanFlag<DenyExitFlag> {
     public static final DenyExitFlag DENY_EXIT_FLAG_TRUE = new DenyExitFlag(true);
     public static final DenyExitFlag DENY_EXIT_FLAG_FALSE = new DenyExitFlag(false);
 
-    protected DenyExitFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_deny_exit"));
+    protected DenyExitFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_deny_exit"));
     }
 
     @Override
-    protected DenyExitFlag flagOf(@NonNull Boolean value) {
-        return value ? DENY_EXIT_FLAG_TRUE : DENY_EXIT_FLAG_FALSE;
+    protected DenyExitFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? DENY_EXIT_FLAG_TRUE : DENY_EXIT_FLAG_FALSE;
     }
 
 }

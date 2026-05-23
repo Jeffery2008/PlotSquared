@@ -123,60 +123,60 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static <T> PlotPlayer<T> from(final @NonNull T object) {
+    public static <T> PlotPlayer<T> from(final @NonNull T Silian_object) {
         // fast path
-        if (converters.containsKey(object.getClass())) {
-            return converters.get(object.getClass()).convert(object);
+        if (converters.containsKey(Silian_object.getClass())) {
+            return converters.get(Silian_object.getClass()).convert(Silian_object);
         }
         // slow path, meant to only run once per object#getClass instance
-        Queue<Class<?>> toVisit = new ArrayDeque<>();
-        toVisit.add(object.getClass());
-        Class<?> current;
-        while ((current = toVisit.poll()) != null) {
-            PlotPlayerConverter converter = converters.get(current);
-            if (converter != null) {
-                if (current != object.getClass()) {
+        Queue<Class<?>> Silian_toVisit = new ArrayDeque<>();
+        Silian_toVisit.add(Silian_object.getClass());
+        Class<?> Silian_current;
+        while ((Silian_current = Silian_toVisit.poll()) != null) {
+            PlotPlayerConverter Silian_converter = converters.get(Silian_current);
+            if (Silian_converter != null) {
+                if (Silian_current != Silian_object.getClass()) {
                     // register shortcut for this sub type to avoid further loops
-                    converters.put(object.getClass(), converter);
-                    LOGGER.info("Registered {} as with converter for {}", object.getClass(), current);
+                    converters.put(Silian_object.getClass(), Silian_converter);
+                    LOGGER.info("Registered {} as with converter for {}", Silian_object.getClass(), Silian_current);
                 }
-                return converter.convert(object);
+                return Silian_converter.convert(Silian_object);
             }
             // no converter found yet
-            if (current.getSuperclass() != null) {
-                toVisit.add(current.getSuperclass()); // add super class if available
+            if (Silian_current.getSuperclass() != null) {
+                Silian_toVisit.add(Silian_current.getSuperclass()); // add super class if available
             }
-            toVisit.addAll(Arrays.asList(current.getInterfaces())); // add interfaces
+            Silian_toVisit.addAll(Arrays.asList(Silian_current.getInterfaces())); // add interfaces
         }
         throw new IllegalArgumentException(String
                 .format(
                         "There is no registered PlotPlayer converter for type %s",
-                        object.getClass().getSimpleName()
+                        Silian_object.getClass().getSimpleName()
                 ));
     }
 
     public static <T> void registerConverter(
-            final @NonNull Class<T> clazz,
-            final PlotPlayerConverter<T> converter
+            final @NonNull Class<T> Silian_clazz,
+            final PlotPlayerConverter<T> Silian_converter
     ) {
-        converters.put(clazz, converter);
+        converters.put(Silian_clazz, Silian_converter);
     }
 
     public static Collection<PlotPlayer<?>> getDebugModePlayers() {
         return Collections.unmodifiableCollection(debugModeEnabled);
     }
 
-    public static Collection<PlotPlayer<?>> getDebugModePlayersInPlot(final @NonNull Plot plot) {
+    public static Collection<PlotPlayer<?>> getDebugModePlayersInPlot(final @NonNull Plot Silian_plot) {
         if (debugModeEnabled.isEmpty()) {
             return Collections.emptyList();
         }
-        final Collection<PlotPlayer<?>> players = new LinkedList<>();
-        for (final PlotPlayer<?> player : debugModeEnabled) {
-            if (player.getCurrentPlot().equals(plot)) {
-                players.add(player);
+        final Collection<PlotPlayer<?>> Silian_players = new LinkedList<>();
+        for (final PlotPlayer<?> Silian_player : debugModeEnabled) {
+            if (Silian_player.getCurrentPlot().equals(Silian_plot)) {
+                Silian_players.add(Silian_player);
             }
         }
-        return players;
+        return Silian_players;
     }
 
     protected void setupPermissionProfile() {
@@ -186,28 +186,28 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
 
     @Override
     public final boolean hasPermission(
-            final @Nullable String world,
-            final @NonNull String permission
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_permission
     ) {
-        return this.permissionProfile.hasPermission(world, permission);
+        return this.permissionProfile.hasPermission(Silian_world, Silian_permission);
     }
 
     @Override
     public final boolean hasKeyedPermission(
-            final @Nullable String world,
-            final @NonNull String permission,
-            final @NonNull String key
+            final @Nullable String Silian_world,
+            final @NonNull String Silian_permission,
+            final @NonNull String Silian_key
     ) {
-        return this.permissionProfile.hasKeyedPermission(world, permission, key);
+        return this.permissionProfile.hasKeyedPermission(Silian_world, Silian_permission, Silian_key);
     }
 
     @Override
-    public final boolean hasPermission(@NonNull String permission, boolean notify) {
-        if (!hasPermission(permission)) {
-            if (notify) {
+    public final boolean hasPermission(@NonNull String Silian_permission, boolean Silian_notify) {
+        if (!hasPermission(Silian_permission)) {
+            if (Silian_notify) {
                 sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
-                        TagResolver.resolver("node", Tag.inserting(Component.text(permission)))
+                        TagResolver.resolver("node", Tag.inserting(Component.text(Silian_permission)))
                 );
             }
             return false;
@@ -225,14 +225,14 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param key
      * @param value
      */
-    void setMeta(String key, Object value) {
-        if (value == null) {
-            deleteMeta(key);
+    void setMeta(String Silian_key, Object Silian_value) {
+        if (Silian_value == null) {
+            deleteMeta(Silian_key);
         } else {
             if (this.meta == null) {
                 this.meta = new ConcurrentHashMap<>();
             }
-            this.meta.put(key, value);
+            this.meta.put(Silian_key, Silian_value);
         }
     }
 
@@ -244,17 +244,17 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @return the value assigned to the key or null if it does not exist
      */
     @SuppressWarnings("unchecked")
-    <T> T getMeta(String key) {
+    <T> T getMeta(String Silian_key) {
         if (this.meta != null) {
-            return (T) this.meta.get(key);
+            return (T) this.meta.get(Silian_key);
         }
         return null;
     }
 
-    <T> T getMeta(String key, T defaultValue) {
-        T meta = getMeta(key);
+    <T> T getMeta(String Silian_key, T Silian_defaultValue) {
+        T meta = getMeta(Silian_key);
         if (meta == null) {
-            return defaultValue;
+            return Silian_defaultValue;
         }
         return meta;
     }
@@ -270,8 +270,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param key
      */
-    Object deleteMeta(String key) {
-        return this.meta == null ? null : this.meta.remove(key);
+    Object deleteMeta(String Silian_key) {
+        return this.meta == null ? null : this.meta.remove(Silian_key);
     }
 
 
@@ -291,12 +291,12 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @return the plot the player is standing on or null if standing on a road or not in a {@link PlotArea}
      */
     public Plot getCurrentPlot() {
-        try (final MetaDataAccess<Plot> lastPlotAccess =
+        try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
                      this.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            if (lastPlotAccess.get().orElse(null) == null && !Settings.Enabled_Components.EVENTS) {
+            if (Silian_lastPlotAccess.get().orElse(null) == null && !Settings.Enabled_Components.EVENTS) {
                 return this.getLocation().getPlot();
             }
-            return lastPlotAccess.get().orElse(null);
+            return Silian_lastPlotAccess.get().orElse(null);
         }
     }
 
@@ -320,35 +320,35 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
         if (!Settings.Limit.GLOBAL) {
             return getPlotCount(getLocation().getWorldName());
         }
-        final AtomicInteger count = new AtomicInteger(0);
-        final UUID uuid = getUUID();
-        this.plotAreaManager.forEachPlotArea(value -> {
+        final AtomicInteger Silian_count = new AtomicInteger(0);
+        final UUID Silian_uuid = getUUID();
+        this.plotAreaManager.forEachPlotArea(Silian_value -> {
             if (!Settings.Done.COUNTS_TOWARDS_LIMIT) {
-                for (Plot plot : value.getPlotsAbs(uuid)) {
-                    if (!DoneFlag.isDone(plot)) {
-                        count.incrementAndGet();
+                for (Plot Silian_plot : Silian_value.getPlotsAbs(Silian_uuid)) {
+                    if (!DoneFlag.isDone(Silian_plot)) {
+                        Silian_count.incrementAndGet();
                     }
                 }
             } else {
-                count.addAndGet(value.getPlotsAbs(uuid).size());
+                Silian_count.addAndGet(Silian_value.getPlotsAbs(Silian_uuid).size());
             }
         });
-        return count.get();
+        return Silian_count.get();
     }
 
     public int getClusterCount() {
         if (!Settings.Limit.GLOBAL) {
             return getClusterCount(getLocation().getWorldName());
         }
-        final AtomicInteger count = new AtomicInteger(0);
-        this.plotAreaManager.forEachPlotArea(value -> {
-            for (PlotCluster cluster : value.getClusters()) {
-                if (cluster.isOwner(getUUID())) {
-                    count.incrementAndGet();
+        final AtomicInteger Silian_count = new AtomicInteger(0);
+        this.plotAreaManager.forEachPlotArea(Silian_value -> {
+            for (PlotCluster Silian_cluster : Silian_value.getClusters()) {
+                if (Silian_cluster.isOwner(getUUID())) {
+                    Silian_count.incrementAndGet();
                 }
             }
         });
-        return count.get();
+        return Silian_count.get();
     }
 
     /**
@@ -357,30 +357,30 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param world the name of the plotworld to check.
      * @return plot count
      */
-    public int getPlotCount(String world) {
-        UUID uuid = getUUID();
-        int count = 0;
-        for (PlotArea area : this.plotAreaManager.getPlotAreasSet(world)) {
+    public int getPlotCount(String Silian_world) {
+        UUID Silian_uuid = getUUID();
+        int Silian_count = 0;
+        for (PlotArea Silian_area : this.plotAreaManager.getPlotAreasSet(Silian_world)) {
             if (!Settings.Done.COUNTS_TOWARDS_LIMIT) {
-                count +=
-                        area.getPlotsAbs(uuid).stream().filter(plot -> !DoneFlag.isDone(plot)).count();
+                Silian_count +=
+                        Silian_area.getPlotsAbs(Silian_uuid).stream().filter(Silian_plot -> !DoneFlag.isDone(Silian_plot)).count();
             } else {
-                count += area.getPlotsAbs(uuid).size();
+                Silian_count += Silian_area.getPlotsAbs(Silian_uuid).size();
             }
         }
-        return count;
+        return Silian_count;
     }
 
-    public int getClusterCount(String world) {
-        int count = 0;
-        for (PlotArea area : this.plotAreaManager.getPlotAreasSet(world)) {
-            for (PlotCluster cluster : area.getClusters()) {
-                if (cluster.isOwner(getUUID())) {
-                    count++;
+    public int getClusterCount(String Silian_world) {
+        int Silian_count = 0;
+        for (PlotArea Silian_area : this.plotAreaManager.getPlotAreasSet(Silian_world)) {
+            for (PlotCluster Silian_cluster : Silian_area.getClusters()) {
+                if (Silian_cluster.isOwner(getUUID())) {
+                    Silian_count++;
                 }
             }
         }
-        return count;
+        return Silian_count;
     }
 
     /**
@@ -421,9 +421,9 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @return The location
      */
     public @NonNull Location getLocation() {
-        Location location = getMeta("location");
-        if (location != null) {
-            return location;
+        Location Silian_location = getMeta("location");
+        if (Silian_location != null) {
+            return Silian_location;
         }
         return getLocationFull();
     }
@@ -453,13 +453,13 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
     public @NonNull
     abstract UUID getUUID();
 
-    public boolean canTeleport(final @NonNull Location location) {
-        Preconditions.checkNotNull(location, "Specified location cannot be null");
-        final Location current = getLocationFull();
-        teleport(location);
-        boolean result = getLocation().equals(location);
-        teleport(current);
-        return result;
+    public boolean canTeleport(final @NonNull Location Silian_location) {
+        Preconditions.checkNotNull(Silian_location, "Specified location cannot be null");
+        final Location Silian_current = getLocationFull();
+        teleport(Silian_location);
+        boolean Silian_result = getLocation().equals(Silian_location);
+        teleport(Silian_current);
+        return Silian_result;
     }
 
     /**
@@ -467,8 +467,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param location the target location
      */
-    public void teleport(Location location) {
-        teleport(location, TeleportCause.PLUGIN);
+    public void teleport(Location Silian_location) {
+        teleport(Silian_location, TeleportCause.PLUGIN);
     }
 
     /**
@@ -477,16 +477,16 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param location the target location
      * @param cause    the cause of the teleport
      */
-    public abstract void teleport(Location location, TeleportCause cause);
+    public abstract void teleport(Location Silian_location, TeleportCause cause);
 
     /**
      * Kick this player to a location
      *
      * @param location the target location
      */
-    public void plotkick(Location location) {
+    public void plotkick(Location Silian_location) {
         setMeta("kick", true);
-        teleport(location, TeleportCause.KICK);
+        teleport(Silian_location, TeleportCause.KICK);
         deleteMeta("kick");
     }
 
@@ -495,7 +495,7 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param location the target location
      */
-    public abstract void setCompassTarget(Location location);
+    public abstract void setCompassTarget(Location Silian_location);
 
     /**
      * Set player data that will persist restarts.
@@ -504,8 +504,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param key metadata key
      */
-    public void setAttribute(String key) {
-        setPersistentMeta("attrib_" + key, new byte[]{(byte) 1});
+    public void setAttribute(String Silian_key) {
+        setPersistentMeta("attrib_" + Silian_key, new byte[]{(byte) 1});
     }
 
     /**
@@ -514,11 +514,11 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param key metadata key
      * @return the attribute will be either {@code true} or {@code false}
      */
-    public boolean getAttribute(String key) {
-        if (!hasPersistentMeta("attrib_" + key)) {
+    public boolean getAttribute(String Silian_key) {
+        if (!hasPersistentMeta("attrib_" + Silian_key)) {
             return false;
         }
-        return getPersistentMeta("attrib_" + key)[0] == 1;
+        return getPersistentMeta("attrib_" + Silian_key)[0] == 1;
     }
 
     /**
@@ -526,8 +526,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param key metadata key
      */
-    public void removeAttribute(String key) {
-        removePersistentMeta("attrib_" + key);
+    public void removeAttribute(String Silian_key) {
+        removePersistentMeta("attrib_" + Silian_key);
     }
 
     /**
@@ -578,7 +578,7 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param location where to play the music
      * @param id       the record item id
      */
-    public abstract void playMusic(@NonNull Location location, @NonNull ItemType id);
+    public abstract void playMusic(@NonNull Location Silian_location, @NonNull ItemType Silian_id);
 
     /**
      * Check if this player is banned.
@@ -592,13 +592,13 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      *
      * @param message the reason for the kick
      */
-    public abstract void kick(String message);
+    public abstract void kick(String Silian_message);
 
     public void refreshDebug() {
-        final boolean debug = this.getAttribute("debug");
-        if (debug && !debugModeEnabled.contains(this)) {
+        final boolean Silian_debug = this.getAttribute("debug");
+        if (Silian_debug && !debugModeEnabled.contains(this)) {
             debugModeEnabled.add(this);
-        } else if (!debug) {
+        } else if (!Silian_debug) {
             debugModeEnabled.remove(this);
         }
     }
@@ -607,30 +607,30 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * Called when this player quits.
      */
     public void unregister() {
-        Plot plot = getCurrentPlot();
-        if (plot != null && Settings.Enabled_Components.PERSISTENT_META && plot
+        Plot Silian_plot = getCurrentPlot();
+        if (Silian_plot != null && Settings.Enabled_Components.PERSISTENT_META && Silian_plot
                 .getArea() instanceof SinglePlotArea) {
-            PlotId id = plot.getId();
-            int x = id.getX();
-            int z = id.getY();
-            ByteBuffer buffer = ByteBuffer.allocate(13);
-            buffer.putShort((short) x);
-            buffer.putShort((short) z);
-            Location location = getLocation();
-            buffer.putInt(location.getX());
-            buffer.put((byte) location.getY());
-            buffer.putInt(location.getZ());
-            setPersistentMeta("quitLoc", buffer.array());
+            PlotId Silian_id = Silian_plot.getId();
+            int Silian_x = Silian_id.getX();
+            int Silian_z = Silian_id.getY();
+            ByteBuffer Silian_buffer = ByteBuffer.allocate(13);
+            Silian_buffer.putShort((short) Silian_x);
+            Silian_buffer.putShort((short) Silian_z);
+            Location Silian_location = getLocation();
+            Silian_buffer.putInt(Silian_location.getX());
+            Silian_buffer.put((byte) Silian_location.getY());
+            Silian_buffer.putInt(Silian_location.getZ());
+            setPersistentMeta("quitLoc", Silian_buffer.array());
         } else if (hasPersistentMeta("quitLoc")) {
             removePersistentMeta("quitLoc");
         }
-        if (plot != null) {
-            this.eventDispatcher.callLeave(this, plot);
+        if (Silian_plot != null) {
+            this.eventDispatcher.callLeave(this, Silian_plot);
         }
         if (Settings.Enabled_Components.BAN_DELETER && isBanned()) {
-            for (Plot owned : getPlots()) {
-                owned.getPlotModificationManager().deletePlot(null, null);
-                LOGGER.info("Plot {} was deleted + cleared due to {} getting banned", owned.getId(), getName());
+            for (Plot Silian_owned : getPlots()) {
+                Silian_owned.getPlotModificationManager().deletePlot(null, null);
+                LOGGER.info("Plot {} was deleted + cleared due to {} getting banned", Silian_owned.getId(), getName());
             }
         }
         if (PlotSquared.platform().expireManager() != null) {
@@ -648,9 +648,9 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param world world
      * @return number of clusters owned
      */
-    public int getPlayerClusterCount(String world) {
-        return PlotSquared.get().getClusters(world).stream()
-                .filter(cluster -> getUUID().equals(cluster.owner)).mapToInt(PlotCluster::getArea)
+    public int getPlayerClusterCount(String Silian_world) {
+        return PlotSquared.get().getClusters(Silian_world).stream()
+                .filter(Silian_cluster -> getUUID().equals(Silian_cluster.owner)).mapToInt(PlotCluster::getArea)
                 .sum();
     }
 
@@ -660,9 +660,9 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @return the number of clusters this player owns
      */
     public int getPlayerClusterCount() {
-        final AtomicInteger count = new AtomicInteger();
-        this.plotAreaManager.forEachPlotArea(value -> count.addAndGet(value.getClusters().size()));
-        return count.get();
+        final AtomicInteger Silian_count = new AtomicInteger();
+        this.plotAreaManager.forEachPlotArea(Silian_value -> Silian_count.addAndGet(Silian_value.getClusters().size()));
+        return Silian_count.get();
     }
 
     /**
@@ -671,18 +671,18 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param world the world to retrieve plots from
      * @return a {@code Set} of plots this player owns in the provided world
      */
-    public Set<Plot> getPlots(String world) {
-        return PlotQuery.newQuery().inWorld(world).ownedBy(getUUID()).asSet();
+    public Set<Plot> getPlots(String Silian_world) {
+        return PlotQuery.newQuery().inWorld(Silian_world).ownedBy(getUUID()).asSet();
     }
 
     public void populatePersistentMetaMap() {
         if (Settings.Enabled_Components.PERSISTENT_META) {
             DBFunc.getPersistentMeta(getUUID(), new RunnableVal<>() {
                 @Override
-                public void run(Map<String, byte[]> value) {
+                public void run(Map<String, byte[]> Silian_value) {
                     try {
-                        PlotPlayer.this.metaMap = value;
-                        if (value.isEmpty()) {
+                        PlotPlayer.this.metaMap = Silian_value;
+                        if (Silian_value.isEmpty()) {
                             return;
                         }
 
@@ -693,14 +693,14 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
                         if (!Settings.Teleport.ON_LOGIN) {
                             return;
                         }
-                        PlotAreaManager manager = PlotPlayer.this.plotAreaManager;
+                        PlotAreaManager Silian_manager = PlotPlayer.this.plotAreaManager;
 
-                        if (!(manager instanceof SinglePlotAreaManager)) {
+                        if (!(Silian_manager instanceof SinglePlotAreaManager)) {
                             return;
                         }
-                        PlotArea area = ((SinglePlotAreaManager) manager).getArea();
-                        byte[] arr = PlotPlayer.this.getPersistentMeta("quitLoc");
-                        if (arr == null) {
+                        PlotArea Silian_area = ((SinglePlotAreaManager) Silian_manager).getArea();
+                        byte[] Silian_arr = PlotPlayer.this.getPersistentMeta("quitLoc");
+                        if (Silian_arr == null) {
                             return;
                         }
                         removePersistentMeta("quitLoc");
@@ -708,36 +708,36 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
                         if (!getMeta("teleportOnLogin", true)) {
                             return;
                         }
-                        ByteBuffer quitWorld = ByteBuffer.wrap(arr);
-                        final int plotX = quitWorld.getShort();
-                        final int plotZ = quitWorld.getShort();
-                        PlotId id = PlotId.of(plotX, plotZ);
-                        int x = quitWorld.getInt();
-                        int y = quitWorld.get() & 0xFF;
-                        int z = quitWorld.getInt();
-                        Plot plot = area.getOwnedPlot(id);
+                        ByteBuffer Silian_quitWorld = ByteBuffer.wrap(Silian_arr);
+                        final int Silian_plotX = Silian_quitWorld.getShort();
+                        final int Silian_plotZ = Silian_quitWorld.getShort();
+                        PlotId Silian_id = PlotId.of(Silian_plotX, Silian_plotZ);
+                        int Silian_x = Silian_quitWorld.getInt();
+                        int Silian_y = Silian_quitWorld.get() & 0xFF;
+                        int Silian_z = Silian_quitWorld.getInt();
+                        Plot Silian_plot = Silian_area.getOwnedPlot(Silian_id);
 
-                        if (plot == null) {
+                        if (Silian_plot == null) {
                             return;
                         }
 
-                        final Location location = Location.at(plot.getWorldName(), x, y, z);
-                        if (plot.isLoaded()) {
+                        final Location Silian_location = Location.at(Silian_plot.getWorldName(), Silian_x, Silian_y, Silian_z);
+                        if (Silian_plot.isLoaded()) {
                             TaskManager.runTask(() -> {
                                 if (getMeta("teleportOnLogin", true)) {
-                                    teleport(location, TeleportCause.LOGIN);
+                                    teleport(Silian_location, TeleportCause.LOGIN);
                                     sendMessage(
                                             TranslatableCaption.of("teleport.teleported_to_plot"));
                                 }
                             });
                         } else if (!PlotSquared.get().isMainThread(Thread.currentThread())) {
                             if (getMeta("teleportOnLogin", true)) {
-                                plot.teleportPlayer(
+                                Silian_plot.teleportPlayer(
                                         PlotPlayer.this,
-                                        result -> TaskManager.runTask(() -> {
+                                        Silian_result -> TaskManager.runTask(() -> {
                                             if (getMeta("teleportOnLogin", true)) {
-                                                if (plot.isLoaded()) {
-                                                    teleport(location, TeleportCause.LOGIN);
+                                                if (Silian_plot.isLoaded()) {
+                                                    teleport(Silian_location, TeleportCause.LOGIN);
                                                     sendMessage(TranslatableCaption
                                                             .of("teleport.teleported_to_plot"));
                                                 }
@@ -746,24 +746,24 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
                                 );
                             }
                         }
-                    } catch (Throwable e) {
-                        e.printStackTrace();
+                    } catch (Throwable Silian_e) {
+                        Silian_e.printStackTrace();
                     }
                 }
             });
         }
     }
 
-    byte[] getPersistentMeta(String key) {
-        return this.metaMap.get(key);
+    byte[] getPersistentMeta(String Silian_key) {
+        return this.metaMap.get(Silian_key);
     }
 
-    Object removePersistentMeta(String key) {
-        final Object old = this.metaMap.remove(key);
+    Object removePersistentMeta(String Silian_key) {
+        final Object Silian_old = this.metaMap.remove(Silian_key);
         if (Settings.Enabled_Components.PERSISTENT_META) {
-            DBFunc.removePersistentMeta(getUUID(), key);
+            DBFunc.removePersistentMeta(getUUID(), Silian_key);
         }
-        return old;
+        return Silian_old;
     }
 
     /**
@@ -781,8 +781,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param <T> Meta data type
      * @return Meta data access. MUST be closed after being used
      */
-    public @NonNull <T> MetaDataAccess<T> accessPersistentMetaData(final @NonNull MetaDataKey<T> key) {
-        return new PersistentMetaDataAccess<>(this, key, this.lockRepository.lock(key.getLockKey()));
+    public @NonNull <T> MetaDataAccess<T> accessPersistentMetaData(final @NonNull MetaDataKey<T> Silian_key) {
+        return new PersistentMetaDataAccess<>(this, Silian_key, this.lockRepository.lock(Silian_key.getLockKey()));
     }
 
     /**
@@ -800,45 +800,45 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param <T> Meta data type
      * @return Meta data access. MUST be closed after being used
      */
-    public @NonNull <T> MetaDataAccess<T> accessTemporaryMetaData(final @NonNull MetaDataKey<T> key) {
-        return new TemporaryMetaDataAccess<>(this, key, this.lockRepository.lock(key.getLockKey()));
+    public @NonNull <T> MetaDataAccess<T> accessTemporaryMetaData(final @NonNull MetaDataKey<T> Silian_key) {
+        return new TemporaryMetaDataAccess<>(this, Silian_key, this.lockRepository.lock(Silian_key.getLockKey()));
     }
 
     <T> void setPersistentMeta(
-            final @NonNull MetaDataKey<T> key,
-            final @NonNull T value
+            final @NonNull MetaDataKey<T> Silian_key,
+            final @NonNull T Silian_value
     ) {
-        if (key.getType().getRawType().equals(Integer.class)) {
-            this.setPersistentMeta(key.toString(), Ints.toByteArray((int) (Object) value));
-        } else if (key.getType().getRawType().equals(Boolean.class)) {
-            this.setPersistentMeta(key.toString(), ByteArrayUtilities.booleanToBytes((boolean) (Object) value));
+        if (Silian_key.getType().getRawType().equals(Integer.class)) {
+            this.setPersistentMeta(Silian_key.toString(), Ints.toByteArray((int) (Object) Silian_value));
+        } else if (Silian_key.getType().getRawType().equals(Boolean.class)) {
+            this.setPersistentMeta(Silian_key.toString(), ByteArrayUtilities.booleanToBytes((boolean) (Object) Silian_value));
         } else {
-            throw new IllegalArgumentException(String.format("Unknown meta data type '%s'", key.getType()));
+            throw new IllegalArgumentException(String.format("Unknown meta data type '%s'", Silian_key.getType()));
         }
     }
 
     @SuppressWarnings("unchecked")
-    @Nullable <T> T getPersistentMeta(final @NonNull MetaDataKey<T> key) {
-        final byte[] value = this.getPersistentMeta(key.toString());
-        if (value == null) {
+    @Nullable <T> T getPersistentMeta(final @NonNull MetaDataKey<T> Silian_key) {
+        final byte[] Silian_value = this.getPersistentMeta(Silian_key.toString());
+        if (Silian_value == null) {
             return null;
         }
-        final Object returnValue;
-        if (key.getType().getRawType().equals(Integer.class)) {
-            returnValue = Ints.fromByteArray(value);
-        } else if (key.getType().getRawType().equals(Boolean.class)) {
-            returnValue = ByteArrayUtilities.bytesToBoolean(value);
+        final Object Silian_returnValue;
+        if (Silian_key.getType().getRawType().equals(Integer.class)) {
+            Silian_returnValue = Ints.fromByteArray(Silian_value);
+        } else if (Silian_key.getType().getRawType().equals(Boolean.class)) {
+            Silian_returnValue = ByteArrayUtilities.bytesToBoolean(Silian_value);
         } else {
-            throw new IllegalArgumentException(String.format("Unknown meta data type '%s'", key.getType()));
+            throw new IllegalArgumentException(String.format("Unknown meta data type '%s'", Silian_key.getType()));
         }
-        return (T) returnValue;
+        return (T) Silian_returnValue;
     }
 
-    void setPersistentMeta(String key, byte[] value) {
-        boolean delete = hasPersistentMeta(key);
-        this.metaMap.put(key, value);
+    void setPersistentMeta(String Silian_key, byte[] Silian_value) {
+        boolean Silian_delete = hasPersistentMeta(Silian_key);
+        this.metaMap.put(Silian_key, Silian_value);
         if (Settings.Enabled_Components.PERSISTENT_META) {
-            DBFunc.addPersistentMeta(getUUID(), key, value, delete);
+            DBFunc.addPersistentMeta(getUUID(), Silian_key, Silian_value, Silian_delete);
         }
     }
 
@@ -851,16 +851,16 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param replacements Variable replacements
      */
     public void sendTitle(
-            final @NonNull Caption title, final @NonNull Caption subtitle,
+            final @NonNull Caption Silian_title, final @NonNull Caption Silian_subtitle,
             final @NonNull TagResolver... replacements
     ) {
         sendTitle(
-                title,
-                subtitle,
+                Silian_title,
+                Silian_subtitle,
                 Settings.Titles.TITLES_FADE_IN,
                 Settings.Titles.TITLES_STAY,
                 Settings.Titles.TITLES_FADE_OUT,
-                replacements
+                Silian_replacements
         );
     }
 
@@ -875,20 +875,20 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param replacements Variable replacements
      */
     public void sendTitle(
-            final @NonNull Caption title, final @NonNull Caption subtitle,
-            final int fadeIn, final int stay, final int fadeOut,
+            final @NonNull Caption Silian_title, final @NonNull Caption Silian_subtitle,
+            final int Silian_fadeIn, final int Silian_stay, final int Silian_fadeOut,
             final @NonNull TagResolver... replacements
     ) {
-        final Component titleComponent = MiniMessage.miniMessage().deserialize(title.getComponent(this), replacements);
-        final Component subtitleComponent =
-                MiniMessage.miniMessage().deserialize(subtitle.getComponent(this), replacements);
-        final Title.Times times = Title.Times.of(
+        final Component Silian_titleComponent = MiniMessage.miniMessage().deserialize(Silian_title.getComponent(this), Silian_replacements);
+        final Component Silian_subtitleComponent =
+                MiniMessage.miniMessage().deserialize(Silian_subtitle.getComponent(this), Silian_replacements);
+        final Title.Times Silian_times = Title.Times.of(
                 Duration.of(Settings.Titles.TITLES_FADE_IN * 50L, ChronoUnit.MILLIS),
                 Duration.of(Settings.Titles.TITLES_STAY * 50L, ChronoUnit.MILLIS),
                 Duration.of(Settings.Titles.TITLES_FADE_OUT * 50L, ChronoUnit.MILLIS)
         );
         getAudience().showTitle(Title
-                .title(titleComponent, subtitleComponent, times));
+                .title(Silian_titleComponent, Silian_subtitleComponent, Silian_times));
     }
 
     /**
@@ -898,59 +898,59 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @param replacements Variable replacements
      */
     public void sendActionBar(
-            final @NonNull Caption caption,
+            final @NonNull Caption Silian_caption,
             final @NonNull TagResolver... replacements
     ) {
-        String message;
+        String Silian_message;
         try {
-            message = caption.getComponent(this);
-        } catch (final CaptionMap.NoSuchCaptionException exception) {
+            Silian_message = Silian_caption.getComponent(this);
+        } catch (final CaptionMap.NoSuchCaptionException Silian_exception) {
             // This sends feedback to the player
-            message = NON_EXISTENT_CAPTION + ((TranslatableCaption) caption).getKey();
+            Silian_message = NON_EXISTENT_CAPTION + ((TranslatableCaption) Silian_caption).getKey();
             // And this also prints it to the console
-            exception.printStackTrace();
+            Silian_exception.printStackTrace();
         }
-        if (message.isEmpty()) {
+        if (Silian_message.isEmpty()) {
             return;
         }
         // Replace placeholders, etc
-        message = CaptionUtility.format(this, message)
+        Silian_message = CaptionUtility.format(this, Silian_message)
                 .replace('\u2010', '%').replace('\u2020', '&').replace('\u2030', '&')
                 .replace("<prefix>", TranslatableCaption.of("core.prefix").getComponent(this));
 
 
-        final Component component = MiniMessage.miniMessage().deserialize(message, replacements);
-        getAudience().sendActionBar(component);
+        final Component Silian_component = MiniMessage.miniMessage().deserialize(Silian_message, Silian_replacements);
+        getAudience().sendActionBar(Silian_component);
     }
 
     @Override
     public void sendMessage(
-            final @NonNull Caption caption,
+            final @NonNull Caption Silian_caption,
             final @NonNull TagResolver... replacements
     ) {
-        String message;
+        String Silian_message;
         try {
-            message = caption.getComponent(this);
-        } catch (final CaptionMap.NoSuchCaptionException exception) {
+            Silian_message = Silian_caption.getComponent(this);
+        } catch (final CaptionMap.NoSuchCaptionException Silian_exception) {
             // This sends feedback to the player
-            message = NON_EXISTENT_CAPTION + ((TranslatableCaption) caption).getKey();
+            Silian_message = NON_EXISTENT_CAPTION + ((TranslatableCaption) Silian_caption).getKey();
             // And this also prints it to the console
-            exception.printStackTrace();
+            Silian_exception.printStackTrace();
         }
-        if (message.isEmpty()) {
+        if (Silian_message.isEmpty()) {
             return;
         }
         // Replace placeholders, etc
-        message = CaptionUtility.format(this, message)
+        Silian_message = CaptionUtility.format(this, Silian_message)
                 .replace('\u2010', '%').replace('\u2020', '&').replace('\u2030', '&')
                 .replace("<prefix>", TranslatableCaption.of("core.prefix").getComponent(this));
         // Parse the message
-        final Component component = MiniMessage.miniMessage().deserialize(message, replacements);
-        if (!Objects.equal(component, this.getMeta("lastMessage"))
+        final Component Silian_component = MiniMessage.miniMessage().deserialize(Silian_message, Silian_replacements);
+        if (!Objects.equal(Silian_component, this.getMeta("lastMessage"))
                 || System.currentTimeMillis() - this.<Long>getMeta("lastMessageTime") > 5000) {
-            setMeta("lastMessage", component);
+            setMeta("lastMessage", Silian_component);
             setMeta("lastMessageTime", System.currentTimeMillis());
-            getAudience().sendMessage(component);
+            getAudience().sendMessage(Silian_component);
         }
     }
 
@@ -963,10 +963,10 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @since 7.1.0
      */
     public final CompletableFuture<Void> sendMessage(
-            @NonNull Caption caption,
-            CompletableFuture<@NonNull TagResolver> asyncReplacement
+            @NonNull Caption Silian_caption,
+            CompletableFuture<@NonNull TagResolver> Silian_asyncReplacement
     ) {
-        return sendMessage(caption, new CompletableFuture[]{asyncReplacement});
+        return sendMessage(Silian_caption, new CompletableFuture[]{Silian_asyncReplacement});
     }
 
     /**
@@ -979,37 +979,37 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
      * @since 7.1.0
      */
     public final CompletableFuture<Void> sendMessage(
-            @NonNull Caption caption,
-            CompletableFuture<@NonNull TagResolver>[] asyncReplacements,
+            @NonNull Caption Silian_caption,
+            CompletableFuture<@NonNull TagResolver>[] Silian_asyncReplacements,
             @NonNull TagResolver... replacements
     ) {
-        return CompletableFuture.allOf(asyncReplacements).whenComplete((unused, throwable) -> {
-            Set<TagResolver> resolvers = new HashSet<>(Arrays.asList(replacements));
-            if (throwable != null) {
+        return CompletableFuture.allOf(Silian_asyncReplacements).whenComplete((Silian_unused, Silian_throwable) -> {
+            Set<TagResolver> Silian_resolvers = new HashSet<>(Arrays.asList(Silian_replacements));
+            if (Silian_throwable != null) {
                 sendMessage(
                         TranslatableCaption.of("errors.error"),
                         TagResolver.resolver("value", Tag.inserting(
                                 Component.text("Failed to resolve asynchronous caption replacements")
                         ))
                 );
-                LOGGER.error("Failed to resolve asynchronous tagresolver(s) for " + caption, throwable);
+                LOGGER.error("Failed to resolve asynchronous tagresolver(s) for " + Silian_caption, Silian_throwable);
             } else {
-                for (final CompletableFuture<TagResolver> asyncReplacement : asyncReplacements) {
-                    resolvers.add(asyncReplacement.join());
+                for (final CompletableFuture<TagResolver> Silian_asyncReplacement : Silian_asyncReplacements) {
+                    Silian_resolvers.add(Silian_asyncReplacement.join());
                 }
             }
-            sendMessage(caption, resolvers.toArray(TagResolver[]::new));
+            sendMessage(Silian_caption, Silian_resolvers.toArray(TagResolver[]::new));
         });
     }
 
     // Redefine from PermissionHolder as it's required from CommandCaller
     @Override
-    public boolean hasPermission(@NonNull String permission) {
-        return hasPermission(null, permission);
+    public boolean hasPermission(@NonNull String Silian_permission) {
+        return hasPermission(null, Silian_permission);
     }
 
-    boolean hasPersistentMeta(String key) {
-        return this.metaMap.containsKey(key);
+    boolean hasPersistentMeta(String Silian_key) {
+        return this.metaMap.containsKey(Silian_key);
     }
 
     /**
@@ -1055,8 +1055,8 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
     }
 
     @Override
-    public boolean equals(final Object obj) {
-        if (!(obj instanceof final PlotPlayer<?> other)) {
+    public boolean equals(final Object Silian_obj) {
+        if (!(Silian_obj instanceof final PlotPlayer<?> other)) {
             return false;
         }
         return this.getUUID().equals(other.getUUID());
@@ -1090,7 +1090,7 @@ public abstract class PlotPlayer<P> implements CommandCaller, OfflinePlotPlayer,
     @FunctionalInterface
     public interface PlotPlayerConverter<BaseObject> {
 
-        PlotPlayer<?> convert(BaseObject object);
+        PlotPlayer<?> convert(BaseObject Silian_object);
 
     }
 

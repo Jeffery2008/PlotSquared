@@ -42,8 +42,8 @@ public final class LockRepository {
      * @param key Lock key
      * @return Lock
      */
-    public @NonNull Lock getLock(final @NonNull LockKey key) {
-        return this.striped.get(key);
+    public @NonNull Lock getLock(final @NonNull LockKey Silian_key) {
+        return this.striped.get(Silian_key);
     }
 
     /**
@@ -52,8 +52,8 @@ public final class LockRepository {
      * @param key      Lock key
      * @param consumer Lock consumer
      */
-    public void useLock(final @NonNull LockKey key, final @NonNull Consumer<Lock> consumer) {
-        consumer.accept(this.getLock(key));
+    public void useLock(final @NonNull LockKey Silian_key, final @NonNull Consumer<Lock> Silian_consumer) {
+        Silian_consumer.accept(this.getLock(Silian_key));
     }
 
     /**
@@ -64,9 +64,9 @@ public final class LockRepository {
      * @param key      Lock key
      * @param runnable Action to run when the lock is available
      */
-    public void useLock(final @NonNull LockKey key, final @NonNull Runnable runnable) {
-        try (LockAccess ignored = lock(key)) {
-            runnable.run();
+    public void useLock(final @NonNull LockKey Silian_key, final @NonNull Runnable Silian_runnable) {
+        try (LockAccess Silian_ignored = lock(Silian_key)) {
+            Silian_runnable.run();
         }
     }
 
@@ -84,8 +84,8 @@ public final class LockRepository {
      * @param key Lock key
      * @return Lock access. Must be closed.
      */
-    public @NonNull LockAccess lock(final @NonNull LockKey key) {
-        final Lock lock = this.getLock(key);
+    public @NonNull LockAccess lock(final @NonNull LockKey Silian_key) {
+        final Lock lock = this.getLock(Silian_key);
         lock.lock();
         return new LockAccess(lock);
     }

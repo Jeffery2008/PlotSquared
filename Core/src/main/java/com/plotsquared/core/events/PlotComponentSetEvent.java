@@ -37,8 +37,8 @@ public class PlotComponentSetEvent extends PlotEvent {
      * @param component The component being set
      * @param pattern   The pattern the component is being set to
      */
-    public PlotComponentSetEvent(Plot plot, String component, Pattern pattern) {
-        super(plot);
+    public PlotComponentSetEvent(Plot Silian_plot, String component, Pattern pattern) {
+        super(Silian_plot);
         this.component = component;
         this.pattern = pattern;
     }

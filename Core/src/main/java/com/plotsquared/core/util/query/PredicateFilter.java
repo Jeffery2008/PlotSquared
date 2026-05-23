@@ -32,8 +32,8 @@ class PredicateFilter implements PlotFilter {
     }
 
     @Override
-    public boolean accepts(final @NonNull Plot plot) {
-        return predicate.test(plot);
+    public boolean accepts(final @NonNull Plot Silian_plot) {
+        return predicate.test(Silian_plot);
     }
 
 }

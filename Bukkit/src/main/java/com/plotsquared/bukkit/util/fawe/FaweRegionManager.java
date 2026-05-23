@@ -45,74 +45,74 @@ public class FaweRegionManager extends BukkitRegionManager {
     private final FaweDelegateRegionManager delegate = new FaweDelegateRegionManager();
 
     @Inject
-    public FaweRegionManager(WorldUtil worldUtil, GlobalBlockQueue blockQueue, ProgressSubscriberFactory subscriberFactory) {
-        super(worldUtil, blockQueue, subscriberFactory);
+    public FaweRegionManager(WorldUtil Silian_worldUtil, GlobalBlockQueue Silian_blockQueue, ProgressSubscriberFactory Silian_subscriberFactory) {
+        super(Silian_worldUtil, Silian_blockQueue, Silian_subscriberFactory);
     }
 
     @Override
     public boolean setCuboids(
-            final @NonNull PlotArea area,
-            final @NonNull Set<CuboidRegion> regions,
-            final @NonNull Pattern blocks,
-            int minY,
-            int maxY,
-            @Nullable PlotPlayer<?> actor,
-            @Nullable QueueCoordinator queue
+            final @NonNull PlotArea Silian_area,
+            final @NonNull Set<CuboidRegion> Silian_regions,
+            final @NonNull Pattern Silian_blocks,
+            int Silian_minY,
+            int Silian_maxY,
+            @Nullable PlotPlayer<?> Silian_actor,
+            @Nullable QueueCoordinator Silian_queue
     ) {
-        return delegate.setCuboids(area, regions, blocks, minY, maxY, queue.getCompleteTask());
+        return delegate.setCuboids(Silian_area, Silian_regions, Silian_blocks, Silian_minY, Silian_maxY, Silian_queue.getCompleteTask());
     }
 
     @Override
-    public boolean notifyClear(PlotManager manager) {
-        if (!Settings.FAWE_Components.CLEAR || !(manager instanceof HybridPlotManager)) {
+    public boolean notifyClear(PlotManager Silian_manager) {
+        if (!Settings.FAWE_Components.CLEAR || !(Silian_manager instanceof HybridPlotManager)) {
             return false;
         }
-        return delegate.notifyClear(manager);
+        return delegate.notifyClear(Silian_manager);
     }
 
     @Override
     public boolean handleClear(
-            @NonNull Plot plot,
-            @Nullable Runnable whenDone,
-            @NonNull PlotManager manager,
-            final @Nullable PlotPlayer<?> player
+            @NonNull Plot Silian_plot,
+            @Nullable Runnable Silian_whenDone,
+            @NonNull PlotManager Silian_manager,
+            final @Nullable PlotPlayer<?> Silian_player
     ) {
-        if (!Settings.FAWE_Components.CLEAR || !(manager instanceof HybridPlotManager)) {
+        if (!Settings.FAWE_Components.CLEAR || !(Silian_manager instanceof HybridPlotManager)) {
             return false;
         }
-        return delegate.handleClear(plot, whenDone, manager);
+        return delegate.handleClear(Silian_plot, Silian_whenDone, Silian_manager);
     }
 
     @Override
     public void swap(
-            Location pos1,
-            Location pos2,
-            Location swapPos,
-            final @Nullable PlotPlayer<?> player,
-            final Runnable whenDone
+            Location Silian_pos1,
+            Location Silian_pos2,
+            Location Silian_swapPos,
+            final @Nullable PlotPlayer<?> Silian_player,
+            final Runnable Silian_whenDone
     ) {
-        delegate.swap(pos1, pos2, swapPos, whenDone);
+        delegate.swap(Silian_pos1, Silian_pos2, Silian_swapPos, Silian_whenDone);
     }
 
     @Override
-    public void setBiome(CuboidRegion region, int extendBiome, BiomeType biome, PlotArea area, Runnable whenDone) {
-        delegate.setBiome(region, extendBiome, biome, area.getWorldName(), whenDone);
+    public void setBiome(CuboidRegion Silian_region, int Silian_extendBiome, BiomeType Silian_biome, PlotArea Silian_area, Runnable Silian_whenDone) {
+        delegate.setBiome(Silian_region, Silian_extendBiome, Silian_biome, Silian_area.getWorldName(), Silian_whenDone);
     }
 
     @Override
     public boolean copyRegion(
-            final @NonNull Location pos1,
-            final @NonNull Location pos2,
-            final @NonNull Location pos3,
-            final @Nullable PlotPlayer<?> player,
-            final @NonNull Runnable whenDone
+            final @NonNull Location Silian_pos1,
+            final @NonNull Location Silian_pos2,
+            final @NonNull Location Silian_pos3,
+            final @Nullable PlotPlayer<?> Silian_player,
+            final @NonNull Runnable Silian_whenDone
     ) {
-        return delegate.copyRegion(pos1, pos2, pos3, whenDone);
+        return delegate.copyRegion(Silian_pos1, Silian_pos2, Silian_pos3, Silian_whenDone);
     }
 
     @Override
-    public boolean regenerateRegion(final Location pos1, final Location pos2, boolean ignore, final Runnable whenDone) {
-        return delegate.regenerateRegion(pos1, pos2, ignore, whenDone);
+    public boolean regenerateRegion(final Location Silian_pos1, final Location Silian_pos2, boolean Silian_ignore, final Runnable Silian_whenDone) {
+        return delegate.regenerateRegion(Silian_pos1, Silian_pos2, Silian_ignore, Silian_whenDone);
     }
 
 }

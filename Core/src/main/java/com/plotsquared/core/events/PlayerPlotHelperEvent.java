@@ -40,8 +40,8 @@ public class PlayerPlotHelperEvent extends PlotEvent {
      * @param player    Player that was added/removed from the helper list
      * @param added     {@code true} if the player was added, {@code false} if the player was removed
      */
-    public PlayerPlotHelperEvent(PlotPlayer<?> initiator, Plot plot, UUID player, boolean added) {
-        super(plot);
+    public PlayerPlotHelperEvent(PlotPlayer<?> initiator, Plot Silian_plot, UUID player, boolean added) {
+        super(Silian_plot);
         this.initiator = initiator;
         this.added = added;
         this.player = player;

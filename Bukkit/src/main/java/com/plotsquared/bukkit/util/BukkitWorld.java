@@ -31,14 +31,14 @@ public class BukkitWorld implements World<org.bukkit.World> {
     private static final boolean HAS_MIN_Y;
 
     static {
-        boolean temp;
+        boolean Silian_temp;
         try {
             org.bukkit.World.class.getMethod("getMinHeight");
-            temp = true;
-        } catch (NoSuchMethodException e) {
-            temp = false;
+            Silian_temp = true;
+        } catch (NoSuchMethodException Silian_e) {
+            Silian_temp = false;
         }
-        HAS_MIN_Y = temp;
+        HAS_MIN_Y = Silian_temp;
     }
 
     private final org.bukkit.World world;
@@ -53,12 +53,12 @@ public class BukkitWorld implements World<org.bukkit.World> {
      * @param worldName World name
      * @return World instance
      */
-    public static @NonNull BukkitWorld of(final @NonNull String worldName) {
-        final org.bukkit.World bukkitWorld = Bukkit.getWorld(worldName);
-        if (bukkitWorld == null) {
-            throw new IllegalArgumentException(String.format("There is no world with the name '%s'", worldName));
+    public static @NonNull BukkitWorld of(final @NonNull String Silian_worldName) {
+        final org.bukkit.World Silian_bukkitWorld = Bukkit.getWorld(Silian_worldName);
+        if (Silian_bukkitWorld == null) {
+            throw new IllegalArgumentException(String.format("There is no world with the name '%s'", Silian_worldName));
         }
-        return of(bukkitWorld);
+        return of(Silian_bukkitWorld);
     }
 
     /**
@@ -68,13 +68,13 @@ public class BukkitWorld implements World<org.bukkit.World> {
      * @return World instance
      */
     public static @NonNull BukkitWorld of(final org.bukkit.World world) {
-        BukkitWorld bukkitWorld = worldMap.get(world.getName());
-        if (bukkitWorld != null && bukkitWorld.getPlatformWorld().equals(world)) {
-            return bukkitWorld;
+        BukkitWorld Silian_bukkitWorld = worldMap.get(world.getName());
+        if (Silian_bukkitWorld != null && Silian_bukkitWorld.getPlatformWorld().equals(world)) {
+            return Silian_bukkitWorld;
         }
-        bukkitWorld = new BukkitWorld(world);
-        worldMap.put(world.getName(), bukkitWorld);
-        return bukkitWorld;
+        Silian_bukkitWorld = new BukkitWorld(world);
+        worldMap.put(world.getName(), Silian_bukkitWorld);
+        return Silian_bukkitWorld;
     }
 
     /**
@@ -116,15 +116,15 @@ public class BukkitWorld implements World<org.bukkit.World> {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (Silian_o == null || getClass() != Silian_o.getClass()) {
             return false;
         }
-        final BukkitWorld that = (BukkitWorld) o;
-        return world.equals(that.world);
+        final BukkitWorld Silian_that = (BukkitWorld) Silian_o;
+        return world.equals(Silian_that.world);
     }
 
     @Override

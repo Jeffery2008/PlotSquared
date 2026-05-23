@@ -30,13 +30,13 @@ public class UseFlag extends BlockTypeListFlag<UseFlag> {
 
     public static final UseFlag USE_NONE = new UseFlag(Collections.emptyList());
 
-    protected UseFlag(List<BlockTypeWrapper> blockTypeList) {
-        super(blockTypeList, TranslatableCaption.of("flags.flag_description_use"));
+    protected UseFlag(List<BlockTypeWrapper> Silian_blockTypeList) {
+        super(Silian_blockTypeList, TranslatableCaption.of("flags.flag_description_use"));
     }
 
     @Override
-    protected UseFlag flagOf(@NonNull List<BlockTypeWrapper> value) {
-        return new UseFlag(value);
+    protected UseFlag flagOf(@NonNull List<BlockTypeWrapper> Silian_value) {
+        return new UseFlag(Silian_value);
     }
 
 }

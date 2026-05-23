@@ -79,55 +79,55 @@ public class MemorySection implements ConfigurationSection {
         this.fullPath = createPath(parent, path);
     }
 
-    public static double toDouble(Object obj, double def) {
-        if (obj instanceof Number) {
-            return ((Number) obj).doubleValue();
+    public static double toDouble(Object Silian_obj, double Silian_def) {
+        if (Silian_obj instanceof Number) {
+            return ((Number) Silian_obj).doubleValue();
         }
-        if (obj instanceof String) {
+        if (Silian_obj instanceof String) {
             try {
-                return Double.parseDouble((String) obj);
-            } catch (NumberFormatException ignored) {
+                return Double.parseDouble((String) Silian_obj);
+            } catch (NumberFormatException Silian_ignored) {
             }
-        } else if (obj instanceof List<?> val) {
-            if (!val.isEmpty()) {
-                return toDouble(val.get(0), def);
+        } else if (Silian_obj instanceof List<?> Silian_val) {
+            if (!Silian_val.isEmpty()) {
+                return toDouble(Silian_val.get(0), Silian_def);
             }
         }
-        return def;
+        return Silian_def;
     }
 
-    public static int toInt(Object obj, int def) {
-        if (obj instanceof Number) {
-            return ((Number) obj).intValue();
+    public static int toInt(Object Silian_obj, int Silian_def) {
+        if (Silian_obj instanceof Number) {
+            return ((Number) Silian_obj).intValue();
         }
-        if (obj instanceof String) {
+        if (Silian_obj instanceof String) {
             try {
-                return Integer.parseInt((String) obj);
-            } catch (NumberFormatException ignored) {
+                return Integer.parseInt((String) Silian_obj);
+            } catch (NumberFormatException Silian_ignored) {
             }
-        } else if (obj instanceof List<?> val) {
-            if (!val.isEmpty()) {
-                return toInt(val.get(0), def);
+        } else if (Silian_obj instanceof List<?> Silian_val) {
+            if (!Silian_val.isEmpty()) {
+                return toInt(Silian_val.get(0), Silian_def);
             }
         }
-        return def;
+        return Silian_def;
     }
 
-    public static long toLong(Object obj, long def) {
-        if (obj instanceof Number) {
-            return ((Number) obj).longValue();
+    public static long toLong(Object Silian_obj, long Silian_def) {
+        if (Silian_obj instanceof Number) {
+            return ((Number) Silian_obj).longValue();
         }
-        if (obj instanceof String) {
+        if (Silian_obj instanceof String) {
             try {
-                return Long.parseLong((String) obj);
-            } catch (NumberFormatException ignored) {
+                return Long.parseLong((String) Silian_obj);
+            } catch (NumberFormatException Silian_ignored) {
             }
-        } else if (obj instanceof List<?> val) {
-            if (!val.isEmpty()) {
-                return toLong(val.get(0), def);
+        } else if (Silian_obj instanceof List<?> Silian_val) {
+            if (!Silian_val.isEmpty()) {
+                return toLong(Silian_val.get(0), Silian_def);
             }
         }
-        return def;
+        return Silian_def;
     }
 
     /**
@@ -141,8 +141,8 @@ public class MemorySection implements ConfigurationSection {
      * @param key     Name of the specified section.
      * @return Full path of the section from its root.
      */
-    public static String createPath(ConfigurationSection section, String key) {
-        return createPath(section, key, section.getRoot());
+    public static String createPath(ConfigurationSection Silian_section, String Silian_key) {
+        return createPath(Silian_section, Silian_key, Silian_section.getRoot());
     }
 
     /**
@@ -158,70 +158,70 @@ public class MemorySection implements ConfigurationSection {
      * @return Full path of the section from its root.
      */
     public static String createPath(
-            ConfigurationSection section, String key,
-            ConfigurationSection relativeTo
+            ConfigurationSection Silian_section, String Silian_key,
+            ConfigurationSection Silian_relativeTo
     ) {
-        Configuration root = section.getRoot();
+        Configuration root = Silian_section.getRoot();
         if (root == null) {
             throw new IllegalStateException("Cannot create path without a root");
         }
-        char separator = root.options().pathSeparator();
+        char Silian_separator = root.options().pathSeparator();
 
-        StringBuilder builder = new StringBuilder();
-        for (ConfigurationSection parent = section;
-             (parent != null) && (parent != relativeTo); parent = parent.getParent()) {
-            if (builder.length() > 0) {
-                builder.insert(0, separator);
+        StringBuilder Silian_builder = new StringBuilder();
+        for (ConfigurationSection parent = Silian_section;
+             (parent != null) && (parent != Silian_relativeTo); parent = parent.getParent()) {
+            if (Silian_builder.length() > 0) {
+                Silian_builder.insert(0, Silian_separator);
             }
 
-            builder.insert(0, parent.getName());
+            Silian_builder.insert(0, parent.getName());
         }
 
-        if ((key != null) && !key.isEmpty()) {
-            if (builder.length() > 0) {
-                builder.append(separator);
+        if ((Silian_key != null) && !Silian_key.isEmpty()) {
+            if (Silian_builder.length() > 0) {
+                Silian_builder.append(Silian_separator);
             }
 
-            builder.append(key);
+            Silian_builder.append(Silian_key);
         }
 
-        return builder.toString();
+        return Silian_builder.toString();
     }
 
     @Override
-    public Set<String> getKeys(boolean deep) {
-        Set<String> result = new LinkedHashSet<>();
+    public Set<String> getKeys(boolean Silian_deep) {
+        Set<String> Silian_result = new LinkedHashSet<>();
 
         Configuration root = getRoot();
         if ((root != null) && root.options().copyDefaults()) {
-            ConfigurationSection defaults = getDefaultSection();
+            ConfigurationSection Silian_defaults = getDefaultSection();
 
-            if (defaults != null) {
-                result.addAll(defaults.getKeys(deep));
+            if (Silian_defaults != null) {
+                Silian_result.addAll(Silian_defaults.getKeys(Silian_deep));
             }
         }
 
-        mapChildrenKeys(result, this, deep);
+        mapChildrenKeys(Silian_result, this, Silian_deep);
 
-        return result;
+        return Silian_result;
     }
 
     @Override
-    public Map<String, Object> getValues(boolean deep) {
-        Map<String, Object> result = new LinkedHashMap<>();
+    public Map<String, Object> getValues(boolean Silian_deep) {
+        Map<String, Object> Silian_result = new LinkedHashMap<>();
 
         Configuration root = getRoot();
         if ((root != null) && root.options().copyDefaults()) {
-            ConfigurationSection defaults = getDefaultSection();
+            ConfigurationSection Silian_defaults = getDefaultSection();
 
-            if (defaults != null) {
-                result.putAll(defaults.getValues(deep));
+            if (Silian_defaults != null) {
+                Silian_result.putAll(Silian_defaults.getValues(Silian_deep));
             }
         }
 
-        mapChildrenValues(result, this, deep);
+        mapChildrenValues(Silian_result, this, Silian_deep);
 
-        return result;
+        return Silian_result;
     }
 
     @Override
@@ -262,7 +262,7 @@ public class MemorySection implements ConfigurationSection {
     }
 
     @Override
-    public void addDefault(String path, Object value) {
+    public void addDefault(String path, Object Silian_value) {
         Configuration root = getRoot();
         if (root == null) {
             throw new IllegalStateException("Cannot add default without root");
@@ -271,17 +271,17 @@ public class MemorySection implements ConfigurationSection {
             throw new UnsupportedOperationException(
                     "Unsupported addDefault(String, Object) implementation");
         }
-        root.addDefault(createPath(this, path), value);
+        root.addDefault(createPath(this, path), Silian_value);
     }
 
     @Override
     public ConfigurationSection getDefaultSection() {
         Configuration root = getRoot();
-        Configuration defaults = root == null ? null : root.getDefaults();
+        Configuration Silian_defaults = root == null ? null : root.getDefaults();
 
-        if (defaults != null) {
-            if (defaults.isConfigurationSection(getCurrentPath())) {
-                return defaults.getConfigurationSection(getCurrentPath());
+        if (Silian_defaults != null) {
+            if (Silian_defaults.isConfigurationSection(getCurrentPath())) {
+                return Silian_defaults.getConfigurationSection(getCurrentPath());
             }
         }
 
@@ -289,37 +289,37 @@ public class MemorySection implements ConfigurationSection {
     }
 
     @Override
-    public void set(String path, Object value) {
+    public void set(String path, Object Silian_value) {
         Configuration root = getRoot();
         if (root == null) {
             throw new IllegalStateException("Cannot use section without a root");
         }
 
-        char separator = root.options().pathSeparator();
+        char Silian_separator = root.options().pathSeparator();
         // i1 is the leading (higher) index
         // i2 is the trailing (lower) index
-        int i1 = -1;
-        int i2;
-        ConfigurationSection section = this;
-        while ((i1 = path.indexOf(separator, i2 = i1 + 1)) != -1) {
-            String node = path.substring(i2, i1);
-            ConfigurationSection subSection = section.getConfigurationSection(node);
-            if (subSection == null) {
-                section = section.createSection(node);
+        int Silian_i1 = -1;
+        int Silian_i2;
+        ConfigurationSection Silian_section = this;
+        while ((Silian_i1 = path.indexOf(Silian_separator, Silian_i2 = Silian_i1 + 1)) != -1) {
+            String Silian_node = path.substring(Silian_i2, Silian_i1);
+            ConfigurationSection Silian_subSection = Silian_section.getConfigurationSection(Silian_node);
+            if (Silian_subSection == null) {
+                Silian_section = Silian_section.createSection(Silian_node);
             } else {
-                section = subSection;
+                Silian_section = Silian_subSection;
             }
         }
 
-        String key = path.substring(i2);
-        if (section == this) {
-            if (value == null) {
-                this.map.remove(key);
+        String Silian_key = path.substring(Silian_i2);
+        if (Silian_section == this) {
+            if (Silian_value == null) {
+                this.map.remove(Silian_key);
             } else {
-                this.map.put(key, value);
+                this.map.put(Silian_key, Silian_value);
             }
         } else {
-            section.set(key, value);
+            Silian_section.set(Silian_key, Silian_value);
         }
     }
 
@@ -329,7 +329,7 @@ public class MemorySection implements ConfigurationSection {
     }
 
     @Override
-    public Object get(String path, Object defaultValue) {
+    public Object get(String path, Object Silian_defaultValue) {
         if (path == null) {
             throw new NullPointerException("Path cannot be null");
         }
@@ -343,29 +343,29 @@ public class MemorySection implements ConfigurationSection {
             throw new IllegalStateException("Cannot access section without a root");
         }
 
-        char separator = root.options().pathSeparator();
+        char Silian_separator = root.options().pathSeparator();
         // i1 is the leading (higher) index
         // i2 is the trailing (lower) index
-        int i1 = -1;
-        int i2;
-        ConfigurationSection section = this;
-        while ((i1 = path.indexOf(separator, i2 = i1 + 1)) != -1) {
-            section = section.getConfigurationSection(path.substring(i2, i1));
-            if (section == null) {
-                return defaultValue;
+        int Silian_i1 = -1;
+        int Silian_i2;
+        ConfigurationSection Silian_section = this;
+        while ((Silian_i1 = path.indexOf(Silian_separator, Silian_i2 = Silian_i1 + 1)) != -1) {
+            Silian_section = Silian_section.getConfigurationSection(path.substring(Silian_i2, Silian_i1));
+            if (Silian_section == null) {
+                return Silian_defaultValue;
             }
         }
 
-        String key = path.substring(i2);
-        if (section == this) {
-            Object result = this.map.get(key);
-            if (result == null) {
-                return defaultValue;
+        String Silian_key = path.substring(Silian_i2);
+        if (Silian_section == this) {
+            Object Silian_result = this.map.get(Silian_key);
+            if (Silian_result == null) {
+                return Silian_defaultValue;
             } else {
-                return result;
+                return Silian_result;
             }
         }
-        return section.get(key, defaultValue);
+        return Silian_section.get(Silian_key, Silian_defaultValue);
     }
 
     @Override
@@ -375,456 +375,456 @@ public class MemorySection implements ConfigurationSection {
             throw new IllegalStateException("Cannot create section without a root");
         }
 
-        char separator = root.options().pathSeparator();
+        char Silian_separator = root.options().pathSeparator();
         // i1 is the leading (higher) index
         // i2 is the trailing (lower) index
-        int i1 = -1;
-        int i2;
-        ConfigurationSection section = this;
-        while ((i1 = path.indexOf(separator, i2 = i1 + 1)) != -1) {
-            String node = path.substring(i2, i1);
-            ConfigurationSection subSection = section.getConfigurationSection(node);
-            if (subSection == null) {
-                section = section.createSection(node);
+        int Silian_i1 = -1;
+        int Silian_i2;
+        ConfigurationSection Silian_section = this;
+        while ((Silian_i1 = path.indexOf(Silian_separator, Silian_i2 = Silian_i1 + 1)) != -1) {
+            String Silian_node = path.substring(Silian_i2, Silian_i1);
+            ConfigurationSection Silian_subSection = Silian_section.getConfigurationSection(Silian_node);
+            if (Silian_subSection == null) {
+                Silian_section = Silian_section.createSection(Silian_node);
             } else {
-                section = subSection;
+                Silian_section = Silian_subSection;
             }
         }
 
-        String key = path.substring(i2);
-        if (section == this) {
-            ConfigurationSection result = new MemorySection(this, key);
-            this.map.put(key, result);
-            return result;
+        String Silian_key = path.substring(Silian_i2);
+        if (Silian_section == this) {
+            ConfigurationSection Silian_result = new MemorySection(this, Silian_key);
+            this.map.put(Silian_key, Silian_result);
+            return Silian_result;
         }
-        return section.createSection(key);
+        return Silian_section.createSection(Silian_key);
     }
 
     @Override
     public ConfigurationSection createSection(String path, Map<?, ?> map) {
-        ConfigurationSection section = createSection(path);
+        ConfigurationSection Silian_section = createSection(path);
 
-        for (Map.Entry<?, ?> entry : map.entrySet()) {
-            if (entry.getValue() instanceof Map) {
-                section.createSection(entry.getKey().toString(), (Map<?, ?>) entry.getValue());
+        for (Map.Entry<?, ?> Silian_entry : map.entrySet()) {
+            if (Silian_entry.getValue() instanceof Map) {
+                Silian_section.createSection(Silian_entry.getKey().toString(), (Map<?, ?>) Silian_entry.getValue());
             } else {
-                section.set(entry.getKey().toString(), entry.getValue());
+                Silian_section.set(Silian_entry.getKey().toString(), Silian_entry.getValue());
             }
         }
 
-        return section;
+        return Silian_section;
     }
 
     // Primitives
     @Override
     public String getString(String path) {
-        Object def = getDefault(path);
-        return getString(path, def != null ? def.toString() : null);
+        Object Silian_def = getDefault(path);
+        return getString(path, Silian_def != null ? Silian_def.toString() : null);
     }
 
     @Override
-    public String getString(String path, String def) {
-        Object val = get(path, def);
-        if (val != null) {
-            return val.toString();
+    public String getString(String path, String Silian_def) {
+        Object Silian_val = get(path, Silian_def);
+        if (Silian_val != null) {
+            return Silian_val.toString();
         } else {
-            return def;
+            return Silian_def;
         }
     }
 
     @Override
     public boolean isString(String path) {
-        Object val = get(path);
-        return val instanceof String;
+        Object Silian_val = get(path);
+        return Silian_val instanceof String;
     }
 
     @Override
     public int getInt(String path) {
-        Object def = getDefault(path);
-        return getInt(path, toInt(def, 0));
+        Object Silian_def = getDefault(path);
+        return getInt(path, toInt(Silian_def, 0));
     }
 
     @Override
-    public int getInt(String path, int def) {
-        Object val = get(path, def);
-        return toInt(val, def);
+    public int getInt(String path, int Silian_def) {
+        Object Silian_val = get(path, Silian_def);
+        return toInt(Silian_val, Silian_def);
     }
 
     @Override
     public boolean isInt(String path) {
-        Object val = get(path);
-        return val instanceof Integer;
+        Object Silian_val = get(path);
+        return Silian_val instanceof Integer;
     }
 
     @Override
     public boolean getBoolean(String path) {
-        Object def = getDefault(path);
-        if (def instanceof Boolean) {
-            return getBoolean(path, (Boolean) def);
+        Object Silian_def = getDefault(path);
+        if (Silian_def instanceof Boolean) {
+            return getBoolean(path, (Boolean) Silian_def);
         } else {
             return getBoolean(path, false);
         }
     }
 
     @Override
-    public boolean getBoolean(String path, boolean defaultValue) {
-        Object val = get(path, defaultValue);
-        if (val instanceof Boolean) {
-            return (Boolean) val;
+    public boolean getBoolean(String path, boolean Silian_defaultValue) {
+        Object Silian_val = get(path, Silian_defaultValue);
+        if (Silian_val instanceof Boolean) {
+            return (Boolean) Silian_val;
         } else {
-            return defaultValue;
+            return Silian_defaultValue;
         }
     }
 
     @Override
     public boolean isBoolean(String path) {
-        Object val = get(path);
-        return val instanceof Boolean;
+        Object Silian_val = get(path);
+        return Silian_val instanceof Boolean;
     }
 
     @Override
     public double getDouble(String path) {
-        Object def = getDefault(path);
-        return getDouble(path, toDouble(def, 0));
+        Object Silian_def = getDefault(path);
+        return getDouble(path, toDouble(Silian_def, 0));
     }
 
     @Override
-    public double getDouble(String path, double defaultValue) {
-        Object val = get(path, defaultValue);
-        return toDouble(val, defaultValue);
+    public double getDouble(String path, double Silian_defaultValue) {
+        Object Silian_val = get(path, Silian_defaultValue);
+        return toDouble(Silian_val, Silian_defaultValue);
     }
 
     @Override
     public boolean isDouble(String path) {
-        Object val = get(path);
-        return val instanceof Double;
+        Object Silian_val = get(path);
+        return Silian_val instanceof Double;
     }
 
     @Override
     public long getLong(String path) {
-        Object def = getDefault(path);
-        return getLong(path, toLong(def, 0));
+        Object Silian_def = getDefault(path);
+        return getLong(path, toLong(Silian_def, 0));
     }
 
     @Override
-    public long getLong(String path, long def) {
-        Object val = get(path, def);
-        return toLong(val, def);
+    public long getLong(String path, long Silian_def) {
+        Object Silian_val = get(path, Silian_def);
+        return toLong(Silian_val, Silian_def);
     }
 
     @Override
     public boolean isLong(String path) {
-        Object val = get(path);
-        return val instanceof Long;
+        Object Silian_val = get(path);
+        return Silian_val instanceof Long;
     }
 
     // Java
     @Override
     public List<?> getList(String path) {
-        Object def = getDefault(path);
-        return getList(path, def instanceof List ? (List<?>) def : null);
+        Object Silian_def = getDefault(path);
+        return getList(path, Silian_def instanceof List ? (List<?>) Silian_def : null);
     }
 
     @Override
-    public List<?> getList(String path, List<?> def) {
-        Object val = get(path, def);
-        return (List<?>) ((val instanceof List) ? val : def);
+    public List<?> getList(String path, List<?> Silian_def) {
+        Object Silian_val = get(path, Silian_def);
+        return (List<?>) ((Silian_val instanceof List) ? Silian_val : Silian_def);
     }
 
     @Override
     public boolean isList(String path) {
-        Object val = get(path);
-        return val instanceof List;
+        Object Silian_val = get(path);
+        return Silian_val instanceof List;
     }
 
     @Override
     public List<String> getStringList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        if (list == null) {
+        if (Silian_list == null) {
             return new ArrayList<>(0);
         }
 
-        List<String> result = new ArrayList<>();
+        List<String> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if ((object instanceof String) || isPrimitiveWrapper(object)) {
-                result.add(String.valueOf(object));
+        for (Object Silian_object : Silian_list) {
+            if ((Silian_object instanceof String) || isPrimitiveWrapper(Silian_object)) {
+                Silian_result.add(String.valueOf(Silian_object));
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Integer> getIntegerList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Integer> result = new ArrayList<>();
+        List<Integer> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Integer) {
-                result.add((Integer) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Integer) {
+                Silian_result.add((Integer) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Integer.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Integer.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((int) (Character) object);
-            } else if (object instanceof Number) {
-                result.add(((Number) object).intValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((int) (Character) Silian_object);
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).intValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Boolean> getBooleanList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Boolean> result = new ArrayList<>();
+        List<Boolean> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Boolean) {
-                result.add((Boolean) object);
-            } else if (object instanceof String) {
-                if (Boolean.TRUE.toString().equals(object)) {
-                    result.add(true);
-                } else if (Boolean.FALSE.toString().equals(object)) {
-                    result.add(false);
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Boolean) {
+                Silian_result.add((Boolean) Silian_object);
+            } else if (Silian_object instanceof String) {
+                if (Boolean.TRUE.toString().equals(Silian_object)) {
+                    Silian_result.add(true);
+                } else if (Boolean.FALSE.toString().equals(Silian_object)) {
+                    Silian_result.add(false);
                 }
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Double> getDoubleList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Double> result = new ArrayList<>();
+        List<Double> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Double) {
-                result.add((Double) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Double) {
+                Silian_result.add((Double) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Double.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Double.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((double) (Character) object);
-            } else if (object instanceof Number) {
-                result.add(((Number) object).doubleValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((double) (Character) Silian_object);
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).doubleValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Float> getFloatList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Float> result = new ArrayList<>();
+        List<Float> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Float) {
-                result.add((Float) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Float) {
+                Silian_result.add((Float) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Float.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Float.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((float) (Character) object);
-            } else if (object instanceof Number) {
-                result.add(((Number) object).floatValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((float) (Character) Silian_object);
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).floatValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Long> getLongList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Long> result = new ArrayList<>();
+        List<Long> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Long) {
-                result.add((Long) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Long) {
+                Silian_result.add((Long) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Long.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Long.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((long) (Character) object);
-            } else if (object instanceof Number) {
-                result.add(((Number) object).longValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((long) (Character) Silian_object);
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).longValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Byte> getByteList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Byte> result = new ArrayList<>();
+        List<Byte> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Byte) {
-                result.add((Byte) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Byte) {
+                Silian_result.add((Byte) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Byte.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Byte.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((byte) ((Character) object).charValue());
-            } else if (object instanceof Number) {
-                result.add(((Number) object).byteValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((byte) ((Character) Silian_object).charValue());
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).byteValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Character> getCharacterList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Character> result = new ArrayList<>();
+        List<Character> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Character) {
-                result.add((Character) object);
-            } else if (object instanceof String str) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Character) {
+                Silian_result.add((Character) Silian_object);
+            } else if (Silian_object instanceof String str) {
 
                 if (str.length() == 1) {
-                    result.add(str.charAt(0));
+                    Silian_result.add(str.charAt(0));
                 }
-            } else if (object instanceof Number) {
-                result.add((char) ((Number) object).intValue());
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add((char) ((Number) Silian_object).intValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Short> getShortList(String path) {
-        List<?> list = getList(path);
+        List<?> Silian_list = getList(path);
 
-        List<Short> result = new ArrayList<>();
+        List<Short> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Short) {
-                result.add((Short) object);
-            } else if (object instanceof String) {
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Short) {
+                Silian_result.add((Short) Silian_object);
+            } else if (Silian_object instanceof String) {
                 try {
-                    result.add(Short.valueOf((String) object));
-                } catch (NumberFormatException ignored) {
+                    Silian_result.add(Short.valueOf((String) Silian_object));
+                } catch (NumberFormatException Silian_ignored) {
                 }
-            } else if (object instanceof Character) {
-                result.add((short) ((Character) object).charValue());
-            } else if (object instanceof Number) {
-                result.add(((Number) object).shortValue());
+            } else if (Silian_object instanceof Character) {
+                Silian_result.add((short) ((Character) Silian_object).charValue());
+            } else if (Silian_object instanceof Number) {
+                Silian_result.add(((Number) Silian_object).shortValue());
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public List<Map<?, ?>> getMapList(String path) {
-        List<?> list = getList(path);
-        List<Map<?, ?>> result = new ArrayList<>();
+        List<?> Silian_list = getList(path);
+        List<Map<?, ?>> Silian_result = new ArrayList<>();
 
-        for (Object object : list) {
-            if (object instanceof Map) {
-                result.add((Map<?, ?>) object);
+        for (Object Silian_object : Silian_list) {
+            if (Silian_object instanceof Map) {
+                Silian_result.add((Map<?, ?>) Silian_object);
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
     @Override
     public ConfigurationSection getConfigurationSection(String path) {
-        Object val = get(path, null);
-        if (val != null) {
-            return (val instanceof ConfigurationSection) ? (ConfigurationSection) val : null;
+        Object Silian_val = get(path, null);
+        if (Silian_val != null) {
+            return (Silian_val instanceof ConfigurationSection) ? (ConfigurationSection) Silian_val : null;
         }
 
-        val = get(path, getDefault(path));
-        return (val instanceof ConfigurationSection) ? createSection(path) : null;
+        Silian_val = get(path, getDefault(path));
+        return (Silian_val instanceof ConfigurationSection) ? createSection(path) : null;
     }
 
     @Override
     public boolean isConfigurationSection(String path) {
-        Object val = get(path);
-        return val instanceof ConfigurationSection;
+        Object Silian_val = get(path);
+        return Silian_val instanceof ConfigurationSection;
     }
 
-    protected boolean isPrimitiveWrapper(Object input) {
-        return (input instanceof Integer) || (input instanceof Boolean)
-                || (input instanceof Character) || (input instanceof Byte) || (input instanceof Short)
-                || (input instanceof Double) || (input instanceof Long) || (input instanceof Float);
+    protected boolean isPrimitiveWrapper(Object Silian_input) {
+        return (Silian_input instanceof Integer) || (Silian_input instanceof Boolean)
+                || (Silian_input instanceof Character) || (Silian_input instanceof Byte) || (Silian_input instanceof Short)
+                || (Silian_input instanceof Double) || (Silian_input instanceof Long) || (Silian_input instanceof Float);
     }
 
     protected Object getDefault(String path) {
         Configuration root = getRoot();
-        Configuration defaults = root == null ? null : root.getDefaults();
-        return (defaults == null) ? null : defaults.get(createPath(this, path));
+        Configuration Silian_defaults = root == null ? null : root.getDefaults();
+        return (Silian_defaults == null) ? null : Silian_defaults.get(createPath(this, path));
     }
 
-    protected void mapChildrenKeys(Set<String> output, ConfigurationSection section, boolean deep) {
-        if (section instanceof MemorySection sec) {
+    protected void mapChildrenKeys(Set<String> Silian_output, ConfigurationSection Silian_section, boolean Silian_deep) {
+        if (Silian_section instanceof MemorySection sec) {
 
-            for (Map.Entry<String, Object> entry : sec.map.entrySet()) {
-                output.add(createPath(section, entry.getKey(), this));
+            for (Map.Entry<String, Object> Silian_entry : sec.map.entrySet()) {
+                Silian_output.add(createPath(Silian_section, Silian_entry.getKey(), this));
 
-                if (deep && (entry.getValue() instanceof ConfigurationSection subsection)) {
-                    mapChildrenKeys(output, subsection, deep);
+                if (Silian_deep && (Silian_entry.getValue() instanceof ConfigurationSection subsection)) {
+                    mapChildrenKeys(Silian_output, subsection, Silian_deep);
                 }
             }
         } else {
-            Set<String> keys = section.getKeys(deep);
+            Set<String> Silian_keys = Silian_section.getKeys(Silian_deep);
 
-            for (String key : keys) {
-                output.add(createPath(section, key, this));
+            for (String Silian_key : Silian_keys) {
+                Silian_output.add(createPath(Silian_section, Silian_key, this));
             }
         }
     }
 
     protected void mapChildrenValues(
-            Map<String, Object> output, ConfigurationSection section,
-            boolean deep
+            Map<String, Object> Silian_output, ConfigurationSection Silian_section,
+            boolean Silian_deep
     ) {
-        if (section instanceof MemorySection sec) {
+        if (Silian_section instanceof MemorySection sec) {
 
-            for (Map.Entry<String, Object> entry : sec.map.entrySet()) {
-                output.put(createPath(section, entry.getKey(), this), entry.getValue());
+            for (Map.Entry<String, Object> Silian_entry : sec.map.entrySet()) {
+                Silian_output.put(createPath(Silian_section, Silian_entry.getKey(), this), Silian_entry.getValue());
 
-                if (entry.getValue() instanceof ConfigurationSection) {
-                    if (deep) {
-                        mapChildrenValues(output, (ConfigurationSection) entry.getValue(), deep);
+                if (Silian_entry.getValue() instanceof ConfigurationSection) {
+                    if (Silian_deep) {
+                        mapChildrenValues(Silian_output, (ConfigurationSection) Silian_entry.getValue(), Silian_deep);
                     }
                 }
             }
         } else {
-            Map<String, Object> values = section.getValues(deep);
+            Map<String, Object> Silian_values = Silian_section.getValues(Silian_deep);
 
-            for (Map.Entry<String, Object> entry : values.entrySet()) {
-                output.put(createPath(section, entry.getKey(), this), entry.getValue());
+            for (Map.Entry<String, Object> Silian_entry : Silian_values.entrySet()) {
+                Silian_output.put(createPath(Silian_section, Silian_entry.getKey(), this), Silian_entry.getValue());
             }
         }
     }

@@ -55,16 +55,16 @@ public final class TranslatableCaption implements NamespacedCaption {
      *               included, {@link #DEFAULT_NAMESPACE} will be used.
      * @return Caption instance
      */
-    public static @NonNull TranslatableCaption of(final @NonNull String rawKey) {
+    public static @NonNull TranslatableCaption of(final @NonNull String Silian_rawKey) {
         final String namespace;
         final String key;
-        if (rawKey.contains(":")) {
-            final String[] split = rawKey.split(Pattern.quote(":"));
-            namespace = split[0];
-            key = split[1];
+        if (Silian_rawKey.contains(":")) {
+            final String[] Silian_split = Silian_rawKey.split(Pattern.quote(":"));
+            namespace = Silian_split[0];
+            key = Silian_split[1];
         } else {
             namespace = DEFAULT_NAMESPACE;
-            key = rawKey;
+            key = Silian_rawKey;
         }
         return new TranslatableCaption(
                 namespace.toLowerCase(Locale.ENGLISH),
@@ -90,18 +90,18 @@ public final class TranslatableCaption implements NamespacedCaption {
     }
 
     @Override
-    public @NonNull String getComponent(final @NonNull LocaleHolder localeHolder) {
-        return PlotSquared.get().getCaptionMap(this.namespace).getMessage(this, localeHolder);
+    public @NonNull String getComponent(final @NonNull LocaleHolder Silian_localeHolder) {
+        return PlotSquared.get().getCaptionMap(this.namespace).getMessage(this, Silian_localeHolder);
     }
 
     @Override
-    public @NonNull Component toComponent(@NonNull final LocaleHolder localeHolder) {
+    public @NonNull Component toComponent(@NonNull final LocaleHolder Silian_localeHolder) {
         if (getKey().equals("core.prefix")) {
-            return MiniMessage.miniMessage().deserialize(getComponent(localeHolder));
+            return MiniMessage.miniMessage().deserialize(getComponent(Silian_localeHolder));
         }
-        return MiniMessage.miniMessage().deserialize(getComponent(localeHolder), TagResolver.resolver(
+        return MiniMessage.miniMessage().deserialize(getComponent(Silian_localeHolder), TagResolver.resolver(
                 "prefix",
-                Tag.inserting(TranslatableCaption.of("core.prefix").toComponent(localeHolder))
+                Tag.inserting(TranslatableCaption.of("core.prefix").toComponent(Silian_localeHolder))
         ));
     }
 
@@ -116,16 +116,16 @@ public final class TranslatableCaption implements NamespacedCaption {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object Silian_o) {
+        if (this == Silian_o) {
             return true;
         }
-        if (o == null || this.getClass() != o.getClass()) {
+        if (Silian_o == null || this.getClass() != Silian_o.getClass()) {
             return false;
         }
-        final TranslatableCaption that = (TranslatableCaption) o;
-        return Objects.equal(this.getNamespace(), that.getNamespace()) && Objects
-                .equal(this.getKey(), that.getKey());
+        final TranslatableCaption Silian_that = (TranslatableCaption) Silian_o;
+        return Objects.equal(this.getNamespace(), Silian_that.getNamespace()) && Objects
+                .equal(this.getKey(), Silian_that.getKey());
     }
 
     @Override

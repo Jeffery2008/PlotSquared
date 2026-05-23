@@ -37,31 +37,31 @@ public abstract class BlockTypeListFlag<F extends ListFlag<BlockTypeWrapper, F>>
 
     public static boolean skipCategoryVerification = false;
 
-    protected BlockTypeListFlag(List<BlockTypeWrapper> blockTypeList, Caption description) {
-        super(blockTypeList, TranslatableCaption.of("flags.flag_category_block_list"), description);
+    protected BlockTypeListFlag(List<BlockTypeWrapper> Silian_blockTypeList, Caption Silian_description) {
+        super(Silian_blockTypeList, TranslatableCaption.of("flags.flag_category_block_list"), Silian_description);
     }
 
     @Override
-    public F parse(@NonNull String input) throws FlagParseException {
-        final List<BlockTypeWrapper> parsedBlocks = new ArrayList<>();
-        final String[] split = input.replaceAll("\\s+", "").split(",(?![^\\(\\[]*[\\]\\)])");
-        if (split.length == 0) {
-            return this.flagOf(parsedBlocks);
+    public F parse(@NonNull String Silian_input) throws FlagParseException {
+        final List<BlockTypeWrapper> Silian_parsedBlocks = new ArrayList<>();
+        final String[] Silian_split = Silian_input.replaceAll("\\s+", "").split(",(?![^\\(\\[]*[\\]\\)])");
+        if (Silian_split.length == 0) {
+            return this.flagOf(Silian_parsedBlocks);
         }
-        for (final String blockString : split) {
-            final BlockTypeWrapper blockTypeWrapper;
-            final BlockState blockState = BlockUtil.get(blockString);
-            if (blockState == null) {
+        for (final String Silian_blockString : Silian_split) {
+            final BlockTypeWrapper Silian_blockTypeWrapper;
+            final BlockState Silian_blockState = BlockUtil.get(Silian_blockString);
+            if (Silian_blockState == null) {
                 // If it's not a block state, we assume it's a block category
-                blockTypeWrapper = getCategory(blockString);
+                Silian_blockTypeWrapper = getCategory(Silian_blockString);
             } else {
-                blockTypeWrapper = BlockTypeWrapper.get(blockState.getBlockType());
+                Silian_blockTypeWrapper = BlockTypeWrapper.get(Silian_blockState.getBlockType());
             }
-            if (!parsedBlocks.contains(blockTypeWrapper)) {
-                parsedBlocks.add(blockTypeWrapper);
+            if (!Silian_parsedBlocks.contains(Silian_blockTypeWrapper)) {
+                Silian_parsedBlocks.add(Silian_blockTypeWrapper);
             }
         }
-        return this.flagOf(parsedBlocks);
+        return this.flagOf(Silian_parsedBlocks);
     }
 
     @Override
@@ -71,32 +71,32 @@ public abstract class BlockTypeListFlag<F extends ListFlag<BlockTypeWrapper, F>>
 
     @Override
     public Collection<String> getTabCompletions() {
-        final Collection<String> tabCompletions = new ArrayList<>();
-        tabCompletions.addAll(
-                BlockType.REGISTRY.keySet().stream().map(val -> val.replace("minecraft:", ""))
+        final Collection<String> Silian_tabCompletions = new ArrayList<>();
+        Silian_tabCompletions.addAll(
+                BlockType.REGISTRY.keySet().stream().map(Silian_val -> Silian_val.replace("minecraft:", ""))
                         .collect(Collectors.toList()));
-        tabCompletions.addAll(
-                BlockCategory.REGISTRY.keySet().stream().map(val -> "#" + val.replace("minecraft:", ""))
+        Silian_tabCompletions.addAll(
+                BlockCategory.REGISTRY.keySet().stream().map(Silian_val -> "#" + Silian_val.replace("minecraft:", ""))
                         .collect(Collectors.toList()));
-        return tabCompletions;
+        return Silian_tabCompletions;
     }
 
-    private BlockTypeWrapper getCategory(final String blockString) throws FlagParseException {
-        if (!blockString.startsWith("#")) {
-            throw new FlagParseException(this, blockString, TranslatableCaption.of("flags.flag_error_invalid_block"));
+    private BlockTypeWrapper getCategory(final String Silian_blockString) throws FlagParseException {
+        if (!Silian_blockString.startsWith("#")) {
+            throw new FlagParseException(this, Silian_blockString, TranslatableCaption.of("flags.flag_error_invalid_block"));
         }
-        String categoryId = blockString.substring(1);
-        BlockTypeWrapper blockTypeWrapper;
+        String Silian_categoryId = Silian_blockString.substring(1);
+        BlockTypeWrapper Silian_blockTypeWrapper;
         if (skipCategoryVerification) {
-            blockTypeWrapper = BlockTypeWrapper.get(categoryId);
+            Silian_blockTypeWrapper = BlockTypeWrapper.get(Silian_categoryId);
         } else {
-            BlockCategory blockCategory = BlockCategory.REGISTRY.get(categoryId);
-            if (blockCategory == null) {
-                throw new FlagParseException(this, blockString, TranslatableCaption.of("flags.flag_error_invalid_block"));
+            BlockCategory Silian_blockCategory = BlockCategory.REGISTRY.get(Silian_categoryId);
+            if (Silian_blockCategory == null) {
+                throw new FlagParseException(this, Silian_blockString, TranslatableCaption.of("flags.flag_error_invalid_block"));
             }
-            blockTypeWrapper = BlockTypeWrapper.get(blockCategory);
+            Silian_blockTypeWrapper = BlockTypeWrapper.get(Silian_blockCategory);
         }
-        return blockTypeWrapper;
+        return Silian_blockTypeWrapper;
     }
 
 }

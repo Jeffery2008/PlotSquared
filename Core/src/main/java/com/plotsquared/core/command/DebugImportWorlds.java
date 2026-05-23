@@ -57,46 +57,46 @@ public class DebugImportWorlds extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
         // UUID.nameUUIDFromBytes(("OfflinePlayer:" + player.getName()).getBytes(Charsets.UTF_8))
         if (!(this.plotAreaManager instanceof SinglePlotAreaManager)) {
-            player.sendMessage(TranslatableCaption.of("debugimportworlds.single_plot_area"));
+            Silian_player.sendMessage(TranslatableCaption.of("debugimportworlds.single_plot_area"));
             return CompletableFuture.completedFuture(false);
         }
-        SinglePlotArea area = ((SinglePlotAreaManager) this.plotAreaManager).getArea();
-        PlotId id = PlotId.of(0, 0);
-        File container = PlotSquared.platform().worldContainer();
-        if (container.equals(new File("."))) {
-            player.sendMessage(TranslatableCaption.of("debugimportworlds.world_container"));
+        SinglePlotArea Silian_area = ((SinglePlotAreaManager) this.plotAreaManager).getArea();
+        PlotId Silian_id = PlotId.of(0, 0);
+        File Silian_container = PlotSquared.platform().worldContainer();
+        if (Silian_container.equals(new File("."))) {
+            Silian_player.sendMessage(TranslatableCaption.of("debugimportworlds.world_container"));
             return CompletableFuture.completedFuture(false);
         }
-        for (File folder : container.listFiles()) {
-            String name = folder.getName();
-            if (!this.worldUtil.isWorld(name) && PlotId.fromStringOrNull(name) == null) {
-                UUID uuid;
-                if (name.length() > 16) {
-                    uuid = UUID.fromString(name);
+        for (File Silian_folder : Silian_container.listFiles()) {
+            String Silian_name = Silian_folder.getName();
+            if (!this.worldUtil.isWorld(Silian_name) && PlotId.fromStringOrNull(Silian_name) == null) {
+                UUID Silian_uuid;
+                if (Silian_name.length() > 16) {
+                    Silian_uuid = UUID.fromString(Silian_name);
                 } else {
-                    player.sendMessage(TranslatableCaption.of("players.fetching_player"));
-                    uuid = PlotSquared.get().getImpromptuUUIDPipeline().getSingle(name, 60000L);
+                    Silian_player.sendMessage(TranslatableCaption.of("players.fetching_player"));
+                    Silian_uuid = PlotSquared.get().getImpromptuUUIDPipeline().getSingle(Silian_name, 60000L);
                 }
-                if (uuid == null) {
-                    uuid =
-                            UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(Charsets.UTF_8));
+                if (Silian_uuid == null) {
+                    Silian_uuid =
+                            UUID.nameUUIDFromBytes(("OfflinePlayer:" + Silian_name).getBytes(Charsets.UTF_8));
                 }
-                while (new File(container, id.toCommaSeparatedString()).exists()) {
-                    id = id.getNextId();
+                while (new File(Silian_container, Silian_id.toCommaSeparatedString()).exists()) {
+                    Silian_id = Silian_id.getNextId();
                 }
-                File newDir = new File(container, id.toCommaSeparatedString());
-                if (folder.renameTo(newDir)) {
-                    area.getPlot(id).setOwner(uuid);
+                File Silian_newDir = new File(Silian_container, Silian_id.toCommaSeparatedString());
+                if (Silian_folder.renameTo(Silian_newDir)) {
+                    Silian_area.getPlot(Silian_id).setOwner(Silian_uuid);
                 }
             }
         }
-        player.sendMessage(TranslatableCaption.of("players.done"));
+        Silian_player.sendMessage(TranslatableCaption.of("players.done"));
         return CompletableFuture.completedFuture(true);
     }
 

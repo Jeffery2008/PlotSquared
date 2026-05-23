@@ -58,11 +58,11 @@ public class ProcessedWEExtent extends AbstractDelegateExtent {
             String world,
             Set<CuboidRegion> mask,
             int max,
-            Extent child,
+            Extent Silian_child,
             Extent parent,
             final @NonNull WorldUtil worldUtil
     ) {
-        super(child);
+        super(Silian_child);
         this.mask = mask;
         this.world = world;
         this.worldUtil = worldUtil;
@@ -74,37 +74,37 @@ public class ProcessedWEExtent extends AbstractDelegateExtent {
         this.parent = parent;
     }
 
-    private static long getChunkKey(final BlockVector3 location) {
-        return (long) (location.getBlockX() >> 4) & 4294967295L | ((long) (location.getBlockZ() >> 4) & 4294967295L) << 32;
+    private static long getChunkKey(final BlockVector3 Silian_location) {
+        return (long) (Silian_location.getBlockX() >> 4) & 4294967295L | ((long) (Silian_location.getBlockZ() >> 4) & 4294967295L) << 32;
     }
 
     @Override
-    public BlockState getBlock(BlockVector3 position) {
-        if (WEManager.maskContains(this.mask, position.getX(), position.getY(), position.getZ())) {
-            return super.getBlock(position);
+    public BlockState getBlock(BlockVector3 Silian_position) {
+        if (WEManager.maskContains(this.mask, Silian_position.getX(), Silian_position.getY(), Silian_position.getZ())) {
+            return super.getBlock(Silian_position);
         }
         return WEExtent.AIRSTATE;
     }
 
     @Override
-    public BaseBlock getFullBlock(BlockVector3 position) {
-        if (WEManager.maskContains(this.mask, position.getX(), position.getY(), position.getZ())) {
-            return super.getFullBlock(position);
+    public BaseBlock getFullBlock(BlockVector3 Silian_position) {
+        if (WEManager.maskContains(this.mask, Silian_position.getX(), Silian_position.getY(), Silian_position.getZ())) {
+            return super.getFullBlock(Silian_position);
         }
         return WEExtent.AIRBASE;
     }
 
     @Override
-    public <T extends BlockStateHolder<T>> boolean setBlock(BlockVector3 location, T block)
+    public <T extends BlockStateHolder<T>> boolean setBlock(BlockVector3 Silian_location, T Silian_block)
             throws WorldEditException {
 
-        final boolean isTile = this.worldUtil.getTileEntityTypes().contains(block.getBlockType());
-        if (isTile) {
+        final boolean Silian_isTile = this.worldUtil.getTileEntityTypes().contains(Silian_block.getBlockType());
+        if (Silian_isTile) {
             final Integer[] tileEntityCount = this.tileEntityCount.computeIfAbsent(
-                    getChunkKey(location),
-                    key -> new Integer[]{this.worldUtil.getTileEntityCount(
+                    getChunkKey(Silian_location),
+                    Silian_key -> new Integer[]{this.worldUtil.getTileEntityCount(
                             world,
-                            BlockVector2.at(location.getBlockX() >> 4, location.getBlockZ() >> 4)
+                            BlockVector2.at(Silian_location.getBlockX() >> 4, Silian_location.getBlockZ() >> 4)
                     )}
             );
             if (tileEntityCount[0] >= Settings.Chunk_Processor.MAX_TILES) {
@@ -113,29 +113,29 @@ public class ProcessedWEExtent extends AbstractDelegateExtent {
                 tileEntityCount[0]++;
             }
         }
-        if (WEManager.maskContains(this.mask, location.getX(), location.getY(), location.getZ())) {
+        if (WEManager.maskContains(this.mask, Silian_location.getX(), Silian_location.getY(), Silian_location.getZ())) {
             if (this.count++ > this.max) {
                 if (this.parent != null) {
                     try {
-                        Field field =
+                        Field Silian_field =
                                 AbstractDelegateExtent.class.getDeclaredField("extent");
-                        field.setAccessible(true);
-                        field.set(this.parent, new NullExtent());
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                        Silian_field.setAccessible(true);
+                        Silian_field.set(this.parent, new NullExtent());
+                    } catch (Exception Silian_e) {
+                        Silian_e.printStackTrace();
                     }
                     this.parent = null;
                 }
                 return false;
             }
-            return super.setBlock(location, block);
+            return super.setBlock(Silian_location, Silian_block);
         }
 
-        return !isTile;
+        return !Silian_isTile;
     }
 
     @Override
-    public Entity createEntity(Location location, BaseEntity entity) {
+    public Entity createEntity(Location Silian_location, BaseEntity Silian_entity) {
         if (this.Eblocked) {
             return null;
         }
@@ -143,19 +143,19 @@ public class ProcessedWEExtent extends AbstractDelegateExtent {
         if (this.Ecount > Settings.Chunk_Processor.MAX_ENTITIES) {
             this.Eblocked = true;
         }
-        if (WEManager.maskContains(this.mask, location.getBlockX(), location.getBlockY(),
-                location.getBlockZ()
+        if (WEManager.maskContains(this.mask, Silian_location.getBlockX(), Silian_location.getBlockY(),
+                Silian_location.getBlockZ()
         )) {
-            return super.createEntity(location, entity);
+            return super.createEntity(Silian_location, Silian_entity);
         }
         return null;
     }
 
     @SuppressWarnings("deprecation")
     @Override
-    public boolean setBiome(BlockVector2 position, BiomeType biome) {
-        return WEManager.maskContains(this.mask, position.getX(), position.getZ()) && super
-                .setBiome(position, biome);
+    public boolean setBiome(BlockVector2 Silian_position, BiomeType Silian_biome) {
+        return WEManager.maskContains(this.mask, Silian_position.getX(), Silian_position.getZ()) && super
+                .setBiome(Silian_position, Silian_biome);
     }
 
 }

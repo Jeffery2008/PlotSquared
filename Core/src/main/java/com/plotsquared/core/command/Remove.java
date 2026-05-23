@@ -55,73 +55,73 @@ public class Remove extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (!plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_REMOVE)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_REMOVE)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return true;
         }
 
-        PlayerManager.getUUIDsFromString(args[0], (uuids, throwable) -> {
-            int count = 0;
-            if (throwable instanceof TimeoutException) {
-                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+        PlayerManager.getUUIDsFromString(Silian_args[0], (Silian_uuids, Silian_throwable) -> {
+            int Silian_count = 0;
+            if (Silian_throwable instanceof TimeoutException) {
+                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
                 return;
-            } else if (throwable != null) {
-                player.sendMessage(
+            } else if (Silian_throwable != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.invalid_player"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                 );
                 return;
-            } else if (!uuids.isEmpty()) {
-                for (UUID uuid : uuids) {
-                    if (plot.getTrusted().contains(uuid)) {
-                        if (plot.removeTrusted(uuid)) {
-                            this.eventDispatcher.callTrusted(player, plot, uuid, false);
-                            count++;
+            } else if (!Silian_uuids.isEmpty()) {
+                for (UUID Silian_uuid : Silian_uuids) {
+                    if (Silian_plot.getTrusted().contains(Silian_uuid)) {
+                        if (Silian_plot.removeTrusted(Silian_uuid)) {
+                            this.eventDispatcher.callTrusted(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
                         }
-                    } else if (plot.getMembers().contains(uuid)) {
-                        if (plot.removeMember(uuid)) {
-                            this.eventDispatcher.callMember(player, plot, uuid, false);
-                            count++;
+                    } else if (Silian_plot.getMembers().contains(Silian_uuid)) {
+                        if (Silian_plot.removeMember(Silian_uuid)) {
+                            this.eventDispatcher.callMember(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
                         }
-                    } else if (plot.getDenied().contains(uuid)) {
-                        if (plot.removeDenied(uuid)) {
-                            this.eventDispatcher.callDenied(player, plot, uuid, false);
-                            count++;
+                    } else if (Silian_plot.getDenied().contains(Silian_uuid)) {
+                        if (Silian_plot.removeDenied(Silian_uuid)) {
+                            this.eventDispatcher.callDenied(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
                         }
-                    } else if (uuid == DBFunc.EVERYONE) {
-                        if (plot.removeTrusted(uuid)) {
-                            this.eventDispatcher.callTrusted(player, plot, uuid, false);
-                            count++;
-                        } else if (plot.removeMember(uuid)) {
-                            this.eventDispatcher.callMember(player, plot, uuid, false);
-                            count++;
-                        } else if (plot.removeDenied(uuid)) {
-                            this.eventDispatcher.callDenied(player, plot, uuid, false);
-                            count++;
+                    } else if (Silian_uuid == DBFunc.EVERYONE) {
+                        if (Silian_plot.removeTrusted(Silian_uuid)) {
+                            this.eventDispatcher.callTrusted(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
+                        } else if (Silian_plot.removeMember(Silian_uuid)) {
+                            this.eventDispatcher.callMember(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
+                        } else if (Silian_plot.removeDenied(Silian_uuid)) {
+                            this.eventDispatcher.callDenied(Silian_player, Silian_plot, Silian_uuid, false);
+                            Silian_count++;
                         }
                     }
                 }
             }
-            if (count == 0) {
-                player.sendMessage(
+            if (Silian_count == 0) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.invalid_player"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                 );
             } else {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("member.removed_players"),
-                        TagResolver.resolver("amount", Tag.inserting(Component.text(count)))
+                        TagResolver.resolver("amount", Tag.inserting(Component.text(Silian_count)))
                 );
             }
         });
@@ -129,14 +129,14 @@ public class Remove extends SubCommand {
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
             return Collections.emptyList();
         }
-        return TabCompletions.completeAddedPlayers(player, plot, String.join(",", args).trim(),
-                Collections.singletonList(player.getName())
+        return TabCompletions.completeAddedPlayers(Silian_player, Silian_plot, String.join(",", Silian_args).trim(),
+                Collections.singletonList(Silian_player.getName())
         );
     }
 

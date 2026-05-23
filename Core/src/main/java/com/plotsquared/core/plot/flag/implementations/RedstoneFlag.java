@@ -27,13 +27,13 @@ public class RedstoneFlag extends BooleanFlag<RedstoneFlag> {
     public static final RedstoneFlag REDSTONE_TRUE = new RedstoneFlag(true);
     public static final RedstoneFlag REDSTONE_FALSE = new RedstoneFlag(false);
 
-    private RedstoneFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_redstone"));
+    private RedstoneFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_redstone"));
     }
 
     @Override
-    protected RedstoneFlag flagOf(@NonNull Boolean value) {
-        return value ? REDSTONE_TRUE : REDSTONE_FALSE;
+    protected RedstoneFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? REDSTONE_TRUE : REDSTONE_FALSE;
     }
 
 }

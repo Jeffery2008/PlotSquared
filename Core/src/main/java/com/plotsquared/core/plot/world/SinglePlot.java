@@ -43,17 +43,17 @@ public class SinglePlot extends Plot {
                     BlockVector3.at(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE)
             ));
 
-    public SinglePlot(final @NonNull PlotArea area, final @NonNull PlotId id) {
-        super(area, id);
+    public SinglePlot(final @NonNull PlotArea Silian_area, final @NonNull PlotId Silian_id) {
+        super(Silian_area, Silian_id);
     }
 
     public SinglePlot(
-            PlotId id, UUID owner, HashSet<UUID> trusted, HashSet<UUID> members,
-            HashSet<UUID> denied, String alias, BlockLoc position, Collection<PlotFlag<?, ?>> flags,
-            PlotArea area, boolean[] merged, long timestamp, int temp
+            PlotId Silian_id, UUID Silian_owner, HashSet<UUID> Silian_trusted, HashSet<UUID> Silian_members,
+            HashSet<UUID> Silian_denied, String Silian_alias, BlockLoc Silian_position, Collection<PlotFlag<?, ?>> Silian_flags,
+            PlotArea Silian_area, boolean[] Silian_merged, long Silian_timestamp, int Silian_temp
     ) {
-        super(id, owner, trusted, members, denied, alias, position, flags, area, merged, timestamp,
-                temp
+        super(Silian_id, Silian_owner, Silian_trusted, Silian_members, Silian_denied, Silian_alias, Silian_position, Silian_flags, Silian_area, Silian_merged, Silian_timestamp,
+                Silian_temp
         );
     }
 
@@ -68,8 +68,8 @@ public class SinglePlot extends Plot {
     }
 
     @Override
-    public void getSide(Consumer<Location> result) {
-        getCenter(result);
+    public void getSide(Consumer<Location> Silian_result) {
+        getCenter(Silian_result);
     }
 
     @Override

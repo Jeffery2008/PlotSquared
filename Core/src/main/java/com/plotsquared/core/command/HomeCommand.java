@@ -61,119 +61,119 @@ public class HomeCommand extends Command {
     }
 
     private void home(
-            final @NonNull PlotPlayer<?> player,
-            final @NonNull PlotQuery query, final int page,
-            final RunnableVal3<Command, Runnable, Runnable> confirm,
-            final RunnableVal2<Command, CommandResult> whenDone
+            final @NonNull PlotPlayer<?> Silian_player,
+            final @NonNull PlotQuery query, final int Silian_page,
+            final RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            final RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        List<Plot> plots = query.asList();
-        if (plots.isEmpty()) {
-            player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+        List<Plot> Silian_plots = query.asList();
+        if (Silian_plots.isEmpty()) {
+            Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
             return;
-        } else if (plots.size() < page || page < 1) {
-            player.sendMessage(
+        } else if (Silian_plots.size() < Silian_page || Silian_page < 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("invalid.number_not_in_range"),
                     TagResolver.builder()
                             .tag("min", Tag.inserting(Component.text(1)))
-                            .tag("max", Tag.inserting(Component.text(plots.size())))
+                            .tag("max", Tag.inserting(Component.text(Silian_plots.size())))
                             .build()
             );
             return;
         }
-        Plot plot = plots.get(page - 1);
-        confirm.run(this, () -> plot.teleportPlayer(player, TeleportCause.COMMAND_HOME, result -> {
-            if (result) {
-                whenDone.run(this, CommandResult.SUCCESS);
+        Plot Silian_plot = Silian_plots.get(Silian_page - 1);
+        Silian_confirm.run(this, () -> Silian_plot.teleportPlayer(Silian_player, TeleportCause.COMMAND_HOME, Silian_result -> {
+            if (Silian_result) {
+                Silian_whenDone.run(this, CommandResult.SUCCESS);
             } else {
-                whenDone.run(HomeCommand.this, CommandResult.FAILURE);
+                Silian_whenDone.run(HomeCommand.this, CommandResult.FAILURE);
             }
-        }), () -> whenDone.run(HomeCommand.this, CommandResult.FAILURE));
+        }), () -> Silian_whenDone.run(HomeCommand.this, CommandResult.FAILURE));
     }
 
     @NonNull
-    private PlotQuery query(final @NonNull PlotPlayer<?> player) {
+    private PlotQuery query(final @NonNull PlotPlayer<?> Silian_player) {
         // everything plots need to have in common here
-        return PlotQuery.newQuery().thatPasses(plot -> plot.isOwner(player.getUUID()));
+        return PlotQuery.newQuery().thatPasses(Silian_plot -> Silian_plot.isOwner(Silian_player.getUUID()));
     }
 
     @Override
     public CompletableFuture<Boolean> execute(
-            PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) throws CommandException {
         // /plot home <number> (or page, whatever it's called)
         // /plot home <alias>
         // /plot home <[area;]x;y>
         // /plot home <area> <x;y>
         // /plot home <area> <page>
-        if (!player.hasPermission(Permission.PERMISSION_VISIT_OWNED) && !player.hasPermission(Permission.PERMISSION_HOME)) {
-            player.sendMessage(
+        if (!Silian_player.hasPermission(Permission.PERMISSION_VISIT_OWNED) && !Silian_player.hasPermission(Permission.PERMISSION_HOME)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver("node", Tag.inserting(Component.text(Permission.PERMISSION_VISIT_OWNED.toString())))
             );
             return CompletableFuture.completedFuture(false);
         }
-        if (args.length > 2) {
-            sendUsage(player);
+        if (Silian_args.length > 2) {
+            sendUsage(Silian_player);
             return CompletableFuture.completedFuture(false);
         }
-        PlotQuery query = query(player);
-        int page = 1; // page = index + 1
-        String identifier;
-        PlotArea plotArea;
-        boolean basePlotOnly = true;
-        switch (args.length) {
+        PlotQuery query = query(Silian_player);
+        int Silian_page = 1; // page = index + 1
+        String Silian_identifier;
+        PlotArea Silian_plotArea;
+        boolean Silian_basePlotOnly = true;
+        switch (Silian_args.length) {
             case 1 -> {
-                identifier = args[0];
-                if (MathMan.isInteger(identifier)) {
+                Silian_identifier = Silian_args[0];
+                if (MathMan.isInteger(Silian_identifier)) {
                     try {
-                        page = Integer.parseInt(identifier);
-                    } catch (NumberFormatException ignored) {
-                        player.sendMessage(
+                        Silian_page = Integer.parseInt(Silian_identifier);
+                    } catch (NumberFormatException Silian_ignored) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("invalid.not_a_number"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(identifier)))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_identifier)))
                         );
                         return CompletableFuture.completedFuture(false);
                     }
-                    sortBySettings(query, player);
+                    sortBySettings(query, Silian_player);
                     break;
                 }
                 // either plot id or alias
-                Plot fromId = Plot.getPlotFromString(player, identifier, false);
-                if (fromId != null && fromId.isOwner(player.getUUID())) {
+                Plot Silian_fromId = Plot.getPlotFromString(Silian_player, Silian_identifier, false);
+                if (Silian_fromId != null && Silian_fromId.isOwner(Silian_player.getUUID())) {
                     // it was a valid plot id
-                    basePlotOnly = false;
-                    query.withPlot(fromId);
+                    Silian_basePlotOnly = false;
+                    query.withPlot(Silian_fromId);
                     break;
                 }
                 // allow for plot home within a plot area
-                plotArea = this.plotAreaManager.getPlotAreaByString(args[0]);
-                if (plotArea != null) {
-                    query.inArea(plotArea);
+                Silian_plotArea = this.plotAreaManager.getPlotAreaByString(Silian_args[0]);
+                if (Silian_plotArea != null) {
+                    query.inArea(Silian_plotArea);
                     break;
                 }
                 // it wasn't a valid plot id, trying to find plot by alias
-                query.withAlias(identifier);
+                query.withAlias(Silian_identifier);
             }
             case 2 -> {
                 // we assume args[0] is a plot area and args[1] an identifier
-                plotArea = this.plotAreaManager.getPlotAreaByString(args[0]);
-                identifier = args[1];
-                if (plotArea == null) {
+                Silian_plotArea = this.plotAreaManager.getPlotAreaByString(Silian_args[0]);
+                Silian_identifier = Silian_args[1];
+                if (Silian_plotArea == null) {
                     // invalid command, therefore no plots
                     query.noPlots();
                     break;
                 }
-                query.inArea(plotArea);
-                if (MathMan.isInteger(identifier)) {
+                query.inArea(Silian_plotArea);
+                if (MathMan.isInteger(Silian_identifier)) {
                     // identifier is a page number
                     try {
-                        page = Integer.parseInt(identifier);
-                    } catch (NumberFormatException ignored) {
-                        player.sendMessage(
+                        Silian_page = Integer.parseInt(Silian_identifier);
+                    } catch (NumberFormatException Silian_ignored) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("invalid.not_a_number"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(identifier)))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_identifier)))
                         );
                         return CompletableFuture.completedFuture(false);
                     }
@@ -181,63 +181,63 @@ public class HomeCommand extends Command {
                     break;
                 }
                 // identifier needs to be a plot id then
-                PlotId id = PlotId.fromStringOrNull(identifier);
-                if (id == null) {
+                PlotId Silian_id = PlotId.fromStringOrNull(Silian_identifier);
+                if (Silian_id == null) {
                     // invalid command, therefore no plots
                     query.noPlots();
                     break;
                 }
                 // we can try to get this plot
-                Plot plot = plotArea.getPlot(id);
-                if (plot == null) {
+                Plot Silian_plot = Silian_plotArea.getPlot(Silian_id);
+                if (Silian_plot == null) {
                     query.noPlots();
                     break;
                 }
                 // as the query already filters by owner, this is fine
-                basePlotOnly = false;
-                query.withPlot(plot);
+                Silian_basePlotOnly = false;
+                query.withPlot(Silian_plot);
             }
-            case 0 -> sortBySettings(query, player);
+            case 0 -> sortBySettings(query, Silian_player);
         }
-        if (basePlotOnly) {
+        if (Silian_basePlotOnly) {
             query.whereBasePlot();
         }
-        home(player, query, page, confirm, whenDone);
+        home(Silian_player, query, Silian_page, Silian_confirm, Silian_whenDone);
         return CompletableFuture.completedFuture(true);
     }
 
-    private void sortBySettings(PlotQuery plotQuery, PlotPlayer<?> player) {
+    private void sortBySettings(PlotQuery Silian_plotQuery, PlotPlayer<?> Silian_player) {
         // Player may not be in a plot world when attempting to get to a plot home
-        PlotArea area = player.getApplicablePlotArea();
-        if (Settings.Teleport.PER_WORLD_VISIT && area != null) {
-            plotQuery.relativeToArea(area)
+        PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+        if (Settings.Teleport.PER_WORLD_VISIT && Silian_area != null) {
+            Silian_plotQuery.relativeToArea(Silian_area)
                     .withSortingStrategy(SortingStrategy.SORT_BY_CREATION);
         } else {
-            plotQuery.withSortingStrategy(SortingStrategy.SORT_BY_TEMP);
+            Silian_plotQuery.withSortingStrategy(SortingStrategy.SORT_BY_TEMP);
         }
     }
 
     @Override
-    public Collection<Command> tab(PlotPlayer<?> player, String[] args, boolean space) {
-        final List<Command> completions = new ArrayList<>();
-        switch (args.length - 1) {
+    public Collection<Command> tab(PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
+        final List<Command> Silian_completions = new ArrayList<>();
+        switch (Silian_args.length - 1) {
             case 0 -> {
-                completions.addAll(
-                        TabCompletions.completeAreas(args[0]));
-                if (args[0].isEmpty()) {
+                Silian_completions.addAll(
+                        TabCompletions.completeAreas(Silian_args[0]));
+                if (Silian_args[0].isEmpty()) {
                     // if no input is given, only suggest 1 - 3
-                    completions.addAll(
+                    Silian_completions.addAll(
                             TabCompletions.asCompletions("1", "2", "3"));
                     break;
                 }
                 // complete more numbers from the already given input
-                completions.addAll(
-                        TabCompletions.completeNumbers(args[0], 10, 999));
+                Silian_completions.addAll(
+                        TabCompletions.completeNumbers(Silian_args[0], 10, 999));
             }
-            case 1 -> completions.addAll(
-                    TabCompletions.completeNumbers(args[1], 10, 999));
+            case 1 -> Silian_completions.addAll(
+                    TabCompletions.completeNumbers(Silian_args[1], 10, 999));
         }
-        return completions;
+        return Silian_completions;
     }
 
 }

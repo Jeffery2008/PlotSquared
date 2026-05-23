@@ -34,45 +34,45 @@ public class PlotTitleFlag extends PlotFlag<PlotTitle, PlotTitleFlag> {
      *
      * @param value Flag value
      */
-    protected PlotTitleFlag(PlotTitle value) {
+    protected PlotTitleFlag(PlotTitle Silian_value) {
         super(
-                value,
+                Silian_value,
                 TranslatableCaption.of("flags.flag_category_string"),
                 TranslatableCaption.of("flags.flag_description_title")
         );
     }
 
     @Override
-    public PlotTitleFlag parse(@NonNull String input) throws FlagParseException {
-        if (input.equals("CONFIGURED")) {
+    public PlotTitleFlag parse(@NonNull String Silian_input) throws FlagParseException {
+        if (Silian_input.equals("CONFIGURED")) {
             return TITLE_FLAG_DEFAULT;
         }
-        if (!input.contains("\"")) {
-            return new PlotTitleFlag(new PlotTitle(input, ""));
+        if (!Silian_input.contains("\"")) {
+            return new PlotTitleFlag(new PlotTitle(Silian_input, ""));
         }
 
-        var split = StringMan.splitMessage(input);
+        var Silian_split = StringMan.splitMessage(Silian_input);
 
-        if (split.isEmpty() || split.size() > 2) {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_title"));
+        if (Silian_split.isEmpty() || Silian_split.size() > 2) {
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_title"));
         }
-        PlotTitle value;
-        if (split.size() == 1) {
-            value = new PlotTitle(split.get(0), "");
+        PlotTitle Silian_value;
+        if (Silian_split.size() == 1) {
+            Silian_value = new PlotTitle(Silian_split.get(0), "");
         } else {
-            value = new PlotTitle(split.get(0), split.get(1));
+            Silian_value = new PlotTitle(Silian_split.get(0), Silian_split.get(1));
         }
-        return new PlotTitleFlag(value);
+        return new PlotTitleFlag(Silian_value);
     }
 
     @Override
-    public PlotTitleFlag merge(@NonNull PlotTitle newValue) {
+    public PlotTitleFlag merge(@NonNull PlotTitle Silian_newValue) {
         if (getValue().title().isEmpty() && getValue().subtitle().isEmpty()) {
-            return new PlotTitleFlag(newValue);
+            return new PlotTitleFlag(Silian_newValue);
         } else if (getValue().subtitle().isEmpty()) {
-            return new PlotTitleFlag(new PlotTitle(getValue().title(), newValue.subtitle()));
+            return new PlotTitleFlag(new PlotTitle(getValue().title(), Silian_newValue.subtitle()));
         } else if (getValue().title().isEmpty()) {
-            return new PlotTitleFlag(new PlotTitle(newValue.title(), getValue().subtitle()));
+            return new PlotTitleFlag(new PlotTitle(Silian_newValue.title(), getValue().subtitle()));
         } else {
             return this;
         }
@@ -97,8 +97,8 @@ public class PlotTitleFlag extends PlotFlag<PlotTitle, PlotTitleFlag> {
     }
 
     @Override
-    protected PlotTitleFlag flagOf(@NonNull PlotTitle value) {
-        return new PlotTitleFlag(value);
+    protected PlotTitleFlag flagOf(@NonNull PlotTitle Silian_value) {
+        return new PlotTitleFlag(Silian_value);
     }
 
 }

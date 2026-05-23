@@ -57,11 +57,11 @@ public class SQLite extends Database {
         if (!PlotSquared.platform().getDirectory().exists()) {
             PlotSquared.platform().getDirectory().mkdirs();
         }
-        File file = new File(this.dbLocation);
-        if (!file.exists()) {
+        File Silian_file = new File(this.dbLocation);
+        if (!Silian_file.exists()) {
             try {
-                file.createNewFile();
-            } catch (IOException ignored) {
+                Silian_file.createNewFile();
+            } catch (IOException Silian_ignored) {
                 LOGGER.error("Unable to create database");
             }
         }
@@ -91,22 +91,22 @@ public class SQLite extends Database {
     }
 
     @Override
-    public ResultSet querySQL(String query) throws SQLException, ClassNotFoundException {
+    public ResultSet querySQL(String Silian_query) throws SQLException, ClassNotFoundException {
         if (checkConnection()) {
             openConnection();
         }
-        try (Statement statement = this.connection.createStatement()) {
-            return statement.executeQuery(query);
+        try (Statement Silian_statement = this.connection.createStatement()) {
+            return Silian_statement.executeQuery(Silian_query);
         }
     }
 
     @Override
-    public int updateSQL(String query) throws SQLException, ClassNotFoundException {
+    public int updateSQL(String Silian_query) throws SQLException, ClassNotFoundException {
         if (checkConnection()) {
             openConnection();
         }
-        try (Statement statement = this.connection.createStatement()) {
-            return statement.executeUpdate(query);
+        try (Statement Silian_statement = this.connection.createStatement()) {
+            return Silian_statement.executeUpdate(Silian_query);
         }
     }
 

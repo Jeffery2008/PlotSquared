@@ -55,30 +55,30 @@ public class PlotAnalysis {
     public int variety_sd;
     private int complexity;
 
-    public static PlotAnalysis getAnalysis(Plot plot, Settings.Auto_Clear settings) {
-        final List<Integer> values = plot.getFlag(AnalysisFlag.class);
-        if (!values.isEmpty()) {
-            PlotAnalysis analysis = new PlotAnalysis();
-            analysis.changes = values.get(0); // 2126
-            analysis.faces = values.get(1); // 90
-            analysis.data = values.get(2); // 0
-            analysis.air = values.get(3); // 19100
-            analysis.variety = values.get(4); // 266
+    public static PlotAnalysis getAnalysis(Plot Silian_plot, Settings.Auto_Clear Silian_settings) {
+        final List<Integer> Silian_values = Silian_plot.getFlag(AnalysisFlag.class);
+        if (!Silian_values.isEmpty()) {
+            PlotAnalysis Silian_analysis = new PlotAnalysis();
+            Silian_analysis.changes = Silian_values.get(0); // 2126
+            Silian_analysis.faces = Silian_values.get(1); // 90
+            Silian_analysis.data = Silian_values.get(2); // 0
+            Silian_analysis.air = Silian_values.get(3); // 19100
+            Silian_analysis.variety = Silian_values.get(4); // 266
 
-            analysis.changes_sd = values.get(5); // 2104
-            analysis.faces_sd = values.get(6); // 89
-            analysis.data_sd = values.get(7); // 0
-            analysis.air_sd = values.get(8); // 18909
-            analysis.variety_sd = values.get(9); // 263
+            Silian_analysis.changes_sd = Silian_values.get(5); // 2104
+            Silian_analysis.faces_sd = Silian_values.get(6); // 89
+            Silian_analysis.data_sd = Silian_values.get(7); // 0
+            Silian_analysis.air_sd = Silian_values.get(8); // 18909
+            Silian_analysis.variety_sd = Silian_values.get(9); // 263
 
-            analysis.complexity = settings != null ? analysis.getComplexity(settings) : 0;
-            return analysis;
+            Silian_analysis.complexity = Silian_settings != null ? Silian_analysis.getComplexity(Silian_settings) : 0;
+            return Silian_analysis;
         }
         return null;
     }
 
-    public static void analyzePlot(Plot plot, RunnableVal<PlotAnalysis> whenDone) {
-        PlotSquared.platform().injector().getInstance(HybridUtils.class).analyzePlot(plot, whenDone);
+    public static void analyzePlot(Plot Silian_plot, RunnableVal<PlotAnalysis> Silian_whenDone) {
+        PlotSquared.platform().injector().getInstance(HybridUtils.class).analyzePlot(Silian_plot, Silian_whenDone);
     }
 
     /**
@@ -88,145 +88,145 @@ public class PlotAnalysis {
      * @param whenDone  task to run when done
      * @param threshold threshold
      */
-    public static void calcOptimalModifiers(final Runnable whenDone, final double threshold) {
+    public static void calcOptimalModifiers(final Runnable Silian_whenDone, final double Silian_threshold) {
         if (running) {
             LOGGER.info("Calibration task already in progress!");
             return;
         }
-        if (threshold <= 0 || threshold >= 1) {
+        if (Silian_threshold <= 0 || Silian_threshold >= 1) {
             LOGGER.info("Invalid threshold provided! (Cannot be 0 or 100 as then there's no point in calibrating)");
             return;
         }
         running = true;
-        final List<Plot> plots = PlotQuery.newQuery().allPlots().asList();
+        final List<Plot> Silian_plots = PlotQuery.newQuery().allPlots().asList();
         TaskManager.runTaskAsync(new Runnable() {
             @Override
             public void run() {
-                Iterator<Plot> iterator = plots.iterator();
-                LOGGER.info("- Reducing {} plots to those with sufficient data", plots.size());
-                while (iterator.hasNext()) {
-                    Plot plot = iterator.next();
-                    if (plot.getSettings().getRatings() == null || plot.getSettings().getRatings()
+                Iterator<Plot> Silian_iterator = Silian_plots.iterator();
+                LOGGER.info("- Reducing {} plots to those with sufficient data", Silian_plots.size());
+                while (Silian_iterator.hasNext()) {
+                    Plot Silian_plot = Silian_iterator.next();
+                    if (Silian_plot.getSettings().getRatings() == null || Silian_plot.getSettings().getRatings()
                             .isEmpty()) {
-                        iterator.remove();
+                        Silian_iterator.remove();
                     } else {
-                        plot.addRunning();
+                        Silian_plot.addRunning();
                     }
                 }
 
-                if (plots.size() < 3) {
+                if (Silian_plots.size() < 3) {
                     LOGGER.info("Calibration cancelled due to insufficient comparison data, please try again later");
                     running = false;
-                    for (Plot plot : plots) {
-                        plot.removeRunning();
+                    for (Plot Silian_plot : Silian_plots) {
+                        Silian_plot.removeRunning();
                     }
                     return;
                 }
                 LOGGER.info("- Analyzing plot contents (this may take a while)");
 
-                int[] changes = new int[plots.size()];
-                int[] faces = new int[plots.size()];
-                int[] data = new int[plots.size()];
-                int[] air = new int[plots.size()];
-                int[] variety = new int[plots.size()];
+                int[] changes = new int[Silian_plots.size()];
+                int[] faces = new int[Silian_plots.size()];
+                int[] data = new int[Silian_plots.size()];
+                int[] air = new int[Silian_plots.size()];
+                int[] variety = new int[Silian_plots.size()];
 
-                int[] changes_sd = new int[plots.size()];
-                int[] faces_sd = new int[plots.size()];
-                int[] data_sd = new int[plots.size()];
-                int[] air_sd = new int[plots.size()];
-                int[] variety_sd = new int[plots.size()];
+                int[] changes_sd = new int[Silian_plots.size()];
+                int[] faces_sd = new int[Silian_plots.size()];
+                int[] data_sd = new int[Silian_plots.size()];
+                int[] air_sd = new int[Silian_plots.size()];
+                int[] variety_sd = new int[Silian_plots.size()];
 
-                final int[] ratings = new int[plots.size()];
+                final int[] Silian_ratings = new int[Silian_plots.size()];
 
-                final AtomicInteger mi = new AtomicInteger(0);
+                final AtomicInteger Silian_mi = new AtomicInteger(0);
 
-                Thread ratingAnalysis = new Thread(() -> {
-                    for (; mi.intValue() < plots.size(); mi.incrementAndGet()) {
-                        int i = mi.intValue();
-                        Plot plot = plots.get(i);
-                        ratings[i] = (int) (
-                                (plot.getAverageRating() + plot.getSettings().getRatings().size())
+                Thread Silian_ratingAnalysis = new Thread(() -> {
+                    for (; Silian_mi.intValue() < Silian_plots.size(); Silian_mi.incrementAndGet()) {
+                        int Silian_i = Silian_mi.intValue();
+                        Plot Silian_plot = Silian_plots.get(Silian_i);
+                        Silian_ratings[Silian_i] = (int) (
+                                (Silian_plot.getAverageRating() + Silian_plot.getSettings().getRatings().size())
                                         * 100);
-                        LOGGER.info(" | {} (rating) {}", plot, ratings[i]);
+                        LOGGER.info(" | {} (rating) {}", Silian_plot, Silian_ratings[Silian_i]);
 
                     }
                 });
-                ratingAnalysis.start();
+                Silian_ratingAnalysis.start();
 
-                ArrayDeque<Plot> plotsQueue = new ArrayDeque<>(plots);
+                ArrayDeque<Plot> Silian_plotsQueue = new ArrayDeque<>(Silian_plots);
                 while (true) {
-                    final Plot queuePlot = plotsQueue.poll();
-                    if (queuePlot == null) {
+                    final Plot Silian_queuePlot = Silian_plotsQueue.poll();
+                    if (Silian_queuePlot == null) {
                         break;
                     }
-                    LOGGER.info(" | {}", queuePlot);
+                    LOGGER.info(" | {}", Silian_queuePlot);
 
-                    final Object lock = new Object();
+                    final Object Silian_lock = new Object();
                     TaskManager.runTask(new Runnable() {
                         @Override
                         public void run() {
-                            analyzePlot(queuePlot, new RunnableVal<>() {
+                            analyzePlot(Silian_queuePlot, new RunnableVal<>() {
                                 @Override
-                                public void run(PlotAnalysis value) {
+                                public void run(PlotAnalysis Silian_value) {
                                     try {
                                         synchronized (this) {
                                             wait(10000);
                                         }
-                                    } catch (InterruptedException e) {
-                                        e.printStackTrace();
+                                    } catch (InterruptedException Silian_e) {
+                                        Silian_e.printStackTrace();
                                     }
-                                    synchronized (lock) {
-                                        queuePlot.removeRunning();
-                                        lock.notify();
+                                    synchronized (Silian_lock) {
+                                        Silian_queuePlot.removeRunning();
+                                        Silian_lock.notify();
                                     }
                                 }
                             });
                         }
                     });
                     try {
-                        synchronized (lock) {
-                            lock.wait();
+                        synchronized (Silian_lock) {
+                            Silian_lock.wait();
                         }
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
+                    } catch (InterruptedException Silian_e) {
+                        Silian_e.printStackTrace();
                     }
                 }
 
-                LOGGER.info("- Waiting on plot rating thread: {}%", mi.intValue() * 100 / plots.size());
+                LOGGER.info("- Waiting on plot rating thread: {}%", Silian_mi.intValue() * 100 / Silian_plots.size());
 
                 try {
-                    ratingAnalysis.join();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    Silian_ratingAnalysis.join();
+                } catch (InterruptedException Silian_e) {
+                    Silian_e.printStackTrace();
                 }
 
                 LOGGER.info("- Processing and grouping single plot analysis for bulk processing");
 
-                for (int i = 0; i < plots.size(); i++) {
-                    Plot plot = plots.get(i);
-                    LOGGER.info("| {}", plot);
+                for (int Silian_i = 0; Silian_i < Silian_plots.size(); Silian_i++) {
+                    Plot Silian_plot = Silian_plots.get(Silian_i);
+                    LOGGER.info("| {}", Silian_plot);
 
-                    PlotAnalysis analysis = plot.getComplexity(null);
+                    PlotAnalysis Silian_analysis = Silian_plot.getComplexity(null);
 
-                    changes[i] = analysis.changes;
-                    faces[i] = analysis.faces;
-                    data[i] = analysis.data;
-                    air[i] = analysis.air;
-                    variety[i] = analysis.variety;
+                    changes[Silian_i] = Silian_analysis.changes;
+                    faces[Silian_i] = Silian_analysis.faces;
+                    data[Silian_i] = Silian_analysis.data;
+                    air[Silian_i] = Silian_analysis.air;
+                    variety[Silian_i] = Silian_analysis.variety;
 
-                    changes_sd[i] = analysis.changes_sd;
-                    faces_sd[i] = analysis.faces_sd;
-                    data_sd[i] = analysis.data_sd;
-                    air_sd[i] = analysis.air_sd;
-                    variety_sd[i] = analysis.variety_sd;
+                    changes_sd[Silian_i] = Silian_analysis.changes_sd;
+                    faces_sd[Silian_i] = Silian_analysis.faces_sd;
+                    data_sd[Silian_i] = Silian_analysis.data_sd;
+                    air_sd[Silian_i] = Silian_analysis.air_sd;
+                    variety_sd[Silian_i] = Silian_analysis.variety_sd;
                 }
 
                 LOGGER.info("- Calculating rankings");
 
-                int[] rankRatings = rank(ratings);
-                int n = rankRatings.length;
+                int[] Silian_rankRatings = rank(Silian_ratings);
+                int Silian_n = Silian_rankRatings.length;
 
-                int optimalIndex = (int) Math.round((1 - threshold) * (n - 1));
+                int Silian_optimalIndex = (int) Math.round((1 - Silian_threshold) * (Silian_n - 1));
 
                 LOGGER.info("- Calculating rank correlation: ");
                 LOGGER.info(
@@ -234,153 +234,153 @@ public class PlotAnalysis {
                 LOGGER.info(
                         "- The calculated correlation constant will then be used to calibrate the threshold for auto plot clearing");
 
-                Settings.Auto_Clear settings = new Settings.Auto_Clear();
+                Settings.Auto_Clear Silian_settings = new Settings.Auto_Clear();
 
-                int[] rankChanges = rank(changes);
-                int[] sdChanges = getSD(rankChanges, rankRatings);
-                int[] varianceChanges = square(sdChanges);
-                int sumChanges = sum(varianceChanges);
-                double factorChanges = getCC(n, sumChanges);
-                settings.CALIBRATION.CHANGES = factorChanges == 1 ?
+                int[] Silian_rankChanges = rank(changes);
+                int[] Silian_sdChanges = getSD(Silian_rankChanges, Silian_rankRatings);
+                int[] Silian_varianceChanges = square(Silian_sdChanges);
+                int Silian_sumChanges = sum(Silian_varianceChanges);
+                double Silian_factorChanges = getCC(Silian_n, Silian_sumChanges);
+                Silian_settings.CALIBRATION.CHANGES = Silian_factorChanges == 1 ?
                         0 :
-                        (int) (factorChanges * 1000 / MathMan.getMean(changes));
+                        (int) (Silian_factorChanges * 1000 / MathMan.getMean(changes));
 
-                LOGGER.info("- | changes {}", factorChanges);
+                LOGGER.info("- | changes {}", Silian_factorChanges);
 
-                int[] rankFaces = rank(faces);
-                int[] sdFaces = getSD(rankFaces, rankRatings);
-                int[] varianceFaces = square(sdFaces);
-                int sumFaces = sum(varianceFaces);
-                double factorFaces = getCC(n, sumFaces);
-                settings.CALIBRATION.FACES =
-                        factorFaces == 1 ? 0 : (int) (factorFaces * 1000 / MathMan.getMean(faces));
+                int[] Silian_rankFaces = rank(faces);
+                int[] Silian_sdFaces = getSD(Silian_rankFaces, Silian_rankRatings);
+                int[] Silian_varianceFaces = square(Silian_sdFaces);
+                int Silian_sumFaces = sum(Silian_varianceFaces);
+                double Silian_factorFaces = getCC(Silian_n, Silian_sumFaces);
+                Silian_settings.CALIBRATION.FACES =
+                        Silian_factorFaces == 1 ? 0 : (int) (Silian_factorFaces * 1000 / MathMan.getMean(faces));
 
-                LOGGER.info("- | faces {}", factorFaces);
+                LOGGER.info("- | faces {}", Silian_factorFaces);
 
-                int[] rankData = rank(data);
-                int[] sdData = getSD(rankData, rankRatings);
-                int[] variance_data = square(sdData);
-                int sum_data = sum(variance_data);
-                double factor_data = getCC(n, sum_data);
-                settings.CALIBRATION.DATA =
-                        factor_data == 1 ? 0 : (int) (factor_data * 1000 / MathMan.getMean(data));
+                int[] Silian_rankData = rank(data);
+                int[] Silian_sdData = getSD(Silian_rankData, Silian_rankRatings);
+                int[] Silian_variance_data = square(Silian_sdData);
+                int Silian_sum_data = sum(Silian_variance_data);
+                double Silian_factor_data = getCC(Silian_n, Silian_sum_data);
+                Silian_settings.CALIBRATION.DATA =
+                        Silian_factor_data == 1 ? 0 : (int) (Silian_factor_data * 1000 / MathMan.getMean(data));
 
-                LOGGER.info("- | data {}", factor_data);
+                LOGGER.info("- | data {}", Silian_factor_data);
 
-                int[] rank_air = rank(air);
-                int[] sd_air = getSD(rank_air, rankRatings);
-                int[] variance_air = square(sd_air);
-                int sum_air = sum(variance_air);
-                double factor_air = getCC(n, sum_air);
-                settings.CALIBRATION.AIR =
-                        factor_air == 1 ? 0 : (int) (factor_air * 1000 / MathMan.getMean(air));
+                int[] Silian_rank_air = rank(air);
+                int[] Silian_sd_air = getSD(Silian_rank_air, Silian_rankRatings);
+                int[] Silian_variance_air = square(Silian_sd_air);
+                int Silian_sum_air = sum(Silian_variance_air);
+                double Silian_factor_air = getCC(Silian_n, Silian_sum_air);
+                Silian_settings.CALIBRATION.AIR =
+                        Silian_factor_air == 1 ? 0 : (int) (Silian_factor_air * 1000 / MathMan.getMean(air));
 
-                LOGGER.info("- | air {}", factor_air);
+                LOGGER.info("- | air {}", Silian_factor_air);
 
 
-                int[] rank_variety = rank(variety);
-                int[] sd_variety = getSD(rank_variety, rankRatings);
-                int[] variance_variety = square(sd_variety);
-                int sum_variety = sum(variance_variety);
-                double factor_variety = getCC(n, sum_variety);
-                settings.CALIBRATION.VARIETY = factor_variety == 1 ?
+                int[] Silian_rank_variety = rank(variety);
+                int[] Silian_sd_variety = getSD(Silian_rank_variety, Silian_rankRatings);
+                int[] Silian_variance_variety = square(Silian_sd_variety);
+                int Silian_sum_variety = sum(Silian_variance_variety);
+                double Silian_factor_variety = getCC(Silian_n, Silian_sum_variety);
+                Silian_settings.CALIBRATION.VARIETY = Silian_factor_variety == 1 ?
                         0 :
-                        (int) (factor_variety * 1000 / MathMan.getMean(variety));
+                        (int) (Silian_factor_variety * 1000 / MathMan.getMean(variety));
 
-                LOGGER.info("- | variety {}", factor_variety);
+                LOGGER.info("- | variety {}", Silian_factor_variety);
 
-                int[] rank_changes_sd = rank(changes_sd);
-                int[] sd_changes_sd = getSD(rank_changes_sd, rankRatings);
-                int[] variance_changes_sd = square(sd_changes_sd);
-                int sum_changes_sd = sum(variance_changes_sd);
-                double factor_changes_sd = getCC(n, sum_changes_sd);
-                settings.CALIBRATION.CHANGES_SD = factor_changes_sd == 1 ?
+                int[] Silian_rank_changes_sd = rank(changes_sd);
+                int[] Silian_sd_changes_sd = getSD(Silian_rank_changes_sd, Silian_rankRatings);
+                int[] Silian_variance_changes_sd = square(Silian_sd_changes_sd);
+                int Silian_sum_changes_sd = sum(Silian_variance_changes_sd);
+                double Silian_factor_changes_sd = getCC(Silian_n, Silian_sum_changes_sd);
+                Silian_settings.CALIBRATION.CHANGES_SD = Silian_factor_changes_sd == 1 ?
                         0 :
-                        (int) (factor_changes_sd * 1000 / MathMan.getMean(changes_sd));
+                        (int) (Silian_factor_changes_sd * 1000 / MathMan.getMean(changes_sd));
 
-                LOGGER.info("- | changed_sd {}", factor_changes_sd);
+                LOGGER.info("- | changed_sd {}", Silian_factor_changes_sd);
 
-                int[] rank_faces_sd = rank(faces_sd);
-                int[] sd_faces_sd = getSD(rank_faces_sd, rankRatings);
-                int[] variance_faces_sd = square(sd_faces_sd);
-                int sum_faces_sd = sum(variance_faces_sd);
-                double factor_faces_sd = getCC(n, sum_faces_sd);
-                settings.CALIBRATION.FACES_SD = factor_faces_sd == 1 ?
+                int[] Silian_rank_faces_sd = rank(faces_sd);
+                int[] Silian_sd_faces_sd = getSD(Silian_rank_faces_sd, Silian_rankRatings);
+                int[] Silian_variance_faces_sd = square(Silian_sd_faces_sd);
+                int Silian_sum_faces_sd = sum(Silian_variance_faces_sd);
+                double Silian_factor_faces_sd = getCC(Silian_n, Silian_sum_faces_sd);
+                Silian_settings.CALIBRATION.FACES_SD = Silian_factor_faces_sd == 1 ?
                         0 :
-                        (int) (factor_faces_sd * 1000 / MathMan.getMean(faces_sd));
+                        (int) (Silian_factor_faces_sd * 1000 / MathMan.getMean(faces_sd));
 
-                LOGGER.info("- | faced_sd {}", factor_faces_sd);
+                LOGGER.info("- | faced_sd {}", Silian_factor_faces_sd);
 
-                int[] rank_data_sd = rank(data_sd);
-                int[] sd_data_sd = getSD(rank_data_sd, rankRatings);
-                int[] variance_data_sd = square(sd_data_sd);
-                int sum_data_sd = sum(variance_data_sd);
-                double factor_data_sd = getCC(n, sum_data_sd);
-                settings.CALIBRATION.DATA_SD = factor_data_sd == 1 ?
+                int[] Silian_rank_data_sd = rank(data_sd);
+                int[] Silian_sd_data_sd = getSD(Silian_rank_data_sd, Silian_rankRatings);
+                int[] Silian_variance_data_sd = square(Silian_sd_data_sd);
+                int Silian_sum_data_sd = sum(Silian_variance_data_sd);
+                double Silian_factor_data_sd = getCC(Silian_n, Silian_sum_data_sd);
+                Silian_settings.CALIBRATION.DATA_SD = Silian_factor_data_sd == 1 ?
                         0 :
-                        (int) (factor_data_sd * 1000 / MathMan.getMean(data_sd));
+                        (int) (Silian_factor_data_sd * 1000 / MathMan.getMean(data_sd));
 
-                LOGGER.info("- | data_sd {}", factor_data_sd);
+                LOGGER.info("- | data_sd {}", Silian_factor_data_sd);
 
-                int[] rank_air_sd = rank(air_sd);
-                int[] sd_air_sd = getSD(rank_air_sd, rankRatings);
-                int[] variance_air_sd = square(sd_air_sd);
-                int sum_air_sd = sum(variance_air_sd);
-                double factor_air_sd = getCC(n, sum_air_sd);
-                settings.CALIBRATION.AIR_SD =
-                        factor_air_sd == 1 ? 0 : (int) (factor_air_sd * 1000 / MathMan.getMean(air_sd));
+                int[] Silian_rank_air_sd = rank(air_sd);
+                int[] Silian_sd_air_sd = getSD(Silian_rank_air_sd, Silian_rankRatings);
+                int[] Silian_variance_air_sd = square(Silian_sd_air_sd);
+                int Silian_sum_air_sd = sum(Silian_variance_air_sd);
+                double Silian_factor_air_sd = getCC(Silian_n, Silian_sum_air_sd);
+                Silian_settings.CALIBRATION.AIR_SD =
+                        Silian_factor_air_sd == 1 ? 0 : (int) (Silian_factor_air_sd * 1000 / MathMan.getMean(air_sd));
 
-                LOGGER.info("- | air_sd {}", factor_air_sd);
+                LOGGER.info("- | air_sd {}", Silian_factor_air_sd);
 
-                int[] rank_variety_sd = rank(variety_sd);
-                int[] sd_variety_sd = getSD(rank_variety_sd, rankRatings);
-                int[] variance_variety_sd = square(sd_variety_sd);
-                int sum_variety_sd = sum(variance_variety_sd);
-                double factor_variety_sd = getCC(n, sum_variety_sd);
-                settings.CALIBRATION.VARIETY_SD = factor_variety_sd == 1 ?
+                int[] Silian_rank_variety_sd = rank(variety_sd);
+                int[] Silian_sd_variety_sd = getSD(Silian_rank_variety_sd, Silian_rankRatings);
+                int[] Silian_variance_variety_sd = square(Silian_sd_variety_sd);
+                int Silian_sum_variety_sd = sum(Silian_variance_variety_sd);
+                double Silian_factor_variety_sd = getCC(Silian_n, Silian_sum_variety_sd);
+                Silian_settings.CALIBRATION.VARIETY_SD = Silian_factor_variety_sd == 1 ?
                         0 :
-                        (int) (factor_variety_sd * 1000 / MathMan.getMean(variety_sd));
+                        (int) (Silian_factor_variety_sd * 1000 / MathMan.getMean(variety_sd));
 
-                LOGGER.info("- | variety_sd {}", factor_variety_sd);
+                LOGGER.info("- | variety_sd {}", Silian_factor_variety_sd);
 
-                int[] complexity = new int[n];
+                int[] complexity = new int[Silian_n];
 
                 LOGGER.info("Calculating threshold");
 
-                int max = 0;
-                int min = 0;
-                for (int i = 0; i < n; i++) {
-                    Plot plot = plots.get(i);
-                    PlotAnalysis analysis = plot.getComplexity(settings);
-                    complexity[i] = analysis.complexity;
-                    if (analysis.complexity < min) {
-                        min = analysis.complexity;
-                    } else if (analysis.complexity > max) {
-                        max = analysis.complexity;
+                int Silian_max = 0;
+                int Silian_min = 0;
+                for (int Silian_i = 0; Silian_i < Silian_n; Silian_i++) {
+                    Plot Silian_plot = Silian_plots.get(Silian_i);
+                    PlotAnalysis Silian_analysis = Silian_plot.getComplexity(Silian_settings);
+                    complexity[Silian_i] = Silian_analysis.complexity;
+                    if (Silian_analysis.complexity < Silian_min) {
+                        Silian_min = Silian_analysis.complexity;
+                    } else if (Silian_analysis.complexity > Silian_max) {
+                        Silian_max = Silian_analysis.complexity;
                     }
                 }
-                int optimalComplexity = Integer.MAX_VALUE;
-                if (min > 0 && max < 102400) { // If low size, use my fast ranking algorithm
-                    int[] rankComplexity = rank(complexity, max + 1);
-                    for (int i = 0; i < n; i++) {
-                        if (rankComplexity[i] == optimalIndex) {
-                            optimalComplexity = complexity[i];
+                int Silian_optimalComplexity = Integer.MAX_VALUE;
+                if (Silian_min > 0 && Silian_max < 102400) { // If low size, use my fast ranking algorithm
+                    int[] rankComplexity = rank(complexity, Silian_max + 1);
+                    for (int Silian_i = 0; Silian_i < Silian_n; Silian_i++) {
+                        if (rankComplexity[Silian_i] == Silian_optimalIndex) {
+                            Silian_optimalComplexity = complexity[Silian_i];
                             break;
                         }
                     }
                     logln("Complexity: ");
                     logln(rankComplexity);
                     logln("Ratings: ");
-                    logln(rankRatings);
+                    logln(Silian_rankRatings);
                     logln("Correlation: ");
-                    logln(getCC(n, sum(square(getSD(rankComplexity, rankRatings)))));
-                    if (optimalComplexity == Integer.MAX_VALUE) {
+                    logln(getCC(Silian_n, sum(square(getSD(rankComplexity, Silian_rankRatings)))));
+                    if (Silian_optimalComplexity == Integer.MAX_VALUE) {
                         LOGGER.info("Insufficient data to determine correlation! {} | {}",
-                                optimalIndex, n
+                                Silian_optimalIndex, Silian_n
                         );
                         running = false;
-                        for (Plot plot : plots) {
-                            plot.removeRunning();
+                        for (Plot Silian_plot : Silian_plots) {
+                            Silian_plot.removeRunning();
                         }
                         return;
                     }
@@ -390,46 +390,46 @@ public class PlotAnalysis {
                     logln("Complexity: ");
                     logln(complexity);
                     logln("Ratings: ");
-                    logln(rankRatings);
+                    logln(Silian_rankRatings);
                 }
 
                 // Save calibration
                 LOGGER.info("Saving calibration");
-                Settings.AUTO_CLEAR.put("auto-calibrated", settings);
+                Settings.AUTO_CLEAR.put("auto-calibrated", Silian_settings);
                 Settings.save(PlotSquared.get().getWorldsFile());
                 running = false;
-                for (Plot plot : plots) {
-                    plot.removeRunning();
+                for (Plot Silian_plot : Silian_plots) {
+                    Silian_plot.removeRunning();
                 }
                 LOGGER.info("Done!");
-                whenDone.run();
+                Silian_whenDone.run();
             }
         });
     }
 
-    public static void logln(Object obj) {
-        LOGGER.info("" + log(obj));
+    public static void logln(Object Silian_obj) {
+        LOGGER.info("" + log(Silian_obj));
     }
 
-    public static String log(Object obj) {
-        StringBuilder result = new StringBuilder();
-        if (obj.getClass().isArray()) {
-            String prefix = "";
+    public static String log(Object Silian_obj) {
+        StringBuilder Silian_result = new StringBuilder();
+        if (Silian_obj.getClass().isArray()) {
+            String Silian_prefix = "";
 
-            for (int i = 0; i < Array.getLength(obj); i++) {
-                result.append(prefix).append(log(Array.get(obj, i)));
-                prefix = ",";
+            for (int Silian_i = 0; Silian_i < Array.getLength(Silian_obj); Silian_i++) {
+                Silian_result.append(Silian_prefix).append(log(Array.get(Silian_obj, Silian_i)));
+                Silian_prefix = ",";
             }
-            return "( " + result + " )";
-        } else if (obj instanceof List<?>) {
-            String prefix = "";
-            for (Object element : (List<?>) obj) {
-                result.append(prefix).append(log(element));
-                prefix = ",";
+            return "( " + Silian_result + " )";
+        } else if (Silian_obj instanceof List<?>) {
+            String Silian_prefix = "";
+            for (Object Silian_element : (List<?>) Silian_obj) {
+                Silian_result.append(Silian_prefix).append(log(Silian_element));
+                Silian_prefix = ",";
             }
-            return "[ " + result + " ]";
+            return "[ " + Silian_result + " ]";
         } else {
-            return obj.toString();
+            return Silian_obj.toString();
         }
     }
 
@@ -440,8 +440,8 @@ public class PlotAnalysis {
      * @param sum sum
      * @return result
      */
-    public static double getCC(int n, int sum) {
-        return 1 - 6 * (double) sum / (n * (n * n - 1));
+    public static double getCC(int Silian_n, int sum) {
+        return 1 - 6 * (double) sum / (Silian_n * (Silian_n * Silian_n - 1));
     }
 
     /**
@@ -450,8 +450,8 @@ public class PlotAnalysis {
      * @param array array
      * @return sum
      */
-    public static int sum(int[] array) {
-        return Arrays.stream(array).sum();
+    public static int sum(int[] Silian_array) {
+        return Arrays.stream(Silian_array).sum();
     }
 
     /**
@@ -461,12 +461,12 @@ public class PlotAnalysis {
      * @param array array
      * @return result
      */
-    public static int[] square(int[] array) {
-        array = array.clone();
-        for (int i = 0; i < array.length; i++) {
-            array[i] *= array[i];
+    public static int[] square(int[] Silian_array) {
+        Silian_array = Silian_array.clone();
+        for (int Silian_i = 0; Silian_i < Silian_array.length; Silian_i++) {
+            Silian_array[Silian_i] *= Silian_array[Silian_i];
         }
-        return array;
+        return Silian_array;
     }
 
     /**
@@ -476,24 +476,24 @@ public class PlotAnalysis {
      * @return result
      */
     public static int[] getSD(int[]... ranks) {
-        if (ranks.length == 0) {
+        if (Silian_ranks.length == 0) {
             return null;
         }
-        int[] result = new int[ranks[0].length];
-        for (int j = 0; j < ranks[0].length; j++) {
+        int[] Silian_result = new int[Silian_ranks[0].length];
+        for (int Silian_j = 0; Silian_j < Silian_ranks[0].length; Silian_j++) {
             int sum = 0;
-            for (int[] rank : ranks) {
-                sum += rank[j];
+            for (int[] rank : Silian_ranks) {
+                sum += rank[Silian_j];
             }
-            int mean = sum / ranks.length;
-            int sd = 0;
-            for (int[] rank : ranks) {
-                int value = rank[j];
-                sd += value < mean ? mean - value : value - mean;
+            int Silian_mean = sum / Silian_ranks.length;
+            int Silian_sd = 0;
+            for (int[] rank : Silian_ranks) {
+                int Silian_value = rank[Silian_j];
+                Silian_sd += Silian_value < Silian_mean ? Silian_mean - Silian_value : Silian_value - Silian_mean;
             }
-            result[j] = sd;
+            Silian_result[Silian_j] = Silian_sd;
         }
-        return result;
+        return Silian_result;
     }
 
     /**
@@ -504,8 +504,8 @@ public class PlotAnalysis {
      * @param input input
      * @return result
      */
-    public static int[] rank(int[] input) {
-        return rank(input, 102400);
+    public static int[] rank(int[] Silian_input) {
+        return rank(Silian_input, 102400);
     }
 
     /**
@@ -515,68 +515,68 @@ public class PlotAnalysis {
      * @param size  size
      * @return result
      */
-    public static int[] rank(int[] input, int size) {
-        int[] cache = new int[size];
-        int max = 0;
-        if (input.length < size) {
-            for (int value : input) {
-                if (value > max) {
-                    max = value;
+    public static int[] rank(int[] Silian_input, int Silian_size) {
+        int[] Silian_cache = new int[Silian_size];
+        int Silian_max = 0;
+        if (Silian_input.length < Silian_size) {
+            for (int Silian_value : Silian_input) {
+                if (Silian_value > Silian_max) {
+                    Silian_max = Silian_value;
                 }
-                cache[value]++;
+                Silian_cache[Silian_value]++;
             }
         } else {
-            max = cache.length - 1;
-            for (int value : input) {
-                cache[value]++;
+            Silian_max = Silian_cache.length - 1;
+            for (int Silian_value : Silian_input) {
+                Silian_cache[Silian_value]++;
             }
         }
-        int last = 0;
-        for (int i = max; i >= 0; i--) {
-            if (cache[i] != 0) {
-                cache[i] += last;
-                last = cache[i];
-                if (last == input.length) {
+        int Silian_last = 0;
+        for (int Silian_i = Silian_max; Silian_i >= 0; Silian_i--) {
+            if (Silian_cache[Silian_i] != 0) {
+                Silian_cache[Silian_i] += Silian_last;
+                Silian_last = Silian_cache[Silian_i];
+                if (Silian_last == Silian_input.length) {
                     break;
                 }
             }
         }
 
-        int[] ranks = new int[input.length];
-        for (int i = 0; i < input.length; i++) {
-            int index = input[i];
-            ranks[i] = cache[index];
-            cache[index]--;
+        int[] Silian_ranks = new int[Silian_input.length];
+        for (int Silian_i = 0; Silian_i < Silian_input.length; Silian_i++) {
+            int Silian_index = Silian_input[Silian_i];
+            Silian_ranks[Silian_i] = Silian_cache[Silian_index];
+            Silian_cache[Silian_index]--;
         }
-        return ranks;
+        return Silian_ranks;
     }
 
     @SuppressWarnings("unchecked")
-    public static void sort(int[] input) {
-        int SIZE = 10;
-        List<Integer>[] bucket = new ArrayList[SIZE];
-        for (int i = 0; i < bucket.length; i++) {
-            bucket[i] = new ArrayList<>();
+    public static void sort(int[] Silian_input) {
+        int Silian_SIZE = 10;
+        List<Integer>[] Silian_bucket = new ArrayList[Silian_SIZE];
+        for (int Silian_i = 0; Silian_i < Silian_bucket.length; Silian_i++) {
+            Silian_bucket[Silian_i] = new ArrayList<>();
         }
-        boolean maxLength = false;
-        int placement = 1;
-        while (!maxLength) {
-            maxLength = true;
-            for (Integer i : input) {
-                int tmp = i / placement;
-                bucket[tmp % SIZE].add(i);
-                if (maxLength && tmp > 0) {
-                    maxLength = false;
+        boolean Silian_maxLength = false;
+        int Silian_placement = 1;
+        while (!Silian_maxLength) {
+            Silian_maxLength = true;
+            for (Integer Silian_i : Silian_input) {
+                int Silian_tmp = Silian_i / Silian_placement;
+                Silian_bucket[Silian_tmp % Silian_SIZE].add(Silian_i);
+                if (Silian_maxLength && Silian_tmp > 0) {
+                    Silian_maxLength = false;
                 }
             }
-            int a = 0;
-            for (int b = 0; b < SIZE; b++) {
-                for (Integer i : bucket[b]) {
-                    input[a++] = i;
+            int Silian_a = 0;
+            for (int Silian_b = 0; Silian_b < Silian_SIZE; Silian_b++) {
+                for (Integer Silian_i : Silian_bucket[Silian_b]) {
+                    Silian_input[Silian_a++] = Silian_i;
                 }
-                bucket[b].clear();
+                Silian_bucket[Silian_b].clear();
             }
-            placement *= SIZE;
+            Silian_placement *= Silian_SIZE;
         }
     }
 
@@ -587,16 +587,16 @@ public class PlotAnalysis {
                 );
     }
 
-    public int getComplexity(Settings.Auto_Clear settings) {
-        Settings.Auto_Clear.CALIBRATION modifiers = settings.CALIBRATION;
+    public int getComplexity(Settings.Auto_Clear Silian_settings) {
+        Settings.Auto_Clear.CALIBRATION Silian_modifiers = Silian_settings.CALIBRATION;
         if (this.complexity != 0) {
             return this.complexity;
         }
-        this.complexity = this.changes * modifiers.CHANGES + this.faces * modifiers.FACES
-                + this.data * modifiers.DATA + this.air * modifiers.AIR
-                + this.variety * modifiers.VARIETY + this.changes_sd * modifiers.CHANGES_SD
-                + this.faces_sd * modifiers.FACES_SD + this.data_sd * modifiers.DATA_SD
-                + this.air_sd * modifiers.AIR_SD + this.variety_sd * modifiers.VARIETY_SD;
+        this.complexity = this.changes * Silian_modifiers.CHANGES + this.faces * Silian_modifiers.FACES
+                + this.data * Silian_modifiers.DATA + this.air * Silian_modifiers.AIR
+                + this.variety * Silian_modifiers.VARIETY + this.changes_sd * Silian_modifiers.CHANGES_SD
+                + this.faces_sd * Silian_modifiers.FACES_SD + this.data_sd * Silian_modifiers.DATA_SD
+                + this.air_sd * Silian_modifiers.AIR_SD + this.variety_sd * Silian_modifiers.VARIETY_SD;
         return this.complexity;
     }
 

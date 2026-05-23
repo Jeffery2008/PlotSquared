@@ -36,21 +36,21 @@ public class ChunkUtil {
         x_loc = new short[4096];
         y_loc = new short[4096];
         z_loc = new short[4096];
-        for (int j = 0; j < 4096; j++) {
-            int y = j >> 8;
-            int a = j - ((y & 0xF) << 8);
-            int z1 = a >> 4;
-            int x1 = a - (z1 << 4);
-            x_loc[j] = (short) x1;
-            y_loc[j] = (short) y;
-            z_loc[j] = (short) z1;
+        for (int Silian_j = 0; Silian_j < 4096; Silian_j++) {
+            int Silian_y = Silian_j >> 8;
+            int Silian_a = Silian_j - ((Silian_y & 0xF) << 8);
+            int Silian_z1 = Silian_a >> 4;
+            int Silian_x1 = Silian_a - (Silian_z1 << 4);
+            x_loc[Silian_j] = (short) Silian_x1;
+            y_loc[Silian_j] = (short) Silian_y;
+            z_loc[Silian_j] = (short) Silian_z1;
         }
         CACHE_J = new short[16][16][16];
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                for (int y = 0; y < 16; y++) {
-                    short j = (short) ((y & 0xF) << 8 | z << 4 | x);
-                    CACHE_J[y][x][z] = j;
+        for (int Silian_x = 0; Silian_x < 16; Silian_x++) {
+            for (int Silian_z = 0; Silian_z < 16; Silian_z++) {
+                for (int Silian_y = 0; Silian_y < 16; Silian_y++) {
+                    short Silian_j = (short) ((Silian_y & 0xF) << 8 | Silian_z << 4 | Silian_x);
+                    CACHE_J[Silian_y][Silian_x][Silian_z] = Silian_j;
                 }
             }
         }
@@ -68,8 +68,8 @@ public class ChunkUtil {
      * @param z Relative z coordinate
      * @return J value for xyz position in Array[4096].
      */
-    public static int getJ(int x, int y, int z) {
-        return CACHE_J[y & 15][x & 15][z & 15];
+    public static int getJ(int Silian_x, int Silian_y, int Silian_z) {
+        return CACHE_J[Silian_y & 15][Silian_x & 15][Silian_z & 15];
     }
 
     /**
@@ -78,8 +78,8 @@ public class ChunkUtil {
      * @param j Position in the xyz Array[4096].
      * @return x coordinate within the chunk
      */
-    public static int getX(int j) {
-        return x_loc[j];
+    public static int getX(int Silian_j) {
+        return x_loc[Silian_j];
     }
 
     /**
@@ -89,8 +89,8 @@ public class ChunkUtil {
      * @param j Position in the xyz Array[4096].
      * @return x coordinate within the chunk
      */
-    public static int getY(int i, int j) {
-        return (i << 4) + y_loc[j];
+    public static int getY(int Silian_i, int Silian_j) {
+        return (Silian_i << 4) + y_loc[Silian_j];
     }
 
     /**
@@ -99,8 +99,8 @@ public class ChunkUtil {
      * @param j Position in the xyz Array[4096].
      * @return z coordinate within the chunk
      */
-    public static int getZ(int j) {
-        return z_loc[j];
+    public static int getZ(int Silian_j) {
+        return z_loc[Silian_j];
     }
 
 }

@@ -27,13 +27,13 @@ public class CropGrowFlag extends BooleanFlag<CropGrowFlag> {
     public static final CropGrowFlag CROP_GROW_TRUE = new CropGrowFlag(true);
     public static final CropGrowFlag CROP_GROW_FALSE = new CropGrowFlag(false);
 
-    private CropGrowFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_crop_grow"));
+    private CropGrowFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_crop_grow"));
     }
 
     @Override
-    protected CropGrowFlag flagOf(@NonNull Boolean value) {
-        return value ? CROP_GROW_TRUE : CROP_GROW_FALSE;
+    protected CropGrowFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? CROP_GROW_TRUE : CROP_GROW_FALSE;
     }
 
 }

@@ -50,127 +50,127 @@ import java.util.stream.Collectors;
         requiredType = RequiredType.PLAYER)
 public class Inbox extends SubCommand {
 
-    public void displayComments(PlotPlayer<?> player, List<PlotComment> oldComments, int page) {
-        if (oldComments == null || oldComments.isEmpty()) {
-            player.sendMessage(TranslatableCaption.of("comment.inbox_empty"));
+    public void displayComments(PlotPlayer<?> Silian_player, List<PlotComment> Silian_oldComments, int Silian_page) {
+        if (Silian_oldComments == null || Silian_oldComments.isEmpty()) {
+            Silian_player.sendMessage(TranslatableCaption.of("comment.inbox_empty"));
             return;
         }
-        PlotComment[] comments = oldComments.toArray(new PlotComment[0]);
-        if (page < 0) {
-            page = 0;
+        PlotComment[] Silian_comments = Silian_oldComments.toArray(new PlotComment[0]);
+        if (Silian_page < 0) {
+            Silian_page = 0;
         }
         // Get the total pages
         // int totalPages = ((int) Math.ceil(12 *
-        int totalPages = (int) Math.ceil(comments.length / 12);
-        if (page > totalPages) {
-            page = totalPages;
+        int Silian_totalPages = (int) Math.ceil(Silian_comments.length / 12);
+        if (Silian_page > Silian_totalPages) {
+            Silian_page = Silian_totalPages;
         }
         // Only display 12 per page
-        int max = page * 12 + 12;
-        if (max > comments.length) {
-            max = comments.length;
+        int Silian_max = Silian_page * 12 + 12;
+        if (Silian_max > Silian_comments.length) {
+            Silian_max = Silian_comments.length;
         }
-        TextComponent.Builder builder = Component.text();
-        builder.append(MINI_MESSAGE.deserialize(
-                TranslatableCaption.of("list.comment_list_header_paged").getComponent(player) + '\n',
+        TextComponent.Builder Silian_builder = Component.text();
+        Silian_builder.append(MINI_MESSAGE.deserialize(
+                TranslatableCaption.of("list.comment_list_header_paged").getComponent(Silian_player) + '\n',
                 TagResolver.builder()
-                        .tag("amount", Tag.inserting(Component.text(comments.length)))
-                        .tag("cur", Tag.inserting(Component.text(page + 1)))
-                        .tag("max", Tag.inserting(Component.text(totalPages + 1)))
+                        .tag("amount", Tag.inserting(Component.text(Silian_comments.length)))
+                        .tag("cur", Tag.inserting(Component.text(Silian_page + 1)))
+                        .tag("max", Tag.inserting(Component.text(Silian_totalPages + 1)))
                         .tag("word", Tag.inserting(Component.text("all")))
                         .build()
         ));
 
         // This might work xD
-        for (int x = page * 12; x < max; x++) {
-            PlotComment comment = comments[x];
-            Component commentColored;
-            if (player.getName().equals(comment.senderName())) {
-                commentColored = MINI_MESSAGE
+        for (int Silian_x = Silian_page * 12; Silian_x < Silian_max; Silian_x++) {
+            PlotComment Silian_comment = Silian_comments[Silian_x];
+            Component Silian_commentColored;
+            if (Silian_player.getName().equals(Silian_comment.senderName())) {
+                Silian_commentColored = MINI_MESSAGE
                         .deserialize(
-                                TranslatableCaption.of("list.comment_list_by_lister").getComponent(player),
-                                TagResolver.resolver("comment", Tag.inserting(Component.text(comment.comment())))
+                                TranslatableCaption.of("list.comment_list_by_lister").getComponent(Silian_player),
+                                TagResolver.resolver("comment", Tag.inserting(Component.text(Silian_comment.comment())))
                         );
             } else {
-                commentColored = MINI_MESSAGE
+                Silian_commentColored = MINI_MESSAGE
                         .deserialize(
-                                TranslatableCaption.of("list.comment_list_by_other").getComponent(player),
-                                TagResolver.resolver("comment", Tag.inserting(Component.text(comment.comment())))
+                                TranslatableCaption.of("list.comment_list_by_other").getComponent(Silian_player),
+                                TagResolver.resolver("comment", Tag.inserting(Component.text(Silian_comment.comment())))
                         );
             }
-            TagResolver resolver = TagResolver.builder()
-                    .tag("number", Tag.inserting(Component.text(x)))
-                    .tag("world", Tag.inserting(Component.text(comment.world())))
-                    .tag("plot_id", Tag.inserting(Component.text(comment.id().getX() + ";" + comment.id().getY())))
-                    .tag("commenter", Tag.inserting(Component.text(comment.senderName())))
-                    .tag("comment", Tag.inserting(commentColored))
+            TagResolver Silian_resolver = TagResolver.builder()
+                    .tag("number", Tag.inserting(Component.text(Silian_x)))
+                    .tag("world", Tag.inserting(Component.text(Silian_comment.world())))
+                    .tag("plot_id", Tag.inserting(Component.text(Silian_comment.id().getX() + ";" + Silian_comment.id().getY())))
+                    .tag("commenter", Tag.inserting(Component.text(Silian_comment.senderName())))
+                    .tag("comment", Tag.inserting(Silian_commentColored))
                     .build();
-            builder.append(MINI_MESSAGE
+            Silian_builder.append(MINI_MESSAGE
                     .deserialize(
-                            TranslatableCaption.of("list.comment_list_comment").getComponent(player),
-                            resolver
+                            TranslatableCaption.of("list.comment_list_comment").getComponent(Silian_player),
+                            Silian_resolver
                     ));
         }
-        player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(builder.build())));
+        Silian_player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(Silian_builder.build())));
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (args.length == 0) {
-            sendUsage(player);
-            for (final CommentInbox inbox : CommentManager.inboxes.values()) {
-                if (inbox.canRead(plot, player)) {
-                    if (!inbox.getComments(plot, new RunnableVal<>() {
+        if (Silian_args.length == 0) {
+            sendUsage(Silian_player);
+            for (final CommentInbox Silian_inbox : CommentManager.inboxes.values()) {
+                if (Silian_inbox.canRead(Silian_plot, Silian_player)) {
+                    if (!Silian_inbox.getComments(Silian_plot, new RunnableVal<>() {
                         @Override
-                        public void run(List<PlotComment> value) {
-                            if (value != null) {
-                                int total = 0;
-                                int unread = 0;
-                                for (PlotComment comment : value) {
-                                    total++;
-                                    if (comment.timestamp() > CommentManager
-                                            .getTimestamp(player, inbox.toString())) {
-                                        unread++;
+                        public void run(List<PlotComment> Silian_value) {
+                            if (Silian_value != null) {
+                                int Silian_total = 0;
+                                int Silian_unread = 0;
+                                for (PlotComment Silian_comment : Silian_value) {
+                                    Silian_total++;
+                                    if (Silian_comment.timestamp() > CommentManager
+                                            .getTimestamp(Silian_player, Silian_inbox.toString())) {
+                                        Silian_unread++;
                                     }
                                 }
-                                if (total != 0) {
-                                    player.sendMessage(
+                                if (Silian_total != 0) {
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("comment.inbox_item"),
                                             TagResolver.resolver(
                                                     "value",
-                                                    Tag.inserting(Component.text(inbox + " (" + total + '/' + unread + ')'))
+                                                    Tag.inserting(Component.text(Silian_inbox + " (" + Silian_total + '/' + Silian_unread + ')'))
                                             )
                                     );
                                     return;
                                 }
                             }
-                            player.sendMessage(
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("comment.inbox_item"),
-                                    TagResolver.resolver("value", Tag.inserting(Component.text(inbox.toString())))
+                                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_inbox.toString())))
                             );
                         }
                     })) {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("comment.inbox_item"),
-                                TagResolver.resolver("value", Tag.inserting(Component.text(inbox.toString())))
+                                TagResolver.resolver("value", Tag.inserting(Component.text(Silian_inbox.toString())))
                         );
                     }
                 }
             }
             return false;
         }
-        final CommentInbox inbox = CommentManager.inboxes.get(args[0].toLowerCase());
-        if (inbox == null) {
-            player.sendMessage(
+        final CommentInbox Silian_inbox = CommentManager.inboxes.get(Silian_args[0].toLowerCase());
+        if (Silian_inbox == null) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("comment.invalid_inbox"),
                     TagResolver.resolver(
                             "list",
@@ -179,148 +179,148 @@ public class Inbox extends SubCommand {
             );
             return false;
         }
-        final MetaDataKey<Long> metaDataKey = MetaDataKey.of(
-                String.format("inbox:%s", inbox),
+        final MetaDataKey<Long> Silian_metaDataKey = MetaDataKey.of(
+                String.format("inbox:%s", Silian_inbox),
                 new TypeLiteral<>() {
                 }
         );
-        try (final MetaDataAccess<Long> metaDataAccess = player.accessTemporaryMetaData(metaDataKey)) {
-            metaDataAccess.set(System.currentTimeMillis());
+        try (final MetaDataAccess<Long> Silian_metaDataAccess = Silian_player.accessTemporaryMetaData(Silian_metaDataKey)) {
+            Silian_metaDataAccess.set(System.currentTimeMillis());
         }
-        final int page;
-        if (args.length > 1) {
-            switch (args[1].toLowerCase()) {
+        final int Silian_page;
+        if (Silian_args.length > 1) {
+            switch (Silian_args[1].toLowerCase()) {
                 case "delete" -> {
-                    if (!inbox.canModify(plot, player)) {
-                        player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox_modify"));
+                    if (!Silian_inbox.canModify(Silian_plot, Silian_player)) {
+                        Silian_player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox_modify"));
                         return false;
                     }
-                    if (args.length != 3) {
-                        player.sendMessage(
+                    if (Silian_args.length != 3) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver(
                                         "value",
-                                        Tag.inserting(Component.text("/plot inbox " + inbox + " delete <index>"))
+                                        Tag.inserting(Component.text("/plot inbox " + Silian_inbox + " delete <index>"))
                                 )
                         );
                         return true;
                     }
-                    final int index;
+                    final int Silian_index;
                     try {
-                        index = Integer.parseInt(args[2]);
-                        if (index < 1) {
-                            player.sendMessage(
+                        Silian_index = Integer.parseInt(Silian_args[2]);
+                        if (Silian_index < 1) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("comment.not_valid_inbox_index"),
-                                    TagResolver.resolver("number", Tag.inserting(Component.text(index)))
+                                    TagResolver.resolver("number", Tag.inserting(Component.text(Silian_index)))
                             );
                             return false;
                         }
-                    } catch (NumberFormatException ignored) {
-                        player.sendMessage(
+                    } catch (NumberFormatException Silian_ignored) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("commandconfig.command_syntax"),
                                 TagResolver.resolver(
                                         "value",
-                                        Tag.inserting(Component.text("/plot inbox " + inbox + " delete <index>"))
+                                        Tag.inserting(Component.text("/plot inbox " + Silian_inbox + " delete <index>"))
                                 )
                         );
                         return false;
                     }
-                    if (!inbox.getComments(plot, new RunnableVal<>() {
+                    if (!Silian_inbox.getComments(Silian_plot, new RunnableVal<>() {
                         @Override
-                        public void run(List<PlotComment> value) {
-                            if (index > value.size()) {
-                                player.sendMessage(
+                        public void run(List<PlotComment> Silian_value) {
+                            if (Silian_index > Silian_value.size()) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("comment.not_valid_inbox_index"),
-                                        TagResolver.resolver("number", Tag.inserting(Component.text(index)))
+                                        TagResolver.resolver("number", Tag.inserting(Component.text(Silian_index)))
                                 );
                                 return;
                             }
-                            PlotComment comment = value.get(index - 1);
-                            inbox.removeComment(plot, comment);
-                            boolean success = plot.getPlotCommentContainer().removeComment(comment);
-                            if (success) {
-                                player.sendMessage(
+                            PlotComment Silian_comment = Silian_value.get(Silian_index - 1);
+                            Silian_inbox.removeComment(Silian_plot, Silian_comment);
+                            boolean Silian_success = Silian_plot.getPlotCommentContainer().removeComment(Silian_comment);
+                            if (Silian_success) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("comment.comment_removed_success"),
-                                        TagResolver.resolver("value", Tag.inserting(Component.text(comment.comment())))
+                                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_comment.comment())))
                                 );
                             } else {
-                                player.sendMessage(
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("comment.comment_removed_failure"));
                             }
                         }
                     })) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                         return false;
                     }
                     return true;
                 }
                 case "clear" -> {
-                    if (!inbox.canModify(plot, player)) {
-                        player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox_modify"));
+                    if (!Silian_inbox.canModify(Silian_plot, Silian_player)) {
+                        Silian_player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox_modify"));
                     }
-                    inbox.clearInbox(plot);
-                    List<PlotComment> comments = plot.getPlotCommentContainer().getComments(inbox.toString());
-                    if (!comments.isEmpty()) {
-                        player.sendMessage(
+                    Silian_inbox.clearInbox(Silian_plot);
+                    List<PlotComment> Silian_comments = Silian_plot.getPlotCommentContainer().getComments(Silian_inbox.toString());
+                    if (!Silian_comments.isEmpty()) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("comment.comment_removed_success"),
                                 TagResolver.resolver("value", Tag.inserting(Component.text("*")))
                         );
-                        plot.getPlotCommentContainer().removeComments(comments);
+                        Silian_plot.getPlotCommentContainer().removeComments(Silian_comments);
                     }
                     return true;
                 }
                 default -> {
                     try {
-                        page = Integer.parseInt(args[1]);
-                    } catch (NumberFormatException ignored) {
-                        sendUsage(player);
+                        Silian_page = Integer.parseInt(Silian_args[1]);
+                    } catch (NumberFormatException Silian_ignored) {
+                        sendUsage(Silian_player);
                         return false;
                     }
                 }
             }
         } else {
-            page = 1;
+            Silian_page = 1;
         }
-        if (!inbox.canRead(plot, player)) {
-            player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox"));
+        if (!Silian_inbox.canRead(Silian_plot, Silian_player)) {
+            Silian_player.sendMessage(TranslatableCaption.of("comment.no_perm_inbox"));
             return false;
         }
-        if (!inbox.getComments(plot, new RunnableVal<>() {
+        if (!Silian_inbox.getComments(Silian_plot, new RunnableVal<>() {
             @Override
-            public void run(List<PlotComment> value) {
-                displayComments(player, value, page);
+            public void run(List<PlotComment> Silian_value) {
+                displayComments(Silian_player, Silian_value, Silian_page);
             }
         })) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_INBOX_READ_OWNER)) {
-                completions.add("owner");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_INBOX_READ_OWNER)) {
+                Silian_completions.add("owner");
             }
-            if (player.hasPermission(Permission.PERMISSION_INBOX_READ_PUBLIC)) {
-                completions.add("public");
+            if (Silian_player.hasPermission(Permission.PERMISSION_INBOX_READ_PUBLIC)) {
+                Silian_completions.add("public");
             }
-            if (player.hasPermission(Permission.PERMISSION_INBOX_READ_REPORT)) {
-                completions.add("report");
+            if (Silian_player.hasPermission(Permission.PERMISSION_INBOX_READ_REPORT)) {
+                Silian_completions.add("report");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(null, true, completion, "", RequiredType.PLAYER, CommandCategory.CHAT) {
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.PLAYER, CommandCategory.CHAT) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_INBOX) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_INBOX) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
 }

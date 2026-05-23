@@ -26,7 +26,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
-@CommandDeclaration(command = "toggle",
+@CommandDeclaration(Silian_command = "toggle",
         aliases = {"attribute"},
         permission = "plots.toggle",
         usage = "/plot toggle <chat | chatspy | clear-confirmation | time | titles | worldedit>",
@@ -38,155 +38,155 @@ public class Toggle extends Command {
         super(MainCommand.getInstance(), true);
     }
 
-    @CommandDeclaration(command = "chatspy",
+    @CommandDeclaration(Silian_command = "chatspy",
             aliases = {"spy"},
             permission = "plots.admin.command.chatspy")
     public void chatspy(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "chatspy")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "chatspy")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "worldedit",
+    @CommandDeclaration(Silian_command = "worldedit",
             aliases = {"we", "wea"},
             permission = "plots.worldedit.bypass")
     public void worldedit(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "worldedit")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "worldedit")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "chat",
+    @CommandDeclaration(Silian_command = "chat",
             permission = "plots.toggle.chat")
     public void chat(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "chat")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "chat")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "clear-confirmation",
+    @CommandDeclaration(Silian_command = "clear-confirmation",
             permission = "plots.admin.command.autoclear")
     public void clearConfirmation(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "ignoreExpireTask")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "ignoreExpireTask")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "titles",
+    @CommandDeclaration(Silian_command = "titles",
             permission = "plots.toggle.titles")
     public void titles(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "disabletitles")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "disabletitles")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "time",
+    @CommandDeclaration(Silian_command = "time",
             permission = "plots.toggle.time")
     public void time(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "disabletime")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "disabletime")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
     }
 
-    @CommandDeclaration(command = "debug",
+    @CommandDeclaration(Silian_command = "debug",
             permission = "plots.toggle.debug")
     public void debug(
-            Command command, PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            Command Silian_command, PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
-        if (toggle(player, "debug")) {
-            player.sendMessage(
+        if (toggle(Silian_player, "debug")) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_disabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         } else {
-            player.sendMessage(
+            Silian_player.sendMessage(
                     TranslatableCaption.of("toggle.toggle_enabled"),
-                    TagResolver.resolver("setting", Tag.inserting(Component.text(command.toString())))
+                    TagResolver.resolver("setting", Tag.inserting(Component.text(Silian_command.toString())))
             );
         }
-        player.refreshDebug();
+        Silian_player.refreshDebug();
     }
 
-    public boolean toggle(PlotPlayer<?> player, String key) {
-        if (player.getAttribute(key)) {
-            player.removeAttribute(key);
+    public boolean toggle(PlotPlayer<?> Silian_player, String Silian_key) {
+        if (Silian_player.getAttribute(Silian_key)) {
+            Silian_player.removeAttribute(Silian_key);
             return true;
         } else {
-            player.setAttribute(key);
+            Silian_player.setAttribute(Silian_key);
             return false;
         }
     }

@@ -42,45 +42,45 @@ public class BukkitCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(
-            CommandSender commandSender, Command command, String commandLabel,
-            String[] args
+            CommandSender Silian_commandSender, Command Silian_command, String Silian_commandLabel,
+            String[] Silian_args
     ) {
-        if (commandSender instanceof Player) {
-            return MainCommand.onCommand(BukkitUtil.adapt((Player) commandSender), args);
+        if (Silian_commandSender instanceof Player) {
+            return MainCommand.onCommand(BukkitUtil.adapt((Player) Silian_commandSender), Silian_args);
         }
-        if (commandSender instanceof ConsoleCommandSender
-                || commandSender instanceof ProxiedCommandSender
-                || commandSender instanceof RemoteConsoleCommandSender) {
-            return MainCommand.onCommand(ConsolePlayer.getConsole(), args);
+        if (Silian_commandSender instanceof ConsoleCommandSender
+                || Silian_commandSender instanceof ProxiedCommandSender
+                || Silian_commandSender instanceof RemoteConsoleCommandSender) {
+            return MainCommand.onCommand(ConsolePlayer.getConsole(), Silian_args);
         }
         return false;
     }
 
     @Override
     public List<String> onTabComplete(
-            CommandSender commandSender, Command command, String label,
-            String[] args
+            CommandSender Silian_commandSender, Command Silian_command, String Silian_label,
+            String[] Silian_args
     ) {
-        if (!(commandSender instanceof Player)) {
+        if (!(Silian_commandSender instanceof Player)) {
             return null;
         }
-        PlotPlayer<?> player = BukkitUtil.adapt((Player) commandSender);
-        if (args.length == 0) {
+        PlotPlayer<?> Silian_player = BukkitUtil.adapt((Player) Silian_commandSender);
+        if (Silian_args.length == 0) {
             return Collections.singletonList("plots");
         }
-        if (!Settings.Enabled_Components.TAB_COMPLETED_ALIASES.contains(label.toLowerCase(Locale.ENGLISH))) {
+        if (!Settings.Enabled_Components.TAB_COMPLETED_ALIASES.contains(Silian_label.toLowerCase(Locale.ENGLISH))) {
             return List.of();
         }
-        Collection<com.plotsquared.core.command.Command> objects =
-                MainCommand.getInstance().tab(player, args, label.endsWith(" "));
-        if (objects == null) {
+        Collection<com.plotsquared.core.command.Command> Silian_objects =
+                MainCommand.getInstance().tab(Silian_player, Silian_args, Silian_label.endsWith(" "));
+        if (Silian_objects == null) {
             return null;
         }
-        List<String> result = new ArrayList<>();
-        for (com.plotsquared.core.command.Command o : objects) {
-            result.add(o.toString());
+        List<String> Silian_result = new ArrayList<>();
+        for (com.plotsquared.core.command.Command Silian_o : Silian_objects) {
+            Silian_result.add(Silian_o.toString());
         }
-        return result;
+        return Silian_result;
     }
 
 }

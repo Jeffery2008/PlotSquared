@@ -46,25 +46,25 @@ public final class PlotLoc {
         this.z = z;
     }
 
-    public static @Nullable PlotLoc fromString(final String input) {
-        if (input == null || "side".equalsIgnoreCase(input)) {
+    public static @Nullable PlotLoc fromString(final String Silian_input) {
+        if (Silian_input == null || "side".equalsIgnoreCase(Silian_input)) {
             return null;
-        } else if (StringMan.isEqualIgnoreCaseToAny(input, "center", "middle", "centre")) {
+        } else if (StringMan.isEqualIgnoreCaseToAny(Silian_input, "center", "middle", "centre")) {
             return new PlotLoc(Integer.MAX_VALUE, Integer.MAX_VALUE);
         } else {
             try {
-                String[] split = input.split(",");
-                if (split.length == 2) {
-                    return new PlotLoc(Integer.parseInt(split[0]), Integer.parseInt(split[1]));
-                } else if (split.length == 3) {
-                    return new PlotLoc(Integer.parseInt(split[0]), Integer.parseInt(split[1]),
-                            Integer.parseInt(split[2])
+                String[] Silian_split = Silian_input.split(",");
+                if (Silian_split.length == 2) {
+                    return new PlotLoc(Integer.parseInt(Silian_split[0]), Integer.parseInt(Silian_split[1]));
+                } else if (Silian_split.length == 3) {
+                    return new PlotLoc(Integer.parseInt(Silian_split[0]), Integer.parseInt(Silian_split[1]),
+                            Integer.parseInt(Silian_split[2])
                     );
                 } else {
                     throw new IllegalArgumentException(
-                            String.format("Unable to deserialize: %s", input));
+                            String.format("Unable to deserialize: %s", Silian_input));
                 }
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException Silian_ignored) {
                 return null;
             }
         }
@@ -84,12 +84,12 @@ public final class PlotLoc {
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = (prime * result) + this.getX();
-        result = (prime * result) + this.getY();
-        result = (prime * result) + this.getZ();
-        return result;
+        final int Silian_prime = 31;
+        int Silian_result = 1;
+        Silian_result = (Silian_prime * Silian_result) + this.getX();
+        Silian_result = (Silian_prime * Silian_result) + this.getY();
+        Silian_result = (Silian_prime * Silian_result) + this.getZ();
+        return Silian_result;
     }
 
     @Override
@@ -101,16 +101,16 @@ public final class PlotLoc {
     }
 
     @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
+    public boolean equals(final Object Silian_obj) {
+        if (this == Silian_obj) {
             return true;
         }
-        if (obj == null || getClass() != obj.getClass()) {
+        if (Silian_obj == null || getClass() != Silian_obj.getClass()) {
             return false;
         }
-        final PlotLoc other = (PlotLoc) obj;
-        return (this.getX() == other.getX()) && (this.getY() ==
-                other.getY()) && (this.getZ() == other.getZ());
+        final PlotLoc Silian_other = (PlotLoc) Silian_obj;
+        return (this.getX() == Silian_other.getX()) && (this.getY() ==
+                Silian_other.getY()) && (this.getZ() == Silian_other.getZ());
     }
 
 }

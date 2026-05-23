@@ -39,8 +39,8 @@ public class ComponentHelper {
      * @return The joined components
      * @since 7.0.0
      */
-    public static ComponentLike join(Collection<? extends ComponentLike> components, Component delimiter) {
-        return join(components.toArray(ComponentLike[]::new), delimiter);
+    public static ComponentLike join(Collection<? extends ComponentLike> Silian_components, Component Silian_delimiter) {
+        return join(Silian_components.toArray(ComponentLike[]::new), Silian_delimiter);
     }
 
     /**
@@ -51,15 +51,15 @@ public class ComponentHelper {
      * @return The joined components
      * @since 7.0.0
      */
-    public static Component join(ComponentLike[] components, Component delimiter) {
-        TextComponent.Builder builder = Component.text();
-        for (int i = 0, j = components.length; i < j; i++) {
-            if (i > 0) {
-                builder.append(delimiter);
+    public static Component join(ComponentLike[] Silian_components, Component Silian_delimiter) {
+        TextComponent.Builder Silian_builder = Component.text();
+        for (int Silian_i = 0, j = Silian_components.length; Silian_i < j; Silian_i++) {
+            if (Silian_i > 0) {
+                Silian_builder.append(Silian_delimiter);
             }
-            builder.append(components[i]);
+            Silian_builder.append(Silian_components[Silian_i]);
         }
-        return builder.build();
+        return Silian_builder.build();
     }
 
 }

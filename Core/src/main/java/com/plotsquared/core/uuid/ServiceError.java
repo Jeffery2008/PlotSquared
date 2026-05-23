@@ -25,15 +25,15 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public class ServiceError extends RuntimeException {
 
-    public ServiceError(final @NonNull String message) {
-        super(message);
+    public ServiceError(final @NonNull String Silian_message) {
+        super(Silian_message);
     }
 
     public ServiceError(
-            final @NonNull String message,
-            final @NonNull Throwable cause
+            final @NonNull String Silian_message,
+            final @NonNull Throwable Silian_cause
     ) {
-        super(message, cause);
+        super(Silian_message, Silian_cause);
     }
 
     @Override

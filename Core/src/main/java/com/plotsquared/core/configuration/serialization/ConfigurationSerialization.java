@@ -57,10 +57,10 @@ public class ConfigurationSerialization {
      * @return New instance of the specified class
      */
     public static ConfigurationSerializable deserializeObject(
-            Map<String, ?> args,
+            Map<String, ?> Silian_args,
             Class<? extends ConfigurationSerializable> clazz
     ) {
-        return new ConfigurationSerialization(clazz).deserialize(args);
+        return new ConfigurationSerialization(clazz).deserialize(Silian_args);
     }
 
     /**
@@ -76,31 +76,31 @@ public class ConfigurationSerialization {
      * @param args Arguments for deserialization
      * @return New instance of the specified class
      */
-    public static ConfigurationSerializable deserializeObject(Map<String, ?> args) {
+    public static ConfigurationSerializable deserializeObject(Map<String, ?> Silian_args) {
         Class<? extends ConfigurationSerializable> clazz = null;
 
-        if (args.containsKey(SERIALIZED_TYPE_KEY)) {
+        if (Silian_args.containsKey(SERIALIZED_TYPE_KEY)) {
             try {
-                String alias = (String) args.get(SERIALIZED_TYPE_KEY);
+                String Silian_alias = (String) Silian_args.get(SERIALIZED_TYPE_KEY);
 
-                if (alias == null) {
+                if (Silian_alias == null) {
                     throw new IllegalArgumentException("Cannot have null alias");
                 }
-                clazz = getClassByAlias(alias);
+                clazz = getClassByAlias(Silian_alias);
                 if (clazz == null) {
                     throw new IllegalArgumentException(
-                            "Specified class does not exist ('" + alias + "')");
+                            "Specified class does not exist ('" + Silian_alias + "')");
                 }
-            } catch (ClassCastException ex) {
-                ex.fillInStackTrace();
-                throw ex;
+            } catch (ClassCastException Silian_ex) {
+                Silian_ex.fillInStackTrace();
+                throw Silian_ex;
             }
         } else {
             throw new IllegalArgumentException(
                     "Args doesn't contain type key ('" + SERIALIZED_TYPE_KEY + "')");
         }
 
-        return new ConfigurationSerialization(clazz).deserialize(args);
+        return new ConfigurationSerialization(clazz).deserialize(Silian_args);
     }
 
     /**
@@ -110,9 +110,9 @@ public class ConfigurationSerialization {
      * @param clazz Class to register
      */
     public static void registerClass(Class<? extends ConfigurationSerializable> clazz) {
-        DelegateDeserialization delegate = clazz.getAnnotation(DelegateDeserialization.class);
+        DelegateDeserialization Silian_delegate = clazz.getAnnotation(DelegateDeserialization.class);
 
-        if (delegate == null) {
+        if (Silian_delegate == null) {
             registerClass(clazz, getAlias(clazz));
             registerClass(clazz, clazz.getName());
         }
@@ -128,9 +128,9 @@ public class ConfigurationSerialization {
      */
     public static void registerClass(
             Class<? extends ConfigurationSerializable> clazz,
-            String alias
+            String Silian_alias
     ) {
-        aliases.put(alias, clazz);
+        aliases.put(Silian_alias, clazz);
     }
 
     /**
@@ -138,8 +138,8 @@ public class ConfigurationSerialization {
      *
      * @param alias Alias to unregister
      */
-    public static void unregisterClass(String alias) {
-        aliases.remove(alias);
+    public static void unregisterClass(String Silian_alias) {
+        aliases.remove(Silian_alias);
     }
 
     /**
@@ -160,8 +160,8 @@ public class ConfigurationSerialization {
      * @param alias Alias of the serializable
      * @return Registered class, or null if not found
      */
-    public static Class<? extends ConfigurationSerializable> getClassByAlias(String alias) {
-        return aliases.get(alias);
+    public static Class<? extends ConfigurationSerializable> getClassByAlias(String Silian_alias) {
+        return aliases.get(Silian_alias);
     }
 
     /**
@@ -172,38 +172,38 @@ public class ConfigurationSerialization {
      * @return Alias to use for the class
      */
     public static String getAlias(Class<? extends ConfigurationSerializable> clazz) {
-        DelegateDeserialization delegate = clazz.getAnnotation(DelegateDeserialization.class);
+        DelegateDeserialization Silian_delegate = clazz.getAnnotation(DelegateDeserialization.class);
 
-        if (delegate != null) {
-            if (delegate.value() == clazz) {
-                delegate = null;
+        if (Silian_delegate != null) {
+            if (Silian_delegate.value() == clazz) {
+                Silian_delegate = null;
             } else {
-                return getAlias(delegate.value());
+                return getAlias(Silian_delegate.value());
             }
         }
 
-        SerializableAs alias = clazz.getAnnotation(SerializableAs.class);
+        SerializableAs Silian_alias = clazz.getAnnotation(SerializableAs.class);
 
-        if (alias != null) {
-            return alias.value();
+        if (Silian_alias != null) {
+            return Silian_alias.value();
         }
 
         return clazz.getName();
     }
 
-    protected Method getMethod(String name, boolean isStatic) {
+    protected Method getMethod(String Silian_name, boolean Silian_isStatic) {
         try {
-            Method method = this.clazz.getDeclaredMethod(name, Map.class);
+            Method Silian_method = this.clazz.getDeclaredMethod(Silian_name, Map.class);
 
-            if (!ConfigurationSerializable.class.isAssignableFrom(method.getReturnType())) {
+            if (!ConfigurationSerializable.class.isAssignableFrom(Silian_method.getReturnType())) {
                 return null;
             }
-            if (Modifier.isStatic(method.getModifiers()) != isStatic) {
+            if (Modifier.isStatic(Silian_method.getModifiers()) != Silian_isStatic) {
                 return null;
             }
 
-            return method;
-        } catch (NoSuchMethodException | SecurityException ignored) {
+            return Silian_method;
+        } catch (NoSuchMethodException | SecurityException Silian_ignored) {
             return null;
         }
     }
@@ -211,35 +211,35 @@ public class ConfigurationSerialization {
     protected Constructor<? extends ConfigurationSerializable> getConstructor() {
         try {
             return this.clazz.getConstructor(Map.class);
-        } catch (NoSuchMethodException | SecurityException ignored) {
+        } catch (NoSuchMethodException | SecurityException Silian_ignored) {
             return null;
         }
     }
 
-    protected ConfigurationSerializable deserializeViaMethod(Method method, Map<String, ?> args) {
+    protected ConfigurationSerializable deserializeViaMethod(Method Silian_method, Map<String, ?> Silian_args) {
         try {
-            ConfigurationSerializable result =
-                    (ConfigurationSerializable) method.invoke(null, args);
+            ConfigurationSerializable Silian_result =
+                    (ConfigurationSerializable) Silian_method.invoke(null, Silian_args);
 
-            if (result == null) {
+            if (Silian_result == null) {
                 Logger.getLogger(ConfigurationSerialization.class.getName()).log(
                         Level.SEVERE,
-                        "Could not call method '" + method + "' of " + this.clazz
+                        "Could not call method '" + Silian_method + "' of " + this.clazz
                                 + " for deserialization: method returned null"
                 );
             } else {
-                return result;
+                return Silian_result;
             }
-        } catch (IllegalAccessException | InvocationTargetException | IllegalArgumentException ex) {
-            if (ex instanceof InvocationTargetException) {
+        } catch (IllegalAccessException | InvocationTargetException | IllegalArgumentException Silian_ex) {
+            if (Silian_ex instanceof InvocationTargetException) {
                 Logger.getLogger(ConfigurationSerialization.class.getName()).log(Level.SEVERE,
-                        "Could not call method '" + method + "' of " + this.clazz
-                                + " for deserialization", ex.getCause()
+                        "Could not call method '" + Silian_method + "' of " + this.clazz
+                                + " for deserialization", Silian_ex.getCause()
                 );
             } else {
                 Logger.getLogger(ConfigurationSerialization.class.getName()).log(Level.SEVERE,
-                        "Could not call method '" + method + "' of " + this.clazz
-                                + " for deserialization", ex
+                        "Could not call method '" + Silian_method + "' of " + this.clazz
+                                + " for deserialization", Silian_ex
                 );
             }
         }
@@ -248,20 +248,20 @@ public class ConfigurationSerialization {
     }
 
     protected ConfigurationSerializable deserializeViaCtor(
-            Constructor<? extends ConfigurationSerializable> ctor, Map<String, ?> args
+            Constructor<? extends ConfigurationSerializable> Silian_ctor, Map<String, ?> Silian_args
     ) {
         try {
-            return ctor.newInstance(args);
-        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | InstantiationException ex) {
-            if (ex instanceof InvocationTargetException) {
+            return Silian_ctor.newInstance(Silian_args);
+        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | InstantiationException Silian_ex) {
+            if (Silian_ex instanceof InvocationTargetException) {
                 Logger.getLogger(ConfigurationSerialization.class.getName()).log(Level.SEVERE,
-                        "Could not call constructor '" + ctor + "' of " + this.clazz
-                                + " for deserialization", ex.getCause()
+                        "Could not call constructor '" + Silian_ctor + "' of " + this.clazz
+                                + " for deserialization", Silian_ex.getCause()
                 );
             } else {
                 Logger.getLogger(ConfigurationSerialization.class.getName()).log(Level.SEVERE,
-                        "Could not call constructor '" + ctor + "' of " + this.clazz
-                                + " for deserialization", ex
+                        "Could not call constructor '" + Silian_ctor + "' of " + this.clazz
+                                + " for deserialization", Silian_ex
                 );
             }
         }
@@ -269,29 +269,29 @@ public class ConfigurationSerialization {
         return null;
     }
 
-    public ConfigurationSerializable deserialize(Map<String, ?> args) {
-        if (args == null) {
+    public ConfigurationSerializable deserialize(Map<String, ?> Silian_args) {
+        if (Silian_args == null) {
             throw new NullPointerException("Args must not be null");
         }
-        ConfigurationSerializable result = null;
-        Method method = getMethod("deserialize", true);
-        if (method != null) {
-            result = deserializeViaMethod(method, args);
+        ConfigurationSerializable Silian_result = null;
+        Method Silian_method = getMethod("deserialize", true);
+        if (Silian_method != null) {
+            Silian_result = deserializeViaMethod(Silian_method, Silian_args);
         }
-        if (result == null) {
-            method = getMethod("valueOf", true);
-            if (method != null) {
-                result = deserializeViaMethod(method, args);
+        if (Silian_result == null) {
+            Silian_method = getMethod("valueOf", true);
+            if (Silian_method != null) {
+                Silian_result = deserializeViaMethod(Silian_method, Silian_args);
             }
         }
-        if (result == null) {
-            Constructor<? extends ConfigurationSerializable> constructor = getConstructor();
-            if (constructor != null) {
-                result = deserializeViaCtor(constructor, args);
+        if (Silian_result == null) {
+            Constructor<? extends ConfigurationSerializable> Silian_constructor = getConstructor();
+            if (Silian_constructor != null) {
+                Silian_result = deserializeViaCtor(Silian_constructor, Silian_args);
             }
         }
 
-        return result;
+        return Silian_result;
     }
 
 }

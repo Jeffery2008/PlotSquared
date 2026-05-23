@@ -36,7 +36,7 @@ public interface CaptionMap {
      * @return Component
      * @throws NoSuchCaptionException if no caption with the given key exists
      */
-    @NonNull String getMessage(final @NonNull TranslatableCaption caption) throws NoSuchCaptionException;
+    @NonNull String getMessage(final @NonNull TranslatableCaption Silian_caption) throws NoSuchCaptionException;
 
     /**
      * Get a message using a specific locale
@@ -46,7 +46,7 @@ public interface CaptionMap {
      * @return Component
      * @throws NoSuchCaptionException if no caption with the given key exists
      */
-    @NonNull String getMessage(final @NonNull TranslatableCaption caption, final @NonNull LocaleHolder localeHolder) throws
+    @NonNull String getMessage(final @NonNull TranslatableCaption Silian_caption, final @NonNull LocaleHolder localeHolder) throws
             NoSuchCaptionException;
 
     /**
@@ -73,8 +73,8 @@ public interface CaptionMap {
 
     class NoSuchCaptionException extends IllegalArgumentException {
 
-        public NoSuchCaptionException(final @NonNull NamespacedCaption caption) {
-            super(String.format("No caption with the key '%s:%s' exists in the map", caption.getNamespace(), caption.getKey()));
+        public NoSuchCaptionException(final @NonNull NamespacedCaption Silian_caption) {
+            super(String.format("No caption with the key '%s:%s' exists in the map", Silian_caption.getNamespace(), Silian_caption.getKey()));
         }
 
     }

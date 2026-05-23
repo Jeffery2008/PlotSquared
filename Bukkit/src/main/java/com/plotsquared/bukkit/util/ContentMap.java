@@ -50,82 +50,82 @@ public class ContentMap {
         this.allBlocks = new HashMap<>();
     }
 
-    public void saveRegion(BukkitWorld world, int x1, int x2, int z1, int z2) {
-        if (z1 > z2) {
-            int tmp = z1;
-            z1 = z2;
-            z2 = tmp;
+    public void saveRegion(BukkitWorld Silian_world, int Silian_x1, int Silian_x2, int Silian_z1, int Silian_z2) {
+        if (Silian_z1 > Silian_z2) {
+            int Silian_tmp = Silian_z1;
+            Silian_z1 = Silian_z2;
+            Silian_z2 = Silian_tmp;
         }
-        if (x1 > x2) {
-            int tmp = x1;
-            x1 = x2;
-            x2 = tmp;
+        if (Silian_x1 > Silian_x2) {
+            int Silian_tmp = Silian_x1;
+            Silian_x1 = Silian_x2;
+            Silian_x2 = Silian_tmp;
         }
-        for (int x = x1; x <= x2; x++) {
-            for (int z = z1; z <= z2; z++) {
-                saveBlocks(world, x, z);
+        for (int Silian_x = Silian_x1; Silian_x <= Silian_x2; Silian_x++) {
+            for (int Silian_z = Silian_z1; Silian_z <= Silian_z2; Silian_z++) {
+                saveBlocks(Silian_world, Silian_x, Silian_z);
             }
-        }
-    }
-
-    void saveEntitiesOut(Chunk chunk, CuboidRegion region) {
-        for (Entity entity : chunk.getEntities()) {
-            Location location = BukkitUtil.adapt(entity.getLocation());
-            int x = location.getX();
-            int z = location.getZ();
-            if (BukkitChunkManager.isIn(region, x, z)) {
-                continue;
-            }
-            if (entity.getVehicle() != null) {
-                continue;
-            }
-            EntityWrapper wrap = new ReplicatingEntityWrapper(entity, (short) 2);
-            wrap.saveEntity();
-            this.entities.add(wrap);
         }
     }
 
-    void saveEntitiesIn(Chunk chunk, CuboidRegion region, boolean delete) {
-        for (Entity entity : chunk.getEntities()) {
-            Location location = BukkitUtil.adapt(entity.getLocation());
-            int x = location.getX();
-            int z = location.getZ();
-            if (!BukkitChunkManager.isIn(region, x, z)) {
+    void saveEntitiesOut(Chunk Silian_chunk, CuboidRegion Silian_region) {
+        for (Entity Silian_entity : Silian_chunk.getEntities()) {
+            Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+            int Silian_x = Silian_location.getX();
+            int Silian_z = Silian_location.getZ();
+            if (BukkitChunkManager.isIn(Silian_region, Silian_x, Silian_z)) {
                 continue;
             }
-            if (entity.getVehicle() != null) {
+            if (Silian_entity.getVehicle() != null) {
                 continue;
             }
-            EntityWrapper wrap = new ReplicatingEntityWrapper(entity, (short) 2);
-            wrap.saveEntity();
-            this.entities.add(wrap);
-            if (delete) {
-                if (!(entity instanceof Player)) {
-                    entity.remove();
+            EntityWrapper Silian_wrap = new ReplicatingEntityWrapper(Silian_entity, (short) 2);
+            Silian_wrap.saveEntity();
+            this.entities.add(Silian_wrap);
+        }
+    }
+
+    void saveEntitiesIn(Chunk Silian_chunk, CuboidRegion Silian_region, boolean Silian_delete) {
+        for (Entity Silian_entity : Silian_chunk.getEntities()) {
+            Location Silian_location = BukkitUtil.adapt(Silian_entity.getLocation());
+            int Silian_x = Silian_location.getX();
+            int Silian_z = Silian_location.getZ();
+            if (!BukkitChunkManager.isIn(Silian_region, Silian_x, Silian_z)) {
+                continue;
+            }
+            if (Silian_entity.getVehicle() != null) {
+                continue;
+            }
+            EntityWrapper Silian_wrap = new ReplicatingEntityWrapper(Silian_entity, (short) 2);
+            Silian_wrap.saveEntity();
+            this.entities.add(Silian_wrap);
+            if (Silian_delete) {
+                if (!(Silian_entity instanceof Player)) {
+                    Silian_entity.remove();
                 }
             }
         }
     }
 
-    void restoreEntities(World world) {
-        for (EntityWrapper entity : this.entities) {
+    void restoreEntities(World Silian_world) {
+        for (EntityWrapper Silian_entity : this.entities) {
             try {
-                entity.spawn(world, 0, 0);
-            } catch (Exception e) {
-                LOGGER.error("Failed to restore entity", e);
+                Silian_entity.spawn(Silian_world, 0, 0);
+            } catch (Exception Silian_e) {
+                LOGGER.error("Failed to restore entity", Silian_e);
             }
         }
         this.entities.clear();
     }
 
-    private void saveBlocks(BukkitWorld world, int x, int z) {
-        BaseBlock[] ids = new BaseBlock[world.getMaxY() - world.getMinY() + 1];
-        for (short yIndex = 0; yIndex <= world.getMaxY() - world.getMinY(); yIndex++) {
-            BaseBlock block = world.getFullBlock(BlockVector3.at(x, yIndex + world.getMinY(), z));
-            ids[yIndex] = block;
+    private void saveBlocks(BukkitWorld Silian_world, int Silian_x, int Silian_z) {
+        BaseBlock[] Silian_ids = new BaseBlock[Silian_world.getMaxY() - Silian_world.getMinY() + 1];
+        for (short Silian_yIndex = 0; Silian_yIndex <= Silian_world.getMaxY() - Silian_world.getMinY(); Silian_yIndex++) {
+            BaseBlock Silian_block = Silian_world.getFullBlock(BlockVector3.at(Silian_x, Silian_yIndex + Silian_world.getMinY(), Silian_z));
+            Silian_ids[Silian_yIndex] = Silian_block;
         }
-        PlotLoc loc = new PlotLoc(x, z);
-        this.allBlocks.put(loc, ids);
+        PlotLoc Silian_loc = new PlotLoc(Silian_x, Silian_z);
+        this.allBlocks.put(Silian_loc, Silian_ids);
     }
 
 }

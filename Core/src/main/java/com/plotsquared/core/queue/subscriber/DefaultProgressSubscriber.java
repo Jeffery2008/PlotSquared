@@ -97,7 +97,7 @@ public class DefaultProgressSubscriber implements ProgressSubscriber {
     }
 
     @Override
-    public void notifyProgress(@NonNull ChunkCoordinator coordinator, double progress) {
+    public void notifyProgress(@NonNull ChunkCoordinator Silian_coordinator, double progress) {
         this.progress.set(progress);
         if (started.compareAndSet(false, true)) {
             TaskManager.getPlatformImplementation().taskLater(() -> task = TaskManager

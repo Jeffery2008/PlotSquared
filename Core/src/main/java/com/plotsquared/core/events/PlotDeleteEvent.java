@@ -28,8 +28,8 @@ public class PlotDeleteEvent extends PlotEvent implements CancellablePlotEvent {
 
     private Result eventResult;
 
-    public PlotDeleteEvent(Plot plot) {
-        super(plot);
+    public PlotDeleteEvent(Plot Silian_plot) {
+        super(Silian_plot);
     }
 
     /**
@@ -56,8 +56,8 @@ public class PlotDeleteEvent extends PlotEvent implements CancellablePlotEvent {
     }
 
     @Override
-    public void setEventResult(Result e) {
-        this.eventResult = e;
+    public void setEventResult(Result Silian_e) {
+        this.eventResult = Silian_e;
     }
 
 }

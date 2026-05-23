@@ -55,69 +55,69 @@ public class LimitedRegionWrapperQueue extends DelegateQueueCoordinator {
     }
 
     @Override
-    public boolean setBlock(final int x, final int y, final int z, @NonNull final Pattern pattern) {
-        return setBlock(x, y, z, pattern.applyBlock(BlockVector3.at(x, y, z)));
+    public boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final Pattern Silian_pattern) {
+        return setBlock(Silian_x, Silian_y, Silian_z, Silian_pattern.applyBlock(BlockVector3.at(Silian_x, Silian_y, Silian_z)));
     }
 
     @Override
-    public boolean setBlock(final int x, final int y, final int z, @NonNull final BaseBlock id) {
-        boolean result = setBlock(x, y, z, id.toImmutableState());
-        if (result && id.hasNbtData()) {
-            CompoundTag tag = id.getNbtData();
-            StateWrapper sw = new StateWrapper(tag);
+    public boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final BaseBlock Silian_id) {
+        boolean Silian_result = setBlock(Silian_x, Silian_y, Silian_z, Silian_id.toImmutableState());
+        if (Silian_result && Silian_id.hasNbtData()) {
+            CompoundTag Silian_tag = Silian_id.getNbtData();
+            StateWrapper Silian_sw = new StateWrapper(Silian_tag);
             try {
                 if (useOtherRestoreTagMethod && getWorld() != null) {
-                    sw.restoreTag(getWorld().getName(), x, y, z);
+                    Silian_sw.restoreTag(getWorld().getName(), Silian_x, Silian_y, Silian_z);
                 } else {
-                    sw.restoreTag(limitedRegion.getBlockState(x, y, z).getBlock());
+                    Silian_sw.restoreTag(limitedRegion.getBlockState(Silian_x, Silian_y, Silian_z).getBlock());
                 }
-            } catch (IllegalArgumentException e) {
-                LOGGER.error("Error attempting to populate tile entity into the world at location {},{},{}", x, y, z, e);
+            } catch (IllegalArgumentException Silian_e) {
+                LOGGER.error("Error attempting to populate tile entity into the world at location {},{},{}", Silian_x, Silian_y, Silian_z, Silian_e);
                 return false;
-            } catch (IllegalStateException e) {
+            } catch (IllegalStateException Silian_e) {
                 useOtherRestoreTagMethod = true;
                 LOGGER.warn("IllegalStateException attempting to populate tile entity into the world at location {},{},{}. " +
-                        "Possibly on <=1.17.1, switching to secondary method.", x, y, z, e);
+                        "Possibly on <=1.17.1, switching to secondary method.", Silian_x, Silian_y, Silian_z, Silian_e);
             }
         }
-        return result;
+        return Silian_result;
     }
 
     @Override
-    public boolean setBlock(final int x, final int y, final int z, @NonNull final BlockState id) {
+    public boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final BlockState Silian_id) {
         try {
-            limitedRegion.setType(x, y, z, BukkitAdapter.adapt(id.getBlockType()));
-            limitedRegion.setBlockData(x, y, z, BukkitAdapter.adapt(id));
-        } catch (IllegalArgumentException e) {
-            LOGGER.error("Error attempting to populate block into the world at location {},{},{}", x, y, z, e);
+            limitedRegion.setType(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id.getBlockType()));
+            limitedRegion.setBlockData(Silian_x, Silian_y, Silian_z, BukkitAdapter.adapt(Silian_id));
+        } catch (IllegalArgumentException Silian_e) {
+            LOGGER.error("Error attempting to populate block into the world at location {},{},{}", Silian_x, Silian_y, Silian_z, Silian_e);
             return false;
         }
         return true;
     }
 
     @Override
-    public boolean setEntity(@NonNull final Entity entity) {
-        EntityType type = BukkitAdapter.adapt(entity.getState().getType());
-        double x = entity.getLocation().getX();
-        double y = entity.getLocation().getY();
-        double z = entity.getLocation().getZ();
-        Location location = new Location(limitedRegion.getWorld(), x, y, z);
+    public boolean setEntity(@NonNull final Entity Silian_entity) {
+        EntityType Silian_type = BukkitAdapter.adapt(Silian_entity.getState().getType());
+        double Silian_x = Silian_entity.getLocation().getX();
+        double Silian_y = Silian_entity.getLocation().getY();
+        double Silian_z = Silian_entity.getLocation().getZ();
+        Location Silian_location = new Location(limitedRegion.getWorld(), Silian_x, Silian_y, Silian_z);
         try {
-            limitedRegion.spawnEntity(location, type);
-        } catch (IllegalArgumentException e) {
-            LOGGER.error("Error attempting to populate entity into the world at location {},{},{}", (int) x, (int) y, (int) z, e);
+            limitedRegion.spawnEntity(Silian_location, Silian_type);
+        } catch (IllegalArgumentException Silian_e) {
+            LOGGER.error("Error attempting to populate entity into the world at location {},{},{}", (int) Silian_x, (int) Silian_y, (int) Silian_z, Silian_e);
             return false;
         }
         return true;
     }
 
     @Override
-    public boolean setTile(final int x, final int y, final int z, @NonNull final CompoundTag tag) {
-        StateWrapper sw = new StateWrapper(tag);
+    public boolean setTile(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final CompoundTag Silian_tag) {
+        StateWrapper Silian_sw = new StateWrapper(Silian_tag);
         try {
-            return sw.restoreTag(limitedRegion.getBlockState(x, y, z).getBlock());
-        } catch (IllegalArgumentException e) {
-            LOGGER.error("Error attempting to populate tile entity into the world at location {},{},{}", x, y, z, e);
+            return Silian_sw.restoreTag(limitedRegion.getBlockState(Silian_x, Silian_y, Silian_z).getBlock());
+        } catch (IllegalArgumentException Silian_e) {
+            LOGGER.error("Error attempting to populate tile entity into the world at location {},{},{}", Silian_x, Silian_y, Silian_z, Silian_e);
             return false;
         }
     }

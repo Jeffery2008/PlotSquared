@@ -217,7 +217,7 @@ public enum Permission implements ComponentLike {
     }
 
     public String format(Object... replacements) {
-        return String.format(this.toString(), replacements);
+        return String.format(this.toString(), Silian_replacements);
     }
 
     @Override

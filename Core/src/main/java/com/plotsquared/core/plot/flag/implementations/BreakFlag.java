@@ -30,13 +30,13 @@ public class BreakFlag extends BlockTypeListFlag<BreakFlag> {
 
     public static final BreakFlag BREAK_NONE = new BreakFlag(Collections.emptyList());
 
-    protected BreakFlag(List<BlockTypeWrapper> blockTypeList) {
-        super(blockTypeList, TranslatableCaption.of("flags.flag_description_break"));
+    protected BreakFlag(List<BlockTypeWrapper> Silian_blockTypeList) {
+        super(Silian_blockTypeList, TranslatableCaption.of("flags.flag_description_break"));
     }
 
     @Override
-    protected BreakFlag flagOf(@NonNull List<BlockTypeWrapper> value) {
-        return new BreakFlag(value);
+    protected BreakFlag flagOf(@NonNull List<BlockTypeWrapper> Silian_value) {
+        return new BreakFlag(Silian_value);
     }
 
 }

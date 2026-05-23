@@ -35,7 +35,7 @@ public class PermissionModule extends AbstractModule {
             if (Bukkit.getPluginManager().isPluginEnabled("Vault")) {
                 return new VaultPermissionHandler();
             }
-        } catch (final Exception ignored) {
+        } catch (final Exception Silian_ignored) {
         }
         return new BukkitPermissionHandler();
     }

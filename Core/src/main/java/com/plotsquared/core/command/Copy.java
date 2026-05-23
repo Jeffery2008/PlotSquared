@@ -36,48 +36,48 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 public class Copy extends SubCommand {
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot1 = location.getPlotAbs();
-        if (plot1 == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot1 = Silian_location.getPlotAbs();
+        if (Silian_plot1 == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot1.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN.toString())) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if (!Silian_plot1.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN.toString())) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return false;
         }
-        if (args.length != 1) {
-            player.sendMessage(
+        if (Silian_args.length != 1) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver("value", Tag.inserting(Component.text("/plot copy <X;Z>")))
             );
             return false;
         }
-        Plot plot2 = Plot.getPlotFromString(player, args[0], true);
-        if (plot2 == null) {
+        Plot Silian_plot2 = Plot.getPlotFromString(Silian_player, Silian_args[0], true);
+        if (Silian_plot2 == null) {
             return false;
         }
-        if (plot1.equals(plot2)) {
-            player.sendMessage(TranslatableCaption.of("invalid.origin_cant_be_target"));
+        if (Silian_plot1.equals(Silian_plot2)) {
+            Silian_player.sendMessage(TranslatableCaption.of("invalid.origin_cant_be_target"));
             return false;
         }
-        if (!plot1.getArea().isCompatible(plot2.getArea())) {
-            player.sendMessage(TranslatableCaption.of("errors.plotworld_incompatible"));
+        if (!Silian_plot1.getArea().isCompatible(Silian_plot2.getArea())) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.plotworld_incompatible"));
             return false;
         }
 
-        plot1.getPlotModificationManager().copy(plot2, player).thenAccept(result -> {
-            if (result) {
-                player.sendMessage(
+        Silian_plot1.getPlotModificationManager().copy(Silian_plot2, Silian_player).thenAccept(Silian_result -> {
+            if (Silian_result) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("move.copy_success"),
                         TagResolver.builder()
-                                .tag("origin", Tag.inserting(Component.text(plot1.toString())))
-                                .tag("target", Tag.inserting(Component.text(plot2.toString())))
+                                .tag("origin", Tag.inserting(Component.text(Silian_plot1.toString())))
+                                .tag("target", Tag.inserting(Component.text(Silian_plot2.toString())))
                                 .build()
                 );
             } else {
-                player.sendMessage(TranslatableCaption.of("move.requires_unowned"));
+                Silian_player.sendMessage(TranslatableCaption.of("move.requires_unowned"));
             }
         });
 

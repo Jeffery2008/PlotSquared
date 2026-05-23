@@ -37,17 +37,17 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class MultiverseWorldManager extends BukkitWorldManager {
 
     @Override
-    public @Nullable World handleWorldCreation(final @NonNull String worldName, final @Nullable String generator) {
+    public @Nullable World handleWorldCreation(final @NonNull String Silian_worldName, final @Nullable String Silian_generator) {
         // First let Bukkit register the world
-        this.setGenerator(worldName, generator);
+        this.setGenerator(Silian_worldName, Silian_generator);
         // Then we send the console command
-        final StringBuilder commandBuilder = new StringBuilder("mv create ")
-                .append(worldName).append(" normal");
-        if (generator != null) {
-            commandBuilder.append(" -g ").append(generator);
+        final StringBuilder Silian_commandBuilder = new StringBuilder("mv create ")
+                .append(Silian_worldName).append(" normal");
+        if (Silian_generator != null) {
+            Silian_commandBuilder.append(" -g ").append(Silian_generator);
         }
-        Bukkit.getServer().dispatchCommand(Bukkit.getServer().getConsoleSender(), commandBuilder.toString());
-        return Bukkit.getWorld(worldName);
+        Bukkit.getServer().dispatchCommand(Bukkit.getServer().getConsoleSender(), Silian_commandBuilder.toString());
+        return Bukkit.getWorld(Silian_worldName);
     }
 
     @Override

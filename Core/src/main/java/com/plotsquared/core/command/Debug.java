@@ -46,7 +46,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @CommandDeclaration(command = "debug",
-        category = CommandCategory.DEBUG,
+        Silian_category = CommandCategory.DEBUG,
         usage = "/plot debug",
         permission = "plots.admin")
 public class Debug extends SubCommand {
@@ -64,9 +64,9 @@ public class Debug extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        if (args.length == 0) {
-            player.sendMessage(
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length == 0) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("commandconfig.command_syntax"),
                     TagResolver.resolver(
                             "value",
@@ -74,75 +74,75 @@ public class Debug extends SubCommand {
                     )
             );
         }
-        if (args.length > 0) {
-            if ("player".equalsIgnoreCase(args[0])) {
-                for (Map.Entry<String, Object> meta : player.getMeta().entrySet()) {
-                    player.sendMessage(StaticCaption.of("Key: " + meta.getKey() + " Value: " + meta
+        if (Silian_args.length > 0) {
+            if ("player".equalsIgnoreCase(Silian_args[0])) {
+                for (Map.Entry<String, Object> Silian_meta : Silian_player.getMeta().entrySet()) {
+                    Silian_player.sendMessage(StaticCaption.of("Key: " + Silian_meta.getKey() + " Value: " + Silian_meta
                             .getValue()
                             .toString() + " , "));
                 }
                 return true;
             }
         }
-        if (args.length > 0 && "uuids".equalsIgnoreCase(args[0])) {
-            final Collection<UUIDMapping> mappings = PlotSquared.get().getImpromptuUUIDPipeline().getAllImmediately();
-            player.sendMessage(
+        if (Silian_args.length > 0 && "uuids".equalsIgnoreCase(Silian_args[0])) {
+            final Collection<UUIDMapping> Silian_mappings = PlotSquared.get().getImpromptuUUIDPipeline().getAllImmediately();
+            Silian_player.sendMessage(
                     TranslatableCaption.of("debug.cached_uuids"),
-                    TagResolver.resolver("value", Tag.inserting(Component.text(mappings.size())))
+                    TagResolver.resolver("value", Tag.inserting(Component.text(Silian_mappings.size())))
             );
             return true;
         }
-        if (args.length > 0 && "debug-players".equalsIgnoreCase(args[0])) {
-            player.sendMessage(TranslatableCaption.of("debug.player_in_debugmode"));
-            for (final PlotPlayer<?> pp : PlotPlayer.getDebugModePlayers()) {
-                player.sendMessage(
+        if (Silian_args.length > 0 && "debug-players".equalsIgnoreCase(Silian_args[0])) {
+            Silian_player.sendMessage(TranslatableCaption.of("debug.player_in_debugmode"));
+            for (final PlotPlayer<?> Silian_pp : PlotPlayer.getDebugModePlayers()) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("debug.player_in_debugmode_list"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(pp.getName())))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_pp.getName())))
                 );
             }
             return true;
         }
-        if (args.length > 0 && "entitytypes".equalsIgnoreCase(args[0])) {
+        if (Silian_args.length > 0 && "entitytypes".equalsIgnoreCase(Silian_args[0])) {
             EntityCategories.init();
-            player.sendMessage(TranslatableCaption.of("debug.entity_categories"));
-            EntityCategory.REGISTRY.forEach(category -> {
-                final StringBuilder builder =
-                        new StringBuilder("<gray>-</gray> <gold>").append(category.getId()).append("</gold><gray>: <gold>");
-                for (final EntityType entityType : category.getAll()) {
-                    builder.append(entityType.getId()).append(" ");
+            Silian_player.sendMessage(TranslatableCaption.of("debug.entity_categories"));
+            EntityCategory.REGISTRY.forEach(Silian_category -> {
+                final StringBuilder Silian_builder =
+                        new StringBuilder("<gray>-</gray> <gold>").append(Silian_category.getId()).append("</gold><gray>: <gold>");
+                for (final EntityType Silian_entityType : Silian_category.getAll()) {
+                    Silian_builder.append(Silian_entityType.getId()).append(" ");
                 }
-                builder.append("</gold>");
-                player.sendMessage(StaticCaption.of("<prefix>" + builder));
+                Silian_builder.append("</gold>");
+                Silian_player.sendMessage(StaticCaption.of("<prefix>" + Silian_builder));
             });
             EntityType.REGISTRY.values().stream().sorted(Comparator.comparing(EntityType::getId))
-                    .forEach(entityType -> {
-                        long categoryCount = EntityCategory.REGISTRY.values().stream()
-                                .filter(category -> category.contains(entityType)).count();
-                        if (categoryCount > 0) {
+                    .forEach(Silian_entityType -> {
+                        long Silian_categoryCount = EntityCategory.REGISTRY.values().stream()
+                                .filter(Silian_category -> Silian_category.contains(Silian_entityType)).count();
+                        if (Silian_categoryCount > 0) {
                             return;
                         }
-                        player.sendMessage(StaticCaption.of("<prefix>" + entityType.getName() + " is in "
-                                + categoryCount + " categories"));
+                        Silian_player.sendMessage(StaticCaption.of("<prefix>" + Silian_entityType.getName() + " is in "
+                                + Silian_categoryCount + " categories"));
                     });
             return true;
         }
-        Set<TranslatableCaption> captions = PlotSquared
+        Set<TranslatableCaption> Silian_captions = PlotSquared
                 .get()
                 .getCaptionMap(TranslatableCaption.DEFAULT_NAMESPACE)
                 .getCaptions();
-        TextComponent.Builder information = Component.text();
-        Component header = TranslatableCaption.of("debug.debug_header").toComponent(player)
+        TextComponent.Builder Silian_information = Component.text();
+        Component Silian_header = TranslatableCaption.of("debug.debug_header").toComponent(Silian_player)
                 .append(Component.newline());
-        String line = TranslatableCaption.of("debug.debug_line").getComponent(player) + "\n";
-        String section = TranslatableCaption.of("debug.debug_section").getComponent(player) + "\n";
-        information.append(header);
-        information.append(MINI_MESSAGE.deserialize(
-                section,
+        String Silian_line = TranslatableCaption.of("debug.debug_line").getComponent(Silian_player) + "\n";
+        String Silian_section = TranslatableCaption.of("debug.debug_section").getComponent(Silian_player) + "\n";
+        Silian_information.append(Silian_header);
+        Silian_information.append(MINI_MESSAGE.deserialize(
+                Silian_section,
                 TagResolver.resolver("val", Tag.inserting(Component.text("PlotArea")))
         ));
-        information.append(MINI_MESSAGE
+        Silian_information.append(MINI_MESSAGE
                 .deserialize(
-                        line,
+                        Silian_line,
                         TagResolver.builder()
                                 .tag("var", Tag.inserting(Component.text("Plot Worlds")))
                                 .tag(
@@ -154,9 +154,9 @@ public class Debug extends SubCommand {
                                 )
                                 .build()
                 ));
-        information.append(
+        Silian_information.append(
                 MINI_MESSAGE.deserialize(
-                        line,
+                        Silian_line,
                         TagResolver.builder()
                                 .tag("var", Tag.inserting(Component.text("Owned Plots")))
                                 .tag(
@@ -165,29 +165,29 @@ public class Debug extends SubCommand {
                                 )
                                 .build()
                 ));
-        information.append(MINI_MESSAGE.deserialize(
-                section,
+        Silian_information.append(MINI_MESSAGE.deserialize(
+                Silian_section,
                 TagResolver.resolver("val", Tag.inserting(Component.text("Messages")))
         ));
-        information.append(MINI_MESSAGE.deserialize(
-                line,
+        Silian_information.append(MINI_MESSAGE.deserialize(
+                Silian_line,
                 TagResolver.builder()
                         .tag("var", Tag.inserting(Component.text("Total Messages")))
                         .tag(
                                 "val",
-                                Tag.inserting(Component.text(captions.size()))
+                                Tag.inserting(Component.text(Silian_captions.size()))
                         )
                         .build()
         ));
-        player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(information.build())));
+        Silian_player.sendMessage(StaticCaption.of(MINI_MESSAGE.serialize(Silian_information.build())));
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, String[] args, boolean space) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, String[] Silian_args, boolean Silian_space) {
         return Stream.of("debug-players", "entitytypes")
-                .filter(value -> value.startsWith(args[0].toLowerCase(Locale.ENGLISH)))
-                .map(value -> new Command(null, false, value, "plots.admin", RequiredType.NONE, null) {
+                .filter(Silian_value -> Silian_value.startsWith(Silian_args[0].toLowerCase(Locale.ENGLISH)))
+                .map(Silian_value -> new Command(null, false, Silian_value, "plots.admin", RequiredType.NONE, null) {
                 }).collect(Collectors.toList());
     }
 

@@ -69,19 +69,19 @@ public class Music extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        final Plot plot = location.getPlotAbs();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        final Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if (!plot.isAdded(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN_MUSIC_OTHER)) {
-            player.sendMessage(
+        if (!Silian_plot.isAdded(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_MUSIC_OTHER)) {
+            Silian_player.sendMessage(
                     TranslatableCaption.of("permission.no_permission"),
                     TagResolver.resolver(
                             "node",
@@ -90,30 +90,30 @@ public class Music extends SubCommand {
             );
             return true;
         }
-        PlotInventory inv = new PlotInventory(
+        PlotInventory Silian_inv = new PlotInventory(
                 this.inventoryUtil,
-                player,
+                Silian_player,
                 2,
-                TranslatableCaption.of("plotjukebox.jukebox_header").getComponent(player)
+                TranslatableCaption.of("plotjukebox.jukebox_header").getComponent(Silian_player)
         ) {
             @Override
-            public boolean onClick(int index) {
-                PlotItemStack item = getItem(index);
-                if (item == null) {
+            public boolean onClick(int Silian_index) {
+                PlotItemStack Silian_item = getItem(Silian_index);
+                if (Silian_item == null) {
                     return true;
                 }
-                if (item.getType() == ItemTypes.BEDROCK) {
-                    PlotFlag<?, ?> plotFlag = plot.getFlagContainer().getFlag(MusicFlag.class)
-                            .createFlagInstance(item.getType());
-                    PlotFlagRemoveEvent event = eventDispatcher.callFlagRemove(plotFlag, plot);
-                    if (event.getEventResult() == Result.DENY) {
+                if (Silian_item.getType() == ItemTypes.BEDROCK) {
+                    PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().getFlag(MusicFlag.class)
+                            .createFlagInstance(Silian_item.getType());
+                    PlotFlagRemoveEvent Silian_event = eventDispatcher.callFlagRemove(plotFlag, Silian_plot);
+                    if (Silian_event.getEventResult() == Result.DENY) {
                         getPlayer().sendMessage(
                                 TranslatableCaption.of("events.event_denied"),
                                 TagResolver.resolver("value", Tag.inserting(Component.text("Music removal")))
                         );
                         return true;
                     }
-                    plot.removeFlag(event.getFlag());
+                    Silian_plot.removeFlag(Silian_event.getFlag());
                     getPlayer().sendMessage(
                             TranslatableCaption.of("flag.flag_removed"),
                             TagResolver.builder()
@@ -121,23 +121,23 @@ public class Music extends SubCommand {
                                     .tag("value", Tag.inserting(Component.text("music_disc")))
                                     .build()
                     );
-                } else if (item.getName().toLowerCase(Locale.ENGLISH).contains("disc")) {
-                    PlotFlag<?, ?> plotFlag = plot.getFlagContainer().getFlag(MusicFlag.class)
-                            .createFlagInstance(item.getType());
-                    PlotFlagAddEvent event = eventDispatcher.callFlagAdd(plotFlag, plot);
-                    if (event.getEventResult() == Result.DENY) {
+                } else if (Silian_item.getName().toLowerCase(Locale.ENGLISH).contains("disc")) {
+                    PlotFlag<?, ?> plotFlag = Silian_plot.getFlagContainer().getFlag(MusicFlag.class)
+                            .createFlagInstance(Silian_item.getType());
+                    PlotFlagAddEvent Silian_event = eventDispatcher.callFlagAdd(plotFlag, Silian_plot);
+                    if (Silian_event.getEventResult() == Result.DENY) {
                         getPlayer().sendMessage(
                                 TranslatableCaption.of("events.event_denied"),
                                 TagResolver.resolver("value", Tag.inserting(Component.text("Music addition")))
                         );
                         return true;
                     }
-                    plot.setFlag(event.getFlag());
+                    Silian_plot.setFlag(Silian_event.getFlag());
                     getPlayer().sendMessage(
                             TranslatableCaption.of("flag.flag_added"),
                             TagResolver.builder()
                                     .tag("flag", Tag.inserting(Component.text("music")))
-                                    .tag("value", Tag.inserting(Component.text(event.getFlag().getValue().toString())))
+                                    .tag("value", Tag.inserting(Component.text(Silian_event.getFlag().getValue().toString())))
                                     .build()
                     );
                 } else {
@@ -146,29 +146,29 @@ public class Music extends SubCommand {
                 return false;
             }
         };
-        int index = 0;
+        int Silian_index = 0;
 
-        for (final String disc : DISCS) {
-            final String name = String.format("<gold>%s</gold>", disc);
-            final String[] lore = {TranslatableCaption.of("plotjukebox.click_to_play").getComponent(player)};
-            ItemType type = ItemTypes.get(disc);
-            if (type == null) {
+        for (final String Silian_disc : DISCS) {
+            final String Silian_name = String.format("<gold>%s</gold>", Silian_disc);
+            final String[] Silian_lore = {TranslatableCaption.of("plotjukebox.click_to_play").getComponent(Silian_player)};
+            ItemType Silian_type = ItemTypes.get(Silian_disc);
+            if (Silian_type == null) {
                 continue;
             }
-            final PlotItemStack item = new PlotItemStack(type, 1, name, lore);
-            if (inv.setItemChecked(index, item)) {
-                index++;
+            final PlotItemStack Silian_item = new PlotItemStack(Silian_type, 1, Silian_name, Silian_lore);
+            if (Silian_inv.setItemChecked(Silian_index, Silian_item)) {
+                Silian_index++;
             }
         }
 
         // Always add the cancel button
         // if (player.getMeta("music") != null) {
-        String name = TranslatableCaption.of("plotjukebox.cancel_music").getComponent(player);
-        String[] lore = {TranslatableCaption.of("plotjukebox.reset_music").getComponent(player)};
-        inv.setItem(index, new PlotItemStack("bedrock", 1, name, lore));
+        String Silian_name = TranslatableCaption.of("plotjukebox.cancel_music").getComponent(Silian_player);
+        String[] Silian_lore = {TranslatableCaption.of("plotjukebox.reset_music").getComponent(Silian_player)};
+        Silian_inv.setItem(Silian_index, new PlotItemStack("bedrock", 1, Silian_name, Silian_lore));
         // }
 
-        inv.openInventory();
+        Silian_inv.openInventory();
         return true;
     }
 

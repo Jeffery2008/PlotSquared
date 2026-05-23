@@ -26,13 +26,13 @@ public class UntrustedVisitFlag extends BooleanFlag<UntrustedVisitFlag> {
 
     public static final UntrustedVisitFlag UNTRUSTED_VISIT_FLAG_TRUE = new UntrustedVisitFlag(true);
 
-    protected UntrustedVisitFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_untrusted"));
+    protected UntrustedVisitFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_untrusted"));
     }
 
     @Override
-    protected UntrustedVisitFlag flagOf(@NonNull Boolean value) {
-        return new UntrustedVisitFlag(value);
+    protected UntrustedVisitFlag flagOf(@NonNull Boolean Silian_value) {
+        return new UntrustedVisitFlag(Silian_value);
     }
 
 }

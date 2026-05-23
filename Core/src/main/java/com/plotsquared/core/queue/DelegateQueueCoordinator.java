@@ -67,56 +67,56 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setModified(long modified) {
+    public void setModified(long Silian_modified) {
         if (parent != null) {
-            parent.setModified(modified);
+            parent.setModified(Silian_modified);
         }
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull Pattern pattern) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull Pattern Silian_pattern) {
         if (parent != null) {
-            return parent.setBlock(x, y, z, pattern);
-        }
-        return false;
-    }
-
-    @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BaseBlock id) {
-        if (parent != null) {
-            return parent.setBlock(x, y, z, id);
+            return parent.setBlock(Silian_x, Silian_y, Silian_z, Silian_pattern);
         }
         return false;
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, @NonNull BlockState id) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BaseBlock Silian_id) {
         if (parent != null) {
-            return parent.setBlock(x, y, z, id);
+            return parent.setBlock(Silian_x, Silian_y, Silian_z, Silian_id);
         }
         return false;
     }
 
     @Override
-    public @Nullable BlockState getBlock(int x, int y, int z) {
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, @NonNull BlockState Silian_id) {
         if (parent != null) {
-            return parent.getBlock(x, y, z);
+            return parent.setBlock(Silian_x, Silian_y, Silian_z, Silian_id);
+        }
+        return false;
+    }
+
+    @Override
+    public @Nullable BlockState getBlock(int Silian_x, int Silian_y, int Silian_z) {
+        if (parent != null) {
+            return parent.getBlock(Silian_x, Silian_y, Silian_z);
         }
         return null;
     }
 
     @Override
-    public boolean setBiome(int x, int z, @NonNull BiomeType biome) {
+    public boolean setBiome(int Silian_x, int Silian_z, @NonNull BiomeType Silian_biome) {
         if (parent != null) {
-            return parent.setBiome(x, z, biome);
+            return parent.setBiome(Silian_x, Silian_z, Silian_biome);
         }
         return false;
     }
 
     @Override
-    public boolean setBiome(int x, int y, int z, @NonNull BiomeType biome) {
+    public boolean setBiome(int Silian_x, int Silian_y, int Silian_z, @NonNull BiomeType Silian_biome) {
         if (parent != null) {
-            return parent.setBiome(x, y, z, biome);
+            return parent.setBiome(Silian_x, Silian_y, Silian_z, Silian_biome);
         }
         return false;
     }
@@ -130,24 +130,24 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setBiomesEnabled(final boolean enabled) {
+    public void setBiomesEnabled(final boolean Silian_enabled) {
         if (parent != null) {
-            parent.setBiomesEnabled(enabled);
+            parent.setBiomesEnabled(Silian_enabled);
         }
     }
 
     @Override
-    public boolean setEntity(@NonNull Entity entity) {
+    public boolean setEntity(@NonNull Entity Silian_entity) {
         if (parent != null) {
-            return parent.setEntity(entity);
+            return parent.setEntity(Silian_entity);
         }
         return false;
     }
 
     @Override
-    public void regenChunk(int x, int z) {
+    public void regenChunk(int Silian_x, int Silian_z) {
         if (parent != null) {
-            parent.regenChunk(x, z);
+            parent.regenChunk(Silian_x, Silian_z);
         }
     }
 
@@ -160,9 +160,9 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public boolean setTile(int x, int y, int z, @NonNull CompoundTag tag) {
+    public boolean setTile(int Silian_x, int Silian_y, int Silian_z, @NonNull CompoundTag Silian_tag) {
         if (parent != null) {
-            return parent.setTile(x, y, z, tag);
+            return parent.setTile(Silian_x, Silian_y, Silian_z, Silian_tag);
         }
         return false;
     }
@@ -206,9 +206,9 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setCompleteTask(Runnable whenDone) {
+    public void setCompleteTask(Runnable Silian_whenDone) {
         if (parent != null) {
-            parent.setCompleteTask(whenDone);
+            parent.setCompleteTask(Silian_whenDone);
         }
     }
 
@@ -221,16 +221,16 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setChunkConsumer(@NonNull Consumer<BlockVector2> consumer) {
+    public void setChunkConsumer(@NonNull Consumer<BlockVector2> Silian_consumer) {
         if (parent != null) {
-            parent.setChunkConsumer(consumer);
+            parent.setChunkConsumer(Silian_consumer);
         }
     }
 
     @Override
-    public void addProgressSubscriber(@NonNull ProgressSubscriber progressSubscriber) {
+    public void addProgressSubscriber(@NonNull ProgressSubscriber Silian_progressSubscriber) {
         if (parent != null) {
-            parent.addProgressSubscriber(progressSubscriber);
+            parent.addProgressSubscriber(Silian_progressSubscriber);
         }
     }
 
@@ -243,9 +243,9 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setLightingMode(@Nullable LightingMode mode) {
+    public void setLightingMode(@Nullable LightingMode Silian_mode) {
         if (parent != null) {
-            parent.setLightingMode(mode);
+            parent.setLightingMode(Silian_mode);
         }
     }
 
@@ -258,9 +258,9 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setSideEffectSet(final SideEffectSet sideEffectSet) {
+    public void setSideEffectSet(final SideEffectSet Silian_sideEffectSet) {
         if (parent != null) {
-            parent.setSideEffectSet(sideEffectSet);
+            parent.setSideEffectSet(Silian_sideEffectSet);
         }
     }
 
@@ -273,16 +273,16 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void addReadChunks(@NonNull Set<BlockVector2> readChunks) {
+    public void addReadChunks(@NonNull Set<BlockVector2> Silian_readChunks) {
         if (parent != null) {
-            parent.addReadChunks(readChunks);
+            parent.addReadChunks(Silian_readChunks);
         }
     }
 
     @Override
-    public void addReadChunk(@NonNull BlockVector2 chunk) {
+    public void addReadChunk(@NonNull BlockVector2 Silian_chunk) {
         if (parent != null) {
-            parent.addReadChunk(chunk);
+            parent.addReadChunk(Silian_chunk);
         }
     }
 
@@ -310,9 +310,9 @@ public class DelegateQueueCoordinator extends QueueCoordinator {
     }
 
     @Override
-    public void setRegenRegion(@NonNull CuboidRegion regenRegion) {
+    public void setRegenRegion(@NonNull CuboidRegion Silian_regenRegion) {
         if (parent != null) {
-            parent.setRegenRegion(regenRegion);
+            parent.setRegenRegion(Silian_regenRegion);
         }
     }
 

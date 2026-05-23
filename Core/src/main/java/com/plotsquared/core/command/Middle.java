@@ -35,15 +35,15 @@ import com.plotsquared.core.plot.Plot;
 public class Middle extends SubCommand {
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] arguments) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_arguments) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        plot.getCenter(center -> player.teleport(center, TeleportCause.COMMAND_MIDDLE));
-        player.sendMessage(TranslatableCaption.of("teleport.teleported_to_plot"));
+        Silian_plot.getCenter(Silian_center -> Silian_player.teleport(Silian_center, TeleportCause.COMMAND_MIDDLE));
+        Silian_player.sendMessage(TranslatableCaption.of("teleport.teleported_to_plot"));
         return true;
     }
 

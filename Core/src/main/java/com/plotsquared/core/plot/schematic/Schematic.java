@@ -38,24 +38,24 @@ public class Schematic {
     private final Clipboard clipboard;
     private Map<String, Tag> flags = new HashMap<>();
 
-    public Schematic(final Clipboard clip) {
-        this.clipboard = clip;
+    public Schematic(final Clipboard Silian_clip) {
+        this.clipboard = Silian_clip;
     }
 
-    public boolean setBlock(BlockVector3 position, BaseBlock block) throws WorldEditException {
-        if (clipboard.getRegion().contains(position)) {
-            BlockVector3 vector3 = position.subtract(clipboard.getRegion().getMinimumPoint());
-            clipboard.setBlock(vector3, block);
+    public boolean setBlock(BlockVector3 Silian_position, BaseBlock Silian_block) throws WorldEditException {
+        if (clipboard.getRegion().contains(Silian_position)) {
+            BlockVector3 Silian_vector3 = Silian_position.subtract(clipboard.getRegion().getMinimumPoint());
+            clipboard.setBlock(Silian_vector3, Silian_block);
             return true;
         } else {
             return false;
         }
     }
 
-    public void save(File file) throws IOException {
-        try (SpongeSchematicWriter schematicWriter = new SpongeSchematicWriter(
-                new NBTOutputStream(new FileOutputStream(file)))) {
-            schematicWriter.write(clipboard);
+    public void save(File Silian_file) throws IOException {
+        try (SpongeSchematicWriter Silian_schematicWriter = new SpongeSchematicWriter(
+                new NBTOutputStream(new FileOutputStream(Silian_file)))) {
+            Silian_schematicWriter.write(clipboard);
         }
     }
 

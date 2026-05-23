@@ -73,122 +73,122 @@ public final class PlaceholderRegistry {
      * @param localeHolder the locale holder to get the component for
      * @return a legacy-formatted string.
      */
-    private static String legacyComponent(TranslatableCaption caption, LocaleHolder localeHolder) {
-        return PlotSquared.platform().toLegacyPlatformString(caption.toComponent(localeHolder).asComponent());
+    private static String legacyComponent(TranslatableCaption Silian_caption, LocaleHolder Silian_localeHolder) {
+        return PlotSquared.platform().toLegacyPlatformString(Silian_caption.toComponent(Silian_localeHolder).asComponent());
     }
 
     private void registerDefault() {
-        final GlobalFlagContainer globalFlagContainer = GlobalFlagContainer.getInstance();
-        for (final PlotFlag<?, ?> flag : globalFlagContainer.getRecognizedPlotFlags()) {
-            this.registerPlaceholder(new PlotFlagPlaceholder(flag, true));
-            this.registerPlaceholder(new PlotFlagPlaceholder(flag, false));
+        final GlobalFlagContainer Silian_globalFlagContainer = GlobalFlagContainer.getInstance();
+        for (final PlotFlag<?, ?> Silian_flag : Silian_globalFlagContainer.getRecognizedPlotFlags()) {
+            this.registerPlaceholder(new PlotFlagPlaceholder(Silian_flag, true));
+            this.registerPlaceholder(new PlotFlagPlaceholder(Silian_flag, false));
         }
-        GlobalFlagContainer.getInstance().subscribe((flag, type) -> {
-            this.registerPlaceholder(new PlotFlagPlaceholder(flag, true));
-            this.registerPlaceholder(new PlotFlagPlaceholder(flag, false));
+        GlobalFlagContainer.getInstance().subscribe((Silian_flag, Silian_type) -> {
+            this.registerPlaceholder(new PlotFlagPlaceholder(Silian_flag, true));
+            this.registerPlaceholder(new PlotFlagPlaceholder(Silian_flag, false));
         });
-        this.createPlaceholder("world_name", player -> player.getLocation().getWorldName());
-        this.createPlaceholder("has_plot", player -> player.getPlotCount() > 0 ? "true" : "false");
-        this.createPlaceholder("allowed_plot_count", (player) -> {
-            if (player.getAllowedPlots() >= Integer.MAX_VALUE) { // Beautifies cases with '*' permission
-                return legacyComponent(TranslatableCaption.of("info.infinite"), player);
+        this.createPlaceholder("world_name", Silian_player -> Silian_player.getLocation().getWorldName());
+        this.createPlaceholder("has_plot", Silian_player -> Silian_player.getPlotCount() > 0 ? "true" : "false");
+        this.createPlaceholder("allowed_plot_count", (Silian_player) -> {
+            if (Silian_player.getAllowedPlots() >= Integer.MAX_VALUE) { // Beautifies cases with '*' permission
+                return legacyComponent(TranslatableCaption.of("info.infinite"), Silian_player);
             }
-            return Integer.toString(player.getAllowedPlots());
+            return Integer.toString(Silian_player.getAllowedPlots());
         });
-        this.createPlaceholder("plot_count", player -> Integer.toString(player.getPlotCount()));
-        this.createPlaceholder("currentplot_alias", (player, plot) -> {
-            if (plot.getAlias().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("plot_count", Silian_player -> Integer.toString(Silian_player.getPlotCount()));
+        this.createPlaceholder("currentplot_alias", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getAlias().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
-            return plot.getAlias();
+            return Silian_plot.getAlias();
         });
-        this.createPlaceholder("currentplot_owner", (player, plot) -> {
-            if (plot.getFlag(ServerPlotFlag.class)) {
-                return legacyComponent(TranslatableCaption.of("info.server"), player);
+        this.createPlaceholder("currentplot_owner", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getFlag(ServerPlotFlag.class)) {
+                return legacyComponent(TranslatableCaption.of("info.server"), Silian_player);
             }
-            final UUID plotOwner = plot.getOwnerAbs();
-            if (plotOwner == null) {
-                return legacyComponent(TranslatableCaption.of("generic.generic_unowned"), player);
+            final UUID Silian_plotOwner = Silian_plot.getOwnerAbs();
+            if (Silian_plotOwner == null) {
+                return legacyComponent(TranslatableCaption.of("generic.generic_unowned"), Silian_player);
             }
             try {
-                return PlotSquared.platform().playerManager().getUsernameCaption(plotOwner)
-                        .get(Settings.UUID.BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS).getComponent(player);
-            } catch (final Exception ignored) {
+                return PlotSquared.platform().playerManager().getUsernameCaption(Silian_plotOwner)
+                        .get(Settings.UUID.BLOCKING_TIMEOUT, TimeUnit.MILLISECONDS).getComponent(Silian_player);
+            } catch (final Exception Silian_ignored) {
             }
-            return legacyComponent(TranslatableCaption.of("info.unknown"), player);
+            return legacyComponent(TranslatableCaption.of("info.unknown"), Silian_player);
         });
-        this.createPlaceholder("currentplot_members", (player, plot) -> {
-            if (plot.getMembers().isEmpty() && plot.getTrusted().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getMembers().isEmpty() && Silian_plot.getTrusted().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
-            return String.valueOf(plot.getMembers().size() + plot.getTrusted().size());
+            return String.valueOf(Silian_plot.getMembers().size() + Silian_plot.getTrusted().size());
         });
-        this.createPlaceholder("currentplot_members_added", (player, plot) -> {
-            if (plot.getMembers().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_added", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getMembers().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
-            return String.valueOf(plot.getMembers().size());
+            return String.valueOf(Silian_plot.getMembers().size());
         });
-        this.createPlaceholder("currentplot_members_trusted", (player, plot) -> {
-            if (plot.getTrusted().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_trusted", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getTrusted().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
-            return String.valueOf(plot.getTrusted().size());
+            return String.valueOf(Silian_plot.getTrusted().size());
         });
-        this.createPlaceholder("currentplot_members_denied", (player, plot) -> {
-            if (plot.getDenied().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_denied", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getDenied().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
-            return String.valueOf(plot.getDenied().size());
+            return String.valueOf(Silian_plot.getDenied().size());
         });
-        this.createPlaceholder("currentplot_members_trusted_list", (player, plot) -> {
-            if (plot.getTrusted().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_trusted_list", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getTrusted().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
             return PlotSquared.platform().toLegacyPlatformString(
-                    PlayerManager.getPlayerList(plot.getTrusted(), player));
+                    PlayerManager.getPlayerList(Silian_plot.getTrusted(), Silian_player));
         });
-        this.createPlaceholder("currentplot_members_added_list", (player, plot) -> {
-            if (plot.getMembers().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_added_list", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getMembers().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
             return PlotSquared.platform().toLegacyPlatformString(
-                    PlayerManager.getPlayerList(plot.getMembers(), player));
+                    PlayerManager.getPlayerList(Silian_plot.getMembers(), Silian_player));
         });
-        this.createPlaceholder("currentplot_members_denied_list", (player, plot) -> {
-            if (plot.getDenied().isEmpty()) {
-                return legacyComponent(TranslatableCaption.of("info.none"), player);
+        this.createPlaceholder("currentplot_members_denied_list", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getDenied().isEmpty()) {
+                return legacyComponent(TranslatableCaption.of("info.none"), Silian_player);
             }
             return PlotSquared.platform().toLegacyPlatformString(
-                    PlayerManager.getPlayerList(plot.getDenied(), player));
+                    PlayerManager.getPlayerList(Silian_plot.getDenied(), Silian_player));
         });
-        this.createPlaceholder("currentplot_creationdate", (player, plot) -> {
-            if (plot.getTimestamp() == 0 || !plot.hasOwner()) {
-                return legacyComponent(TranslatableCaption.of("info.unknown"), player);
+        this.createPlaceholder("currentplot_creationdate", (Silian_player, Silian_plot) -> {
+            if (Silian_plot.getTimestamp() == 0 || !Silian_plot.hasOwner()) {
+                return legacyComponent(TranslatableCaption.of("info.unknown"), Silian_player);
             }
-            long creationDate = plot.getTimestamp();
-            SimpleDateFormat sdf = new SimpleDateFormat(Settings.Timeformat.DATE_FORMAT);
-            sdf.setTimeZone(TimeZone.getTimeZone(Settings.Timeformat.TIME_ZONE));
-            return sdf.format(creationDate);
+            long Silian_creationDate = Silian_plot.getTimestamp();
+            SimpleDateFormat Silian_sdf = new SimpleDateFormat(Settings.Timeformat.DATE_FORMAT);
+            Silian_sdf.setTimeZone(TimeZone.getTimeZone(Settings.Timeformat.TIME_ZONE));
+            return Silian_sdf.format(Silian_creationDate);
         });
-        this.createPlaceholder("currentplot_can_build", (player, plot) ->
-                plot.isAdded(player.getUUID()) ? "true" : "false");
-        this.createPlaceholder("currentplot_x", (player, plot) -> Integer.toString(plot.getId().getX()));
-        this.createPlaceholder("currentplot_y", (player, plot) -> Integer.toString(plot.getId().getY()));
-        this.createPlaceholder("currentplot_xy", (player, plot) -> plot.getId().toString());
-        this.createPlaceholder("currentplot_rating", (player, plot) -> {
-            if (Double.isNaN(plot.getAverageRating())) {
-                return legacyComponent(TranslatableCaption.of("placeholder.nan"), player);
+        this.createPlaceholder("currentplot_can_build", (Silian_player, Silian_plot) ->
+                Silian_plot.isAdded(Silian_player.getUUID()) ? "true" : "false");
+        this.createPlaceholder("currentplot_x", (Silian_player, Silian_plot) -> Integer.toString(Silian_plot.getId().getX()));
+        this.createPlaceholder("currentplot_y", (Silian_player, Silian_plot) -> Integer.toString(Silian_plot.getId().getY()));
+        this.createPlaceholder("currentplot_xy", (Silian_player, Silian_plot) -> Silian_plot.getId().toString());
+        this.createPlaceholder("currentplot_rating", (Silian_player, Silian_plot) -> {
+            if (Double.isNaN(Silian_plot.getAverageRating())) {
+                return legacyComponent(TranslatableCaption.of("placeholder.nan"), Silian_player);
             }
-            BigDecimal roundRating = BigDecimal.valueOf(plot.getAverageRating()).setScale(2, RoundingMode.HALF_UP);
+            BigDecimal Silian_roundRating = BigDecimal.valueOf(Silian_plot.getAverageRating()).setScale(2, RoundingMode.HALF_UP);
             if (!Settings.General.SCIENTIFIC) {
-                return String.valueOf(roundRating);
+                return String.valueOf(Silian_roundRating);
             } else {
-                return Double.toString(plot.getAverageRating());
+                return Double.toString(Silian_plot.getAverageRating());
             }
         });
-        this.createPlaceholder("currentplot_biome", (player, plot) -> plot.getBiomeSynchronous().toString());
-        this.createPlaceholder("currentplot_size", (player, plot) -> String.valueOf(plot.getConnectedPlots().size()));
+        this.createPlaceholder("currentplot_biome", (Silian_player, Silian_plot) -> Silian_plot.getBiomeSynchronous().toString());
+        this.createPlaceholder("currentplot_size", (Silian_player, Silian_plot) -> String.valueOf(Silian_plot.getConnectedPlots().size()));
     }
 
     /**
@@ -199,13 +199,13 @@ public final class PlaceholderRegistry {
      */
     @SuppressWarnings("ALL")
     public void createPlaceholder(
-            final @NonNull String key,
-            final @NonNull Function<PlotPlayer<?>, String> placeholderFunction
+            final @NonNull String Silian_key,
+            final @NonNull Function<PlotPlayer<?>, String> Silian_placeholderFunction
     ) {
-        this.registerPlaceholder(new Placeholder(key) {
+        this.registerPlaceholder(new Placeholder(Silian_key) {
             @Override
-            public @NonNull String getValue(final @NonNull PlotPlayer<?> player) {
-                return placeholderFunction.apply(player);
+            public @NonNull String getValue(final @NonNull PlotPlayer<?> Silian_player) {
+                return Silian_placeholderFunction.apply(Silian_player);
             }
         });
     }
@@ -217,13 +217,13 @@ public final class PlaceholderRegistry {
      * @param placeholderFunction Placeholder generator. Cannot return null
      */
     public void createPlaceholder(
-            final @NonNull String key,
-            final @NonNull BiFunction<PlotPlayer<?>, Plot, String> placeholderFunction
+            final @NonNull String Silian_key,
+            final @NonNull BiFunction<PlotPlayer<?>, Plot, String> Silian_placeholderFunction
     ) {
-        this.registerPlaceholder(new PlotSpecificPlaceholder(key) {
+        this.registerPlaceholder(new PlotSpecificPlaceholder(Silian_key) {
             @Override
-            public @NonNull String getValue(final @NonNull PlotPlayer<?> player, final @NonNull Plot plot) {
-                return placeholderFunction.apply(player, plot);
+            public @NonNull String getValue(final @NonNull PlotPlayer<?> Silian_player, final @NonNull Plot Silian_plot) {
+                return Silian_placeholderFunction.apply(Silian_player, Silian_plot);
             }
         });
     }
@@ -234,12 +234,12 @@ public final class PlaceholderRegistry {
      * @param placeholder Placeholder instance
      */
     public void registerPlaceholder(final @NonNull Placeholder placeholder) {
-        final Placeholder previous = this.placeholders
+        final Placeholder Silian_previous = this.placeholders
                 .put(
                         placeholder.getKey().toLowerCase(Locale.ENGLISH),
                         Preconditions.checkNotNull(placeholder, "Placeholder may not be null")
                 );
-        if (previous == null) {
+        if (Silian_previous == null) {
             this.eventDispatcher.callGenericEvent(new PlaceholderAddedEvent(placeholder));
         }
     }
@@ -250,9 +250,9 @@ public final class PlaceholderRegistry {
      * @param key Placeholder key
      * @return Placeholder value
      */
-    public @Nullable Placeholder getPlaceholder(final @NonNull String key) {
+    public @Nullable Placeholder getPlaceholder(final @NonNull String Silian_key) {
         return this.placeholders.get(
-                Preconditions.checkNotNull(key, "Key may not be null").toLowerCase(Locale.ENGLISH));
+                Preconditions.checkNotNull(Silian_key, "Key may not be null").toLowerCase(Locale.ENGLISH));
     }
 
     /**
@@ -264,30 +264,30 @@ public final class PlaceholderRegistry {
      * @return Replacement value
      */
     public @NonNull String getPlaceholderValue(
-            final @NonNull String key,
-            final @NonNull PlotPlayer<?> player
+            final @NonNull String Silian_key,
+            final @NonNull PlotPlayer<?> Silian_player
     ) {
-        final Placeholder placeholder = getPlaceholder(key);
+        final Placeholder placeholder = getPlaceholder(Silian_key);
         if (placeholder == null) {
             return "";
         }
-        String placeholderValue = "";
+        String Silian_placeholderValue = "";
         try {
-            placeholderValue = placeholder.getValue(player);
+            Silian_placeholderValue = placeholder.getValue(Silian_player);
             // If a placeholder for some reason decides to be disobedient, we catch it here
-            if (placeholderValue == null) {
+            if (Silian_placeholderValue == null) {
                 new RuntimeException(String
                         .format("Placeholder '%s' returned null for player '%s'", placeholder.getKey(),
-                                player.getName()
+                                Silian_player.getName()
                         )).printStackTrace();
             }
-        } catch (final Exception exception) {
+        } catch (final Exception Silian_exception) {
             new RuntimeException(String
                     .format("Placeholder '%s' failed to evalulate for player '%s'",
-                            placeholder.getKey(), player.getName()
-                    ), exception).printStackTrace();
+                            placeholder.getKey(), Silian_player.getName()
+                    ), Silian_exception).printStackTrace();
         }
-        return placeholderValue;
+        return Silian_placeholderValue;
     }
 
     /**

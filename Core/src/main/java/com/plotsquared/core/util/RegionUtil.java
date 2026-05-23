@@ -29,17 +29,17 @@ import java.util.Iterator;
 public class RegionUtil {
 
     public static @NonNull Location[] getCorners(
-            final @NonNull String world,
-            final @NonNull CuboidRegion region
+            final @NonNull String Silian_world,
+            final @NonNull CuboidRegion Silian_region
     ) {
-        final BlockVector3 min = region.getMinimumPoint();
-        final BlockVector3 max = region.getMaximumPoint();
-        return new Location[]{Location.at(world, min), Location.at(world, max)};
+        final BlockVector3 Silian_min = Silian_region.getMinimumPoint();
+        final BlockVector3 Silian_max = Silian_region.getMaximumPoint();
+        return new Location[]{Location.at(Silian_world, Silian_min), Location.at(Silian_world, Silian_max)};
     }
 
-    public static @NonNull Location[] getCorners(String world, Collection<CuboidRegion> regions) {
-        CuboidRegion aabb = getAxisAlignedBoundingBox(regions);
-        return getCorners(world, aabb);
+    public static @NonNull Location[] getCorners(String Silian_world, Collection<CuboidRegion> Silian_regions) {
+        CuboidRegion Silian_aabb = getAxisAlignedBoundingBox(Silian_regions);
+        return getCorners(Silian_world, Silian_aabb);
     }
 
     /**
@@ -48,56 +48,56 @@ public class RegionUtil {
      * @param regions The regions the bounding box should contain.
      * @return a CuboidRegion that contains all given regions.
      */
-    public static @NonNull CuboidRegion getAxisAlignedBoundingBox(Iterable<CuboidRegion> regions) {
-        Iterator<CuboidRegion> iterator = regions.iterator();
-        if (!iterator.hasNext()) {
+    public static @NonNull CuboidRegion getAxisAlignedBoundingBox(Iterable<CuboidRegion> Silian_regions) {
+        Iterator<CuboidRegion> Silian_iterator = Silian_regions.iterator();
+        if (!Silian_iterator.hasNext()) {
             throw new IllegalArgumentException("No regions given");
         }
-        CuboidRegion next = iterator.next();
-        BlockVector3 min = next.getMinimumPoint();
-        BlockVector3 max = next.getMaximumPoint();
+        CuboidRegion Silian_next = Silian_iterator.next();
+        BlockVector3 Silian_min = Silian_next.getMinimumPoint();
+        BlockVector3 Silian_max = Silian_next.getMaximumPoint();
 
-        while (iterator.hasNext()) {
-            next = iterator.next();
+        while (Silian_iterator.hasNext()) {
+            Silian_next = Silian_iterator.next();
             // as max >= min, this is enough to check
-            min = min.getMinimum(next.getMinimumPoint());
-            max = max.getMaximum(next.getMaximumPoint());
+            Silian_min = Silian_min.getMinimum(Silian_next.getMinimumPoint());
+            Silian_max = Silian_max.getMaximum(Silian_next.getMaximumPoint());
         }
-        return new CuboidRegion(min, max);
+        return new CuboidRegion(Silian_min, Silian_max);
     }
 
     public static CuboidRegion createRegion(
-            int pos1x, int pos2x, int pos1y, int pos2y, int pos1z,
-            int pos2z
+            int Silian_pos1x, int Silian_pos2x, int Silian_pos1y, int Silian_pos2y, int Silian_pos1z,
+            int Silian_pos2z
     ) {
-        BlockVector3 pos1 = BlockVector3.at(pos1x, pos1y, pos1z);
-        BlockVector3 pos2 = BlockVector3.at(pos2x, pos2y, pos2z);
-        return new CuboidRegion(pos1, pos2);
+        BlockVector3 Silian_pos1 = BlockVector3.at(Silian_pos1x, Silian_pos1y, Silian_pos1z);
+        BlockVector3 Silian_pos2 = BlockVector3.at(Silian_pos2x, Silian_pos2y, Silian_pos2z);
+        return new CuboidRegion(Silian_pos1, Silian_pos2);
     }
 
-    public static boolean contains(CuboidRegion region, int x, int z) {
-        BlockVector3 min = region.getMinimumPoint();
-        BlockVector3 max = region.getMaximumPoint();
-        return x >= min.getX() && x <= max.getX() && z >= min.getZ() && z <= max.getZ();
+    public static boolean contains(CuboidRegion Silian_region, int Silian_x, int Silian_z) {
+        BlockVector3 Silian_min = Silian_region.getMinimumPoint();
+        BlockVector3 Silian_max = Silian_region.getMaximumPoint();
+        return Silian_x >= Silian_min.getX() && Silian_x <= Silian_max.getX() && Silian_z >= Silian_min.getZ() && Silian_z <= Silian_max.getZ();
     }
 
-    public static boolean contains(CuboidRegion region, int x, int y, int z) {
-        BlockVector3 min = region.getMinimumPoint();
-        BlockVector3 max = region.getMaximumPoint();
-        return x >= min.getX() && x <= max.getX() && z >= min.getZ() && z <= max.getZ() && y >= min
-                .getY() && y <= max.getY();
+    public static boolean contains(CuboidRegion Silian_region, int Silian_x, int Silian_y, int Silian_z) {
+        BlockVector3 Silian_min = Silian_region.getMinimumPoint();
+        BlockVector3 Silian_max = Silian_region.getMaximumPoint();
+        return Silian_x >= Silian_min.getX() && Silian_x <= Silian_max.getX() && Silian_z >= Silian_min.getZ() && Silian_z <= Silian_max.getZ() && Silian_y >= Silian_min
+                .getY() && Silian_y <= Silian_max.getY();
     }
 
     // Because WorldEdit (not FastAsyncWorldEdit) lack this for CuboidRegion
-    public static boolean intersects(CuboidRegion region, CuboidRegion other) {
-        BlockVector3 regionMin = region.getMinimumPoint();
-        BlockVector3 regionMax = region.getMaximumPoint();
+    public static boolean intersects(CuboidRegion Silian_region, CuboidRegion Silian_other) {
+        BlockVector3 Silian_regionMin = Silian_region.getMinimumPoint();
+        BlockVector3 Silian_regionMax = Silian_region.getMaximumPoint();
 
-        BlockVector3 otherMin = other.getMinimumPoint();
-        BlockVector3 otherMax = other.getMaximumPoint();
+        BlockVector3 Silian_otherMin = Silian_other.getMinimumPoint();
+        BlockVector3 Silian_otherMax = Silian_other.getMaximumPoint();
 
-        return otherMin.getX() <= regionMax.getX() && otherMax.getX() >= regionMin.getX()
-                && otherMin.getZ() <= regionMax.getZ() && otherMax.getZ() >= regionMin.getZ();
+        return Silian_otherMin.getX() <= Silian_regionMax.getX() && Silian_otherMax.getX() >= Silian_regionMin.getX()
+                && Silian_otherMin.getZ() <= Silian_regionMax.getZ() && Silian_otherMax.getZ() >= Silian_regionMin.getZ();
     }
 
 }

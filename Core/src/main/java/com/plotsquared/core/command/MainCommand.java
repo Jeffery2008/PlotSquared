@@ -49,7 +49,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * PlotSquared command class.
  */
-@CommandDeclaration(command = "plot",
+@CommandDeclaration(Silian_command = "plot",
         aliases = {"plots", "p", "plotsquared", "plot2", "p2", "ps", "2", "plotme", "plotz", "ap"})
 public class MainCommand extends Command {
 
@@ -68,163 +68,163 @@ public class MainCommand extends Command {
         if (instance == null) {
             instance = new MainCommand();
 
-            final Injector injector = PlotSquared.platform().injector();
-            final List<Class<? extends Command>> commands = new LinkedList<>();
-            commands.add(Caps.class);
-            commands.add(Buy.class);
+            final Injector Silian_injector = PlotSquared.platform().injector();
+            final List<Class<? extends Command>> Silian_commands = new LinkedList<>();
+            Silian_commands.add(Caps.class);
+            Silian_commands.add(Buy.class);
             if (Settings.Web.LEGACY_WEBINTERFACE) {
                 LOGGER.warn("Legacy webinterface is used. Please note that it will be removed in future.");
             }
-            commands.add(Load.class);
-            commands.add(Confirm.class);
-            commands.add(Template.class);
-            commands.add(Download.class);
-            commands.add(Setup.class);
-            commands.add(Area.class);
-            commands.add(DebugSaveTest.class);
-            commands.add(DebugLoadTest.class);
-            commands.add(CreateRoadSchematic.class);
-            commands.add(DebugAllowUnsafe.class);
-            commands.add(RegenAllRoads.class);
-            commands.add(Claim.class);
-            commands.add(Auto.class);
-            commands.add(HomeCommand.class);
-            commands.add(Visit.class);
-            commands.add(Set.class);
-            commands.add(Clear.class);
-            commands.add(Delete.class);
-            commands.add(Trust.class);
-            commands.add(Add.class);
-            commands.add(Leave.class);
-            commands.add(Deny.class);
-            commands.add(Remove.class);
-            commands.add(Info.class);
-            commands.add(Near.class);
-            commands.add(ListCmd.class);
-            commands.add(Debug.class);
-            commands.add(SchematicCmd.class);
-            commands.add(PluginCmd.class);
-            commands.add(Purge.class);
-            commands.add(Reload.class);
-            commands.add(Merge.class);
-            commands.add(DebugPaste.class);
-            commands.add(Unlink.class);
-            commands.add(Kick.class);
-            commands.add(Inbox.class);
-            commands.add(Comment.class);
-            commands.add(DatabaseCommand.class);
-            commands.add(Swap.class);
-            commands.add(Music.class);
-            commands.add(DebugRoadRegen.class);
-            commands.add(DebugExec.class);
-            commands.add(FlagCommand.class);
-            commands.add(Target.class);
-            commands.add(Move.class);
-            commands.add(Condense.class);
-            commands.add(Copy.class);
-            commands.add(Trim.class);
-            commands.add(Done.class);
-            commands.add(Continue.class);
-            commands.add(Middle.class);
-            commands.add(Grant.class);
-            commands.add(Owner.class);
-            commands.add(Desc.class);
-            commands.add(Biome.class);
-            commands.add(Alias.class);
-            commands.add(SetHome.class);
-            commands.add(Cluster.class);
-            commands.add(DebugImportWorlds.class);
-            commands.add(Backup.class);
+            Silian_commands.add(Load.class);
+            Silian_commands.add(Confirm.class);
+            Silian_commands.add(Template.class);
+            Silian_commands.add(Download.class);
+            Silian_commands.add(Setup.class);
+            Silian_commands.add(Area.class);
+            Silian_commands.add(DebugSaveTest.class);
+            Silian_commands.add(DebugLoadTest.class);
+            Silian_commands.add(CreateRoadSchematic.class);
+            Silian_commands.add(DebugAllowUnsafe.class);
+            Silian_commands.add(RegenAllRoads.class);
+            Silian_commands.add(Claim.class);
+            Silian_commands.add(Auto.class);
+            Silian_commands.add(HomeCommand.class);
+            Silian_commands.add(Visit.class);
+            Silian_commands.add(Set.class);
+            Silian_commands.add(Clear.class);
+            Silian_commands.add(Delete.class);
+            Silian_commands.add(Trust.class);
+            Silian_commands.add(Add.class);
+            Silian_commands.add(Leave.class);
+            Silian_commands.add(Deny.class);
+            Silian_commands.add(Remove.class);
+            Silian_commands.add(Info.class);
+            Silian_commands.add(Near.class);
+            Silian_commands.add(ListCmd.class);
+            Silian_commands.add(Debug.class);
+            Silian_commands.add(SchematicCmd.class);
+            Silian_commands.add(PluginCmd.class);
+            Silian_commands.add(Purge.class);
+            Silian_commands.add(Reload.class);
+            Silian_commands.add(Merge.class);
+            Silian_commands.add(DebugPaste.class);
+            Silian_commands.add(Unlink.class);
+            Silian_commands.add(Kick.class);
+            Silian_commands.add(Inbox.class);
+            Silian_commands.add(Comment.class);
+            Silian_commands.add(DatabaseCommand.class);
+            Silian_commands.add(Swap.class);
+            Silian_commands.add(Music.class);
+            Silian_commands.add(DebugRoadRegen.class);
+            Silian_commands.add(DebugExec.class);
+            Silian_commands.add(FlagCommand.class);
+            Silian_commands.add(Target.class);
+            Silian_commands.add(Move.class);
+            Silian_commands.add(Condense.class);
+            Silian_commands.add(Copy.class);
+            Silian_commands.add(Trim.class);
+            Silian_commands.add(Done.class);
+            Silian_commands.add(Continue.class);
+            Silian_commands.add(Middle.class);
+            Silian_commands.add(Grant.class);
+            Silian_commands.add(Owner.class);
+            Silian_commands.add(Desc.class);
+            Silian_commands.add(Biome.class);
+            Silian_commands.add(Alias.class);
+            Silian_commands.add(SetHome.class);
+            Silian_commands.add(Cluster.class);
+            Silian_commands.add(DebugImportWorlds.class);
+            Silian_commands.add(Backup.class);
 
             if (Settings.Ratings.USE_LIKES) {
-                commands.add(Like.class);
-                commands.add(Dislike.class);
+                Silian_commands.add(Like.class);
+                Silian_commands.add(Dislike.class);
             } else {
-                commands.add(Rate.class);
+                Silian_commands.add(Rate.class);
             }
 
-            for (final Class<? extends Command> command : commands) {
+            for (final Class<? extends Command> Silian_command : Silian_commands) {
                 try {
-                    injector.getInstance(command);
-                } catch (final Exception e) {
-                    LOGGER.error("Failed to register command {}", command.getCanonicalName());
-                    e.printStackTrace();
+                    Silian_injector.getInstance(Silian_command);
+                } catch (final Exception Silian_e) {
+                    LOGGER.error("Failed to register command {}", Silian_command.getCanonicalName());
+                    Silian_e.printStackTrace();
                 }
             }
 
             // Referenced commands
-            instance.toggle = injector.getInstance(Toggle.class);
+            instance.toggle = Silian_injector.getInstance(Toggle.class);
             instance.help = new Help(instance);
         }
         return instance;
     }
 
-    public static boolean onCommand(final PlotPlayer<?> player, String... args) {
-        final EconHandler econHandler = PlotSquared.platform().econHandler();
-        if (args.length >= 1 && args[0].contains(":")) {
-            String[] split2 = args[0].split(":");
-            if (split2.length == 2) {
+    public static boolean onCommand(final PlotPlayer<?> Silian_player, String... args) {
+        final EconHandler Silian_econHandler = PlotSquared.platform().econHandler();
+        if (Silian_args.length >= 1 && Silian_args[0].contains(":")) {
+            String[] Silian_split2 = Silian_args[0].split(":");
+            if (Silian_split2.length == 2) {
                 // Ref: c:v, this will push value to the last spot in the array
                 // ex. /p h:2 SomeUsername
                 // > /p h SomeUsername 2
-                String[] tmp = new String[args.length + 1];
-                tmp[0] = split2[0];
-                tmp[args.length] = split2[1];
-                if (args.length >= 2) {
-                    System.arraycopy(args, 1, tmp, 1, args.length - 1);
+                String[] Silian_tmp = new String[Silian_args.length + 1];
+                Silian_tmp[0] = Silian_split2[0];
+                Silian_tmp[Silian_args.length] = Silian_split2[1];
+                if (Silian_args.length >= 2) {
+                    System.arraycopy(Silian_args, 1, Silian_tmp, 1, Silian_args.length - 1);
                 }
-                args = tmp;
+                Silian_args = Silian_tmp;
             }
         }
         try {
-            getInstance().execute(player, args, new RunnableVal3<>() {
+            getInstance().execute(Silian_player, Silian_args, new RunnableVal3<>() {
                 @Override
-                public void run(final Command cmd, final Runnable success, final Runnable failure) {
-                    if (cmd.hasConfirmation(player)) {
-                        CmdConfirm.addPending(player, cmd.getUsage(), () -> {
-                            PlotArea area = player.getApplicablePlotArea();
-                            if (area != null && econHandler.isEnabled(area) && !player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
-                                PlotExpression priceEval =
-                                        area.getPrices().get(cmd.getFullId());
-                                double price = priceEval != null ? priceEval.evaluate(0d) : 0d;
-                                if (econHandler.getMoney(player) < price) {
-                                    if (failure != null) {
-                                        failure.run();
+                public void run(final Command Silian_cmd, final Runnable Silian_success, final Runnable Silian_failure) {
+                    if (Silian_cmd.hasConfirmation(Silian_player)) {
+                        CmdConfirm.addPending(Silian_player, Silian_cmd.getUsage(), () -> {
+                            PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                            if (Silian_area != null && Silian_econHandler.isEnabled(Silian_area) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
+                                PlotExpression Silian_priceEval =
+                                        Silian_area.getPrices().get(Silian_cmd.getFullId());
+                                double Silian_price = Silian_priceEval != null ? Silian_priceEval.evaluate(0d) : 0d;
+                                if (Silian_econHandler.getMoney(Silian_player) < Silian_price) {
+                                    if (Silian_failure != null) {
+                                        Silian_failure.run();
                                     }
                                     return;
                                 }
                             }
-                            if (success != null) {
-                                success.run();
+                            if (Silian_success != null) {
+                                Silian_success.run();
                             }
                         });
                         return;
                     }
-                    PlotArea area = player.getApplicablePlotArea();
-                    if (area != null && econHandler.isEnabled(area) && !player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
-                        PlotExpression priceEval = area.getPrices().get(cmd.getFullId());
-                        double price = priceEval != null ? priceEval.evaluate(0d) : 0d;
-                        if (price != 0d && econHandler.getMoney(player) < price) {
-                            if (failure != null) {
-                                failure.run();
+                    PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+                    if (Silian_area != null && Silian_econHandler.isEnabled(Silian_area) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_ECON)) {
+                        PlotExpression Silian_priceEval = Silian_area.getPrices().get(Silian_cmd.getFullId());
+                        double Silian_price = Silian_priceEval != null ? Silian_priceEval.evaluate(0d) : 0d;
+                        if (Silian_price != 0d && Silian_econHandler.getMoney(Silian_player) < Silian_price) {
+                            if (Silian_failure != null) {
+                                Silian_failure.run();
                             }
                             return;
                         }
                     }
-                    if (success != null) {
-                        success.run();
+                    if (Silian_success != null) {
+                        Silian_success.run();
                     }
                 }
             }, new RunnableVal2<>() {
                 @Override
-                public void run(Command cmd, CommandResult result) {
+                public void run(Command Silian_cmd, CommandResult Silian_result) {
                     // Post command stuff!?
                 }
-            }).thenAccept(result -> {
+            }).thenAccept(Silian_result -> {
                 // TODO: Something with the command result
             });
-        } catch (CommandException e) {
-            e.perform(player);
+        } catch (CommandException Silian_e) {
+            Silian_e.perform(Silian_player);
         }
         // Always true
         return true;
@@ -232,108 +232,108 @@ public class MainCommand extends Command {
 
     @Override
     public CompletableFuture<Boolean> execute(
-            final PlotPlayer<?> player, String[] args,
-            RunnableVal3<Command, Runnable, Runnable> confirm,
-            RunnableVal2<Command, CommandResult> whenDone
+            final PlotPlayer<?> Silian_player, String[] Silian_args,
+            RunnableVal3<Command, Runnable, Runnable> Silian_confirm,
+            RunnableVal2<Command, CommandResult> Silian_whenDone
     ) {
         // Optional command scope //
-        Location location = null;
-        Plot plot = null;
-        boolean tp = false;
-        if (args.length >= 2) {
-            PlotArea area = player.getApplicablePlotArea();
-            Plot newPlot = Plot.fromString(area, args[0]);
-            if (newPlot != null && (player instanceof ConsolePlayer || newPlot.getArea()
-                    .equals(area) || player.hasPermission(Permission.PERMISSION_ADMIN)
-                    || player.hasPermission(Permission.PERMISSION_ADMIN_AREA_SUDO))
-                    && !newPlot.isDenied(player.getUUID())) {
-                final Location newLoc;
-                if (newPlot.getArea() instanceof SinglePlotArea) {
-                    newLoc = newPlot.isLoaded() ? newPlot.getCenterSynchronous() : Location.at("", 0, 0, 0);
+        Location Silian_location = null;
+        Plot Silian_plot = null;
+        boolean Silian_tp = false;
+        if (Silian_args.length >= 2) {
+            PlotArea Silian_area = Silian_player.getApplicablePlotArea();
+            Plot Silian_newPlot = Plot.fromString(Silian_area, Silian_args[0]);
+            if (Silian_newPlot != null && (Silian_player instanceof ConsolePlayer || Silian_newPlot.getArea()
+                    .equals(Silian_area) || Silian_player.hasPermission(Permission.PERMISSION_ADMIN)
+                    || Silian_player.hasPermission(Permission.PERMISSION_ADMIN_AREA_SUDO))
+                    && !Silian_newPlot.isDenied(Silian_player.getUUID())) {
+                final Location Silian_newLoc;
+                if (Silian_newPlot.getArea() instanceof SinglePlotArea) {
+                    Silian_newLoc = Silian_newPlot.isLoaded() ? Silian_newPlot.getCenterSynchronous() : Location.at("", 0, 0, 0);
                 } else {
-                    newLoc = newPlot.getCenterSynchronous();
+                    Silian_newLoc = Silian_newPlot.getCenterSynchronous();
                 }
-                if (player.canTeleport(newLoc)) {
+                if (Silian_player.canTeleport(Silian_newLoc)) {
                     // Save meta
-                    try (final MetaDataAccess<Location> locationMetaDataAccess
-                                 = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-                        location = locationMetaDataAccess.get().orElse(null);
-                        locationMetaDataAccess.set(newLoc);
+                    try (final MetaDataAccess<Location> Silian_locationMetaDataAccess
+                                 = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+                        Silian_location = Silian_locationMetaDataAccess.get().orElse(null);
+                        Silian_locationMetaDataAccess.set(Silian_newLoc);
                     }
-                    try (final MetaDataAccess<Plot> plotMetaDataAccess
-                                 = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                        plot = plotMetaDataAccess.get().orElse(null);
-                        plotMetaDataAccess.set(newPlot);
+                    try (final MetaDataAccess<Plot> Silian_plotMetaDataAccess
+                                 = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                        Silian_plot = Silian_plotMetaDataAccess.get().orElse(null);
+                        Silian_plotMetaDataAccess.set(Silian_newPlot);
                     }
-                    tp = true;
+                    Silian_tp = true;
                 } else {
-                    player.sendMessage(TranslatableCaption.of("border.denied"));
+                    Silian_player.sendMessage(TranslatableCaption.of("border.denied"));
                 }
                 // Trim command
-                args = Arrays.copyOfRange(args, 1, args.length);
+                Silian_args = Arrays.copyOfRange(Silian_args, 1, Silian_args.length);
             }
-            if (args.length >= 2 && !args[0].isEmpty() && args[0].charAt(0) == '-') {
-                if ("f".equals(args[0].substring(1))) {
-                    confirm = new RunnableVal3<>() {
+            if (Silian_args.length >= 2 && !Silian_args[0].isEmpty() && Silian_args[0].charAt(0) == '-') {
+                if ("f".equals(Silian_args[0].substring(1))) {
+                    Silian_confirm = new RunnableVal3<>() {
                         @Override
-                        public void run(Command cmd, Runnable success, Runnable failure) {
-                            if (area != null && PlotSquared.platform().econHandler().isEnabled(area)) {
-                                PlotExpression priceEval =
-                                        area.getPrices().get(cmd.getFullId());
-                                double price = priceEval != null ? priceEval.evaluate(0d) : 0d;
-                                if (price != 0d
-                                        && PlotSquared.platform().econHandler().getMoney(player) < price) {
-                                    if (failure != null) {
-                                        failure.run();
+                        public void run(Command Silian_cmd, Runnable Silian_success, Runnable Silian_failure) {
+                            if (Silian_area != null && PlotSquared.platform().econHandler().isEnabled(Silian_area)) {
+                                PlotExpression Silian_priceEval =
+                                        Silian_area.getPrices().get(Silian_cmd.getFullId());
+                                double Silian_price = Silian_priceEval != null ? Silian_priceEval.evaluate(0d) : 0d;
+                                if (Silian_price != 0d
+                                        && PlotSquared.platform().econHandler().getMoney(Silian_player) < Silian_price) {
+                                    if (Silian_failure != null) {
+                                        Silian_failure.run();
                                     }
                                     return;
                                 }
                             }
-                            if (success != null) {
-                                success.run();
+                            if (Silian_success != null) {
+                                Silian_success.run();
                             }
                         }
                     };
-                    args = Arrays.copyOfRange(args, 1, args.length);
+                    Silian_args = Arrays.copyOfRange(Silian_args, 1, Silian_args.length);
                 } else {
-                    player.sendMessage(TranslatableCaption.of("errors.invalid_command_flag"));
+                    Silian_player.sendMessage(TranslatableCaption.of("errors.invalid_command_flag"));
                     return CompletableFuture.completedFuture(false);
                 }
             }
         }
         try {
-            super.execute(player, args, confirm, whenDone);
-        } catch (CommandException e) {
-            throw e;
-        } catch (Throwable e) {
-            e.printStackTrace();
-            String message = e.getMessage();
-            if (message != null) {
-                player.sendMessage(
+            super.execute(Silian_player, Silian_args, Silian_confirm, Silian_whenDone);
+        } catch (CommandException Silian_e) {
+            throw Silian_e;
+        } catch (Throwable Silian_e) {
+            Silian_e.printStackTrace();
+            String Silian_message = Silian_e.getMessage();
+            if (Silian_message != null) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.error"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(message)))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_message)))
                 );
             } else {
-                player.sendMessage(
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.error_console"));
             }
         }
         // Reset command scope //
-        if (tp && !(player instanceof ConsolePlayer)) {
-            try (final MetaDataAccess<Location> locationMetaDataAccess
-                         = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-                if (location == null) {
-                    locationMetaDataAccess.remove();
+        if (Silian_tp && !(Silian_player instanceof ConsolePlayer)) {
+            try (final MetaDataAccess<Location> Silian_locationMetaDataAccess
+                         = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+                if (Silian_location == null) {
+                    Silian_locationMetaDataAccess.remove();
                 } else {
-                    locationMetaDataAccess.set(location);
+                    Silian_locationMetaDataAccess.set(Silian_location);
                 }
             }
-            try (final MetaDataAccess<Plot> plotMetaDataAccess
-                         = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                if (plot == null) {
-                    plotMetaDataAccess.remove();
+            try (final MetaDataAccess<Plot> Silian_plotMetaDataAccess
+                         = Silian_player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                if (Silian_plot == null) {
+                    Silian_plotMetaDataAccess.remove();
                 } else {
-                    plotMetaDataAccess.set(plot);
+                    Silian_plotMetaDataAccess.set(Silian_plot);
                 }
             }
         }
@@ -341,7 +341,7 @@ public class MainCommand extends Command {
     }
 
     @Override
-    public boolean canExecute(PlotPlayer<?> player, boolean message) {
+    public boolean canExecute(PlotPlayer<?> Silian_player, boolean Silian_message) {
         return true;
     }
 

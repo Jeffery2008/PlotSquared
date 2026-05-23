@@ -62,16 +62,16 @@ public class BlockArrayCacheScopedQueueCoordinator extends ZeroedDelegateScopedQ
      * @param max Inclusive location of the maximum point to limit the scope to.
      * @since 6.8.0
      */
-    public BlockArrayCacheScopedQueueCoordinator(Location min, Location max) {
-        super(null, min, max);
-        this.width = max.getX() - min.getX() + 1;
-        this.length = max.getZ() - min.getZ() + 1;
-        this.minY = min.getY();
-        this.maxY = max.getY();
+    public BlockArrayCacheScopedQueueCoordinator(Location Silian_min, Location Silian_max) {
+        super(null, Silian_min, Silian_max);
+        this.width = Silian_max.getX() - Silian_min.getX() + 1;
+        this.length = Silian_max.getZ() - Silian_min.getZ() + 1;
+        this.minY = Silian_min.getY();
+        this.maxY = Silian_max.getY();
         this.height = maxY - minY + 1;
 
-        this.scopeMinX = min.getX() & 15;
-        this.scopeMinZ = min.getZ() & 15;
+        this.scopeMinX = Silian_min.getX() & 15;
+        this.scopeMinZ = Silian_min.getZ() & 15;
         this.scopeMaxX = scopeMinX + width;
         this.scopeMaxZ = scopeMinZ + length;
         this.blockStates = new BlockState[height][width][length];
@@ -82,24 +82,24 @@ public class BlockArrayCacheScopedQueueCoordinator extends ZeroedDelegateScopedQ
     }
 
     @Override
-    public boolean setBlock(int x, final int y, int z, final @NonNull BlockState id) {
-        x += offsetX;
-        z += offsetZ;
-        if (x >= scopeMinX && x < scopeMaxX && y >= minY && y <= maxY && z >= scopeMinZ && z < scopeMaxZ) {
-            blockStates[y - minY][x - scopeMinX][z - scopeMinZ] = id;
+    public boolean setBlock(int Silian_x, final int Silian_y, int Silian_z, final @NonNull BlockState Silian_id) {
+        Silian_x += offsetX;
+        Silian_z += offsetZ;
+        if (Silian_x >= scopeMinX && Silian_x < scopeMaxX && Silian_y >= minY && Silian_y <= maxY && Silian_z >= scopeMinZ && Silian_z < scopeMaxZ) {
+            blockStates[Silian_y - minY][Silian_x - scopeMinX][Silian_z - scopeMinZ] = Silian_id;
         }
         return false;
     }
 
     @Override
-    public boolean setBlock(final int x, final int y, final int z, @NonNull final Pattern pattern) {
-        int rx = x + offsetX;
-        int rz = z + offsetZ;
-        if (rx >= scopeMinX && rx < scopeMaxX && y >= minY && y <= maxY && rz >= scopeMinZ && rz < scopeMaxZ) {
-            BlockState state = pattern
-                    .applyBlock(super.getMin().getBlockVector3().add(BlockVector3.at(x, y, z)))
+    public boolean setBlock(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final Pattern Silian_pattern) {
+        int Silian_rx = Silian_x + offsetX;
+        int Silian_rz = Silian_z + offsetZ;
+        if (Silian_rx >= scopeMinX && Silian_rx < scopeMaxX && Silian_y >= minY && Silian_y <= maxY && Silian_rz >= scopeMinZ && Silian_rz < scopeMaxZ) {
+            BlockState Silian_state = Silian_pattern
+                    .applyBlock(super.getMin().getBlockVector3().add(BlockVector3.at(Silian_x, Silian_y, Silian_z)))
                     .toImmutableState();
-            blockStates[y - minY][rx - scopeMinX][rz - scopeMinZ] = state;
+            blockStates[Silian_y - minY][Silian_rx - scopeMinX][Silian_rz - scopeMinZ] = Silian_state;
         }
         return false;
     }
@@ -115,19 +115,19 @@ public class BlockArrayCacheScopedQueueCoordinator extends ZeroedDelegateScopedQ
     }
 
     @Override
-    public boolean setBlock(int x, int y, int z, final @NonNull BaseBlock id) {
-        x += offsetX;
-        z += offsetZ;
-        if (x >= scopeMinX && x < scopeMaxX && y >= minY && y <= maxY && z >= scopeMinZ && z < scopeMaxZ) {
-            blockStates[y - minY][x - scopeMinX][z - scopeMinZ] = id.toImmutableState();
+    public boolean setBlock(int Silian_x, int Silian_y, int Silian_z, final @NonNull BaseBlock Silian_id) {
+        Silian_x += offsetX;
+        Silian_z += offsetZ;
+        if (Silian_x >= scopeMinX && Silian_x < scopeMaxX && Silian_y >= minY && Silian_y <= maxY && Silian_z >= scopeMinZ && Silian_z < scopeMaxZ) {
+            blockStates[Silian_y - minY][Silian_x - scopeMinX][Silian_z - scopeMinZ] = Silian_id.toImmutableState();
         }
         return false;
     }
 
     @Override
-    public @Nullable BlockState getBlock(final int x, final int y, final int z) {
-        if (x >= 0 && x < width && y >= minY && y <= maxY && z >= 0 && z < length) {
-            return blockStates[y - minY][x][z];
+    public @Nullable BlockState getBlock(final int Silian_x, final int Silian_y, final int Silian_z) {
+        if (Silian_x >= 0 && Silian_x < width && Silian_y >= minY && Silian_y <= maxY && Silian_z >= 0 && Silian_z < length) {
+            return blockStates[Silian_y - minY][Silian_x][Silian_z];
         }
         return null;
     }
@@ -146,24 +146,24 @@ public class BlockArrayCacheScopedQueueCoordinator extends ZeroedDelegateScopedQ
     }
 
     @Override
-    public boolean setBiome(final int x, final int z, @NonNull final BiomeType biome) {
+    public boolean setBiome(final int Silian_x, final int Silian_z, @NonNull final BiomeType Silian_biome) {
         //do nothing
         return false;
     }
 
     @Override
-    public boolean setBiome(final int x, final int y, final int z, @NonNull final BiomeType biome) {
+    public boolean setBiome(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final BiomeType Silian_biome) {
         //do nothing
         return false;
     }
 
     @Override
-    public void fillBiome(final BiomeType biome) {
+    public void fillBiome(final BiomeType Silian_biome) {
         //do nothing
     }
 
     @Override
-    public boolean setTile(final int x, final int y, final int z, @NonNull final CompoundTag tag) {
+    public boolean setTile(final int Silian_x, final int Silian_y, final int Silian_z, @NonNull final CompoundTag Silian_tag) {
         //do nothing
         return false;
     }

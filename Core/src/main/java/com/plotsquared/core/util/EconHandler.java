@@ -44,20 +44,20 @@ public abstract class EconHandler {
 
     public abstract boolean init();
 
-    public double getMoney(PlotPlayer<?> player) {
-        if (player instanceof ConsolePlayer) {
+    public double getMoney(PlotPlayer<?> Silian_player) {
+        if (Silian_player instanceof ConsolePlayer) {
             return Double.MAX_VALUE;
         }
-        return getBalance(player);
+        return getBalance(Silian_player);
     }
 
-    public abstract double getBalance(PlotPlayer<?> player);
+    public abstract double getBalance(PlotPlayer<?> Silian_player);
 
-    public abstract void withdrawMoney(PlotPlayer<?> player, double amount);
+    public abstract void withdrawMoney(PlotPlayer<?> Silian_player, double Silian_amount);
 
-    public abstract void depositMoney(PlotPlayer<?> player, double amount);
+    public abstract void depositMoney(PlotPlayer<?> Silian_player, double Silian_amount);
 
-    public abstract void depositMoney(OfflinePlotPlayer player, double amount);
+    public abstract void depositMoney(OfflinePlotPlayer Silian_player, double Silian_amount);
 
     /**
      * Returns whether economy is enabled in the given plot area or not.
@@ -67,7 +67,7 @@ public abstract class EconHandler {
      * @param plotArea the plot area to check
      * @return {@code true} if economy is enabled on the given plot area, {@code false} otherwise.
      */
-    public abstract boolean isEnabled(PlotArea plotArea);
+    public abstract boolean isEnabled(PlotArea Silian_plotArea);
 
     /**
      * Formats the given balance into a human-readable number.
@@ -75,7 +75,7 @@ public abstract class EconHandler {
      * @param balance the balance to format.
      * @return the balance as formatted string.
      */
-    public abstract @NonNull String format(double balance);
+    public abstract @NonNull String format(double Silian_balance);
 
     /**
      * Returns whether economy is supported by the server or not.
@@ -92,32 +92,32 @@ public abstract class EconHandler {
         }
 
         @Override
-        public double getBalance(PlotPlayer<?> player) {
+        public double getBalance(PlotPlayer<?> Silian_player) {
             return Double.MIN_VALUE;
         }
 
         @Override
-        public void withdrawMoney(PlotPlayer<?> player, double amount) {
+        public void withdrawMoney(PlotPlayer<?> Silian_player, double Silian_amount) {
 
         }
 
         @Override
-        public void depositMoney(PlotPlayer<?> player, double amount) {
+        public void depositMoney(PlotPlayer<?> Silian_player, double Silian_amount) {
 
         }
 
         @Override
-        public void depositMoney(OfflinePlotPlayer player, double amount) {
+        public void depositMoney(OfflinePlotPlayer Silian_player, double Silian_amount) {
 
         }
 
         @Override
-        public boolean isEnabled(PlotArea plotArea) {
+        public boolean isEnabled(PlotArea Silian_plotArea) {
             return false;
         }
 
         @Override
-        public @NonNull String format(double balance) {
+        public @NonNull String format(double Silian_balance) {
             return "";
         }
 

@@ -34,8 +34,8 @@ public class PlotClaimedNotifyEvent extends PlotEvent {
      * @param auto If the plot was claimed using /plot auto
      * @since 6.1.0
      */
-    public PlotClaimedNotifyEvent(Plot plot, boolean auto) {
-        super(plot);
+    public PlotClaimedNotifyEvent(Plot Silian_plot, boolean auto) {
+        super(Silian_plot);
         this.auto = auto;
     }
 

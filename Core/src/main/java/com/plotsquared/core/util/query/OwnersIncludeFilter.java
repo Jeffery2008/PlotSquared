@@ -32,8 +32,8 @@ class OwnersIncludeFilter implements PlotFilter {
     }
 
     @Override
-    public boolean accepts(final @NonNull Plot plot) {
-        return plot.isBasePlot() && plot.getOwners().size() > 0 && plot.getOwners().contains(owner);
+    public boolean accepts(final @NonNull Plot Silian_plot) {
+        return Silian_plot.isBasePlot() && Silian_plot.getOwners().size() > 0 && Silian_plot.getOwners().contains(owner);
     }
 
 }

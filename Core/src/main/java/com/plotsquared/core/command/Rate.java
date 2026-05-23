@@ -72,232 +72,232 @@ public class Rate extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        if (args.length == 1) {
-            switch (args[0].toLowerCase()) {
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        if (Silian_args.length == 1) {
+            switch (Silian_args[0].toLowerCase()) {
                 case "next" -> {
-                    final List<Plot> plots = PlotQuery.newQuery().whereBasePlot().asList();
-                    plots.sort((p1, p2) -> {
-                        double v1 = 0;
-                        if (!p1.getRatings().isEmpty()) {
-                            for (Entry<UUID, Rating> entry : p1.getRatings().entrySet()) {
-                                v1 -= 11 - entry.getValue().getAverageRating();
+                    final List<Plot> Silian_plots = PlotQuery.newQuery().whereBasePlot().asList();
+                    Silian_plots.sort((Silian_p1, Silian_p2) -> {
+                        double Silian_v1 = 0;
+                        if (!Silian_p1.getRatings().isEmpty()) {
+                            for (Entry<UUID, Rating> Silian_entry : Silian_p1.getRatings().entrySet()) {
+                                Silian_v1 -= 11 - Silian_entry.getValue().getAverageRating();
                             }
                         }
-                        double v2 = 0;
-                        if (!p2.getRatings().isEmpty()) {
-                            for (Entry<UUID, Rating> entry : p2.getRatings().entrySet()) {
-                                v2 -= 11 - entry.getValue().getAverageRating();
+                        double Silian_v2 = 0;
+                        if (!Silian_p2.getRatings().isEmpty()) {
+                            for (Entry<UUID, Rating> Silian_entry : Silian_p2.getRatings().entrySet()) {
+                                Silian_v2 -= 11 - Silian_entry.getValue().getAverageRating();
                             }
                         }
-                        if (v1 == v2) {
+                        if (Silian_v1 == Silian_v2) {
                             return -0;
                         }
-                        return v2 > v1 ? 1 : -1;
+                        return Silian_v2 > Silian_v1 ? 1 : -1;
                     });
-                    UUID uuid = player.getUUID();
-                    for (Plot p : plots) {
-                        if ((!Settings.Done.REQUIRED_FOR_RATINGS || DoneFlag.isDone(p)) && p
-                                .isBasePlot() && !p.getRatings().containsKey(uuid) && !p
-                                .isAdded(uuid)) {
-                            p.teleportPlayer(player, TeleportCause.COMMAND_RATE, result -> {
+                    UUID Silian_uuid = Silian_player.getUUID();
+                    for (Plot Silian_p : Silian_plots) {
+                        if ((!Settings.Done.REQUIRED_FOR_RATINGS || DoneFlag.isDone(Silian_p)) && Silian_p
+                                .isBasePlot() && !Silian_p.getRatings().containsKey(Silian_uuid) && !Silian_p
+                                .isAdded(Silian_uuid)) {
+                            Silian_p.teleportPlayer(Silian_player, TeleportCause.COMMAND_RATE, Silian_result -> {
                             });
-                            player.sendMessage(TranslatableCaption.of("tutorial.rate_this"));
+                            Silian_player.sendMessage(TranslatableCaption.of("tutorial.rate_this"));
                             return true;
                         }
                     }
-                    player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
+                    Silian_player.sendMessage(TranslatableCaption.of("invalid.found_no_plots"));
                     return false;
                 }
                 case "purge" -> {
-                    final Plot plot = player.getCurrentPlot();
-                    if (plot == null) {
-                        player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+                    final Plot Silian_plot = Silian_player.getCurrentPlot();
+                    if (Silian_plot == null) {
+                        Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
                         return false;
                     }
-                    if (!player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS, true)) {
+                    if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS, true)) {
                         return false;
                     }
-                    plot.clearRatings();
-                    player.sendMessage(TranslatableCaption.of("ratings.ratings_purged"));
+                    Silian_plot.clearRatings();
+                    Silian_player.sendMessage(TranslatableCaption.of("ratings.ratings_purged"));
                     return true;
                 }
             }
         }
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_owned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_owned"));
             return false;
         }
-        if (plot.isOwner(player.getUUID())) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_your_own"));
+        if (Silian_plot.isOwner(Silian_player.getUUID())) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_your_own"));
             return false;
         }
-        if (Settings.Done.REQUIRED_FOR_RATINGS && !DoneFlag.isDone(plot)) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_done"));
+        if (Settings.Done.REQUIRED_FOR_RATINGS && !DoneFlag.isDone(Silian_plot)) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_done"));
             return false;
         }
         if (Settings.Ratings.CATEGORIES != null && !Settings.Ratings.CATEGORIES.isEmpty()) {
             final Runnable run = new Runnable() {
                 @Override
                 public void run() {
-                    if (plot.getRatings().containsKey(player.getUUID())) {
-                        player.sendMessage(
+                    if (Silian_plot.getRatings().containsKey(Silian_player.getUUID())) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("ratings.rating_already_exists"),
-                                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                         );
                         return;
                     }
-                    final MutableInt index = new MutableInt(0);
-                    final MutableInt rating = new MutableInt(0);
-                    String title = Settings.Ratings.CATEGORIES.get(0);
-                    PlotInventory inventory = new PlotInventory(inventoryUtil, player, 1, title) {
+                    final MutableInt Silian_index = new MutableInt(0);
+                    final MutableInt Silian_rating = new MutableInt(0);
+                    String Silian_title = Settings.Ratings.CATEGORIES.get(0);
+                    PlotInventory Silian_inventory = new PlotInventory(inventoryUtil, Silian_player, 1, Silian_title) {
                         @Override
-                        public boolean onClick(int i) {
-                            rating.add((i + 1) * Math.pow(10, index.getValue()));
-                            index.increment();
-                            if (index.getValue() >= Settings.Ratings.CATEGORIES.size()) {
-                                int rV = rating.getValue();
-                                PlotRateEvent event = Rate.this.eventDispatcher
-                                        .callRating(this.getPlayer(), plot, new Rating(rV));
-                                if (event.getRating() != null) {
-                                    plot.addRating(this.getPlayer().getUUID(), event.getRating());
+                        public boolean onClick(int Silian_i) {
+                            Silian_rating.add((Silian_i + 1) * Math.pow(10, Silian_index.getValue()));
+                            Silian_index.increment();
+                            if (Silian_index.getValue() >= Settings.Ratings.CATEGORIES.size()) {
+                                int Silian_rV = Silian_rating.getValue();
+                                PlotRateEvent Silian_event = Rate.this.eventDispatcher
+                                        .callRating(this.getPlayer(), Silian_plot, new Rating(Silian_rV));
+                                if (Silian_event.getRating() != null) {
+                                    Silian_plot.addRating(this.getPlayer().getUUID(), Silian_event.getRating());
                                     getPlayer().sendMessage(
                                             TranslatableCaption.of("ratings.rating_applied"),
-                                            TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                            TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                                     );
                                 }
                                 return false;
                             }
-                            setTitle(Settings.Ratings.CATEGORIES.get(index.getValue()));
+                            setTitle(Settings.Ratings.CATEGORIES.get(Silian_index.getValue()));
                             return true;
                         }
                     };
-                    inventory.setItem(0, new PlotItemStack(Settings.Ratings.BLOCK_0, 1,
-                            TranslatableCaption.of("ratings.0-8").getComponent(player)
+                    Silian_inventory.setItem(0, new PlotItemStack(Settings.Ratings.BLOCK_0, 1,
+                            TranslatableCaption.of("ratings.0-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(1, new PlotItemStack(Settings.Ratings.BLOCK_1, 1,
-                            TranslatableCaption.of("ratings.1-8").getComponent(player)
+                    Silian_inventory.setItem(1, new PlotItemStack(Settings.Ratings.BLOCK_1, 1,
+                            TranslatableCaption.of("ratings.1-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(2, new PlotItemStack(Settings.Ratings.BLOCK_2, 2,
-                            TranslatableCaption.of("ratings.2-8").getComponent(player)
+                    Silian_inventory.setItem(2, new PlotItemStack(Settings.Ratings.BLOCK_2, 2,
+                            TranslatableCaption.of("ratings.2-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(3, new PlotItemStack(Settings.Ratings.BLOCK_3, 3,
-                            TranslatableCaption.of("ratings.3-8").getComponent(player)
+                    Silian_inventory.setItem(3, new PlotItemStack(Settings.Ratings.BLOCK_3, 3,
+                            TranslatableCaption.of("ratings.3-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(4, new PlotItemStack(Settings.Ratings.BLOCK_4, 4,
-                            TranslatableCaption.of("ratings.4-8").getComponent(player)
+                    Silian_inventory.setItem(4, new PlotItemStack(Settings.Ratings.BLOCK_4, 4,
+                            TranslatableCaption.of("ratings.4-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(5, new PlotItemStack(Settings.Ratings.BLOCK_5, 5,
-                            TranslatableCaption.of("ratings.5-8").getComponent(player)
+                    Silian_inventory.setItem(5, new PlotItemStack(Settings.Ratings.BLOCK_5, 5,
+                            TranslatableCaption.of("ratings.5-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(6, new PlotItemStack(Settings.Ratings.BLOCK_6, 6,
-                            TranslatableCaption.of("ratings.6-8").getComponent(player)
+                    Silian_inventory.setItem(6, new PlotItemStack(Settings.Ratings.BLOCK_6, 6,
+                            TranslatableCaption.of("ratings.6-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(7, new PlotItemStack(Settings.Ratings.BLOCK_7, 7,
-                            TranslatableCaption.of("ratings.7-8").getComponent(player)
+                    Silian_inventory.setItem(7, new PlotItemStack(Settings.Ratings.BLOCK_7, 7,
+                            TranslatableCaption.of("ratings.7-8").getComponent(Silian_player)
                     ));
-                    inventory.setItem(8, new PlotItemStack(Settings.Ratings.BLOCK_8, 8,
-                            TranslatableCaption.of("ratings.8-8").getComponent(player)
+                    Silian_inventory.setItem(8, new PlotItemStack(Settings.Ratings.BLOCK_8, 8,
+                            TranslatableCaption.of("ratings.8-8").getComponent(Silian_player)
                     ));
-                    inventory.openInventory();
+                    Silian_inventory.openInventory();
                 }
             };
-            if (plot.getSettings().getRatings() == null) {
+            if (Silian_plot.getSettings().getRatings() == null) {
                 if (!Settings.Enabled_Components.RATING_CACHE) {
                     TaskManager.runTaskAsync(() -> {
-                        plot.getSettings().setRatings(DBFunc.getRatings(plot));
+                        Silian_plot.getSettings().setRatings(DBFunc.getRatings(Silian_plot));
                         run.run();
                     });
                     return true;
                 }
-                plot.getSettings().setRatings(new HashMap<>());
+                Silian_plot.getSettings().setRatings(new HashMap<>());
             }
             run.run();
             return true;
         }
-        if (args.length < 1) {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
+        if (Silian_args.length < 1) {
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
             return true;
         }
-        String arg = args[0];
-        final int rating;
-        if (MathMan.isInteger(arg) && arg.length() < 3 && !arg.isEmpty()) {
-            rating = Integer.parseInt(arg);
-            if (rating > 10 || rating < 1) {
-                player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
+        String Silian_arg = Silian_args[0];
+        final int Silian_rating;
+        if (MathMan.isInteger(Silian_arg) && Silian_arg.length() < 3 && !Silian_arg.isEmpty()) {
+            Silian_rating = Integer.parseInt(Silian_arg);
+            if (Silian_rating > 10 || Silian_rating < 1) {
+                Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
                 return false;
             }
         } else {
-            player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
+            Silian_player.sendMessage(TranslatableCaption.of("ratings.rating_not_valid"));
             return false;
         }
-        final UUID uuid = player.getUUID();
+        final UUID Silian_uuid = Silian_player.getUUID();
         final Runnable run = () -> {
-            if (plot.getRatings().containsKey(uuid)) {
-                player.sendMessage(
+            if (Silian_plot.getRatings().containsKey(Silian_uuid)) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("ratings.rating_already_exists"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                 );
                 return;
             }
-            PlotRateEvent event =
-                    this.eventDispatcher.callRating(player, plot, new Rating(rating));
-            if (event.getRating() != null) {
-                plot.addRating(uuid, event.getRating());
-                player.sendMessage(
+            PlotRateEvent Silian_event =
+                    this.eventDispatcher.callRating(Silian_player, Silian_plot, new Rating(Silian_rating));
+            if (Silian_event.getRating() != null) {
+                Silian_plot.addRating(Silian_uuid, Silian_event.getRating());
+                Silian_player.sendMessage(
                         TranslatableCaption.of("ratings.rating_applied"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                 );
             }
         };
-        if (plot.getSettings().getRatings() == null) {
+        if (Silian_plot.getSettings().getRatings() == null) {
             if (!Settings.Enabled_Components.RATING_CACHE) {
                 TaskManager.runTaskAsync(() -> {
-                    plot.getSettings().setRatings(DBFunc.getRatings(plot));
+                    Silian_plot.getSettings().setRatings(DBFunc.getRatings(Silian_plot));
                     run.run();
                 });
                 return true;
             }
-            plot.getSettings().setRatings(new HashMap<>());
+            Silian_plot.getSettings().setRatings(new HashMap<>());
         }
         run.run();
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_RATE)) {
-                completions.add("1 - 10");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_RATE)) {
+                Silian_completions.add("1 - 10");
             }
-            if (player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
-                completions.add("purge");
+            if (Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_PURGE_RATINGS)) {
+                Silian_completions.add("purge");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(null, true, completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(null, true, Silian_completion, "", RequiredType.PLAYER, CommandCategory.INFO) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_RATE) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_RATE) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
     private static class MutableInt {
 
         private int value;
 
-        MutableInt(int i) {
-            this.value = i;
+        MutableInt(int Silian_i) {
+            this.value = Silian_i;
         }
 
         void increment() {
@@ -312,8 +312,8 @@ public class Rate extends SubCommand {
             return this.value;
         }
 
-        void add(Number v) {
-            this.value += v.intValue();
+        void add(Number Silian_v) {
+            this.value += Silian_v.intValue();
         }
 
     }

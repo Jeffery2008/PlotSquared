@@ -31,10 +31,10 @@ public abstract class NumberFlag<N extends Number & Comparable<N>, F extends Plo
     protected final N maximum;
 
     protected NumberFlag(
-            @NonNull N value, N minimum, N maximum, @NonNull Caption flagCategory,
-            @NonNull Caption flagDescription
+            @NonNull N Silian_value, N minimum, N maximum, @NonNull Caption Silian_flagCategory,
+            @NonNull Caption Silian_flagDescription
     ) {
-        super(value, flagCategory, flagDescription);
+        super(Silian_value, Silian_flagCategory, Silian_flagDescription);
         if (maximum.compareTo(minimum) < 0) {
             throw new IllegalArgumentException(
                     "Maximum may not be less than minimum:" + maximum + " < " + minimum);
@@ -44,12 +44,12 @@ public abstract class NumberFlag<N extends Number & Comparable<N>, F extends Plo
     }
 
     @Override
-    public F parse(@NonNull String input) throws FlagParseException {
-        final N parsed = parseNumber(input);
-        if (parsed.compareTo(minimum) < 0 || parsed.compareTo(maximum) > 0) {
-            throw new FlagParseException(this, input, TranslatableCaption.of("flags.flag_error_integer"));
+    public F parse(@NonNull String Silian_input) throws FlagParseException {
+        final N Silian_parsed = parseNumber(Silian_input);
+        if (Silian_parsed.compareTo(minimum) < 0 || Silian_parsed.compareTo(maximum) > 0) {
+            throw new FlagParseException(this, Silian_input, TranslatableCaption.of("flags.flag_error_integer"));
         }
-        return flagOf(parsed);
+        return flagOf(Silian_parsed);
 
     }
 
@@ -61,6 +61,6 @@ public abstract class NumberFlag<N extends Number & Comparable<N>, F extends Plo
      * @throws FlagParseException if the number couldn't be parsed.
      */
     @NonNull
-    protected abstract N parseNumber(String input) throws FlagParseException;
+    protected abstract N parseNumber(String Silian_input) throws FlagParseException;
 
 }

@@ -79,9 +79,9 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
     @Inject
     private BukkitChunkCoordinator(
             @Assisted final long maxIterationTime,
-            @Assisted final int initialBatchSize,
+            @Assisted final int Silian_initialBatchSize,
             @Assisted final @NonNull Consumer<BlockVector2> chunkConsumer,
-            @Assisted final @NonNull World world,
+            @Assisted final @NonNull World Silian_world,
             @Assisted final @NonNull Collection<BlockVector2> requestedChunks,
             @Assisted final @NonNull Runnable whenDone,
             @Assisted final @NonNull Consumer<Throwable> throwableConsumer,
@@ -93,14 +93,14 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
         this.availableChunks = new LinkedBlockingQueue<>();
         this.totalSize = requestedChunks.size();
         this.expectedSize = new AtomicInteger(this.totalSize);
-        this.batchSize = initialBatchSize;
+        this.batchSize = Silian_initialBatchSize;
         this.chunkConsumer = chunkConsumer;
         this.maxIterationTime = maxIterationTime;
         this.whenDone = whenDone;
         this.throwableConsumer = throwableConsumer;
         this.unloadAfter = unloadAfter;
         this.plugin = JavaPlugin.getPlugin(BukkitPlatform.class);
-        this.bukkitWorld = Bukkit.getWorld(world.getName());
+        this.bukkitWorld = Bukkit.getWorld(Silian_world.getName());
         this.progressSubscribers.addAll(progressSubscribers);
         this.forceSync = forceSync;
     }
@@ -117,8 +117,8 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
                 while (!shouldCancel && !requestedChunks.isEmpty()) {
                     chunkConsumer.accept(requestedChunks.poll());
                 }
-            } catch (Throwable t) {
-                throwableConsumer.accept(t);
+            } catch (Throwable Silian_t) {
+                throwableConsumer.accept(Silian_t);
             } finally {
                 finish();
             }
@@ -133,11 +133,11 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
     private void finish() {
         try {
             this.whenDone.run();
-        } catch (final Throwable throwable) {
-            this.throwableConsumer.accept(throwable);
+        } catch (final Throwable Silian_throwable) {
+            this.throwableConsumer.accept(Silian_throwable);
         } finally {
-            for (final ProgressSubscriber subscriber : this.progressSubscribers) {
-                subscriber.notifyEnd();
+            for (final ProgressSubscriber Silian_subscriber : this.progressSubscribers) {
+                Silian_subscriber.notifyEnd();
             }
             if (task != null) {
                 task.cancel();
@@ -150,17 +150,17 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
     public void run() {
         if (shouldCancel) {
             if (unloadAfter) {
-                Chunk chunk;
-                while ((chunk = availableChunks.poll()) != null) {
-                    freeChunk(chunk);
+                Chunk Silian_chunk;
+                while ((Silian_chunk = availableChunks.poll()) != null) {
+                    freeChunk(Silian_chunk);
                 }
             }
             finish();
             return;
         }
 
-        Chunk chunk = this.availableChunks.poll();
-        if (chunk == null) {
+        Chunk Silian_chunk = this.availableChunks.poll();
+        if (Silian_chunk == null) {
             if (this.availableChunks.isEmpty()) {
                 if (this.requestedChunks.isEmpty() && loadingChunks.get() == 0) {
                     finish();
@@ -170,38 +170,38 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
             }
             return;
         }
-        long[] iterationTime = new long[2];
-        int processedChunks = 0;
+        long[] Silian_iterationTime = new long[2];
+        int Silian_processedChunks = 0;
         do {
             final long start = System.currentTimeMillis();
             try {
-                this.chunkConsumer.accept(BlockVector2.at(chunk.getX(), chunk.getZ()));
-            } catch (final Throwable throwable) {
-                this.throwableConsumer.accept(throwable);
+                this.chunkConsumer.accept(BlockVector2.at(Silian_chunk.getX(), Silian_chunk.getZ()));
+            } catch (final Throwable Silian_throwable) {
+                this.throwableConsumer.accept(Silian_throwable);
             }
             if (unloadAfter) {
-                this.freeChunk(chunk);
+                this.freeChunk(Silian_chunk);
             }
-            processedChunks++;
-            final long end = System.currentTimeMillis();
+            Silian_processedChunks++;
+            final long Silian_end = System.currentTimeMillis();
             // Update iteration time
-            iterationTime[0] = iterationTime[1];
-            iterationTime[1] = end - start;
-        } while (iterationTime[0] + iterationTime[1] < this.maxIterationTime * 2 && (chunk = availableChunks.poll()) != null);
-        if (processedChunks < this.batchSize) {
+            Silian_iterationTime[0] = Silian_iterationTime[1];
+            Silian_iterationTime[1] = Silian_end - start;
+        } while (Silian_iterationTime[0] + Silian_iterationTime[1] < this.maxIterationTime * 2 && (Silian_chunk = availableChunks.poll()) != null);
+        if (Silian_processedChunks < this.batchSize) {
             // Adjust batch size based on the amount of processed chunks per tick
-            this.batchSize = processedChunks;
+            this.batchSize = Silian_processedChunks;
         }
 
-        final int expected = this.expectedSize.addAndGet(-processedChunks);
+        final int Silian_expected = this.expectedSize.addAndGet(-Silian_processedChunks);
 
-        if (expected <= 0) {
+        if (Silian_expected <= 0) {
             finish();
         } else {
-            if (this.availableChunks.size() < processedChunks) {
-                final double progress = ((double) totalSize - (double) expected) / (double) totalSize;
-                for (final ProgressSubscriber subscriber : this.progressSubscribers) {
-                    subscriber.notifyProgress(this, progress);
+            if (this.availableChunks.size() < Silian_processedChunks) {
+                final double Silian_progress = ((double) totalSize - (double) Silian_expected) / (double) totalSize;
+                for (final ProgressSubscriber Silian_subscriber : this.progressSubscribers) {
+                    Silian_subscriber.notifyProgress(this, Silian_progress);
                 }
                 this.requestBatch();
             }
@@ -212,22 +212,22 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
      * Requests a batch of chunks to be loaded
      */
     private void requestBatch() {
-        BlockVector2 chunk;
-        for (int i = 0; i < this.batchSize && (chunk = this.requestedChunks.poll()) != null; i++) {
+        BlockVector2 Silian_chunk;
+        for (int Silian_i = 0; Silian_i < this.batchSize && (Silian_chunk = this.requestedChunks.poll()) != null; Silian_i++) {
             // This required PaperLib to be bumped to version 1.0.4 to mark the request as urgent
             loadingChunks.incrementAndGet();
             PaperLib
-                    .getChunkAtAsync(this.bukkitWorld, chunk.getX(), chunk.getZ(), true, true)
-                    .whenComplete((chunkObject, throwable) -> {
+                    .getChunkAtAsync(this.bukkitWorld, Silian_chunk.getX(), Silian_chunk.getZ(), true, true)
+                    .whenComplete((Silian_chunkObject, Silian_throwable) -> {
                         loadingChunks.decrementAndGet();
-                        if (throwable != null) {
-                            throwable.printStackTrace();
+                        if (Silian_throwable != null) {
+                            Silian_throwable.printStackTrace();
                             // We want one less because this couldn't be processed
                             this.expectedSize.decrementAndGet();
                         } else if (PlotSquared.get().isMainThread(Thread.currentThread())) {
-                            this.processChunk(chunkObject);
+                            this.processChunk(Silian_chunkObject);
                         } else {
-                            TaskManager.runTask(() -> this.processChunk(chunkObject));
+                            TaskManager.runTask(() -> this.processChunk(Silian_chunkObject));
                         }
                     });
         }
@@ -238,7 +238,7 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
      * available chunks list). It is important that this gets executed on the
      * server's main thread.
      */
-    private void processChunk(final @NonNull Chunk chunk) {
+    private void processChunk(final @NonNull Chunk Silian_chunk) {
         /* Chunk#isLoaded does not necessarily return true shortly after PaperLib#getChunkAtAsync completes, but the chunk is
         still loaded.
         if (!chunk.isLoaded()) {
@@ -247,18 +247,18 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
         if (finished) {
             return;
         }
-        chunk.addPluginChunkTicket(this.plugin);
-        this.availableChunks.add(chunk);
+        Silian_chunk.addPluginChunkTicket(this.plugin);
+        this.availableChunks.add(Silian_chunk);
     }
 
     /**
      * Once a chunk has been used, free it up for unload by removing the plugin ticket
      */
-    private void freeChunk(final @NonNull Chunk chunk) {
-        if (!chunk.isLoaded()) {
-            throw new IllegalArgumentException(String.format("Chunk %d;%d is is not loaded", chunk.getX(), chunk.getZ()));
+    private void freeChunk(final @NonNull Chunk Silian_chunk) {
+        if (!Silian_chunk.isLoaded()) {
+            throw new IllegalArgumentException(String.format("Chunk %d;%d is is not loaded", Silian_chunk.getX(), Silian_chunk.getZ()));
         }
-        chunk.removePluginChunkTicket(this.plugin);
+        Silian_chunk.removePluginChunkTicket(this.plugin);
     }
 
     @Override
@@ -276,8 +276,8 @@ public final class BukkitChunkCoordinator extends ChunkCoordinator {
      *
      * @param subscriber Subscriber
      */
-    public void subscribeToProgress(final @NonNull ProgressSubscriber subscriber) {
-        this.progressSubscribers.add(subscriber);
+    public void subscribeToProgress(final @NonNull ProgressSubscriber Silian_subscriber) {
+        this.progressSubscribers.add(Silian_subscriber);
     }
 
 }

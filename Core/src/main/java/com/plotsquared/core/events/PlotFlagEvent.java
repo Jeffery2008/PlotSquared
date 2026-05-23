@@ -25,8 +25,8 @@ public abstract class PlotFlagEvent extends PlotEvent {
 
     private final PlotFlag<?, ?> flag;
 
-    protected PlotFlagEvent(Plot plot, PlotFlag<?, ?> flag) {
-        super(plot);
+    protected PlotFlagEvent(Plot Silian_plot, PlotFlag<?, ?> flag) {
+        super(Silian_plot);
         this.flag = flag;
     }
 

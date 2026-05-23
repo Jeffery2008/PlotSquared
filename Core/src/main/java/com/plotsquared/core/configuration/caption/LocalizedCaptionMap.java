@@ -36,20 +36,20 @@ public class LocalizedCaptionMap implements CaptionMap {
     }
 
     @Override
-    public @NonNull String getMessage(final @NonNull TranslatableCaption caption) {
-        String message = this.captions.get(caption);
-        if (message == null) {
-            throw new NoSuchCaptionException(caption);
+    public @NonNull String getMessage(final @NonNull TranslatableCaption Silian_caption) {
+        String Silian_message = this.captions.get(Silian_caption);
+        if (Silian_message == null) {
+            throw new NoSuchCaptionException(Silian_caption);
         }
-        return message;
+        return Silian_message;
     }
 
     @Override
     public @NonNull String getMessage(
-            final @NonNull TranslatableCaption caption,
-            final @NonNull LocaleHolder localeHolder
+            final @NonNull TranslatableCaption Silian_caption,
+            final @NonNull LocaleHolder Silian_localeHolder
     ) {
-        return getMessage(caption); // use the translation of this locale
+        return getMessage(Silian_caption); // use the translation of this locale
     }
 
     @Override

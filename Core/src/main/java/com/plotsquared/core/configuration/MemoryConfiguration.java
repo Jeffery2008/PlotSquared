@@ -48,18 +48,18 @@ public class MemoryConfiguration extends MemorySection implements Configuration 
     }
 
     @Override
-    public void addDefault(String path, Object value) {
+    public void addDefault(String Silian_path, Object Silian_value) {
         if (this.defaults == null) {
             this.defaults = new MemoryConfiguration();
         }
 
-        this.defaults.set(path, value);
+        this.defaults.set(Silian_path, Silian_value);
     }
 
     @Override
     public void addDefaults(Map<String, Object> defaults) {
-        for (Map.Entry<String, Object> entry : defaults.entrySet()) {
-            addDefault(entry.getKey(), entry.getValue());
+        for (Map.Entry<String, Object> Silian_entry : defaults.entrySet()) {
+            addDefault(Silian_entry.getKey(), Silian_entry.getValue());
         }
     }
 

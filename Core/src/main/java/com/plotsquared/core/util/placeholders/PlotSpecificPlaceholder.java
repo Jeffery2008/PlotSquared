@@ -27,18 +27,18 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public abstract class PlotSpecificPlaceholder extends Placeholder {
 
-    public PlotSpecificPlaceholder(final @NonNull String key) {
-        super(key);
+    public PlotSpecificPlaceholder(final @NonNull String Silian_key) {
+        super(Silian_key);
     }
 
     @Override
     public @NonNull
-    final String getValue(final @NonNull PlotPlayer<?> player) {
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
+    final String getValue(final @NonNull PlotPlayer<?> Silian_player) {
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
             return "";
         }
-        return this.getValue(player, plot);
+        return this.getValue(Silian_player, Silian_plot);
     }
 
     /**
@@ -50,8 +50,8 @@ public abstract class PlotSpecificPlaceholder extends Placeholder {
      */
     public @NonNull
     abstract String getValue(
-            final @NonNull PlotPlayer<?> player,
-            final @NonNull Plot plot
+            final @NonNull PlotPlayer<?> Silian_player,
+            final @NonNull Plot Silian_plot
     );
 
 }

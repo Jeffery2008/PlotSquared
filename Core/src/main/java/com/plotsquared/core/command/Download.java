@@ -73,45 +73,45 @@ public class Download extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(final PlotPlayer<?> player, String[] args) {
-        String world = player.getLocation().getWorldName();
-        if (!this.plotAreaManager.hasPlotArea(world)) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
+    public boolean onCommand(final PlotPlayer<?> Silian_player, String[] Silian_args) {
+        String Silian_world = Silian_player.getLocation().getWorldName();
+        if (!this.plotAreaManager.hasPlotArea(Silian_world)) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot_world"));
             return false;
         }
-        final Plot plot = player.getCurrentPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+        final Plot Silian_plot = Silian_player.getCurrentPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if (!plot.hasOwner()) {
-            player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
+        if (!Silian_plot.hasOwner()) {
+            Silian_player.sendMessage(TranslatableCaption.of("info.plot_unowned"));
             return false;
         }
-        if ((Settings.Done.REQUIRED_FOR_DOWNLOAD && !DoneFlag.isDone(plot)) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DOWNLOAD)) {
-            player.sendMessage(TranslatableCaption.of("done.done_not_done"));
+        if ((Settings.Done.REQUIRED_FOR_DOWNLOAD && !DoneFlag.isDone(Silian_plot)) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_DOWNLOAD)) {
+            Silian_player.sendMessage(TranslatableCaption.of("done.done_not_done"));
             return false;
         }
-        if (!plot.isOwner(player.getUUID()) && !player.hasPermission(Permission.PERMISSION_ADMIN.toString())) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if (!Silian_plot.isOwner(Silian_player.getUUID()) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN.toString())) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return false;
         }
-        if (plot.getRunning() > 0) {
-            player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
+        if (Silian_plot.getRunning() > 0) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.wait_for_timer"));
             return false;
         }
-        if (args.length == 0 || (args.length == 1 && StringMan
-                .isEqualIgnoreCaseToAny(args[0], "sch", "schem", "schematic"))) {
-            if (plot.getVolume() > Integer.MAX_VALUE) {
-                player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
+        if (Silian_args.length == 0 || (Silian_args.length == 1 && StringMan
+                .isEqualIgnoreCaseToAny(Silian_args[0], "sch", "schem", "schematic"))) {
+            if (Silian_plot.getVolume() > Integer.MAX_VALUE) {
+                Silian_player.sendMessage(TranslatableCaption.of("schematics.schematic_too_large"));
                 return false;
             }
-            plot.addRunning();
-            upload(player, plot);
-        } else if (args.length == 1 && StringMan
-                .isEqualIgnoreCaseToAny(args[0], "mcr", "world", "mca")) {
-            if (!player.hasPermission(Permission.PERMISSION_DOWNLOAD_WORLD)) {
-                player.sendMessage(
+            Silian_plot.addRunning();
+            upload(Silian_player, Silian_plot);
+        } else if (Silian_args.length == 1 && StringMan
+                .isEqualIgnoreCaseToAny(Silian_args[0], "mcr", "world", "mca")) {
+            if (!Silian_player.hasPermission(Permission.PERMISSION_DOWNLOAD_WORLD)) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("permission.no_permission"),
                         TagResolver.resolver(
                                 "node",
@@ -120,106 +120,106 @@ public class Download extends SubCommand {
                 );
                 return false;
             }
-            player.sendMessage(TranslatableCaption.of("schematics.mca_file_size"));
-            plot.addRunning();
-            this.worldUtil.saveWorld(world);
-            this.worldUtil.upload(plot, null, null, new RunnableVal<>() {
+            Silian_player.sendMessage(TranslatableCaption.of("schematics.mca_file_size"));
+            Silian_plot.addRunning();
+            this.worldUtil.saveWorld(Silian_world);
+            this.worldUtil.upload(Silian_plot, null, null, new RunnableVal<>() {
                 @Override
-                public void run(URL url) {
-                    plot.removeRunning();
-                    if (url == null) {
-                        player.sendMessage(
+                public void run(URL Silian_url) {
+                    Silian_plot.removeRunning();
+                    if (Silian_url == null) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("web.generating_link_failed"),
-                                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                         );
                         return;
                     }
-                    player.sendMessage(
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("web.generation_link_success_legacy_world"),
-                            TagResolver.resolver("url", Tag.inserting(Component.text(url.toString())))
+                            TagResolver.resolver("url", Tag.inserting(Component.text(Silian_url.toString())))
                     );
                 }
             });
         } else {
-            sendUsage(player);
+            sendUsage(Silian_player);
             return false;
         }
-        player.sendMessage(
+        Silian_player.sendMessage(
                 TranslatableCaption.of("web.generating_link"),
-                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
         );
         return true;
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        if (args.length == 1) {
-            final List<String> completions = new LinkedList<>();
-            if (player.hasPermission(Permission.PERMISSION_DOWNLOAD)) {
-                completions.add("schem");
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        if (Silian_args.length == 1) {
+            final List<String> Silian_completions = new LinkedList<>();
+            if (Silian_player.hasPermission(Permission.PERMISSION_DOWNLOAD)) {
+                Silian_completions.add("schem");
             }
-            if (player.hasPermission(Permission.PERMISSION_DOWNLOAD_WORLD)) {
-                completions.add("world");
+            if (Silian_player.hasPermission(Permission.PERMISSION_DOWNLOAD_WORLD)) {
+                Silian_completions.add("world");
             }
-            final List<Command> commands = completions.stream().filter(completion -> completion
+            final List<Command> Silian_commands = Silian_completions.stream().filter(Silian_completion -> Silian_completion
                             .toLowerCase()
-                            .startsWith(args[0].toLowerCase()))
-                    .map(completion -> new Command(
+                            .startsWith(Silian_args[0].toLowerCase()))
+                    .map(Silian_completion -> new Command(
                             null,
                             true,
-                            completion,
+                            Silian_completion,
                             "",
                             RequiredType.NONE,
                             CommandCategory.ADMINISTRATION
                     ) {
                     }).collect(Collectors.toCollection(LinkedList::new));
-            if (player.hasPermission(Permission.PERMISSION_DOWNLOAD) && args[0].length() > 0) {
-                commands.addAll(TabCompletions.completePlayers(player, args[0], Collections.emptyList()));
+            if (Silian_player.hasPermission(Permission.PERMISSION_DOWNLOAD) && Silian_args[0].length() > 0) {
+                Silian_commands.addAll(TabCompletions.completePlayers(Silian_player, Silian_args[0], Collections.emptyList()));
             }
-            return commands;
+            return Silian_commands;
         }
-        return TabCompletions.completePlayers(player, String.join(",", args).trim(), Collections.emptyList());
+        return TabCompletions.completePlayers(Silian_player, String.join(",", Silian_args).trim(), Collections.emptyList());
     }
 
-    private void upload(PlotPlayer<?> player, Plot plot) {
+    private void upload(PlotPlayer<?> Silian_player, Plot Silian_plot) {
         if (Settings.Web.LEGACY_WEBINTERFACE) {
             schematicHandler
-                    .getCompoundTag(plot)
-                    .whenComplete((compoundTag, throwable) -> schematicHandler.upload(
-                            compoundTag,
+                    .getCompoundTag(Silian_plot)
+                    .whenComplete((Silian_compoundTag, Silian_throwable) -> schematicHandler.upload(
+                            Silian_compoundTag,
                             null,
                             null,
                             new RunnableVal<>() {
                                 @Override
-                                public void run(URL value) {
-                                    plot.removeRunning();
-                                    player.sendMessage(
+                                public void run(URL Silian_value) {
+                                    Silian_plot.removeRunning();
+                                    Silian_player.sendMessage(
                                             TranslatableCaption.of("web.generation_link_success"),
                                             TagResolver.builder()
-                                                    .tag("download", Tag.preProcessParsed(value.toString()))
+                                                    .tag("download", Tag.preProcessParsed(Silian_value.toString()))
                                                     .tag("delete", Tag.preProcessParsed("Not available"))
                                                     .build()
                                     );
-                                    player.sendMessage(StaticCaption.of(value.toString()));
+                                    Silian_player.sendMessage(StaticCaption.of(Silian_value.toString()));
                                 }
                             }
                     ));
             return;
         }
         // TODO legacy support
-        this.plotUploader.upload(plot)
-                .whenComplete((result, throwable) -> {
-                    if (throwable != null || !result.isSuccess()) {
-                        player.sendMessage(
+        this.plotUploader.upload(Silian_plot)
+                .whenComplete((Silian_result, Silian_throwable) -> {
+                    if (Silian_throwable != null || !Silian_result.isSuccess()) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("web.generating_link_failed"),
-                                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.getId().toString())))
+                                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.getId().toString())))
                         );
                     } else {
-                        player.sendMessage(
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("web.generation_link_success"),
                                 TagResolver.builder()
-                                        .tag("download", Tag.preProcessParsed(result.getDownloadUrl()))
-                                        .tag("delete", Tag.preProcessParsed(result.getDeletionUrl()))
+                                        .tag("download", Tag.preProcessParsed(Silian_result.getDownloadUrl()))
+                                        .tag("delete", Tag.preProcessParsed(Silian_result.getDeletionUrl()))
                                         .build()
                         );
                     }

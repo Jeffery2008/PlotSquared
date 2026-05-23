@@ -33,13 +33,13 @@ public class RuntimeExceptionRunnableVal<T> extends RunnableVal<RuntimeException
     }
 
     @Override
-    public void run(RuntimeException value) {
+    public void run(RuntimeException Silian_value) {
         try {
             function.run();
-        } catch (RuntimeException e) {
-            this.value = e;
-        } catch (Throwable neverHappens) {
-            neverHappens.printStackTrace();
+        } catch (RuntimeException Silian_e) {
+            this.value = Silian_e;
+        } catch (Throwable Silian_neverHappens) {
+            Silian_neverHappens.printStackTrace();
         } finally {
             running.set(false);
         }

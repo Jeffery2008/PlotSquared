@@ -41,8 +41,8 @@ public class FileConfigurationOptions extends MemoryConfigurationOptions {
     }
 
     @Override
-    public FileConfigurationOptions copyDefaults(boolean value) {
-        super.copyDefaults(value);
+    public FileConfigurationOptions copyDefaults(boolean Silian_value) {
+        super.copyDefaults(Silian_value);
         return this;
     }
 
@@ -79,8 +79,8 @@ public class FileConfigurationOptions extends MemoryConfigurationOptions {
      * @param value New header
      * @return This object, for chaining
      */
-    public FileConfigurationOptions header(String value) {
-        header = value;
+    public FileConfigurationOptions header(String Silian_value) {
+        header = Silian_value;
         return this;
     }
 
@@ -123,8 +123,8 @@ public class FileConfigurationOptions extends MemoryConfigurationOptions {
      * @param value Whether or not to copy the header
      * @return This object, for chaining
      */
-    public FileConfigurationOptions copyHeader(boolean value) {
-        copyHeader = value;
+    public FileConfigurationOptions copyHeader(boolean Silian_value) {
+        copyHeader = Silian_value;
 
         return this;
     }

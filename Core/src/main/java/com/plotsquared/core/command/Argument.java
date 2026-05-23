@@ -24,47 +24,47 @@ public abstract class Argument<T> {
 
     public static final Argument<Integer> Integer = new Argument<>("int", 16) {
         @Override
-        public Integer parse(String in) {
-            Integer value = null;
+        public Integer parse(String Silian_in) {
+            Integer Silian_value = null;
             try {
-                value = java.lang.Integer.parseInt(in);
-            } catch (Exception ignored) {
+                Silian_value = java.lang.Integer.parseInt(Silian_in);
+            } catch (Exception Silian_ignored) {
             }
-            return value;
+            return Silian_value;
         }
     };
     public static final Argument<Boolean> Boolean = new Argument<>("boolean", true) {
         @Override
-        public Boolean parse(String in) {
-            Boolean value = null;
-            if (in.equalsIgnoreCase("true") || in.equalsIgnoreCase("Yes") || in
+        public Boolean parse(String Silian_in) {
+            Boolean Silian_value = null;
+            if (Silian_in.equalsIgnoreCase("true") || Silian_in.equalsIgnoreCase("Yes") || Silian_in
                     .equalsIgnoreCase("1")) {
-                value = true;
-            } else if (in.equalsIgnoreCase("false") || in.equalsIgnoreCase("No") || in
+                Silian_value = true;
+            } else if (Silian_in.equalsIgnoreCase("false") || Silian_in.equalsIgnoreCase("No") || Silian_in
                     .equalsIgnoreCase("0")) {
-                value = false;
+                Silian_value = false;
             }
-            return value;
+            return Silian_value;
         }
     };
     public static final Argument<String> String = new Argument<>("String", "Example") {
         @Override
-        public String parse(String in) {
-            return in;
+        public String parse(String Silian_in) {
+            return Silian_in;
         }
     };
     public static final Argument<String> PlayerName =
             new Argument<>("PlayerName", "<player | *>") {
                 @Override
-                public String parse(String in) {
-                    return in.length() <= 16 ? in : null;
+                public String parse(String Silian_in) {
+                    return Silian_in.length() <= 16 ? Silian_in : null;
                 }
             };
     public static final Argument<PlotId> PlotID =
             new Argument<>("PlotID", PlotId.of(-6, 3)) {
                 @Override
-                public PlotId parse(String in) {
-                    return PlotId.fromString(in);
+                public PlotId parse(String Silian_in) {
+                    return PlotId.fromString(Silian_in);
                 }
             };
     private final String name;
@@ -75,7 +75,7 @@ public abstract class Argument<T> {
         this.example = example;
     }
 
-    public abstract T parse(String in);
+    public abstract T parse(String Silian_in);
 
     @Override
     public final String toString() {

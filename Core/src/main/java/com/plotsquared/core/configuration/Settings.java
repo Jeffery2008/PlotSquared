@@ -47,133 +47,133 @@ public class Settings extends Config {
     public static ConfigBlock<Auto_Clear> AUTO_CLEAR = null;
     // A ConfigBlock is a section that can have multiple instances e.g. multiple expiry tasks
 
-    public static void save(File file) {
-        save(file, Settings.class);
+    public static void save(File Silian_file) {
+        save(Silian_file, Settings.class);
     }
 
-    public static void load(File file) {
-        load(file, Settings.class);
+    public static void load(File Silian_file) {
+        load(Silian_file, Settings.class);
     }
 
-    public static boolean convertLegacy(File file) {
-        if (!file.exists()) {
+    public static boolean convertLegacy(File Silian_file) {
+        if (!Silian_file.exists()) {
             return false;
         }
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration Silian_config = YamlConfiguration.loadConfiguration(Silian_file);
 
         // Protection
-        Redstone.DISABLE_OFFLINE = config.getBoolean("protection.redstone.disable-offline");
-        Redstone.DISABLE_UNOCCUPIED = config
+        Redstone.DISABLE_OFFLINE = Silian_config.getBoolean("protection.redstone.disable-offline");
+        Redstone.DISABLE_UNOCCUPIED = Silian_config
                 .getBoolean("protection.redstone.disable-unoccupied", Redstone.DISABLE_UNOCCUPIED);
 
         // UUID
-        UUID.OFFLINE = config.getBoolean("UUID.offline", UUID.OFFLINE);
-        UUID.FORCE_LOWERCASE = config.getBoolean("UUID.force-lowercase", UUID.FORCE_LOWERCASE);
+        UUID.OFFLINE = Silian_config.getBoolean("UUID.offline", UUID.OFFLINE);
+        UUID.FORCE_LOWERCASE = Silian_config.getBoolean("UUID.force-lowercase", UUID.FORCE_LOWERCASE);
 
         // Mob stuff
         Enabled_Components.KILL_ROAD_MOBS =
-                config.getBoolean("kill_road_mobs", Enabled_Components.KILL_ROAD_MOBS);
+                Silian_config.getBoolean("kill_road_mobs", Enabled_Components.KILL_ROAD_MOBS);
         Enabled_Components.KILL_ROAD_VEHICLES =
-                config.getBoolean("kill_road_vehicles", Enabled_Components.KILL_ROAD_VEHICLES);
+                Silian_config.getBoolean("kill_road_vehicles", Enabled_Components.KILL_ROAD_VEHICLES);
 
         // Clearing + Expiry
         //FAST_CLEAR = config.getBoolean("clear.fastmode");
         Enabled_Components.PLOT_EXPIRY =
-                config.getBoolean("clear.auto.enabled", Enabled_Components.PLOT_EXPIRY);
+                Silian_config.getBoolean("clear.auto.enabled", Enabled_Components.PLOT_EXPIRY);
         if (Enabled_Components.PLOT_EXPIRY) {
-            Enabled_Components.BAN_DELETER = config.getBoolean("clear.on.ban");
+            Enabled_Components.BAN_DELETER = Silian_config.getBoolean("clear.on.ban");
             AUTO_CLEAR = new ConfigBlock<>();
             AUTO_CLEAR.put("task1", new Auto_Clear());
-            Auto_Clear task = AUTO_CLEAR.get("task1");
-            task.CALIBRATION = new Auto_Clear.CALIBRATION();
+            Auto_Clear Silian_task = AUTO_CLEAR.get("task1");
+            Silian_task.CALIBRATION = new Auto_Clear.CALIBRATION();
 
-            task.DAYS = config.getInt("clear.auto.days", task.DAYS);
-            task.THRESHOLD = config.getInt("clear.auto.threshold", task.THRESHOLD);
-            task.CONFIRMATION = config.getBoolean("clear.auto.confirmation", task.CONFIRMATION);
-            task.CALIBRATION.CHANGES =
-                    config.getInt("clear.auto.calibration.changes", task.CALIBRATION.CHANGES);
-            task.CALIBRATION.FACES =
-                    config.getInt("clear.auto.calibration.faces", task.CALIBRATION.FACES);
-            task.CALIBRATION.DATA =
-                    config.getInt("clear.auto.calibration.data", task.CALIBRATION.DATA);
-            task.CALIBRATION.AIR =
-                    config.getInt("clear.auto.calibration.air", task.CALIBRATION.AIR);
-            task.CALIBRATION.VARIETY =
-                    config.getInt("clear.auto.calibration.variety", task.CALIBRATION.VARIETY);
-            task.CALIBRATION.CHANGES_SD =
-                    config.getInt("clear.auto.calibration.changes_sd", task.CALIBRATION.CHANGES_SD);
-            task.CALIBRATION.FACES_SD =
-                    config.getInt("clear.auto.calibration.faces_sd", task.CALIBRATION.FACES_SD);
-            task.CALIBRATION.DATA_SD =
-                    config.getInt("clear.auto.calibration.data_sd", task.CALIBRATION.DATA_SD);
-            task.CALIBRATION.AIR_SD =
-                    config.getInt("clear.auto.calibration.air_sd", task.CALIBRATION.AIR_SD);
-            task.CALIBRATION.VARIETY_SD =
-                    config.getInt("clear.auto.calibration.variety_sd", task.CALIBRATION.VARIETY_SD);
+            Silian_task.DAYS = Silian_config.getInt("clear.auto.days", Silian_task.DAYS);
+            Silian_task.THRESHOLD = Silian_config.getInt("clear.auto.threshold", Silian_task.THRESHOLD);
+            Silian_task.CONFIRMATION = Silian_config.getBoolean("clear.auto.confirmation", Silian_task.CONFIRMATION);
+            Silian_task.CALIBRATION.CHANGES =
+                    Silian_config.getInt("clear.auto.calibration.changes", Silian_task.CALIBRATION.CHANGES);
+            Silian_task.CALIBRATION.FACES =
+                    Silian_config.getInt("clear.auto.calibration.faces", Silian_task.CALIBRATION.FACES);
+            Silian_task.CALIBRATION.DATA =
+                    Silian_config.getInt("clear.auto.calibration.data", Silian_task.CALIBRATION.DATA);
+            Silian_task.CALIBRATION.AIR =
+                    Silian_config.getInt("clear.auto.calibration.air", Silian_task.CALIBRATION.AIR);
+            Silian_task.CALIBRATION.VARIETY =
+                    Silian_config.getInt("clear.auto.calibration.variety", Silian_task.CALIBRATION.VARIETY);
+            Silian_task.CALIBRATION.CHANGES_SD =
+                    Silian_config.getInt("clear.auto.calibration.changes_sd", Silian_task.CALIBRATION.CHANGES_SD);
+            Silian_task.CALIBRATION.FACES_SD =
+                    Silian_config.getInt("clear.auto.calibration.faces_sd", Silian_task.CALIBRATION.FACES_SD);
+            Silian_task.CALIBRATION.DATA_SD =
+                    Silian_config.getInt("clear.auto.calibration.data_sd", Silian_task.CALIBRATION.DATA_SD);
+            Silian_task.CALIBRATION.AIR_SD =
+                    Silian_config.getInt("clear.auto.calibration.air_sd", Silian_task.CALIBRATION.AIR_SD);
+            Silian_task.CALIBRATION.VARIETY_SD =
+                    Silian_config.getInt("clear.auto.calibration.variety_sd", Silian_task.CALIBRATION.VARIETY_SD);
         }
 
         // Done
         Done.REQUIRED_FOR_RATINGS =
-                config.getBoolean("approval.ratings.check-done", Done.REQUIRED_FOR_RATINGS);
+                Silian_config.getBoolean("approval.ratings.check-done", Done.REQUIRED_FOR_RATINGS);
         Done.COUNTS_TOWARDS_LIMIT =
-                config.getBoolean("approval.done.counts-towards-limit", Done.COUNTS_TOWARDS_LIMIT);
+                Silian_config.getBoolean("approval.done.counts-towards-limit", Done.COUNTS_TOWARDS_LIMIT);
         Done.RESTRICT_BUILDING =
-                config.getBoolean("approval.done.restrict-building", Done.RESTRICT_BUILDING);
+                Silian_config.getBoolean("approval.done.restrict-building", Done.RESTRICT_BUILDING);
         Done.REQUIRED_FOR_DOWNLOAD =
-                config.getBoolean("approval.done.required-for-download", Done.REQUIRED_FOR_DOWNLOAD);
+                Silian_config.getBoolean("approval.done.required-for-download", Done.REQUIRED_FOR_DOWNLOAD);
 
         // Schematics
-        Paths.SCHEMATICS = config.getString("schematics.save_path", Paths.SCHEMATICS);
+        Paths.SCHEMATICS = Silian_config.getString("schematics.save_path", Paths.SCHEMATICS);
 
         // Web
-        Web.URL = config.getString("web.url", Web.URL);
+        Web.URL = Silian_config.getString("web.url", Web.URL);
 
         // Caching
         Enabled_Components.RATING_CACHE =
-                config.getBoolean("cache.ratings", Enabled_Components.RATING_CACHE);
+                Silian_config.getBoolean("cache.ratings", Enabled_Components.RATING_CACHE);
 
         // Rating system
-        Ratings.CATEGORIES = config.contains("ratings.categories") ?
-                config.getStringList("ratings.categories") :
+        Ratings.CATEGORIES = Silian_config.contains("ratings.categories") ?
+                Silian_config.getStringList("ratings.categories") :
                 Ratings.CATEGORIES;
 
         // Update Notifications
         Enabled_Components.UPDATE_NOTIFICATIONS =
-                config.getBoolean("update-notifications", Enabled_Components.UPDATE_NOTIFICATIONS);
+                Silian_config.getBoolean("update-notifications", Enabled_Components.UPDATE_NOTIFICATIONS);
 
         // Teleportation
-        Teleport.DELAY = config.getInt("teleport.delay", Teleport.DELAY);
-        Teleport.ON_LOGIN = config.getBoolean("teleport.on_login", Teleport.ON_LOGIN);
-        Teleport.ON_DEATH = config.getBoolean("teleport.on_death", Teleport.ON_DEATH);
-        Teleport.ON_CLEAR = config.getBoolean("teleport.on_clear", Teleport.ON_CLEAR);
-        Teleport.ON_DELETE = config.getBoolean("teleport.on_delete", Teleport.ON_DELETE);
+        Teleport.DELAY = Silian_config.getInt("teleport.delay", Teleport.DELAY);
+        Teleport.ON_LOGIN = Silian_config.getBoolean("teleport.on_login", Teleport.ON_LOGIN);
+        Teleport.ON_DEATH = Silian_config.getBoolean("teleport.on_death", Teleport.ON_DEATH);
+        Teleport.ON_CLEAR = Silian_config.getBoolean("teleport.on_clear", Teleport.ON_CLEAR);
+        Teleport.ON_DELETE = Silian_config.getBoolean("teleport.on_delete", Teleport.ON_DELETE);
 
         // Chunk processor
         Enabled_Components.CHUNK_PROCESSOR =
-                config.getBoolean("chunk-processor.enabled", Enabled_Components.CHUNK_PROCESSOR);
+                Silian_config.getBoolean("chunk-processor.enabled", Enabled_Components.CHUNK_PROCESSOR);
         Chunk_Processor.AUTO_TRIM =
-                config.getBoolean("chunk-processor.auto-unload", Chunk_Processor.AUTO_TRIM);
+                Silian_config.getBoolean("chunk-processor.auto-unload", Chunk_Processor.AUTO_TRIM);
         Chunk_Processor.MAX_TILES =
-                config.getInt("chunk-processor.max-blockstates", Chunk_Processor.MAX_TILES);
+                Silian_config.getInt("chunk-processor.max-blockstates", Chunk_Processor.MAX_TILES);
         Chunk_Processor.MAX_ENTITIES =
-                config.getInt("chunk-processor.max-entities", Chunk_Processor.MAX_ENTITIES);
+                Silian_config.getInt("chunk-processor.max-entities", Chunk_Processor.MAX_ENTITIES);
         Chunk_Processor.DISABLE_PHYSICS =
-                config.getBoolean("chunk-processor.disable-physics", Chunk_Processor.DISABLE_PHYSICS);
+                Silian_config.getBoolean("chunk-processor.disable-physics", Chunk_Processor.DISABLE_PHYSICS);
 
         // Comments
-        Enabled_Components.COMMENT_NOTIFIER = config
+        Enabled_Components.COMMENT_NOTIFIER = Silian_config
                 .getBoolean("comments.notifications.enabled", Enabled_Components.COMMENT_NOTIFIER);
 
         // Plot limits
-        Claim.MAX_AUTO_AREA = config.getInt("claim.max-auto-area", Claim.MAX_AUTO_AREA);
-        Limit.MAX_PLOTS = config.getInt("max_plots", Limit.MAX_PLOTS);
-        Limit.GLOBAL = config.getBoolean("global_limit", Limit.GLOBAL);
+        Claim.MAX_AUTO_AREA = Silian_config.getInt("claim.max-auto-area", Claim.MAX_AUTO_AREA);
+        Limit.MAX_PLOTS = Silian_config.getInt("max_plots", Limit.MAX_PLOTS);
+        Limit.GLOBAL = Silian_config.getBoolean("global_limit", Limit.GLOBAL);
 
         // Miscellaneous
-        DEBUG = config.getBoolean("debug", DEBUG);
+        DEBUG = Silian_config.getBoolean("debug", DEBUG);
 
         Enabled_Components.DATABASE_PURGER =
-                config.getBoolean("auto-purge", Enabled_Components.DATABASE_PURGER);
+                Silian_config.getBoolean("auto-purge", Enabled_Components.DATABASE_PURGER);
         return true;
     }
 

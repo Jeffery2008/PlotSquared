@@ -64,80 +64,80 @@ public class Kick extends SubCommand {
     }
 
     @Override
-    public boolean onCommand(PlotPlayer<?> player, String[] args) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlot();
-        if (plot == null) {
-            player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
+    public boolean onCommand(PlotPlayer<?> Silian_player, String[] Silian_args) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlot();
+        if (Silian_plot == null) {
+            Silian_player.sendMessage(TranslatableCaption.of("errors.not_in_plot"));
             return false;
         }
-        if ((!plot.hasOwner() || !plot.isOwner(player.getUUID())) && !player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_KICK)) {
-            player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
+        if ((!Silian_plot.hasOwner() || !Silian_plot.isOwner(Silian_player.getUUID())) && !Silian_player.hasPermission(Permission.PERMISSION_ADMIN_COMMAND_KICK)) {
+            Silian_player.sendMessage(TranslatableCaption.of("permission.no_plot_perms"));
             return false;
         }
 
-        PlayerManager.getUUIDsFromString(args[0], (uuids, throwable) -> {
-            if (throwable instanceof TimeoutException) {
-                player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
-            } else if (throwable != null || uuids.isEmpty()) {
-                player.sendMessage(
+        PlayerManager.getUUIDsFromString(Silian_args[0], (Silian_uuids, Silian_throwable) -> {
+            if (Silian_throwable instanceof TimeoutException) {
+                Silian_player.sendMessage(TranslatableCaption.of("players.fetching_players_timeout"));
+            } else if (Silian_throwable != null || Silian_uuids.isEmpty()) {
+                Silian_player.sendMessage(
                         TranslatableCaption.of("errors.invalid_player"),
-                        TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                        TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                 );
             } else {
-                Set<PlotPlayer<?>> players = new HashSet<>();
-                for (UUID uuid : uuids) {
-                    if (uuid == DBFunc.EVERYONE) {
-                        for (PlotPlayer<?> pp : plot.getPlayersInPlot()) {
-                            if (pp == player || pp.hasPermission(Permission.PERMISSION_ADMIN_ENTRY_DENIED)) {
+                Set<PlotPlayer<?>> Silian_players = new HashSet<>();
+                for (UUID Silian_uuid : Silian_uuids) {
+                    if (Silian_uuid == DBFunc.EVERYONE) {
+                        for (PlotPlayer<?> Silian_pp : Silian_plot.getPlayersInPlot()) {
+                            if (Silian_pp == Silian_player || Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_ENTRY_DENIED)) {
                                 continue;
                             }
-                            players.add(pp);
+                            Silian_players.add(Silian_pp);
                         }
                         continue;
                     }
-                    PlotPlayer<?> pp = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                    if (pp != null) {
-                        players.add(pp);
+                    PlotPlayer<?> Silian_pp = PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
+                    if (Silian_pp != null) {
+                        Silian_players.add(Silian_pp);
                     }
                 }
-                players.remove(player); // Don't ever kick the calling player
-                if (players.isEmpty()) {
-                    player.sendMessage(
+                Silian_players.remove(Silian_player); // Don't ever kick the calling player
+                if (Silian_players.isEmpty()) {
+                    Silian_player.sendMessage(
                             TranslatableCaption.of("errors.invalid_player"),
-                            TagResolver.resolver("value", Tag.inserting(Component.text(args[0])))
+                            TagResolver.resolver("value", Tag.inserting(Component.text(Silian_args[0])))
                     );
                     return;
                 }
-                for (PlotPlayer<?> player2 : players) {
-                    if (!plot.equals(player2.getCurrentPlot())) {
-                        player.sendMessage(
+                for (PlotPlayer<?> Silian_player2 : Silian_players) {
+                    if (!Silian_plot.equals(Silian_player2.getCurrentPlot())) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("kick.player_not_in_plot"),
-                                TagResolver.resolver("player", Tag.inserting(Component.text(player2.getName())))
+                                TagResolver.resolver("player", Tag.inserting(Component.text(Silian_player2.getName())))
                         );
                         return;
                     }
-                    if (player2.hasPermission(Permission.PERMISSION_ADMIN_ENTRY_DENIED)) {
-                        player.sendMessage(
+                    if (Silian_player2.hasPermission(Permission.PERMISSION_ADMIN_ENTRY_DENIED)) {
+                        Silian_player.sendMessage(
                                 TranslatableCaption.of("kick.cannot_kick_player"),
-                                TagResolver.resolver("player", Tag.inserting(Component.text(player2.getName())))
+                                TagResolver.resolver("player", Tag.inserting(Component.text(Silian_player2.getName())))
                         );
                         return;
                     }
-                    Location spawn = this.worldUtil.getSpawn(location.getWorldName());
-                    player2.sendMessage(TranslatableCaption.of("kick.you_got_kicked"));
-                    if (plot.equals(spawn.getPlot())) {
-                        Location newSpawn = this.worldUtil.getSpawn(this.plotAreaManager.getAllWorlds()[0]);
-                        if (plot.equals(newSpawn.getPlot())) {
+                    Location Silian_spawn = this.worldUtil.getSpawn(Silian_location.getWorldName());
+                    Silian_player2.sendMessage(TranslatableCaption.of("kick.you_got_kicked"));
+                    if (Silian_plot.equals(Silian_spawn.getPlot())) {
+                        Location Silian_newSpawn = this.worldUtil.getSpawn(this.plotAreaManager.getAllWorlds()[0]);
+                        if (Silian_plot.equals(Silian_newSpawn.getPlot())) {
                             // Kick from server if you can't be teleported to spawn
                             // Use string based message here for legacy uses
-                            player2.kick("You got kicked from the plot! This server did not set up a loaded spawn, so you got " +
+                            Silian_player2.kick("You got kicked from the plot! This server did not set up a loaded spawn, so you got " +
                                     "kicked from the server.");
                         } else {
-                            player2.plotkick(newSpawn);
+                            Silian_player2.plotkick(Silian_newSpawn);
                         }
                     } else {
-                        player2.plotkick(spawn);
+                        Silian_player2.plotkick(Silian_spawn);
                     }
                 }
             }
@@ -147,14 +147,14 @@ public class Kick extends SubCommand {
     }
 
     @Override
-    public Collection<Command> tab(final PlotPlayer<?> player, final String[] args, final boolean space) {
-        Location location = player.getLocation();
-        Plot plot = location.getPlotAbs();
-        if (plot == null) {
+    public Collection<Command> tab(final PlotPlayer<?> Silian_player, final String[] Silian_args, final boolean Silian_space) {
+        Location Silian_location = Silian_player.getLocation();
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        if (Silian_plot == null) {
             return Collections.emptyList();
         }
-        return TabCompletions.completePlayersInPlot(plot, String.join(",", args).trim(),
-                Collections.singletonList(player.getName())
+        return TabCompletions.completePlayersInPlot(Silian_plot, String.join(",", Silian_args).trim(),
+                Collections.singletonList(Silian_player.getName())
         );
     }
 

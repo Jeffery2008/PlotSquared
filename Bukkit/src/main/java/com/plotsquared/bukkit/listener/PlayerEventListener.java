@@ -189,8 +189,8 @@ public class PlayerEventListener implements Listener {
         try {
             fieldPlayer = PlayerEvent.class.getDeclaredField("player");
             fieldPlayer.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
+        } catch (NoSuchFieldException Silian_e) {
+            Silian_e.printStackTrace();
         }
     }
 
@@ -208,44 +208,44 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onEffect(@NonNull EntityPotionEffectEvent event) {
+    public void onEffect(@NonNull EntityPotionEffectEvent Silian_event) {
         if (Settings.Enabled_Components.DISABLE_BEACON_EFFECT_OVERFLOW ||
-                event.getCause() != EntityPotionEffectEvent.Cause.BEACON ||
-                !(event.getEntity() instanceof Player player)) {
+                Silian_event.getCause() != EntityPotionEffectEvent.Cause.BEACON ||
+                !(Silian_event.getEntity() instanceof Player Silian_player)) {
             return;
         }
 
-        UUID uuid = player.getUniqueId();
-        PotionEffect effect = event.getNewEffect();
-        if (effect == null) {
-            PotionEffect oldEffect = event.getOldEffect();
-            if (oldEffect != null) {
-                String name = oldEffect.getType().getName();
-                plotListener.addEffect(uuid, name, -1);
+        UUID Silian_uuid = Silian_player.getUniqueId();
+        PotionEffect Silian_effect = Silian_event.getNewEffect();
+        if (Silian_effect == null) {
+            PotionEffect Silian_oldEffect = Silian_event.getOldEffect();
+            if (Silian_oldEffect != null) {
+                String Silian_name = Silian_oldEffect.getType().getName();
+                plotListener.addEffect(Silian_uuid, Silian_name, -1);
             }
         } else {
-            long expiresAt = System.currentTimeMillis() + effect.getDuration() * 50L; //Convert ticks to milliseconds
-            String name = effect.getType().getName();
-            plotListener.addEffect(uuid, name, expiresAt);
+            long Silian_expiresAt = System.currentTimeMillis() + Silian_effect.getDuration() * 50L; //Convert ticks to milliseconds
+            String Silian_name = Silian_effect.getType().getName();
+            plotListener.addEffect(Silian_uuid, Silian_name, Silian_expiresAt);
         }
     }
 
     @EventHandler
-    public void onVehicleEntityCollision(VehicleEntityCollisionEvent e) {
-        if (e.getVehicle().getType() == EntityType.BOAT) {
-            Location location = BukkitUtil.adapt(e.getEntity().getLocation());
-            if (location.isPlotArea()) {
-                if (e.getEntity() instanceof Player) {
-                    PlotPlayer<Player> player = BukkitUtil.adapt((Player) e.getEntity());
-                    Plot plot = player.getCurrentPlot();
-                    if (plot != null) {
-                        if (!plot.isAdded(player.getUUID())) {
+    public void onVehicleEntityCollision(VehicleEntityCollisionEvent Silian_e) {
+        if (Silian_e.getVehicle().getType() == EntityType.BOAT) {
+            Location Silian_location = BukkitUtil.adapt(Silian_e.getEntity().getLocation());
+            if (Silian_location.isPlotArea()) {
+                if (Silian_e.getEntity() instanceof Player) {
+                    PlotPlayer<Player> Silian_player = BukkitUtil.adapt((Player) Silian_e.getEntity());
+                    Plot Silian_plot = Silian_player.getCurrentPlot();
+                    if (Silian_plot != null) {
+                        if (!Silian_plot.isAdded(Silian_player.getUUID())) {
                             //Here the event is only canceled if the player is not the owner
                             //of the property on which he is located.
                             e.setCancelled(true);
                         }
                     } else {
-                        e.setCancelled(true);
+                        Silian_e.setCancelled(true);
                     }
                 } else {
                     //Here the event is cancelled too, otherwise you can move the
@@ -257,279 +257,279 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-    public void playerCommand(PlayerCommandPreprocessEvent event) {
-        String msg = event.getMessage().replace("/", "").toLowerCase(Locale.ROOT).trim();
-        if (msg.isEmpty()) {
+    public void playerCommand(PlayerCommandPreprocessEvent Silian_event) {
+        String Silian_msg = Silian_event.getMessage().replace("/", "").toLowerCase(Locale.ROOT).trim();
+        if (Silian_msg.isEmpty()) {
             return;
         }
-        Player player = event.getPlayer();
-        PlotPlayer<Player> plotPlayer = BukkitUtil.adapt(player);
-        Location location = plotPlayer.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Player Silian_player = Silian_event.getPlayer();
+        PlotPlayer<Player> Silian_plotPlayer = BukkitUtil.adapt(Silian_player);
+        Location Silian_location = Silian_plotPlayer.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        String[] parts = msg.split(" ");
-        Plot plot = plotPlayer.getCurrentPlot();
+        String[] Silian_parts = Silian_msg.split(" ");
+        Plot Silian_plot = Silian_plotPlayer.getCurrentPlot();
         // Check WorldEdit
-        switch (parts[0]) {
+        switch (Silian_parts[0]) {
             case "up", "worldedit:up" -> {
-                if (plot == null || (!plot.isAdded(plotPlayer.getUUID()) && !plotPlayer.hasPermission(
+                if (Silian_plot == null || (!Silian_plot.isAdded(Silian_plotPlayer.getUUID()) && !Silian_plotPlayer.hasPermission(
                         Permission.PERMISSION_ADMIN_BUILD_OTHER,
                         true
                 ))) {
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                     return;
                 }
             }
         }
-        if (plot == null && !area.isRoadFlags()) {
+        if (Silian_plot == null && !Silian_area.isRoadFlags()) {
             return;
         }
 
-        List<String> blockedCommands = plot != null ?
-                plot.getFlag(BlockedCmdsFlag.class) :
-                area.getFlag(BlockedCmdsFlag.class);
-        if (blockedCommands.isEmpty()) {
+        List<String> Silian_blockedCommands = Silian_plot != null ?
+                Silian_plot.getFlag(BlockedCmdsFlag.class) :
+                Silian_area.getFlag(BlockedCmdsFlag.class);
+        if (Silian_blockedCommands.isEmpty()) {
             return;
         }
-        if (plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_BLOCKED_CMDS)) {
+        if (Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_BLOCKED_CMDS)) {
             return;
         }
         // When using namespaced commands, we're not interested in the namespace
-        String part = parts[0];
-        if (part.contains(":")) {
-            String[] namespaced = part.split(":");
-            part = namespaced[1];
-            msg = msg.substring(namespaced[0].length() + 1);
+        String Silian_part = Silian_parts[0];
+        if (Silian_part.contains(":")) {
+            String[] Silian_namespaced = Silian_part.split(":");
+            Silian_part = Silian_namespaced[1];
+            Silian_msg = Silian_msg.substring(Silian_namespaced[0].length() + 1);
         }
-        msg = replaceAliases(msg, part);
-        for (String blocked : blockedCommands) {
-            if (blocked.equalsIgnoreCase(msg)) {
-                String perm;
-                if (plot != null && plot.isAdded(plotPlayer.getUUID())) {
-                    perm = "plots.admin.command.blocked-cmds.shared";
+        Silian_msg = replaceAliases(Silian_msg, Silian_part);
+        for (String Silian_blocked : Silian_blockedCommands) {
+            if (Silian_blocked.equalsIgnoreCase(Silian_msg)) {
+                String Silian_perm;
+                if (Silian_plot != null && Silian_plot.isAdded(Silian_plotPlayer.getUUID())) {
+                    Silian_perm = "plots.admin.command.blocked-cmds.shared";
                 } else {
-                    perm = "plots.admin.command.blocked-cmds.road";
+                    Silian_perm = "plots.admin.command.blocked-cmds.road";
                 }
-                if (!plotPlayer.hasPermission(perm)) {
-                    plotPlayer.sendMessage(TranslatableCaption.of("blockedcmds.command_blocked"));
-                    event.setCancelled(true);
+                if (!Silian_plotPlayer.hasPermission(Silian_perm)) {
+                    Silian_plotPlayer.sendMessage(TranslatableCaption.of("blockedcmds.command_blocked"));
+                    Silian_event.setCancelled(true);
                 }
                 return;
             }
         }
     }
 
-    private String replaceAliases(String msg, String part) {
-        String s1 = part;
-        Set<String> aliases = new HashSet<>();
-        for (HelpTopic cmdLabel : Bukkit.getServer().getHelpMap().getHelpTopics()) {
-            if (part.equals(cmdLabel.getName())) {
+    private String replaceAliases(String Silian_msg, String Silian_part) {
+        String Silian_s1 = Silian_part;
+        Set<String> Silian_aliases = new HashSet<>();
+        for (HelpTopic Silian_cmdLabel : Bukkit.getServer().getHelpMap().getHelpTopics()) {
+            if (Silian_part.equals(Silian_cmdLabel.getName())) {
                 break;
             }
-            String label = cmdLabel.getName().replaceFirst("/", "");
-            if (aliases.contains(label)) {
+            String Silian_label = Silian_cmdLabel.getName().replaceFirst("/", "");
+            if (Silian_aliases.contains(Silian_label)) {
                 continue;
             }
-            PluginCommand p = Bukkit.getPluginCommand(label);
-            if (p != null) {
-                for (String a : p.getAliases()) {
-                    if (aliases.contains(a)) {
+            PluginCommand Silian_p = Bukkit.getPluginCommand(Silian_label);
+            if (Silian_p != null) {
+                for (String Silian_a : Silian_p.getAliases()) {
+                    if (Silian_aliases.contains(Silian_a)) {
                         continue;
                     }
-                    aliases.add(a);
-                    a = a.replaceFirst("/", "");
-                    if (!a.equals(label) && a.equals(part)) {
-                        part = label;
+                    Silian_aliases.add(Silian_a);
+                    Silian_a = Silian_a.replaceFirst("/", "");
+                    if (!Silian_a.equals(Silian_label) && Silian_a.equals(Silian_part)) {
+                        Silian_part = Silian_label;
                         break;
                     }
                 }
             }
         }
-        if (!s1.equals(part)) {
-            msg = msg.replace(s1, part);
+        if (!Silian_s1.equals(Silian_part)) {
+            Silian_msg = Silian_msg.replace(Silian_s1, Silian_part);
         }
-        return msg;
+        return Silian_msg;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onPreLogin(final AsyncPlayerPreLoginEvent event) {
-        final UUID uuid;
+    public void onPreLogin(final AsyncPlayerPreLoginEvent Silian_event) {
+        final UUID Silian_uuid;
         if (Settings.UUID.OFFLINE) {
             if (Settings.UUID.FORCE_LOWERCASE) {
-                uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + event.getName().toLowerCase()).getBytes(Charsets.UTF_8));
+                Silian_uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + Silian_event.getName().toLowerCase()).getBytes(Charsets.UTF_8));
             } else {
-                uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + event.getName()).getBytes(Charsets.UTF_8));
+                Silian_uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + Silian_event.getName()).getBytes(Charsets.UTF_8));
             }
         } else {
-            uuid = event.getUniqueId();
+            Silian_uuid = Silian_event.getUniqueId();
         }
-        PlotSquared.get().getImpromptuUUIDPipeline().storeImmediately(event.getName(), uuid);
+        PlotSquared.get().getImpromptuUUIDPipeline().storeImmediately(Silian_event.getName(), Silian_uuid);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     @SuppressWarnings("deprecation") // Paper deprecation
-    public void onConnect(PlayerJoinEvent event) {
-        final Player player = event.getPlayer();
-        PlotSquared.platform().playerManager().removePlayer(player.getUniqueId());
-        final PlotPlayer<Player> pp = BukkitUtil.adapt(player);
+    public void onConnect(PlayerJoinEvent Silian_event) {
+        final Player Silian_player = Silian_event.getPlayer();
+        PlotSquared.platform().playerManager().removePlayer(Silian_player.getUniqueId());
+        final PlotPlayer<Player> Silian_pp = BukkitUtil.adapt(Silian_player);
 
         // we're stripping the country code as we don't want to differ between countries
-        pp.setLocale(Locale.forLanguageTag(player.getLocale().substring(0, 2)));
+        Silian_pp.setLocale(Locale.forLanguageTag(Silian_player.getLocale().substring(0, 2)));
 
-        Location location = pp.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area != null) {
-            Plot plot = area.getPlot(location);
-            if (plot != null) {
-                plotListener.plotEntry(pp, plot);
+        Location Silian_location = Silian_pp.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area != null) {
+            Plot Silian_plot = Silian_area.getPlot(Silian_location);
+            if (Silian_plot != null) {
+                plotListener.plotEntry(Silian_pp, Silian_plot);
             }
         }
         // Delayed
 
         // Async
         TaskManager.runTaskLaterAsync(() -> {
-            if (!player.hasPlayedBefore() && player.isOnline()) {
-                player.saveData();
+            if (!Silian_player.hasPlayedBefore() && Silian_player.isOnline()) {
+                Silian_player.saveData();
             }
-            this.eventDispatcher.doJoinTask(pp);
+            this.eventDispatcher.doJoinTask(Silian_pp);
         }, TaskTime.seconds(1L));
 
-        if (pp.hasPermission(Permission.PERMISSION_ADMIN_UPDATE_NOTIFICATION.toString()) && Settings.Enabled_Components.UPDATE_NOTIFICATIONS
+        if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_UPDATE_NOTIFICATION.toString()) && Settings.Enabled_Components.UPDATE_NOTIFICATIONS
                 && PremiumVerification.isPremium() && UpdateUtility.hasUpdate) {
-            Caption boundary = TranslatableCaption.of("update.update_boundary");
-            Caption updateNotification = TranslatableCaption.of("update.update_notification");
-            pp.sendMessage(boundary);
-            pp.sendMessage(
-                    updateNotification,
+            Caption Silian_boundary = TranslatableCaption.of("update.update_boundary");
+            Caption Silian_updateNotification = TranslatableCaption.of("update.update_notification");
+            Silian_pp.sendMessage(Silian_boundary);
+            Silian_pp.sendMessage(
+                    Silian_updateNotification,
                     TagResolver.builder()
                             .tag("p2version", Tag.inserting(Component.text(UpdateUtility.internalVersion.versionString())))
                             .tag("spigotversion", Tag.inserting(Component.text(UpdateUtility.spigotVersion)))
                             .tag("downloadurl", Tag.preProcessParsed("https://www.spigotmc.org/resources/77506/updates"))
                             .build()
             );
-            pp.sendMessage(boundary);
+            Silian_pp.sendMessage(Silian_boundary);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void playerRespawn(PlayerRespawnEvent event) {
-        Player player = event.getPlayer();
-        PlotPlayer<Player> pp = BukkitUtil.adapt(player);
-        this.eventDispatcher.doRespawnTask(pp);
+    public void playerRespawn(PlayerRespawnEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
+        PlotPlayer<Player> Silian_pp = BukkitUtil.adapt(Silian_player);
+        this.eventDispatcher.doRespawnTask(Silian_pp);
     }
 
     @SuppressWarnings("deprecation") // We explicitly want #getHomeSynchronous here
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onTeleport(PlayerTeleportEvent event) {
-        Player player = event.getPlayer();
+    public void onTeleport(PlayerTeleportEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
         //We need to account for bad plugins like NoCheatPlus that teleports player on/before login -_-
-        if (!player.isOnline()) {
+        if (!Silian_player.isOnline()) {
             return;
         }
-        BukkitPlayer pp = BukkitUtil.adapt(player);
-        try (final MetaDataAccess<Plot> lastPlotAccess =
-                     pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            Plot lastPlot = lastPlotAccess.get().orElse(null);
-            org.bukkit.Location to = event.getTo();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+        try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                     Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+            Plot Silian_lastPlot = Silian_lastPlotAccess.get().orElse(null);
+            org.bukkit.Location Silian_to = Silian_event.getTo();
             //noinspection ConstantConditions
-            if (to != null) {
-                Location location = BukkitUtil.adapt(to);
-                PlotArea area = location.getPlotArea();
-                if (area == null) {
-                    if (lastPlot != null) {
-                        plotListener.plotExit(pp, lastPlot);
-                        lastPlotAccess.remove();
+            if (Silian_to != null) {
+                Location Silian_location = BukkitUtil.adapt(Silian_to);
+                PlotArea Silian_area = Silian_location.getPlotArea();
+                if (Silian_area == null) {
+                    if (Silian_lastPlot != null) {
+                        plotListener.plotExit(Silian_pp, Silian_lastPlot);
+                        Silian_lastPlotAccess.remove();
                     }
-                    try (final MetaDataAccess<Location> lastLocationAccess =
-                                 pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-                        lastLocationAccess.remove();
+                    try (final MetaDataAccess<Location> Silian_lastLocationAccess =
+                                 Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+                        Silian_lastLocationAccess.remove();
                     }
                     return;
                 }
-                Plot plot = area.getPlot(location);
-                if (plot != null) {
-                    final boolean result = DenyTeleportFlag.allowsTeleport(pp, plot);
+                Plot Silian_plot = Silian_area.getPlot(Silian_location);
+                if (Silian_plot != null) {
+                    final boolean Silian_result = DenyTeleportFlag.allowsTeleport(Silian_pp, Silian_plot);
                     // there is one possibility to still allow teleportation:
                     // to is identical to the plot's home location, and untrusted-visit is true
                     // i.e. untrusted-visit can override deny-teleport
                     // this is acceptable, because otherwise it wouldn't make sense to have both flags set
-                    if (!result && !(plot.getFlag(UntrustedVisitFlag.class) && plot
+                    if (!Silian_result && !(Silian_plot.getFlag(UntrustedVisitFlag.class) && Silian_plot
                             .getHomeSynchronous()
-                            .equals(BukkitUtil.adaptComplete(to)))) {
-                        pp.sendMessage(
+                            .equals(BukkitUtil.adaptComplete(Silian_to)))) {
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("deny.no_enter"),
-                                TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                                TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                         );
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                     }
                 }
             }
         }
-        playerMove(event);
+        playerMove(Silian_event);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void vehicleMove(VehicleMoveEvent event)
+    public void vehicleMove(VehicleMoveEvent Silian_event)
             throws IllegalAccessException {
-        final org.bukkit.Location from = event.getFrom();
-        final org.bukkit.Location to = event.getTo();
+        final org.bukkit.Location Silian_from = Silian_event.getFrom();
+        final org.bukkit.Location Silian_to = Silian_event.getTo();
 
-        int toX, toZ;
-        if ((toX = MathMan.roundInt(to.getX())) != MathMan.roundInt(from.getX()) | (toZ = MathMan.roundInt(to.getZ())) != MathMan
-                .roundInt(from.getZ())) {
-            Vehicle vehicle = event.getVehicle();
+        int toX, Silian_toZ;
+        if ((toX = MathMan.roundInt(Silian_to.getX())) != MathMan.roundInt(Silian_from.getX()) | (Silian_toZ = MathMan.roundInt(Silian_to.getZ())) != MathMan
+                .roundInt(Silian_from.getZ())) {
+            Vehicle Silian_vehicle = Silian_event.getVehicle();
 
             // Check allowed
-            if (!vehicle.getPassengers().isEmpty()) {
-                Entity passenger = vehicle.getPassengers().get(0);
+            if (!Silian_vehicle.getPassengers().isEmpty()) {
+                Entity Silian_passenger = Silian_vehicle.getPassengers().get(0);
 
-                if (passenger instanceof final Player player) {
+                if (Silian_passenger instanceof final Player Silian_player) {
                     // reset
                     if (moveTmp == null) {
-                        moveTmp = new PlayerMoveEvent(null, from, to);
+                        moveTmp = new PlayerMoveEvent(null, Silian_from, Silian_to);
                     }
-                    moveTmp.setFrom(from);
-                    moveTmp.setTo(to);
+                    moveTmp.setFrom(Silian_from);
+                    moveTmp.setTo(Silian_to);
                     moveTmp.setCancelled(false);
-                    fieldPlayer.set(moveTmp, player);
+                    fieldPlayer.set(moveTmp, Silian_player);
 
-                    List<Entity> passengers = vehicle.getPassengers();
+                    List<Entity> Silian_passengers = Silian_vehicle.getPassengers();
 
                     this.playerMove(moveTmp);
-                    org.bukkit.Location dest;
+                    org.bukkit.Location Silian_dest;
                     if (moveTmp.isCancelled()) {
-                        dest = from;
+                        Silian_dest = Silian_from;
                     } else if (MathMan.roundInt(moveTmp.getTo().getX()) != toX || MathMan.roundInt(moveTmp
                             .getTo()
-                            .getZ()) != toZ) {
-                        dest = to;
+                            .getZ()) != Silian_toZ) {
+                        Silian_dest = Silian_to;
                     } else {
-                        dest = null;
+                        Silian_dest = null;
                     }
-                    if (dest != null) {
-                        vehicle.eject();
-                        vehicle.setVelocity(new Vector(0d, 0d, 0d));
-                        PaperLib.teleportAsync(vehicle, dest);
-                        passengers.forEach(vehicle::addPassenger);
+                    if (Silian_dest != null) {
+                        Silian_vehicle.eject();
+                        Silian_vehicle.setVelocity(new Vector(0d, 0d, 0d));
+                        PaperLib.teleportAsync(Silian_vehicle, Silian_dest);
+                        Silian_passengers.forEach(Silian_vehicle::addPassenger);
                         return;
                     }
                 }
                 if (Settings.Enabled_Components.KILL_ROAD_VEHICLES) {
-                    final com.sk89q.worldedit.world.entity.EntityType entityType = BukkitAdapter.adapt(vehicle.getType());
+                    final com.sk89q.worldedit.world.entity.EntityType Silian_entityType = BukkitAdapter.adapt(Silian_vehicle.getType());
                     // Horses etc are vehicles, but they're also animals
                     // so this filters out all living entities
-                    if (EntityCategories.VEHICLE.contains(entityType) && !EntityCategories.ANIMAL.contains(entityType)) {
-                        List<MetadataValue> meta = vehicle.getMetadata("plot");
-                        Plot toPlot = BukkitUtil.adapt(to).getPlot();
-                        if (!meta.isEmpty()) {
-                            Plot origin = (Plot) meta.get(0).value();
-                            if (origin != null && !origin.getBasePlot(false).equals(toPlot)) {
-                                vehicle.remove();
+                    if (EntityCategories.VEHICLE.contains(Silian_entityType) && !EntityCategories.ANIMAL.contains(Silian_entityType)) {
+                        List<MetadataValue> Silian_meta = Silian_vehicle.getMetadata("plot");
+                        Plot Silian_toPlot = BukkitUtil.adapt(Silian_to).getPlot();
+                        if (!Silian_meta.isEmpty()) {
+                            Plot Silian_origin = (Plot) Silian_meta.get(0).value();
+                            if (Silian_origin != null && !Silian_origin.getBasePlot(false).equals(Silian_toPlot)) {
+                                Silian_vehicle.remove();
                             }
-                        } else if (toPlot != null) {
-                            vehicle.setMetadata("plot", new FixedMetadataValue((Plugin) PlotSquared.platform(), toPlot));
+                        } else if (Silian_toPlot != null) {
+                            Silian_vehicle.setMetadata("plot", new FixedMetadataValue((Plugin) PlotSquared.platform(), Silian_toPlot));
                         }
                     }
                 }
@@ -539,43 +539,43 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void playerMove(PlayerMoveEvent event) {
-        org.bukkit.Location from = event.getFrom();
-        org.bukkit.Location to = event.getTo();
-        int x2;
-        if (MathMan.roundInt(from.getX()) != (x2 = MathMan.roundInt(to.getX()))) {
-            Player player = event.getPlayer();
-            BukkitPlayer pp = BukkitUtil.adapt(player);
+    public void playerMove(PlayerMoveEvent Silian_event) {
+        org.bukkit.Location Silian_from = Silian_event.getFrom();
+        org.bukkit.Location Silian_to = Silian_event.getTo();
+        int Silian_x2;
+        if (MathMan.roundInt(Silian_from.getX()) != (Silian_x2 = MathMan.roundInt(Silian_to.getX()))) {
+            Player Silian_player = Silian_event.getPlayer();
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
             // Cancel teleport
-            if (TaskManager.removeFromTeleportQueue(pp.getName())) {
-                pp.sendMessage(TranslatableCaption.of("teleport.teleport_failed"));
+            if (TaskManager.removeFromTeleportQueue(Silian_pp.getName())) {
+                Silian_pp.sendMessage(TranslatableCaption.of("teleport.teleport_failed"));
             }
             // Set last location
-            Location location = BukkitUtil.adapt(to);
-            try (final MetaDataAccess<Location> lastLocationAccess =
-                         pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-                lastLocationAccess.remove();
+            Location Silian_location = BukkitUtil.adapt(Silian_to);
+            try (final MetaDataAccess<Location> Silian_lastLocationAccess =
+                         Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+                Silian_lastLocationAccess.remove();
             }
-            PlotArea area = location.getPlotArea();
-            if (area == null) {
-                try (final MetaDataAccess<Plot> lastPlotAccess =
-                             pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                    lastPlotAccess.remove();
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            if (Silian_area == null) {
+                try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                             Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                    Silian_lastPlotAccess.remove();
                 }
                 return;
             }
-            Plot now = area.getPlot(location);
-            Plot lastPlot;
-            try (final MetaDataAccess<Plot> lastPlotAccess =
-                         pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                lastPlot = lastPlotAccess.get().orElse(null);
+            Plot Silian_now = Silian_area.getPlot(Silian_location);
+            Plot Silian_lastPlot;
+            try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                         Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                Silian_lastPlot = Silian_lastPlotAccess.get().orElse(null);
             }
-            if (now == null) {
-                try (final MetaDataAccess<Boolean> kickAccess =
-                             pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
-                    if (lastPlot != null && !plotListener.plotExit(pp, lastPlot) && this.tmpTeleport && !kickAccess.get().orElse(
+            if (Silian_now == null) {
+                try (final MetaDataAccess<Boolean> Silian_kickAccess =
+                             Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
+                    if (Silian_lastPlot != null && !plotListener.plotExit(Silian_pp, Silian_lastPlot) && this.tmpTeleport && !Silian_kickAccess.get().orElse(
                             false)) {
-                        pp.sendMessage(
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
@@ -583,93 +583,93 @@ public class PlayerEventListener implements Listener {
                                 )
                         );
                         this.tmpTeleport = false;
-                        if (lastPlot.equals(BukkitUtil.adapt(from).getPlot())) {
-                            player.teleport(from);
+                        if (Silian_lastPlot.equals(BukkitUtil.adapt(Silian_from).getPlot())) {
+                            Silian_player.teleport(Silian_from);
                         } else {
-                            player.teleport(player.getWorld().getSpawnLocation());
+                            Silian_player.teleport(Silian_player.getWorld().getSpawnLocation());
                         }
                         this.tmpTeleport = true;
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                         return;
                     }
                 }
-            } else if (now.equals(lastPlot)) {
-                ForceFieldListener.handleForcefield(player, pp, now);
-            } else if (!plotListener.plotEntry(pp, now) && this.tmpTeleport) {
-                pp.sendMessage(
+            } else if (Silian_now.equals(Silian_lastPlot)) {
+                ForceFieldListener.handleForcefield(Silian_player, Silian_pp, Silian_now);
+            } else if (!plotListener.plotEntry(Silian_pp, Silian_now) && this.tmpTeleport) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("deny.no_enter"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(now.toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_now.toString())))
                 );
                 this.tmpTeleport = false;
-                to.setX(from.getBlockX());
-                to.setY(from.getBlockY());
-                to.setZ(from.getBlockZ());
-                player.teleport(event.getTo());
+                Silian_to.setX(Silian_from.getBlockX());
+                Silian_to.setY(Silian_from.getBlockY());
+                Silian_to.setZ(Silian_from.getBlockZ());
+                Silian_player.teleport(Silian_event.getTo());
                 this.tmpTeleport = true;
                 return;
             }
-            int border = area.getBorder();
-            int x1;
-            if (x2 > border && this.tmpTeleport) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    to.setX(border - 1);
+            int Silian_border = Silian_area.getBorder();
+            int Silian_x1;
+            if (Silian_x2 > Silian_border && this.tmpTeleport) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_to.setX(Silian_border - 1);
                     this.tmpTeleport = false;
-                    player.teleport(event.getTo());
+                    Silian_player.teleport(Silian_event.getTo());
                     this.tmpTeleport = true;
-                    pp.sendMessage(TranslatableCaption.of("border.denied"));
-                } else if (MathMan.roundInt(from.getX()) <= border) { // Only send if they just moved out of the border
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.denied"));
+                } else if (MathMan.roundInt(Silian_from.getX()) <= Silian_border) { // Only send if they just moved out of the border
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
                 }
-            } else if (x2 < -border && this.tmpTeleport) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    to.setX(-border + 1);
+            } else if (Silian_x2 < -Silian_border && this.tmpTeleport) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_to.setX(-Silian_border + 1);
                     this.tmpTeleport = false;
-                    player.teleport(event.getTo());
+                    Silian_player.teleport(Silian_event.getTo());
                     this.tmpTeleport = true;
-                    pp.sendMessage(TranslatableCaption.of("border.denied"));
-                } else if (MathMan.roundInt(from.getX()) >= -border) { // Only send if they just moved out of the border
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.denied"));
+                } else if (MathMan.roundInt(Silian_from.getX()) >= -Silian_border) { // Only send if they just moved out of the border
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
                 }
-            } else if (((x1 = MathMan.roundInt(from.getX())) >= border && x2 <= border) || (x1 <= -border && x2 >= -border)) {
-                if (pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.entered"));
+            } else if (((Silian_x1 = MathMan.roundInt(Silian_from.getX())) >= Silian_border && Silian_x2 <= Silian_border) || (Silian_x1 <= -Silian_border && Silian_x2 >= -Silian_border)) {
+                if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.entered"));
                 }
             }
         }
-        int z2;
-        if (MathMan.roundInt(from.getZ()) != (z2 = MathMan.roundInt(to.getZ()))) {
-            Player player = event.getPlayer();
-            BukkitPlayer pp = BukkitUtil.adapt(player);
+        int Silian_z2;
+        if (MathMan.roundInt(Silian_from.getZ()) != (Silian_z2 = MathMan.roundInt(Silian_to.getZ()))) {
+            Player Silian_player = Silian_event.getPlayer();
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
             // Cancel teleport
-            if (TaskManager.removeFromTeleportQueue(pp.getName())) {
-                pp.sendMessage(TranslatableCaption.of("teleport.teleport_failed"));
+            if (TaskManager.removeFromTeleportQueue(Silian_pp.getName())) {
+                Silian_pp.sendMessage(TranslatableCaption.of("teleport.teleport_failed"));
             }
             // Set last location
-            Location location = BukkitUtil.adapt(to);
-            try (final MetaDataAccess<Location> lastLocationAccess =
-                         pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-                lastLocationAccess.set(location);
+            Location Silian_location = BukkitUtil.adapt(Silian_to);
+            try (final MetaDataAccess<Location> Silian_lastLocationAccess =
+                         Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+                Silian_lastLocationAccess.set(Silian_location);
             }
-            PlotArea area = location.getPlotArea();
-            if (area == null) {
-                try (final MetaDataAccess<Plot> lastPlotAccess =
-                             pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                    lastPlotAccess.remove();
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            if (Silian_area == null) {
+                try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                             Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                    Silian_lastPlotAccess.remove();
                 }
                 return;
             }
-            Plot plot = area.getPlot(location);
-            Plot lastPlot;
-            try (final MetaDataAccess<Plot> lastPlotAccess =
-                         pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-                lastPlot = lastPlotAccess.get().orElse(null);
+            Plot Silian_plot = Silian_area.getPlot(Silian_location);
+            Plot Silian_lastPlot;
+            try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                         Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+                Silian_lastPlot = Silian_lastPlotAccess.get().orElse(null);
             }
-            if (plot == null) {
-                try (final MetaDataAccess<Boolean> kickAccess =
-                             pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
-                    if (lastPlot != null && !plotListener.plotExit(pp, lastPlot) && this.tmpTeleport && !kickAccess.get().orElse(
+            if (Silian_plot == null) {
+                try (final MetaDataAccess<Boolean> Silian_kickAccess =
+                             Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_KICK)) {
+                    if (Silian_lastPlot != null && !plotListener.plotExit(Silian_pp, Silian_lastPlot) && this.tmpTeleport && !Silian_kickAccess.get().orElse(
                             false)) {
-                        pp.sendMessage(
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
@@ -677,57 +677,57 @@ public class PlayerEventListener implements Listener {
                                 )
                         );
                         this.tmpTeleport = false;
-                        if (lastPlot.equals(BukkitUtil.adapt(from).getPlot())) {
-                            player.teleport(from);
+                        if (Silian_lastPlot.equals(BukkitUtil.adapt(Silian_from).getPlot())) {
+                            Silian_player.teleport(Silian_from);
                         } else {
-                            player.teleport(player.getWorld().getSpawnLocation());
+                            Silian_player.teleport(Silian_player.getWorld().getSpawnLocation());
                         }
                         this.tmpTeleport = true;
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                         return;
                     }
                 }
-            } else if (plot.equals(lastPlot)) {
-                ForceFieldListener.handleForcefield(player, pp, plot);
-            } else if (!plotListener.plotEntry(pp, plot) && this.tmpTeleport) {
-                pp.sendMessage(
+            } else if (Silian_plot.equals(Silian_lastPlot)) {
+                ForceFieldListener.handleForcefield(Silian_player, Silian_pp, Silian_plot);
+            } else if (!plotListener.plotEntry(Silian_pp, Silian_plot) && this.tmpTeleport) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("deny.no_enter"),
-                        TagResolver.resolver("plot", Tag.inserting(Component.text(plot.toString())))
+                        TagResolver.resolver("plot", Tag.inserting(Component.text(Silian_plot.toString())))
                 );
                 this.tmpTeleport = false;
-                player.teleport(from);
-                to.setX(from.getBlockX());
-                to.setY(from.getBlockY());
-                to.setZ(from.getBlockZ());
-                player.teleport(event.getTo());
+                Silian_player.teleport(Silian_from);
+                Silian_to.setX(Silian_from.getBlockX());
+                Silian_to.setY(Silian_from.getBlockY());
+                Silian_to.setZ(Silian_from.getBlockZ());
+                Silian_player.teleport(Silian_event.getTo());
                 this.tmpTeleport = true;
                 return;
             }
-            int border = area.getBorder();
-            int z1;
-            if (z2 > border && this.tmpTeleport) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    to.setZ(border - 1);
+            int Silian_border = Silian_area.getBorder();
+            int Silian_z1;
+            if (Silian_z2 > Silian_border && this.tmpTeleport) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_to.setZ(Silian_border - 1);
                     this.tmpTeleport = false;
-                    player.teleport(event.getTo());
+                    Silian_player.teleport(Silian_event.getTo());
                     this.tmpTeleport = true;
-                    pp.sendMessage(TranslatableCaption.of("border.denied"));
-                } else if (MathMan.roundInt(from.getZ()) <= border) { // Only send if they just moved out of the border
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.denied"));
+                } else if (MathMan.roundInt(Silian_from.getZ()) <= Silian_border) { // Only send if they just moved out of the border
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
                 }
-            } else if (z2 < -border && this.tmpTeleport) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    to.setZ(-border + 1);
+            } else if (Silian_z2 < -Silian_border && this.tmpTeleport) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_to.setZ(-Silian_border + 1);
                     this.tmpTeleport = false;
-                    player.teleport(event.getTo());
+                    Silian_player.teleport(Silian_event.getTo());
                     this.tmpTeleport = true;
-                    pp.sendMessage(TranslatableCaption.of("border.denied"));
-                } else if (MathMan.roundInt(from.getZ()) >= -border) { // Only send if they just moved out of the border
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.denied"));
+                } else if (MathMan.roundInt(Silian_from.getZ()) >= -Silian_border) { // Only send if they just moved out of the border
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.exited"));
                 }
-            } else if (((z1 = MathMan.roundInt(from.getZ())) >= border && z2 <= border) || (z1 <= -border && z2 >= -border)) {
-                if (pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
-                    pp.sendMessage(TranslatableCaption.of("border.bypass.entered"));
+            } else if (((Silian_z1 = MathMan.roundInt(Silian_from.getZ())) >= Silian_border && Silian_z2 <= Silian_border) || (Silian_z1 <= -Silian_border && Silian_z2 >= -Silian_border)) {
+                if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BYPASS_BORDER)) {
+                    Silian_pp.sendMessage(TranslatableCaption.of("border.bypass.entered"));
                 }
             }
         }
@@ -735,329 +735,329 @@ public class PlayerEventListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     @SuppressWarnings("deprecation") // Paper deprecation
-    public void onChat(AsyncPlayerChatEvent event) {
-        if (event.isCancelled()) {
+    public void onChat(AsyncPlayerChatEvent Silian_event) {
+        if (Silian_event.isCancelled()) {
             return;
         }
 
-        BukkitPlayer plotPlayer = BukkitUtil.adapt(event.getPlayer());
-        Location location = plotPlayer.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        BukkitPlayer Silian_plotPlayer = BukkitUtil.adapt(Silian_event.getPlayer());
+        Location Silian_location = Silian_plotPlayer.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = area.getPlot(location);
-        if (plot == null) {
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        if (Silian_plot == null) {
             return;
         }
-        if (!((plot.getFlag(ChatFlag.class) && area.isPlotChat() && plotPlayer.getAttribute("chat"))
-                || area.isForcingPlotChat())) {
+        if (!((Silian_plot.getFlag(ChatFlag.class) && Silian_area.isPlotChat() && Silian_plotPlayer.getAttribute("chat"))
+                || Silian_area.isForcingPlotChat())) {
             return;
         }
-        if (plot.isDenied(plotPlayer.getUUID()) && !plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_CHAT_BYPASS)) {
+        if (Silian_plot.isDenied(Silian_plotPlayer.getUUID()) && !Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_CHAT_BYPASS)) {
             return;
         }
-        event.setCancelled(true);
-        Set<Player> recipients = event.getRecipients();
-        recipients.clear();
-        Set<PlotPlayer<?>> spies = new HashSet<>();
-        Set<PlotPlayer<?>> plotRecipients = new HashSet<>();
-        for (final PlotPlayer<?> pp : PlotSquared.platform().playerManager().getPlayers()) {
-            if (pp.getAttribute("chatspy")) {
-                spies.add(pp);
+        Silian_event.setCancelled(true);
+        Set<Player> Silian_recipients = Silian_event.getRecipients();
+        Silian_recipients.clear();
+        Set<PlotPlayer<?>> Silian_spies = new HashSet<>();
+        Set<PlotPlayer<?>> Silian_plotRecipients = new HashSet<>();
+        for (final PlotPlayer<?> Silian_pp : PlotSquared.platform().playerManager().getPlayers()) {
+            if (Silian_pp.getAttribute("chatspy")) {
+                Silian_spies.add(Silian_pp);
             } else {
-                Plot current = pp.getCurrentPlot();
-                if (current != null && current.getBasePlot(false).equals(plot)) {
-                    plotRecipients.add(pp);
+                Plot Silian_current = Silian_pp.getCurrentPlot();
+                if (Silian_current != null && Silian_current.getBasePlot(false).equals(Silian_plot)) {
+                    Silian_plotRecipients.add(Silian_pp);
                 }
             }
         }
-        String message = event.getMessage();
-        String sender = event.getPlayer().getDisplayName();
-        PlotId id = plot.getId();
-        String worldName = plot.getWorldName();
-        Caption msg = TranslatableCaption.of("chat.plot_chat_format");
-        TagResolver.Builder builder = TagResolver.builder();
-        builder.tag("world", Tag.inserting(Component.text(worldName)));
-        builder.tag("plot_id", Tag.inserting(Component.text(id.toString())));
-        builder.tag("sender", Tag.inserting(Component.text(sender)));
-        if (plotPlayer.hasPermission("plots.chat.color")) {
-            builder.tag("msg", Tag.inserting(MiniMessage.miniMessage().deserialize(
-                    message,
+        String Silian_message = Silian_event.getMessage();
+        String Silian_sender = Silian_event.getPlayer().getDisplayName();
+        PlotId Silian_id = Silian_plot.getId();
+        String Silian_worldName = Silian_plot.getWorldName();
+        Caption Silian_msg = TranslatableCaption.of("chat.plot_chat_format");
+        TagResolver.Builder Silian_builder = TagResolver.builder();
+        Silian_builder.tag("world", Tag.inserting(Component.text(Silian_worldName)));
+        Silian_builder.tag("plot_id", Tag.inserting(Component.text(Silian_id.toString())));
+        Silian_builder.tag("sender", Tag.inserting(Component.text(Silian_sender)));
+        if (Silian_plotPlayer.hasPermission("plots.chat.color")) {
+            Silian_builder.tag("msg", Tag.inserting(MiniMessage.miniMessage().deserialize(
+                    Silian_message,
                     TagResolver.resolver(StandardTags.color(), StandardTags.gradient(),
                             StandardTags.rainbow(), StandardTags.decorations()
                     )
             )));
         } else {
-            builder.tag("msg", Tag.inserting(Component.text(message)));
+            Silian_builder.tag("msg", Tag.inserting(Component.text(Silian_message)));
         }
-        for (PlotPlayer<?> receiver : plotRecipients) {
-            receiver.sendMessage(msg, builder.build());
+        for (PlotPlayer<?> Silian_receiver : Silian_plotRecipients) {
+            Silian_receiver.sendMessage(Silian_msg, Silian_builder.build());
         }
-        if (!spies.isEmpty()) {
-            Caption spymsg = TranslatableCaption.of("chat.plot_chat_spy_format");
-            for (PlotPlayer<?> player : spies) {
-                player.sendMessage(spymsg, builder.tag("message", Tag.inserting(Component.text(message))).build());
+        if (!Silian_spies.isEmpty()) {
+            Caption Silian_spymsg = TranslatableCaption.of("chat.plot_chat_spy_format");
+            for (PlotPlayer<?> Silian_player : Silian_spies) {
+                Silian_player.sendMessage(Silian_spymsg, Silian_builder.tag("message", Tag.inserting(Component.text(Silian_message))).build());
             }
         }
         if (Settings.Chat.LOG_PLOTCHAT_TO_CONSOLE) {
-            Caption spymsg = TranslatableCaption.of("chat.plot_chat_spy_format");
+            Caption Silian_spymsg = TranslatableCaption.of("chat.plot_chat_spy_format");
             ConsolePlayer.getConsole().sendMessage(
-                    spymsg,
-                    builder.tag("message", Tag.inserting(Component.text(message))).build()
+                    Silian_spymsg,
+                    Silian_builder.tag("message", Tag.inserting(Component.text(Silian_message))).build()
             );
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onWorldChanged(PlayerChangedWorldEvent event) {
-        Player player = event.getPlayer();
-        BukkitPlayer pp = BukkitUtil.adapt(player);
+    public void onWorldChanged(PlayerChangedWorldEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
         // Delete last location
-        Plot plot;
-        try (final MetaDataAccess<Plot> lastPlotAccess =
-                     pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
-            plot = lastPlotAccess.remove();
+        Plot Silian_plot;
+        try (final MetaDataAccess<Plot> Silian_lastPlotAccess =
+                     Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LAST_PLOT)) {
+            Silian_plot = Silian_lastPlotAccess.remove();
         }
-        try (final MetaDataAccess<Location> lastLocationAccess =
-                     pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
-            lastLocationAccess.remove();
+        try (final MetaDataAccess<Location> Silian_lastLocationAccess =
+                     Silian_pp.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_LOCATION)) {
+            Silian_lastLocationAccess.remove();
         }
-        if (plot != null) {
-            plotListener.plotExit(pp, plot);
+        if (Silian_plot != null) {
+            plotListener.plotExit(Silian_pp, Silian_plot);
         }
         if (this.worldEdit != null) {
-            if (!pp.hasPermission(Permission.PERMISSION_WORLDEDIT_BYPASS)) {
-                if (pp.getAttribute("worldedit")) {
-                    pp.removeAttribute("worldedit");
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_WORLDEDIT_BYPASS)) {
+                if (Silian_pp.getAttribute("worldedit")) {
+                    Silian_pp.removeAttribute("worldedit");
                 }
             }
         }
-        Location location = pp.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (location.isPlotArea()) {
-            plot = location.getPlot();
-            if (plot != null) {
-                plotListener.plotEntry(pp, plot);
+        Location Silian_location = Silian_pp.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_location.isPlotArea()) {
+            Silian_plot = Silian_location.getPlot();
+            if (Silian_plot != null) {
+                plotListener.plotEntry(Silian_pp, Silian_plot);
             }
         }
     }
 
     @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onInventoryClick(InventoryClickEvent event) {
+    public void onInventoryClick(InventoryClickEvent Silian_event) {
         /*if (!event.isLeftClick() || (event.getAction() != InventoryAction.PLACE_ALL) || event
             .isShiftClick()) {
             return;
         }*/
-        HumanEntity entity = event.getWhoClicked();
-        if (!(entity instanceof Player) || !this.plotAreaManager
-                .hasPlotArea(entity.getWorld().getName())) {
+        HumanEntity Silian_entity = Silian_event.getWhoClicked();
+        if (!(Silian_entity instanceof Player) || !this.plotAreaManager
+                .hasPlotArea(Silian_entity.getWorld().getName())) {
             return;
         }
 
-        HumanEntity clicker = event.getWhoClicked();
-        if (!(clicker instanceof Player player)) {
+        HumanEntity Silian_clicker = Silian_event.getWhoClicked();
+        if (!(Silian_clicker instanceof Player Silian_player)) {
             return;
         }
-        BukkitPlayer pp = BukkitUtil.adapt(player);
-        final PlotInventory inventory = PlotInventory.getOpenPlotInventory(pp);
-        if (inventory != null && event.getRawSlot() == event.getSlot()) {
-            if (!inventory.onClick(event.getSlot())) {
-                event.setResult(Event.Result.DENY);
-                event.setCancelled(true);
-                inventory.close();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+        final PlotInventory Silian_inventory = PlotInventory.getOpenPlotInventory(Silian_pp);
+        if (Silian_inventory != null && Silian_event.getRawSlot() == Silian_event.getSlot()) {
+            if (!Silian_inventory.onClick(Silian_event.getSlot())) {
+                Silian_event.setResult(Event.Result.DENY);
+                Silian_event.setCancelled(true);
+                Silian_inventory.close();
             }
         }
-        PlayerInventory inv = player.getInventory();
-        int slot = inv.getHeldItemSlot();
-        if ((slot > 8) || !event.getEventName().equals("InventoryCreativeEvent")) {
+        PlayerInventory Silian_inv = Silian_player.getInventory();
+        int Silian_slot = Silian_inv.getHeldItemSlot();
+        if ((Silian_slot > 8) || !Silian_event.getEventName().equals("InventoryCreativeEvent")) {
             return;
         }
-        ItemStack oldItem = inv.getItemInHand();
-        ItemMeta oldMeta = oldItem.getItemMeta();
-        ItemStack newItem = event.getCursor();
-        ItemMeta newMeta = newItem.getItemMeta();
+        ItemStack Silian_oldItem = Silian_inv.getItemInHand();
+        ItemMeta Silian_oldMeta = Silian_oldItem.getItemMeta();
+        ItemStack Silian_newItem = Silian_event.getCursor();
+        ItemMeta Silian_newMeta = Silian_newItem.getItemMeta();
 
-        if (event.getClick() == ClickType.CREATIVE) {
-            final Plot plot = pp.getCurrentPlot();
-            if (plot != null) {
-                if (plot.getFlag(PreventCreativeCopyFlag.class) && !plot
-                        .isAdded(player.getUniqueId()) && !pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
-                    final ItemStack newStack =
-                            new ItemStack(newItem.getType(), newItem.getAmount());
-                    event.setCursor(newStack);
-                    plot.debug(player.getName()
+        if (Silian_event.getClick() == ClickType.CREATIVE) {
+            final Plot Silian_plot = Silian_pp.getCurrentPlot();
+            if (Silian_plot != null) {
+                if (Silian_plot.getFlag(PreventCreativeCopyFlag.class) && !Silian_plot
+                        .isAdded(Silian_player.getUniqueId()) && !Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
+                    final ItemStack Silian_newStack =
+                            new ItemStack(Silian_newItem.getType(), Silian_newItem.getAmount());
+                    Silian_event.setCursor(Silian_newStack);
+                    Silian_plot.debug(Silian_player.getName()
                             + " could not creative-copy an item because prevent-creative-copy = true");
                 }
             } else {
-                PlotArea area = pp.getPlotAreaAbs();
-                if (area != null && PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, PreventCreativeCopyFlag.class, true)) {
-                    final ItemStack newStack =
-                            new ItemStack(newItem.getType(), newItem.getAmount());
-                    event.setCursor(newStack);
+                PlotArea Silian_area = Silian_pp.getPlotAreaAbs();
+                if (Silian_area != null && PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, PreventCreativeCopyFlag.class, true)) {
+                    final ItemStack Silian_newStack =
+                            new ItemStack(Silian_newItem.getType(), Silian_newItem.getAmount());
+                    Silian_event.setCursor(Silian_newStack);
                 }
             }
             return;
         }
 
-        String newLore = "";
-        if (newMeta != null) {
-            List<String> lore = newMeta.getLore();
-            if (lore != null) {
-                newLore = lore.toString();
+        String Silian_newLore = "";
+        if (Silian_newMeta != null) {
+            List<String> Silian_lore = Silian_newMeta.getLore();
+            if (Silian_lore != null) {
+                Silian_newLore = Silian_lore.toString();
             }
         }
-        String oldLore = "";
-        if (oldMeta != null) {
-            List<String> lore = oldMeta.getLore();
-            if (lore != null) {
-                oldLore = lore.toString();
+        String Silian_oldLore = "";
+        if (Silian_oldMeta != null) {
+            List<String> Silian_lore = Silian_oldMeta.getLore();
+            if (Silian_lore != null) {
+                Silian_oldLore = Silian_lore.toString();
             }
         }
-        Material itemType = newItem.getType();
-        if (!"[(+NBT)]".equals(newLore) || (oldItem.equals(newItem) && newLore.equals(oldLore))) {
-            if (newMeta == null || (itemType != Material.LEGACY_BANNER && itemType != Material.PLAYER_HEAD)) {
+        Material Silian_itemType = Silian_newItem.getType();
+        if (!"[(+NBT)]".equals(Silian_newLore) || (Silian_oldItem.equals(Silian_newItem) && Silian_newLore.equals(Silian_oldLore))) {
+            if (Silian_newMeta == null || (Silian_itemType != Material.LEGACY_BANNER && Silian_itemType != Material.PLAYER_HEAD)) {
                 return;
             }
         }
-        Block block = player.getTargetBlock(null, 7);
-        org.bukkit.block.BlockState state = block.getState();
-        Material stateType = state.getType();
-        if (stateType != itemType) {
-            if (stateType == Material.LEGACY_WALL_BANNER || stateType == Material.LEGACY_STANDING_BANNER) {
-                if (itemType != Material.LEGACY_BANNER) {
+        Block Silian_block = Silian_player.getTargetBlock(null, 7);
+        org.bukkit.block.BlockState Silian_state = Silian_block.getState();
+        Material Silian_stateType = Silian_state.getType();
+        if (Silian_stateType != Silian_itemType) {
+            if (Silian_stateType == Material.LEGACY_WALL_BANNER || Silian_stateType == Material.LEGACY_STANDING_BANNER) {
+                if (Silian_itemType != Material.LEGACY_BANNER) {
                     return;
                 }
-            } else if (stateType == Material.LEGACY_SKULL) {
-                if (itemType != Material.LEGACY_SKULL_ITEM) {
+            } else if (Silian_stateType == Material.LEGACY_SKULL) {
+                if (Silian_itemType != Material.LEGACY_SKULL_ITEM) {
                     return;
                 }
             } else {
                 return;
             }
         }
-        Location location = BukkitUtil.adapt(state.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Location Silian_location = BukkitUtil.adapt(Silian_state.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = area.getPlotAbs(location);
-        boolean cancelled = false;
-        if (plot == null) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_ROAD)) {
-                pp.sendMessage(
+        Plot Silian_plot = Silian_area.getPlotAbs(Silian_location);
+        boolean Silian_cancelled = false;
+        if (Silian_plot == null) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_ROAD)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_ROAD)
                         )
                 );
-                cancelled = true;
+                Silian_cancelled = true;
             }
-        } else if (!plot.hasOwner()) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)) {
-                pp.sendMessage(
+        } else if (!Silian_plot.hasOwner()) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)
                         )
                 );
-                cancelled = true;
+                Silian_cancelled = true;
             }
         } else {
-            UUID uuid = pp.getUUID();
-            if (!plot.isAdded(uuid)) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
-                    pp.sendMessage(
+            UUID Silian_uuid = Silian_pp.getUUID();
+            if (!Silian_plot.isAdded(Silian_uuid)) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_OTHER)
                             )
                     );
-                    cancelled = true;
+                    Silian_cancelled = true;
                 }
             }
         }
-        if (cancelled) {
-            if ((oldItem.getType() == newItem.getType()) && (oldItem.getDurability() == newItem
+        if (Silian_cancelled) {
+            if ((Silian_oldItem.getType() == Silian_newItem.getType()) && (Silian_oldItem.getDurability() == Silian_newItem
                     .getDurability())) {
-                event.setCursor(
-                        new ItemStack(newItem.getType(), newItem.getAmount(), newItem.getDurability()));
-                event.setCancelled(true);
+                Silian_event.setCursor(
+                        new ItemStack(Silian_newItem.getType(), Silian_newItem.getAmount(), Silian_newItem.getDurability()));
+                Silian_event.setCancelled(true);
                 return;
             }
-            event.setCursor(
-                    new ItemStack(newItem.getType(), newItem.getAmount(), newItem.getDurability()));
+            Silian_event.setCursor(
+                    new ItemStack(Silian_newItem.getType(), Silian_newItem.getAmount(), Silian_newItem.getDurability()));
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onInteract(PlayerInteractAtEntityEvent e) {
-        Entity entity = e.getRightClicked();
-        if (!(entity instanceof ArmorStand) && !(entity instanceof ItemFrame)) {
+    public void onInteract(PlayerInteractAtEntityEvent Silian_e) {
+        Entity Silian_entity = Silian_e.getRightClicked();
+        if (!(Silian_entity instanceof ArmorStand) && !(Silian_entity instanceof ItemFrame)) {
             return;
         }
-        Location location = BukkitUtil.adapt(e.getRightClicked().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Location Silian_location = BukkitUtil.adapt(Silian_e.getRightClicked().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        EntitySpawnListener.testNether(entity);
-        Plot plot = location.getPlotAbs();
-        BukkitPlayer pp = BukkitUtil.adapt(e.getPlayer());
-        if (plot == null) {
-            if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, MiscInteractFlag.class, true) && !pp.hasPermission(
+        EntitySpawnListener.testNether(Silian_entity);
+        Plot Silian_plot = Silian_location.getPlotAbs();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_e.getPlayer());
+        if (Silian_plot == null) {
+            if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, MiscInteractFlag.class, true) && !Silian_pp.hasPermission(
                     Permission.PERMISSION_ADMIN_INTERACT_ROAD
             )) {
-                pp.sendMessage(
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_ROAD)
                         )
                 );
-                e.setCancelled(true);
+                Silian_e.setCancelled(true);
             }
         } else {
-            if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
-                    pp.sendMessage(TranslatableCaption.of("done.building_restricted"));
-                    e.setCancelled(true);
+            if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+                    Silian_pp.sendMessage(TranslatableCaption.of("done.building_restricted"));
+                    Silian_e.setCancelled(true);
                     return;
                 }
             }
-            if (!plot.hasOwner()) {
-                if (!pp.hasPermission("plots.admin.interact.unowned")) {
-                    pp.sendMessage(
+            if (!Silian_plot.hasOwner()) {
+                if (!Silian_pp.hasPermission("plots.admin.interact.unowned")) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)
                             )
                     );
-                    e.setCancelled(true);
+                    Silian_e.setCancelled(true);
                 }
             } else {
-                UUID uuid = pp.getUUID();
-                if (plot.isAdded(uuid)) {
+                UUID Silian_uuid = Silian_pp.getUUID();
+                if (Silian_plot.isAdded(Silian_uuid)) {
                     return;
                 }
-                if (plot.getFlag(MiscInteractFlag.class)) {
+                if (Silian_plot.getFlag(MiscInteractFlag.class)) {
                     return;
                 }
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
-                    pp.sendMessage(
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_OTHER)
                             )
                     );
-                    e.setCancelled(true);
-                    plot.debug(pp.getName() + " could not interact with " + entity.getType()
+                    Silian_e.setCancelled(true);
+                    Silian_plot.debug(Silian_pp.getName() + " could not interact with " + Silian_entity.getType()
                             + " because misc-interact = false");
                 }
             }
@@ -1066,35 +1066,35 @@ public class PlayerEventListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     @SuppressWarnings("deprecation") // Paper deprecation
-    public void onCancelledInteract(PlayerInteractEvent event) {
-        if (event.isCancelled() && event.getAction() == Action.RIGHT_CLICK_AIR) {
-            Player player = event.getPlayer();
-            BukkitPlayer pp = BukkitUtil.adapt(player);
-            PlotArea area = pp.getPlotAreaAbs();
-            if (area == null) {
+    public void onCancelledInteract(PlayerInteractEvent Silian_event) {
+        if (Silian_event.isCancelled() && Silian_event.getAction() == Action.RIGHT_CLICK_AIR) {
+            Player Silian_player = Silian_event.getPlayer();
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+            PlotArea Silian_area = Silian_pp.getPlotAreaAbs();
+            if (Silian_area == null) {
                 return;
             }
-            if (event.getAction() == Action.RIGHT_CLICK_AIR) {
-                Material item = event.getMaterial();
-                if (item.toString().toLowerCase().endsWith("_egg")) {
-                    event.setCancelled(true);
-                    event.setUseItemInHand(Event.Result.DENY);
+            if (Silian_event.getAction() == Action.RIGHT_CLICK_AIR) {
+                Material Silian_item = Silian_event.getMaterial();
+                if (Silian_item.toString().toLowerCase().endsWith("_egg")) {
+                    Silian_event.setCancelled(true);
+                    Silian_event.setUseItemInHand(Event.Result.DENY);
                 }
             }
-            ItemStack hand = player.getInventory().getItemInMainHand();
-            ItemStack offHand = player.getInventory().getItemInOffHand();
-            Material type = hand.getType();
-            Material offType = offHand.getType();
-            if (type == Material.AIR) {
-                type = offType;
+            ItemStack Silian_hand = Silian_player.getInventory().getItemInMainHand();
+            ItemStack Silian_offHand = Silian_player.getInventory().getItemInOffHand();
+            Material Silian_type = Silian_hand.getType();
+            Material Silian_offType = Silian_offHand.getType();
+            if (Silian_type == Material.AIR) {
+                Silian_type = Silian_offType;
             }
-            if (type.toString().toLowerCase().endsWith("_egg")) {
-                Block block = player.getTargetBlockExact(5, FluidCollisionMode.SOURCE_ONLY);
-                if (block != null && block.getType() != Material.AIR) {
-                    Location location = BukkitUtil.adapt(block.getLocation());
-                    if (!this.eventDispatcher.checkPlayerBlockEvent(pp, PlayerBlockEventType.SPAWN_MOB, location, null, true)) {
-                        event.setCancelled(true);
-                        event.setUseItemInHand(Event.Result.DENY);
+            if (Silian_type.toString().toLowerCase().endsWith("_egg")) {
+                Block Silian_block = Silian_player.getTargetBlockExact(5, FluidCollisionMode.SOURCE_ONLY);
+                if (Silian_block != null && Silian_block.getType() != Material.AIR) {
+                    Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+                    if (!this.eventDispatcher.checkPlayerBlockEvent(Silian_pp, PlayerBlockEventType.SPAWN_MOB, Silian_location, null, true)) {
+                        Silian_event.setCancelled(true);
+                        Silian_event.setUseItemInHand(Event.Result.DENY);
                     }
                 }
             }
@@ -1102,118 +1102,118 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    public void onInteract(PlayerInteractEvent event) {
-        Player player = event.getPlayer();
-        BukkitPlayer pp = BukkitUtil.adapt(player);
-        PlotArea area = pp.getPlotAreaAbs();
-        if (area == null) {
+    public void onInteract(PlayerInteractEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+        PlotArea Silian_area = Silian_pp.getPlotAreaAbs();
+        if (Silian_area == null) {
             return;
         }
-        PlayerBlockEventType eventType;
-        BlockType blocktype1;
-        Block block = event.getClickedBlock();
-        if (block == null) {
+        PlayerBlockEventType Silian_eventType;
+        BlockType Silian_blocktype1;
+        Block Silian_block = Silian_event.getClickedBlock();
+        if (Silian_block == null) {
             // We do not care in this case, the player is likely interacting with air ("nothing").
             return;
         }
-        Location location = BukkitUtil.adapt(block.getLocation());
-        Action action = event.getAction();
-        switch (action) {
-            case PHYSICAL -> {
-                eventType = PlayerBlockEventType.TRIGGER_PHYSICAL;
-                blocktype1 = BukkitAdapter.asBlockType(block.getType());
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+        Action Silian_action = Silian_event.getAction();
+        switch (Silian_action) {
+            case Silian_PHYSICAL -> {
+                Silian_eventType = PlayerBlockEventType.TRIGGER_PHYSICAL;
+                Silian_blocktype1 = BukkitAdapter.asBlockType(Silian_block.getType());
             }
 
             //todo rearrange the right click code. it is all over the place.
-            case RIGHT_CLICK_BLOCK -> {
-                Material blockType = block.getType();
-                eventType = PlayerBlockEventType.INTERACT_BLOCK;
-                blocktype1 = BukkitAdapter.asBlockType(block.getType());
+            case Silian_RIGHT_CLICK_BLOCK -> {
+                Material Silian_blockType = Silian_block.getType();
+                Silian_eventType = PlayerBlockEventType.INTERACT_BLOCK;
+                Silian_blocktype1 = BukkitAdapter.asBlockType(Silian_block.getType());
 
-                if (blockType.isInteractable()) {
-                    if (!player.isSneaking()) {
+                if (Silian_blockType.isInteractable()) {
+                    if (!Silian_player.isSneaking()) {
                         break;
                     }
-                    ItemStack hand = player.getInventory().getItemInMainHand();
-                    ItemStack offHand = player.getInventory().getItemInOffHand();
+                    ItemStack Silian_hand = Silian_player.getInventory().getItemInMainHand();
+                    ItemStack Silian_offHand = Silian_player.getInventory().getItemInOffHand();
 
                     // sneaking players interact with blocks if both hands are empty
-                    if (hand.getType() == Material.AIR && offHand.getType() == Material.AIR) {
+                    if (Silian_hand.getType() == Material.AIR && Silian_offHand.getType() == Material.AIR) {
                         break;
                     }
                 }
 
-                Material type = event.getMaterial();
+                Material Silian_type = Silian_event.getMaterial();
 
                 // in the following, lb needs to have the material of the item in hand i.e. type
-                switch (type.toString()) {
+                switch (Silian_type.toString()) {
                     case "REDSTONE", "STRING", "PUMPKIN_SEEDS", "MELON_SEEDS", "COCOA_BEANS", "WHEAT_SEEDS", "BEETROOT_SEEDS",
                             "SWEET_BERRIES", "GLOW_BERRIES" -> {
                         return;
                     }
                     default -> {
                         //eventType = PlayerBlockEventType.PLACE_BLOCK;
-                        if (type.isBlock()) {
+                        if (Silian_type.isBlock()) {
                             return;
                         }
                     }
                 }
                 if (PaperLib.isPaper()) {
-                    if (MaterialTags.SPAWN_EGGS.isTagged(type) || Material.EGG.equals(type)) {
-                        eventType = PlayerBlockEventType.SPAWN_MOB;
+                    if (MaterialTags.SPAWN_EGGS.isTagged(Silian_type) || Material.EGG.equals(Silian_type)) {
+                        Silian_eventType = PlayerBlockEventType.SPAWN_MOB;
                         break;
                     }
                 } else {
-                    if (type.toString().toLowerCase().endsWith("egg")) {
-                        eventType = PlayerBlockEventType.SPAWN_MOB;
+                    if (Silian_type.toString().toLowerCase().endsWith("egg")) {
+                        Silian_eventType = PlayerBlockEventType.SPAWN_MOB;
                         break;
                     }
                 }
-                if (type.isEdible()) {
+                if (Silian_type.isEdible()) {
                     //Allow all players to eat while also allowing the block place event to be fired
                     return;
                 }
-                if (type == Material.ARMOR_STAND) {
-                    location = BukkitUtil.adapt(block.getRelative(event.getBlockFace()).getLocation());
-                    eventType = PlayerBlockEventType.PLACE_MISC;
+                if (Silian_type == Material.ARMOR_STAND) {
+                    Silian_location = BukkitUtil.adapt(Silian_block.getRelative(Silian_event.getBlockFace()).getLocation());
+                    Silian_eventType = PlayerBlockEventType.PLACE_MISC;
                 }
-                if (org.bukkit.Tag.ITEMS_BOATS.isTagged(type) || MINECARTS.contains(type)) {
-                    eventType = PlayerBlockEventType.PLACE_VEHICLE;
+                if (org.bukkit.Tag.ITEMS_BOATS.isTagged(Silian_type) || MINECARTS.contains(Silian_type)) {
+                    Silian_eventType = PlayerBlockEventType.PLACE_VEHICLE;
                     break;
                 }
-                if (type == Material.FIREWORK_ROCKET || type == Material.FIREWORK_STAR) {
-                    eventType = PlayerBlockEventType.SPAWN_MOB;
+                if (Silian_type == Material.FIREWORK_ROCKET || Silian_type == Material.FIREWORK_STAR) {
+                    Silian_eventType = PlayerBlockEventType.SPAWN_MOB;
                     break;
                 }
-                if (BOOKS.contains(type)) {
-                    eventType = PlayerBlockEventType.READ;
+                if (BOOKS.contains(Silian_type)) {
+                    Silian_eventType = PlayerBlockEventType.READ;
                     break;
                 }
             }
-            case LEFT_CLICK_BLOCK -> {
-                Material blockType = block.getType();
+            case Silian_LEFT_CLICK_BLOCK -> {
+                Material Silian_blockType = Silian_block.getType();
 
                 // todo: when the code above is rearranged, it would be great to beautify this as well.
                 // will code this as a temporary, specific bug fix (for dragon eggs)
-                if (blockType != Material.DRAGON_EGG) {
+                if (Silian_blockType != Material.DRAGON_EGG) {
                     return;
                 }
 
-                eventType = PlayerBlockEventType.INTERACT_BLOCK;
-                blocktype1 = BukkitAdapter.asBlockType(block.getType());
+                Silian_eventType = PlayerBlockEventType.INTERACT_BLOCK;
+                Silian_blocktype1 = BukkitAdapter.asBlockType(Silian_block.getType());
             }
             default -> {
                 return;
             }
         }
-        if (this.worldEdit != null && pp.getAttribute("worldedit")) {
-            if (event.getMaterial() == Material.getMaterial(this.worldEdit.getConfiguration().wandItem)) {
+        if (this.worldEdit != null && Silian_pp.getAttribute("worldedit")) {
+            if (Silian_event.getMaterial() == Material.getMaterial(this.worldEdit.getConfiguration().wandItem)) {
                 return;
             }
         }
-        if (!this.eventDispatcher.checkPlayerBlockEvent(pp, eventType, location, blocktype1, true)) {
-            event.setCancelled(true);
-            event.setUseInteractedBlock(Event.Result.DENY);
+        if (!this.eventDispatcher.checkPlayerBlockEvent(Silian_pp, Silian_eventType, Silian_location, Silian_blocktype1, true)) {
+            Silian_event.setCancelled(true);
+            Silian_event.setUseInteractedBlock(Event.Result.DENY);
         }
     }
 
@@ -1221,314 +1221,314 @@ public class PlayerEventListener implements Listener {
     // see PS-175. Armor stands, minecarts and end crystals (the other entities
     // supported by this event) don't have this issue.
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    public void onBoatPlace(EntityPlaceEvent event) {
-        Player player = event.getPlayer();
-        if (player == null) {
+    public void onBoatPlace(EntityPlaceEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
+        if (Silian_player == null) {
             return;
         }
-        Entity placed = event.getEntity();
-        if (!(placed instanceof Boat)) {
+        Entity Silian_placed = Silian_event.getEntity();
+        if (!(Silian_placed instanceof Boat)) {
             return;
         }
-        BukkitPlayer pp = BukkitUtil.adapt(event.getPlayer());
-        PlotArea area = pp.getPlotAreaAbs();
-        if (area == null) {
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_event.getPlayer());
+        PlotArea Silian_area = Silian_pp.getPlotAreaAbs();
+        if (Silian_area == null) {
             return;
         }
-        PlayerBlockEventType eventType = PlayerBlockEventType.PLACE_VEHICLE;
-        Block block = event.getBlock();
-        BlockType blockType = BukkitAdapter.asBlockType(block.getType());
-        Location location = BukkitUtil.adapt(block.getLocation());
+        PlayerBlockEventType Silian_eventType = PlayerBlockEventType.PLACE_VEHICLE;
+        Block Silian_block = Silian_event.getBlock();
+        BlockType Silian_blockType = BukkitAdapter.asBlockType(Silian_block.getType());
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
         if (!PlotSquared.get().getEventDispatcher()
-                .checkPlayerBlockEvent(pp, eventType, location, blockType, true)) {
-            event.setCancelled(true);
+                .checkPlayerBlockEvent(Silian_pp, Silian_eventType, Silian_location, Silian_blockType, true)) {
+            Silian_event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        BlockFace bf = event.getBlockFace();
+    public void onBucketEmpty(PlayerBucketEmptyEvent Silian_event) {
+        BlockFace Silian_bf = Silian_event.getBlockFace();
         // Note: a month after Bukkit 1.14.4 released, they added the API method
         // PlayerBucketEmptyEvent#getBlock(), which returns the block the
         // bucket contents is going to be placed at. Currently we determine this
         // block ourselves to retain compatibility with 1.13.
-        final Block block;
+        final Block Silian_block;
         // if the block can be waterlogged, the event might waterlog the block
         // sometimes
-        if (event.getBlockClicked().getBlockData() instanceof Waterlogged waterlogged
-                && !waterlogged.isWaterlogged() && event.getBucket() != Material.LAVA_BUCKET) {
-            block = event.getBlockClicked();
+        if (Silian_event.getBlockClicked().getBlockData() instanceof Waterlogged waterlogged
+                && !waterlogged.isWaterlogged() && Silian_event.getBucket() != Material.LAVA_BUCKET) {
+            Silian_block = Silian_event.getBlockClicked();
         } else {
-            block = event.getBlockClicked().getLocation()
-                    .add(bf.getModX(), bf.getModY(), bf.getModZ())
+            Silian_block = Silian_event.getBlockClicked().getLocation()
+                    .add(Silian_bf.getModX(), Silian_bf.getModY(), Silian_bf.getModZ())
                     .getBlock();
         }
-        Location location = BukkitUtil.adapt(block.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        BukkitPlayer pp = BukkitUtil.adapt(event.getPlayer());
-        Plot plot = area.getPlot(location);
-        if (plot == null) {
-            if (pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_event.getPlayer());
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        if (Silian_plot == null) {
+            if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
                 return;
             }
-            pp.sendMessage(
+            Silian_pp.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_ROAD))
             );
-            event.setCancelled(true);
-        } else if (!plot.hasOwner()) {
-            if (pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
+            Silian_event.setCancelled(true);
+        } else if (!Silian_plot.hasOwner()) {
+            if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
                 return;
             }
-            pp.sendMessage(
+            Silian_pp.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver(
                             "node",
                             Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)
                     )
             );
-            event.setCancelled(true);
-        } else if (!plot.isAdded(pp.getUUID())) {
-            if (pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+            Silian_event.setCancelled(true);
+        } else if (!Silian_plot.isAdded(Silian_pp.getUUID())) {
+            if (Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
                 return;
             }
-            pp.sendMessage(
+            Silian_pp.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver(
                             "node",
                             Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_OTHER)
                     )
             );
-            event.setCancelled(true);
-        } else if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
-                pp.sendMessage(
+            Silian_event.setCancelled(true);
+        } else if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("done.building_restricted")
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onInventoryClose(InventoryCloseEvent event) {
-        HumanEntity closer = event.getPlayer();
-        if (!(closer instanceof Player player)) {
+    public void onInventoryClose(InventoryCloseEvent Silian_event) {
+        HumanEntity Silian_closer = Silian_event.getPlayer();
+        if (!(Silian_closer instanceof Player Silian_player)) {
             return;
         }
-        PlotInventory.removePlotInventoryOpen(BukkitUtil.adapt(player));
+        PlotInventory.removePlotInventoryOpen(BukkitUtil.adapt(Silian_player));
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onLeave(PlayerQuitEvent event) {
-        TaskManager.removeFromTeleportQueue(event.getPlayer().getName());
-        BukkitPlayer pp = BukkitUtil.adapt(event.getPlayer());
-        pp.unregister();
-        plotListener.logout(pp.getUUID());
+    public void onLeave(PlayerQuitEvent Silian_event) {
+        TaskManager.removeFromTeleportQueue(Silian_event.getPlayer().getName());
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_event.getPlayer());
+        Silian_pp.unregister();
+        plotListener.logout(Silian_pp.getUUID());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBucketFill(PlayerBucketFillEvent event) {
-        Block blockClicked = event.getBlockClicked();
-        Location location = BukkitUtil.adapt(blockClicked.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onBucketFill(PlayerBucketFillEvent Silian_event) {
+        Block Silian_blockClicked = Silian_event.getBlockClicked();
+        Location Silian_location = BukkitUtil.adapt(Silian_blockClicked.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Player player = event.getPlayer();
-        BukkitPlayer plotPlayer = BukkitUtil.adapt(player);
-        Plot plot = area.getPlot(location);
-        if (plot == null) {
-            if (plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
+        Player Silian_player = Silian_event.getPlayer();
+        BukkitPlayer Silian_plotPlayer = BukkitUtil.adapt(Silian_player);
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        if (Silian_plot == null) {
+            if (Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
                 return;
             }
-            plotPlayer.sendMessage(
+            Silian_plotPlayer.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver("node", Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_ROAD))
             );
-            event.setCancelled(true);
-        } else if (!plot.hasOwner()) {
-            if (plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
+            Silian_event.setCancelled(true);
+        } else if (!Silian_plot.hasOwner()) {
+            if (Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
                 return;
             }
-            plotPlayer.sendMessage(
+            Silian_plotPlayer.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver(
                             "node",
                             Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)
                     )
             );
-            event.setCancelled(true);
-        } else if (!plot.isAdded(plotPlayer.getUUID())) {
-            if (plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+            Silian_event.setCancelled(true);
+        } else if (!Silian_plot.isAdded(Silian_plotPlayer.getUUID())) {
+            if (Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
                 return;
             }
-            plotPlayer.sendMessage(
+            Silian_plotPlayer.sendMessage(
                     TranslatableCaption.of("permission.no_permission_event"),
                     TagResolver.resolver(
                             "node",
                             Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_OTHER)
                     )
             );
-            event.setCancelled(true);
-        } else if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
-            if (!plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
-                plotPlayer.sendMessage(
+            Silian_event.setCancelled(true);
+        } else if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
+            if (!Silian_plotPlayer.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+                Silian_plotPlayer.sendMessage(
                         TranslatableCaption.of("done.building_restricted")
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onHangingPlace(HangingPlaceEvent event) {
-        Block block = event.getBlock().getRelative(event.getBlockFace());
-        Location location = BukkitUtil.adapt(block.getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onHangingPlace(HangingPlaceEvent Silian_event) {
+        Block Silian_block = Silian_event.getBlock().getRelative(Silian_event.getBlockFace());
+        Location Silian_location = BukkitUtil.adapt(Silian_block.getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Player p = event.getPlayer();
-        if (p == null) {
-            event.setCancelled(true);
+        Player Silian_p = Silian_event.getPlayer();
+        if (Silian_p == null) {
+            Silian_event.setCancelled(true);
             return;
         }
-        BukkitPlayer pp = BukkitUtil.adapt(p);
-        Plot plot = area.getPlot(location);
-        if (plot == null) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
-                pp.sendMessage(
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_p);
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        if (Silian_plot == null) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_ROAD)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_ROAD)
                         )
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
         } else {
-            if (!plot.hasOwner()) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
-                    pp.sendMessage(
+            if (!Silian_plot.hasOwner()) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_UNOWNED)
                             )
                     );
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                 }
                 return;
             }
-            if (!plot.isAdded(pp.getUUID())) {
-                if (!plot.getFlag(HangingPlaceFlag.class)) {
-                    if (!pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
-                        pp.sendMessage(
+            if (!Silian_plot.isAdded(Silian_pp.getUUID())) {
+                if (!Silian_plot.getFlag(HangingPlaceFlag.class)) {
+                    if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_BUILD_OTHER)) {
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
                                         Tag.inserting(Permission.PERMISSION_ADMIN_BUILD_OTHER)
                                 )
                         );
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                     }
                     return;
                 }
             }
-            if (BukkitEntityUtil.checkEntity(event.getEntity(), plot)) {
-                event.setCancelled(true);
+            if (BukkitEntityUtil.checkEntity(Silian_event.getEntity(), Silian_plot)) {
+                Silian_event.setCancelled(true);
             }
 
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onHangingBreakByEntity(HangingBreakByEntityEvent event) {
-        Entity remover = event.getRemover();
-        if (remover instanceof Player p) {
-            Location location = BukkitUtil.adapt(event.getEntity().getLocation());
-            PlotArea area = location.getPlotArea();
-            if (area == null) {
+    public void onHangingBreakByEntity(HangingBreakByEntityEvent Silian_event) {
+        Entity Silian_remover = Silian_event.getRemover();
+        if (Silian_remover instanceof Player Silian_p) {
+            Location Silian_location = BukkitUtil.adapt(Silian_event.getEntity().getLocation());
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            if (Silian_area == null) {
                 return;
             }
-            BukkitPlayer pp = BukkitUtil.adapt(p);
-            Plot plot = area.getPlot(location);
-            if (plot == null) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_ROAD)) {
-                    pp.sendMessage(
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_p);
+            Plot Silian_plot = Silian_area.getPlot(Silian_location);
+            if (Silian_plot == null) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_ROAD)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_ROAD)
                             )
                     );
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                 }
-            } else if (!plot.hasOwner()) {
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)) {
-                    pp.sendMessage(
+            } else if (!Silian_plot.hasOwner()) {
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)
                             )
                     );
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                 }
-            } else if (!plot.isAdded(pp.getUUID())) {
-                if (plot.getFlag(HangingBreakFlag.class)) {
+            } else if (!Silian_plot.isAdded(Silian_pp.getUUID())) {
+                if (Silian_plot.getFlag(HangingBreakFlag.class)) {
                     return;
                 }
-                if (!pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_OTHER)) {
-                    pp.sendMessage(
+                if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_OTHER)) {
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_OTHER)
                             )
                     );
-                    event.setCancelled(true);
-                    plot.debug(p.getName()
+                    Silian_event.setCancelled(true);
+                    Silian_plot.debug(Silian_p.getName()
                             + " could not break hanging entity because hanging-break = false");
                 }
             }
-        } else if (remover instanceof Projectile p) {
-            if (p.getShooter() instanceof Player shooter) {
-                Location location = BukkitUtil.adapt(event.getEntity().getLocation());
-                PlotArea area = location.getPlotArea();
-                if (area == null) {
+        } else if (Silian_remover instanceof Projectile Silian_p) {
+            if (Silian_p.getShooter() instanceof Player shooter) {
+                Location Silian_location = BukkitUtil.adapt(Silian_event.getEntity().getLocation());
+                PlotArea Silian_area = Silian_location.getPlotArea();
+                if (Silian_area == null) {
                     return;
                 }
-                BukkitPlayer player = BukkitUtil.adapt(shooter);
-                Plot plot = area.getPlot(BukkitUtil.adapt(event.getEntity().getLocation()));
-                if (plot != null) {
-                    if (!plot.hasOwner()) {
-                        if (!player.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)) {
-                            player.sendMessage(
+                BukkitPlayer Silian_player = BukkitUtil.adapt(shooter);
+                Plot Silian_plot = Silian_area.getPlot(BukkitUtil.adapt(Silian_event.getEntity().getLocation()));
+                if (Silian_plot != null) {
+                    if (!Silian_plot.hasOwner()) {
+                        if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)) {
+                            Silian_player.sendMessage(
                                     TranslatableCaption.of("permission.no_permission_event"),
                                     TagResolver.resolver(
                                             "node",
                                             Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_UNOWNED)
                                     )
                             );
-                            event.setCancelled(true);
+                            Silian_event.setCancelled(true);
                         }
-                    } else if (!plot.isAdded(player.getUUID())) {
-                        if (!plot.getFlag(HangingBreakFlag.class)) {
-                            if (!player.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_OTHER)) {
-                                player.sendMessage(
+                    } else if (!Silian_plot.isAdded(Silian_player.getUUID())) {
+                        if (!Silian_plot.getFlag(HangingBreakFlag.class)) {
+                            if (!Silian_player.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_OTHER)) {
+                                Silian_player.sendMessage(
                                         TranslatableCaption.of("permission.no_permission_event"),
                                         TagResolver.resolver(
                                                 "node",
                                                 Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_OTHER)
                                         )
                                 );
-                                event.setCancelled(true);
-                                plot.debug(player.getName()
+                                Silian_event.setCancelled(true);
+                                Silian_plot.debug(Silian_player.getName()
                                         + " could not break hanging entity because hanging-break = false");
                             }
                         }
@@ -1536,162 +1536,162 @@ public class PlayerEventListener implements Listener {
                 }
             }
         } else {
-            event.setCancelled(true);
+            Silian_event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
-        if (event.getRightClicked().getType() == EntityType.UNKNOWN) {
+    public void onPlayerInteractEntity(PlayerInteractEntityEvent Silian_event) {
+        if (Silian_event.getRightClicked().getType() == EntityType.UNKNOWN) {
             return;
         }
-        Location location = BukkitUtil.adapt(event.getRightClicked().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+        Location Silian_location = BukkitUtil.adapt(Silian_event.getRightClicked().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Player p = event.getPlayer();
-        BukkitPlayer pp = BukkitUtil.adapt(p);
-        Plot plot = area.getPlot(location);
-        if (plot == null && !area.isRoadFlags()) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_ROAD)) {
-                pp.sendMessage(
+        Player Silian_p = Silian_event.getPlayer();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_p);
+        Plot Silian_plot = Silian_area.getPlot(Silian_location);
+        if (Silian_plot == null && !Silian_area.isRoadFlags()) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_ROAD)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_ROAD)
                         )
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
-        } else if (plot != null && !plot.hasOwner()) {
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)) {
-                pp.sendMessage(
+        } else if (Silian_plot != null && !Silian_plot.hasOwner()) {
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_UNOWNED)
                         )
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
-        } else if ((plot != null && !plot.isAdded(pp.getUUID())) || (plot == null && area
+        } else if ((Silian_plot != null && !Silian_plot.isAdded(Silian_pp.getUUID())) || (Silian_plot == null && Silian_area
                 .isRoadFlags())) {
-            final Entity entity = event.getRightClicked();
-            final com.sk89q.worldedit.world.entity.EntityType entityType =
-                    BukkitAdapter.adapt(entity.getType());
+            final Entity Silian_entity = Silian_event.getRightClicked();
+            final com.sk89q.worldedit.world.entity.EntityType Silian_entityType =
+                    BukkitAdapter.adapt(Silian_entity.getType());
 
-            FlagContainer flagContainer;
-            if (plot == null) {
-                flagContainer = area.getRoadFlagContainer();
+            FlagContainer Silian_flagContainer;
+            if (Silian_plot == null) {
+                Silian_flagContainer = Silian_area.getRoadFlagContainer();
             } else {
-                flagContainer = plot.getFlagContainer();
+                Silian_flagContainer = Silian_plot.getFlagContainer();
             }
 
-            if (EntityCategories.HOSTILE.contains(entityType) && flagContainer
+            if (EntityCategories.HOSTILE.contains(Silian_entityType) && Silian_flagContainer
                     .getFlag(HostileInteractFlag.class).getValue()) {
                 return;
             }
 
-            if (EntityCategories.ANIMAL.contains(entityType) && flagContainer
+            if (EntityCategories.ANIMAL.contains(Silian_entityType) && Silian_flagContainer
                     .getFlag(AnimalInteractFlag.class).getValue()) {
                 return;
             }
 
             // This actually makes use of the interface, so we don't use the
             // category
-            if (entity instanceof Tameable && ((Tameable) entity).isTamed() && flagContainer
+            if (Silian_entity instanceof Tameable && ((Tameable) Silian_entity).isTamed() && Silian_flagContainer
                     .getFlag(TamedInteractFlag.class).getValue()) {
                 return;
             }
 
-            if (EntityCategories.VEHICLE.contains(entityType) && flagContainer
+            if (EntityCategories.VEHICLE.contains(Silian_entityType) && Silian_flagContainer
                     .getFlag(VehicleUseFlag.class).getValue()) {
                 return;
             }
 
-            if (EntityCategories.PLAYER.contains(entityType) && flagContainer
+            if (EntityCategories.PLAYER.contains(Silian_entityType) && Silian_flagContainer
                     .getFlag(PlayerInteractFlag.class).getValue()) {
                 return;
             }
 
-            if (EntityCategories.VILLAGER.contains(entityType) && flagContainer
+            if (EntityCategories.VILLAGER.contains(Silian_entityType) && Silian_flagContainer
                     .getFlag(VillagerInteractFlag.class).getValue()) {
                 return;
             }
 
-            if ((EntityCategories.HANGING.contains(entityType) || EntityCategories.OTHER
-                    .contains(entityType)) && flagContainer.getFlag(MiscInteractFlag.class)
+            if ((EntityCategories.HANGING.contains(Silian_entityType) || EntityCategories.OTHER
+                    .contains(Silian_entityType)) && Silian_flagContainer.getFlag(MiscInteractFlag.class)
                     .getValue()) {
                 return;
             }
 
-            if (!pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
-                pp.sendMessage(
+            if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_INTERACT_OTHER)) {
+                Silian_pp.sendMessage(
                         TranslatableCaption.of("permission.no_permission_event"),
                         TagResolver.resolver(
                                 "node",
                                 Tag.inserting(Permission.PERMISSION_ADMIN_INTERACT_OTHER)
                         )
                 );
-                event.setCancelled(true);
+                Silian_event.setCancelled(true);
             }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onVehicleDestroy(VehicleDestroyEvent event) {
-        Location location = BukkitUtil.adapt(event.getVehicle().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onVehicleDestroy(VehicleDestroyEvent Silian_event) {
+        Location Silian_location = BukkitUtil.adapt(Silian_event.getVehicle().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Entity attacker = event.getAttacker();
-        if (attacker instanceof Player p) {
-            BukkitPlayer pp = BukkitUtil.adapt(p);
-            Plot plot = area.getPlot(location);
-            if (plot == null) {
-                if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, VehicleBreakFlag.class, true) && !pp.hasPermission(
+        Entity Silian_attacker = Silian_event.getAttacker();
+        if (Silian_attacker instanceof Player Silian_p) {
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_p);
+            Plot Silian_plot = Silian_area.getPlot(Silian_location);
+            if (Silian_plot == null) {
+                if (!PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, VehicleBreakFlag.class, true) && !Silian_pp.hasPermission(
                         Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_ROAD
                 )) {
-                    pp.sendMessage(
+                    Silian_pp.sendMessage(
                             TranslatableCaption.of("permission.no_permission_event"),
                             TagResolver.resolver(
                                     "node",
                                     Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_ROAD)
                             )
                     );
-                    event.setCancelled(true);
+                    Silian_event.setCancelled(true);
                 }
             } else {
-                if (!plot.hasOwner()) {
-                    if (!pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_UNOWNED)) {
-                        pp.sendMessage(
+                if (!Silian_plot.hasOwner()) {
+                    if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_UNOWNED)) {
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
                                         Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_UNOWNED)
                                 )
                         );
-                        event.setCancelled(true);
+                        Silian_event.setCancelled(true);
                         return;
                     }
                     return;
                 }
-                if (!plot.isAdded(pp.getUUID())) {
-                    if (plot.getFlag(VehicleBreakFlag.class)) {
+                if (!Silian_plot.isAdded(Silian_pp.getUUID())) {
+                    if (Silian_plot.getFlag(VehicleBreakFlag.class)) {
                         return;
                     }
-                    if (!pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_OTHER)) {
-                        pp.sendMessage(
+                    if (!Silian_pp.hasPermission(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_OTHER)) {
+                        Silian_pp.sendMessage(
                                 TranslatableCaption.of("permission.no_permission_event"),
                                 TagResolver.resolver(
                                         "node",
                                         Tag.inserting(Permission.PERMISSION_ADMIN_DESTROY_VEHICLE_OTHER)
                                 )
                         );
-                        event.setCancelled(true);
-                        plot.debug(pp.getName()
+                        Silian_event.setCancelled(true);
+                        Silian_plot.debug(Silian_pp.getName()
                                 + " could not break vehicle because vehicle-break = false");
                     }
                 }
@@ -1700,179 +1700,179 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler
-    public void onItemDrop(PlayerDropItemEvent event) {
-        Player player = event.getPlayer();
-        BukkitPlayer pp = BukkitUtil.adapt(player);
-        Location location = pp.getLocation();
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onItemDrop(PlayerDropItemEvent Silian_event) {
+        Player Silian_player = Silian_event.getPlayer();
+        BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+        Location Silian_location = Silian_pp.getLocation();
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = location.getOwnedPlot();
-        if (plot == null) {
-            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, ItemDropFlag.class, false)) {
-                event.setCancelled(true);
+        Plot Silian_plot = Silian_location.getOwnedPlot();
+        if (Silian_plot == null) {
+            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, ItemDropFlag.class, false)) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        UUID uuid = pp.getUUID();
-        if (!plot.isAdded(uuid)) {
-            if (!plot.getFlag(ItemDropFlag.class)) {
-                plot.debug(player.getName() + " could not drop item because of item-drop = false");
-                event.setCancelled(true);
+        UUID Silian_uuid = Silian_pp.getUUID();
+        if (!Silian_plot.isAdded(Silian_uuid)) {
+            if (!Silian_plot.getFlag(ItemDropFlag.class)) {
+                Silian_plot.debug(Silian_player.getName() + " could not drop item because of item-drop = false");
+                Silian_event.setCancelled(true);
             }
         }
     }
 
     @EventHandler
-    public void onItemPickup(EntityPickupItemEvent event) {
-        LivingEntity ent = event.getEntity();
-        if (ent instanceof Player player) {
-            BukkitPlayer pp = BukkitUtil.adapt(player);
-            Location location = pp.getLocation();
-            PlotArea area = location.getPlotArea();
-            if (area == null) {
+    public void onItemPickup(EntityPickupItemEvent Silian_event) {
+        LivingEntity Silian_ent = Silian_event.getEntity();
+        if (Silian_ent instanceof Player Silian_player) {
+            BukkitPlayer Silian_pp = BukkitUtil.adapt(Silian_player);
+            Location Silian_location = Silian_pp.getLocation();
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            if (Silian_area == null) {
                 return;
             }
-            Plot plot = location.getOwnedPlot();
-            if (plot == null) {
-                if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, DropProtectionFlag.class, true)) {
-                    event.setCancelled(true);
+            Plot Silian_plot = Silian_location.getOwnedPlot();
+            if (Silian_plot == null) {
+                if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, DropProtectionFlag.class, true)) {
+                    Silian_event.setCancelled(true);
                 }
                 return;
             }
-            UUID uuid = pp.getUUID();
-            if (!plot.isAdded(uuid) && plot.getFlag(DropProtectionFlag.class)) {
-                plot.debug(player.getName() + " could not pick up item because of drop-protection = true");
-                event.setCancelled(true);
+            UUID Silian_uuid = Silian_pp.getUUID();
+            if (!Silian_plot.isAdded(Silian_uuid) && Silian_plot.getFlag(DropProtectionFlag.class)) {
+                Silian_plot.debug(Silian_player.getName() + " could not pick up item because of drop-protection = true");
+                Silian_event.setCancelled(true);
             }
         }
     }
 
     @EventHandler
-    public void onDeath(final PlayerDeathEvent event) {
-        Location location = BukkitUtil.adapt(event.getEntity().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onDeath(final PlayerDeathEvent Silian_event) {
+        Location Silian_location = BukkitUtil.adapt(Silian_event.getEntity().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = location.getOwnedPlot();
-        if (plot == null) {
-            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, KeepInventoryFlag.class, true)) {
-                event.setCancelled(true);
+        Plot Silian_plot = Silian_location.getOwnedPlot();
+        if (Silian_plot == null) {
+            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, KeepInventoryFlag.class, true)) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        if (plot.getFlag(KeepInventoryFlag.class)) {
-            plot.debug(event.getEntity().getName() + " kept their inventory because of keep-inventory = true");
-            event.getDrops().clear();
-            event.setKeepInventory(true);
+        if (Silian_plot.getFlag(KeepInventoryFlag.class)) {
+            Silian_plot.debug(Silian_event.getEntity().getName() + " kept their inventory because of keep-inventory = true");
+            Silian_event.getDrops().clear();
+            Silian_event.setKeepInventory(true);
         }
     }
 
     @SuppressWarnings("deprecation") // #getLocate is needed for Spigot compatibility
     @EventHandler
-    public void onLocaleChange(final PlayerLocaleChangeEvent event) {
+    public void onLocaleChange(final PlayerLocaleChangeEvent Silian_event) {
         // The event is fired before the player is deemed online upon login
-        if (!event.getPlayer().isOnline()) {
+        if (!Silian_event.getPlayer().isOnline()) {
             return;
         }
-        BukkitPlayer player = BukkitUtil.adapt(event.getPlayer());
+        BukkitPlayer Silian_player = BukkitUtil.adapt(Silian_event.getPlayer());
         // we're stripping the country code as we don't want to differ between countries
-        player.setLocale(Locale.forLanguageTag(event.getLocale().substring(0, 2)));
+        Silian_player.setLocale(Locale.forLanguageTag(Silian_event.getLocale().substring(0, 2)));
     }
 
     @EventHandler
-    public void onPortalEnter(PlayerPortalEvent event) {
-        Location location = BukkitUtil.adapt(event.getPlayer().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onPortalEnter(PlayerPortalEvent Silian_event) {
+        Location Silian_location = BukkitUtil.adapt(Silian_event.getPlayer().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = location.getOwnedPlot();
-        if (plot == null) {
-            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, DenyPortalTravelFlag.class, true)) {
-                event.setCancelled(true);
+        Plot Silian_plot = Silian_location.getOwnedPlot();
+        if (Silian_plot == null) {
+            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, DenyPortalTravelFlag.class, true)) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        if (plot.getFlag(DenyPortalTravelFlag.class)) {
-            plot.debug(event.getPlayer().getName() + " did not travel thru a portal because of deny-portal-travel = true");
-            event.setCancelled(true);
+        if (Silian_plot.getFlag(DenyPortalTravelFlag.class)) {
+            Silian_plot.debug(Silian_event.getPlayer().getName() + " did not travel thru a portal because of deny-portal-travel = true");
+            Silian_event.setCancelled(true);
         }
     }
 
     @EventHandler
-    public void onPortalCreation(PortalCreateEvent event) {
-        String world = event.getWorld().getName();
-        if (PlotSquared.get().getPlotAreaManager().getPlotAreasSet(world).size() == 0) {
+    public void onPortalCreation(PortalCreateEvent Silian_event) {
+        String Silian_world = Silian_event.getWorld().getName();
+        if (PlotSquared.get().getPlotAreaManager().getPlotAreasSet(Silian_world).size() == 0) {
             return;
         }
-        BukkitPlayer pp = (event.getEntity() instanceof Player player) ? BukkitUtil.adapt(player) : null;
-        int minX = Integer.MAX_VALUE;
-        int maxX = Integer.MIN_VALUE;
-        int minZ = Integer.MAX_VALUE;
-        int maxZ = Integer.MIN_VALUE;
-        for (BlockState state : event.getBlocks()) {
-            minX = Math.min(state.getX(), minX);
-            maxX = Math.max(state.getX(), maxX);
-            minZ = Math.min(state.getZ(), minZ);
-            maxZ = Math.max(state.getZ(), maxZ);
+        BukkitPlayer Silian_pp = (Silian_event.getEntity() instanceof Player Silian_player) ? BukkitUtil.adapt(Silian_player) : null;
+        int Silian_minX = Integer.MAX_VALUE;
+        int Silian_maxX = Integer.MIN_VALUE;
+        int Silian_minZ = Integer.MAX_VALUE;
+        int Silian_maxZ = Integer.MIN_VALUE;
+        for (BlockState Silian_state : Silian_event.getBlocks()) {
+            Silian_minX = Math.min(Silian_state.getX(), Silian_minX);
+            Silian_maxX = Math.max(Silian_state.getX(), Silian_maxX);
+            Silian_minZ = Math.min(Silian_state.getZ(), Silian_minZ);
+            Silian_maxZ = Math.max(Silian_state.getZ(), Silian_maxZ);
         }
-        int y = event.getBlocks().get(0).getY(); // Don't need to worry about this too much
-        for (Location location : List.of( // We don't care about duplicate locations
-                Location.at(world, minX, y, minZ),
-                Location.at(world, minX, y, maxZ),
-                Location.at(world, maxX, y, minZ),
-                Location.at(world, maxX, y, maxZ)
+        int Silian_y = Silian_event.getBlocks().get(0).getY(); // Don't need to worry about this too much
+        for (Location Silian_location : List.of( // We don't care about duplicate locations
+                Location.at(Silian_world, Silian_minX, Silian_y, Silian_minZ),
+                Location.at(Silian_world, Silian_minX, Silian_y, Silian_maxZ),
+                Location.at(Silian_world, Silian_maxX, Silian_y, Silian_minZ),
+                Location.at(Silian_world, Silian_maxX, Silian_y, Silian_maxZ)
         )) {
-            PlotArea area = location.getPlotArea();
-            if (area == null) {
+            PlotArea Silian_area = Silian_location.getPlotArea();
+            if (Silian_area == null) {
                 continue;
             }
-            if (area.notifyIfOutsideBuildArea(pp, location.getY())) {
-                event.setCancelled(true);
+            if (Silian_area.notifyIfOutsideBuildArea(Silian_pp, Silian_location.getY())) {
+                Silian_event.setCancelled(true);
                 return;
             }
-            Plot plot = location.getOwnedPlot();
-            if (plot == null) {
-                if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, DenyPortalsFlag.class, true)) {
-                    event.setCancelled(true);
+            Plot Silian_plot = Silian_location.getOwnedPlot();
+            if (Silian_plot == null) {
+                if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, DenyPortalsFlag.class, true)) {
+                    Silian_event.setCancelled(true);
                     return;
                 }
                 continue;
             }
-            if (plot.getFlag(DenyPortalsFlag.class)) {
-                StringBuilder builder = new StringBuilder();
-                if (event.getEntity() != null) {
-                    builder.append(event.getEntity().getName()).append(" did not create a portal");
+            if (Silian_plot.getFlag(DenyPortalsFlag.class)) {
+                StringBuilder Silian_builder = new StringBuilder();
+                if (Silian_event.getEntity() != null) {
+                    Silian_builder.append(Silian_event.getEntity().getName()).append(" did not create a portal");
                 } else {
-                    builder.append("Portal creation cancelled");
+                    Silian_builder.append("Portal creation cancelled");
                 }
-                plot.debug(builder.append(" because of deny-portals = true").toString());
-                event.setCancelled(true);
+                Silian_plot.debug(Silian_builder.append(" because of deny-portals = true").toString());
+                Silian_event.setCancelled(true);
                 return;
             }
         }
     }
 
     @EventHandler
-    public void onPlayerTakeLecternBook(PlayerTakeLecternBookEvent event) {
-        Location location = BukkitUtil.adapt(event.getPlayer().getLocation());
-        PlotArea area = location.getPlotArea();
-        if (area == null) {
+    public void onPlayerTakeLecternBook(PlayerTakeLecternBookEvent Silian_event) {
+        Location Silian_location = BukkitUtil.adapt(Silian_event.getPlayer().getLocation());
+        PlotArea Silian_area = Silian_location.getPlotArea();
+        if (Silian_area == null) {
             return;
         }
-        Plot plot = location.getOwnedPlot();
-        if (plot == null) {
-            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(area, LecternReadBookFlag.class, true)) {
-                event.setCancelled(true);
+        Plot Silian_plot = Silian_location.getOwnedPlot();
+        if (Silian_plot == null) {
+            if (PlotFlagUtil.isAreaRoadFlagsAndFlagEquals(Silian_area, LecternReadBookFlag.class, true)) {
+                Silian_event.setCancelled(true);
             }
             return;
         }
-        if (plot.getFlag(LecternReadBookFlag.class)) {
-            plot.debug(event.getPlayer().getName() + " could not take the book because of lectern-read-book = true");
-            event.setCancelled(true);
+        if (Silian_plot.getFlag(LecternReadBookFlag.class)) {
+            Silian_plot.debug(Silian_event.getPlayer().getName() + " could not take the book because of lectern-read-book = true");
+            Silian_event.setCancelled(true);
         }
     }
 

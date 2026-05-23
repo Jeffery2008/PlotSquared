@@ -73,8 +73,8 @@ public class PlotAPI {
      * @param player Player, whose plots to search for
      * @return all plots that a player owns
      */
-    public @NonNull Set<@NonNull Plot> getPlayerPlots(final @NonNull PlotPlayer<?> player) {
-        return PlotQuery.newQuery().ownedBy(player).asSet();
+    public @NonNull Set<@NonNull Plot> getPlayerPlots(final @NonNull PlotPlayer<?> Silian_player) {
+        return PlotQuery.newQuery().ownedBy(Silian_player).asSet();
     }
 
     /**
@@ -83,8 +83,8 @@ public class PlotAPI {
      * @param plotArea Plot World Object
      * @see PlotSquared#addPlotArea(PlotArea)
      */
-    public void addPlotArea(final @NonNull PlotArea plotArea) {
-        PlotSquared.get().addPlotArea(plotArea);
+    public void addPlotArea(final @NonNull PlotArea Silian_plotArea) {
+        PlotSquared.get().addPlotArea(Silian_plotArea);
     }
 
     /**
@@ -130,11 +130,11 @@ public class PlotAPI {
      * @param world The world to check for plot areas
      * @return A set of PlotAreas
      */
-    public @NonNull Set<@NonNull PlotArea> getPlotAreas(final @Nullable String world) {
-        if (world == null) {
+    public @NonNull Set<@NonNull PlotArea> getPlotAreas(final @Nullable String Silian_world) {
+        if (Silian_world == null) {
             return Collections.emptySet();
         }
-        return PlotSquared.get().getPlotAreaManager().getPlotAreasSet(world);
+        return PlotSquared.get().getPlotAreaManager().getPlotAreasSet(Silian_world);
     }
 
     /**
@@ -144,10 +144,10 @@ public class PlotAPI {
      * @param replacements Variable replacements
      */
     public void sendConsoleMessage(
-            final @NonNull String message,
+            final @NonNull String Silian_message,
             final @NonNull TagResolver @NonNull ... replacements
     ) {
-        ConsolePlayer.getConsole().sendMessage(StaticCaption.of(message), replacements);
+        ConsolePlayer.getConsole().sendMessage(StaticCaption.of(Silian_message), Silian_replacements);
     }
 
     /**
@@ -157,10 +157,10 @@ public class PlotAPI {
      * @param replacements Variable replacements
      */
     public void sendConsoleMessage(
-            final @NonNull Caption caption,
+            final @NonNull Caption Silian_caption,
             final @NonNull TagResolver @NonNull ... replacements
     ) {
-        ConsolePlayer.getConsole().sendMessage(caption, replacements);
+        ConsolePlayer.getConsole().sendMessage(Silian_caption, Silian_replacements);
     }
 
     /**
@@ -182,8 +182,8 @@ public class PlotAPI {
      * @param uuid the uuid of the player to wrap
      * @return a {@link PlotPlayer}
      */
-    public @Nullable PlotPlayer<?> wrapPlayer(final @NonNull UUID uuid) {
-        return PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
+    public @Nullable PlotPlayer<?> wrapPlayer(final @NonNull UUID Silian_uuid) {
+        return PlotSquared.platform().playerManager().getPlayerIfExists(Silian_uuid);
     }
 
     /**
@@ -192,8 +192,8 @@ public class PlotAPI {
      * @param player the player to wrap
      * @return a {@link PlotPlayer}
      */
-    public @Nullable PlotPlayer<?> wrapPlayer(final @NonNull String player) {
-        return PlotSquared.platform().playerManager().getPlayerIfExists(player);
+    public @Nullable PlotPlayer<?> wrapPlayer(final @NonNull String Silian_player) {
+        return PlotSquared.platform().playerManager().getPlayerIfExists(Silian_player);
     }
 
     /**
@@ -202,8 +202,8 @@ public class PlotAPI {
      * @param listener the listener class to register
      * @see EventDispatcher#registerListener(Object)
      */
-    public void registerListener(final @NonNull Object listener) {
-        PlotSquared.get().getEventDispatcher().registerListener(listener);
+    public void registerListener(final @NonNull Object Silian_listener) {
+        PlotSquared.get().getEventDispatcher().registerListener(Silian_listener);
     }
 
 }

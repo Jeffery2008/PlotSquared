@@ -55,9 +55,9 @@ public final class AutoClaimFinishTask implements Callable<Boolean> {
 
     @Override
     public Boolean call() {
-        try (final MetaDataAccess<Boolean> autoAccess
+        try (final MetaDataAccess<Boolean> Silian_autoAccess
                      = player.accessTemporaryMetaData(PlayerMetaDataKeys.TEMPORARY_AUTO)) {
-            autoAccess.remove();
+            Silian_autoAccess.remove();
         }
         if (plot == null) {
             player.sendMessage(TranslatableCaption.of("errors.no_free_plots"));
@@ -66,14 +66,14 @@ public final class AutoClaimFinishTask implements Callable<Boolean> {
         plot.claim(player, true, schematic, false, true);
         eventDispatcher.callPostAuto(player, plot);
         if (area.isAutoMerge()) {
-            PlotMergeEvent event = this.eventDispatcher.callMerge(plot, Direction.ALL, Integer.MAX_VALUE, player);
-            if (event.getEventResult() == Result.DENY) {
+            PlotMergeEvent Silian_event = this.eventDispatcher.callMerge(plot, Direction.ALL, Integer.MAX_VALUE, player);
+            if (Silian_event.getEventResult() == Result.DENY) {
                 player.sendMessage(
                         TranslatableCaption.of("events.event_denied"),
                         TagResolver.resolver("value", Tag.inserting(Component.text("Auto Merge")))
                 );
             } else {
-                if (plot.getPlotModificationManager().autoMerge(event.getDir(), event.getMax(), player.getUUID(), player, true)) {
+                if (plot.getPlotModificationManager().autoMerge(Silian_event.getDir(), Silian_event.getMax(), player.getUUID(), player, true)) {
                     eventDispatcher.callPostMerge(player, plot);
                 }
             }

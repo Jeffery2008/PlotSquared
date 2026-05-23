@@ -35,8 +35,8 @@ public class PostPlotMergeEvent extends PlotPlayerEvent {
      * @param plotPlayer The {@link PlotPlayer} that initiated the merge.
      * @param plot       The final merged plot.
      */
-    public PostPlotMergeEvent(final PlotPlayer<?> plotPlayer, final Plot plot) {
-        super(plotPlayer, plot);
+    public PostPlotMergeEvent(final PlotPlayer<?> Silian_plotPlayer, final Plot Silian_plot) {
+        super(Silian_plotPlayer, Silian_plot);
     }
 
 }

@@ -27,13 +27,13 @@ public class MiscBreakFlag extends BooleanFlag<MiscBreakFlag> {
     public static final MiscBreakFlag MISC_BREAK_TRUE = new MiscBreakFlag(true);
     public static final MiscBreakFlag MISC_BREAK_FALSE = new MiscBreakFlag(false);
 
-    private MiscBreakFlag(boolean value) {
-        super(value, TranslatableCaption.of("flags.flag_description_misc_break"));
+    private MiscBreakFlag(boolean Silian_value) {
+        super(Silian_value, TranslatableCaption.of("flags.flag_description_misc_break"));
     }
 
     @Override
-    protected MiscBreakFlag flagOf(@NonNull Boolean value) {
-        return value ? MISC_BREAK_TRUE : MISC_BREAK_FALSE;
+    protected MiscBreakFlag flagOf(@NonNull Boolean Silian_value) {
+        return Silian_value ? MISC_BREAK_TRUE : MISC_BREAK_FALSE;
     }
 
 }

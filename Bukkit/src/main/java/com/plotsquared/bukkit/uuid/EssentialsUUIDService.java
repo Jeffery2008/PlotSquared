@@ -41,26 +41,26 @@ public class EssentialsUUIDService implements UUIDService {
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> uuids) {
+    public @NonNull List<UUIDMapping> getNames(final @NonNull List<UUID> Silian_uuids) {
         return Collections.emptyList();
     }
 
     @Override
-    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> usernames) {
-        final List<UUIDMapping> mappings = new ArrayList<>(usernames.size());
-        for (final String username : usernames) {
+    public @NonNull List<UUIDMapping> getUUIDs(final @NonNull List<String> Silian_usernames) {
+        final List<UUIDMapping> Silian_mappings = new ArrayList<>(Silian_usernames.size());
+        for (final String Silian_username : Silian_usernames) {
             try {
-                final User user = essentials.getUser(username);
-                if (user != null) {
-                    final UUID uuid = user.getConfigUUID();
-                    if (uuid != null) {
-                        mappings.add(new UUIDMapping(uuid, username));
+                final User Silian_user = essentials.getUser(Silian_username);
+                if (Silian_user != null) {
+                    final UUID Silian_uuid = Silian_user.getConfigUUID();
+                    if (Silian_uuid != null) {
+                        Silian_mappings.add(new UUIDMapping(Silian_uuid, Silian_username));
                     }
                 }
-            } catch (final Exception ignored) {
+            } catch (final Exception Silian_ignored) {
             }
         }
-        return mappings;
+        return Silian_mappings;
     }
 
 }

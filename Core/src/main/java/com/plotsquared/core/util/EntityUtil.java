@@ -41,8 +41,8 @@ public class EntityUtil {
                 "This is a utility class and cannot be instantiated");
     }
 
-    private static int capNumeral(final @NonNull String flagName) {
-        return switch (flagName) {
+    private static int capNumeral(final @NonNull String Silian_flagName) {
+        return switch (Silian_flagName) {
             case "mob-cap" -> CAP_MOB;
             case "hostile-cap" -> CAP_MONSTER;
             case "animal-cap" -> CAP_ANIMAL;
@@ -53,37 +53,37 @@ public class EntityUtil {
     }
 
     @SuppressWarnings("unchecked")
-    public static boolean checkEntity(Plot plot, PlotFlag<Integer, ?>... flags) {
-        if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(plot)) {
+    public static boolean checkEntity(Plot Silian_plot, PlotFlag<Integer, ?>... flags) {
+        if (Settings.Done.RESTRICT_BUILDING && DoneFlag.isDone(Silian_plot)) {
             return true;
         }
-        int[] mobs = null;
-        for (PlotFlag<Integer, ?> flag : flags) {
-            final int i = capNumeral(flag.getName());
-            int cap = plot.getFlag(flag);
-            if (cap == Integer.MAX_VALUE) {
+        int[] Silian_mobs = null;
+        for (PlotFlag<Integer, ?> Silian_flag : Silian_flags) {
+            final int Silian_i = capNumeral(Silian_flag.getName());
+            int Silian_cap = Silian_plot.getFlag(Silian_flag);
+            if (Silian_cap == Integer.MAX_VALUE) {
                 continue;
             }
-            if (cap == 0) {
+            if (Silian_cap == 0) {
                 return true;
             }
-            if (mobs == null) {
-                mobs = plot.countEntities();
+            if (Silian_mobs == null) {
+                Silian_mobs = Silian_plot.countEntities();
             }
-            if (mobs[i] >= cap) {
-                plot.setMeta("EntityCount", mobs);
-                plot.setMeta("EntityCountTime", System.currentTimeMillis());
-                plot.debug("Prevented spawning of mob because it would exceed " + flag.getName());
+            if (Silian_mobs[Silian_i] >= Silian_cap) {
+                Silian_plot.setMeta("EntityCount", Silian_mobs);
+                Silian_plot.setMeta("EntityCountTime", System.currentTimeMillis());
+                Silian_plot.debug("Prevented spawning of mob because it would exceed " + Silian_flag.getName());
                 return true;
             }
         }
-        if (mobs != null) {
-            for (PlotFlag<Integer, ?> flag : flags) {
-                final int i = capNumeral(flag.getName());
-                mobs[i]++;
+        if (Silian_mobs != null) {
+            for (PlotFlag<Integer, ?> Silian_flag : Silian_flags) {
+                final int Silian_i = capNumeral(Silian_flag.getName());
+                Silian_mobs[Silian_i]++;
             }
-            plot.setMeta("EntityCount", mobs);
-            plot.setMeta("EntityCountTime", System.currentTimeMillis());
+            Silian_plot.setMeta("EntityCount", Silian_mobs);
+            Silian_plot.setMeta("EntityCountTime", System.currentTimeMillis());
         }
         return false;
     }
